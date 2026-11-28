@@ -12,7 +12,7 @@ import uuid
 from GlyphsApp import GSLayer
 
 
-DESIGNSPACE_AXIS_ROTATION_VERSION = "2026-09-05 ignore-empty-alternate-rules"
+DESIGNSPACE_AXIS_ROTATION_VERSION = "2026-11-26 nested-smart-sampling"
 
 INSIDE_MAX_RULE_OFFSET = 0.0
 INSIDE_MIN_RULE_OFFSET = 0.01
@@ -1282,6 +1282,15 @@ def add_component_special_layers_to_composite_source(font, composite_glyph):
 
                 if not is_candidate:
                     continue
+                # Glyphs 4 appends smart axes after the font axes. A pole that
+                # varies only on a smart axis belongs to the component itself.
+                coordinates = attribute_value(component_layer, "coordinates")
+                if coordinates is not None and not hasattr(coordinates, "keys"):
+                    values = list(coordinates)
+                    if (len(values) > len(font.axes)
+                            and all(str(value) == "-" for value in values[:len(font.axes)])
+                            and not has_axis_rules_attribute(component_layer)):
+                        continue
                 component_special_candidates += 1
                 new_layer = add_component_special_layer_to_composite(composite_glyph, component_layer)
                 if new_layer is None:
@@ -1670,8 +1679,16 @@ def direct_decomposed_layer_copy(source_glyph, source_layer_id):
         source_layer_id,
         layer_name(source_layer) or layer_id(source_layer),
     ))
-    source_copy = source_layer.copy()
+    if count_components(source_layer):
+        # Resolve smart component values while the layer still belongs to its font.
+        source_copy = source_layer.copyDecomposedLayer()
+    else:
+        source_copy = source_layer.copy()
     decompose_layer_fully(source_copy)
+    if shape_count(source_layer) and (not shape_count(source_copy) or count_components(source_copy)):
+        raise ValueError("%s: could not obtain outlines from source layer %s" % (
+            source_glyph.name, source_layer_id,
+        ))
     return source_copy
 
 

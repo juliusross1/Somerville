@@ -10,6 +10,8 @@
 	<string>recipe_constants.plist</string>
 	<key>name</key>
 	<string>fraction.circled</string>
+	<key>preserveComponentSettings</key>
+	<true/>
 	<key>actions</key>
 	<array>
 		<dict>
@@ -38,7 +40,7 @@
 				<string>fraction.circled</string>
 				<key>components</key>
 				<array>
-					<string>_operator.circle</string>
+					<string>operator.circle</string>
 					<string>_smart.minus</string>
 				</array>
 			</dict>
@@ -58,6 +60,8 @@
 				</array>
 				<key>degrees</key>
 				<integer>45</integer>
+				<key>angleFromLongEdge</key>
+				<true/>
 				<key>requireAll</key>
 				<true/>
 			</dict>
@@ -88,7 +92,7 @@
 				<string>fraction.circled</string>
 				<key>components</key>
 				<array>
-					<string>_operator.circle</string>
+					<string>operator.circle</string>
 					<string>_smart.minus</string>
 				</array>
 				<key>enabled</key>
@@ -137,7 +141,7 @@
 				<string>fraction.circled</string>
 				<key>components</key>
 				<array>
-					<string>_operator.circle</string>
+					<string>operator.circle</string>
 					<string>_smart.minus</string>
 				</array>
 				<key>pairs</key>
@@ -171,13 +175,13 @@
 				<true/>
 				<key>components</key>
 				<array>
-					<string>_operator.circle</string>
+					<string>operator.circle</string>
 					<string>_smart.minus</string>
 				</array>
 				<key>leftGlyph</key>
-				<string>_operator.circle</string>
+				<string>operator.circle</string>
 				<key>rightGlyph</key>
-				<string>_operator.circle</string>
+				<string>operator.circle</string>
 			</dict>
 		</dict>
 		<dict>
@@ -193,6 +197,17 @@
 				<true/>
 				<key>mastersOnly</key>
 				<true/>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>enableComponentAlignment</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>fraction.circled</string>
 			</dict>
 		</dict>
 	</array>

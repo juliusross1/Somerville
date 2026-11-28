@@ -4,115 +4,155 @@ glyphname = dash.circled;
 layers = (
 {
 layerId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
-metricLeft = "=_operator.circle";
-metricRight = "=_operator.circle";
+metricLeft = "=operator.circle";
+metricRight = "=operator.circle";
 shapes = (
 {
 ref = operator.circle;
 },
 {
-ref = endash;
+piece = {
+Thickness = 1;
+width = 453;
+};
+pos = (420,-1);
+ref = _smart.minus;
 },
 );
-width = 746;
+width = 842;
 },
 {
 layerId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
-metricLeft = "=_operator.circle";
-metricRight = "=_operator.circle";
+metricLeft = "=operator.circle";
+metricRight = "=operator.circle";
 shapes = (
 {
 ref = operator.circle;
 },
 {
-ref = endash;
+piece = {
+Thickness = 1;
+width = 561;
+};
+pos = (488,-1);
+ref = _smart.minus;
 },
 );
-width = 862;
+width = 980;
 },
 {
 layerId = "F497C50F-30EB-4580-9148-0005B36D0333";
-metricLeft = "=_operator.circle";
-metricRight = "=_operator.circle";
+metricLeft = "=operator.circle";
+metricRight = "=operator.circle";
 shapes = (
 {
 ref = operator.circle;
 },
 {
-ref = endash;
+piece = {
+Thickness = 1;
+width = 517;
+};
+pos = (381,0);
+ref = _smart.minus;
 },
 );
-width = 681;
+width = 763;
 },
 {
 layerId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
-metricLeft = "=_operator.circle";
-metricRight = "=_operator.circle";
+metricLeft = "=operator.circle";
+metricRight = "=operator.circle";
 shapes = (
 {
 ref = operator.circle;
 },
 {
-ref = endash;
+piece = {
+Thickness = 1;
+width = 602;
+};
+pos = (473,0);
+ref = _smart.minus;
 },
 );
-width = 835;
+width = 948;
 },
 {
 layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
-metricLeft = "=_operator.circle";
-metricRight = "=_operator.circle";
+metricLeft = "=operator.circle";
+metricRight = "=operator.circle";
 shapes = (
 {
 ref = operator.circle;
 },
 {
-ref = endash;
+piece = {
+Thickness = 66;
+width = 479;
+};
+pos = (419,-1);
+ref = _smart.minus;
 },
 );
-width = 744;
+width = 841;
 },
 {
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
-metricLeft = "=_operator.circle";
-metricRight = "=_operator.circle";
+metricLeft = "=operator.circle";
+metricRight = "=operator.circle";
 shapes = (
 {
 ref = operator.circle;
 },
 {
-ref = endash;
+piece = {
+Thickness = 90;
+width = 605;
+};
+pos = (486,-1);
+ref = _smart.minus;
 },
 );
-width = 858;
+width = 977;
 },
 {
 layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
-metricLeft = "=_operator.circle";
-metricRight = "=_operator.circle";
+metricLeft = "=operator.circle";
+metricRight = "=operator.circle";
 shapes = (
 {
 ref = operator.circle;
 },
 {
-ref = endash;
+piece = {
+Thickness = 90;
+width = 517;
+};
+pos = (439,-1);
+ref = _smart.minus;
 },
 );
-width = 804;
+width = 881;
 },
 {
 layerId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
-metricLeft = "=_operator.circle";
-metricRight = "=_operator.circle";
+metricLeft = "=operator.circle";
+metricRight = "=operator.circle";
 shapes = (
 {
 ref = operator.circle;
 },
 {
-ref = endash;
+piece = {
+Thickness = 90;
+width = 652;
+};
+pos = (488,-1);
+ref = _smart.minus;
 },
 );
-width = 888;
+width = 977;
 },
 );
 unicode = 8861;

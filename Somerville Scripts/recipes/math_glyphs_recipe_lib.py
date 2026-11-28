@@ -7,6 +7,7 @@ import os
 import plistlib
 import re
 import uuid
+from contextlib import contextmanager, nullcontext
 from decimal import Decimal
 from fnmatch import fnmatchcase
 
@@ -1674,19 +1675,31 @@ def copied_layer(source_layer):
     return layer
 
 
+@contextmanager
+def defer_component_alignment(layer):
+    """Batch smart-axis writes without aligning nested components on each notification."""
+    layer.stopUpdates()
+    try:
+        yield
+    finally:
+        layer.enableFutureUpdates()
+        layer.setNeedsAlignment()
+
+
 def set_layer_component_axis_increment(font, layer, axis_name_value, increment):
     changed = 0
     skipped = 0
-    for component in layer_components(layer):
-        axis_id = smart_axis_id_for_component(font, component, axis_name_value)
-        base_value = component_axis_value(font, component, axis_name_value)
-        if axis_id is None or base_value is None:
-            skipped += 1
-            continue
-        if set_component_smart_value(component, axis_id, base_value + increment):
-            changed += 1
-        else:
-            skipped += 1
+    with defer_component_alignment(layer):
+        for component in layer_components(layer):
+            axis_id = smart_axis_id_for_component(font, component, axis_name_value)
+            base_value = component_axis_value(font, component, axis_name_value)
+            if axis_id is None or base_value is None:
+                skipped += 1
+                continue
+            if set_component_smart_value(component, axis_id, base_value + increment):
+                changed += 1
+            else:
+                skipped += 1
     return changed, skipped
 
 
@@ -1889,7 +1902,8 @@ def expanded_actions_from_recipe(recipe_file):
         parameters = merge_parameters(parameters, recipe.get("parameters", {}))
         if "assemblyStrokePart" not in parameters and "strokePart" in parameters:
             parameters["assemblyStrokePart"] = parameters["strokePart"]
-        actions = normalize_recipe_actions(expand_value(template.get("actions", []), parameters))
+        calls = template.get("actions", []) + recipe.get("postActions", [])
+        actions = normalize_recipe_actions(expand_value(calls, parameters))
         return recipe, template, parameters, actions, recipe_path_value, template_path_value
 
     parameters = merge_parameters(constants, recipe.get("parameters", {}))
@@ -2206,6 +2220,237 @@ def action_copy_smart_glyph_with_component_offsets(
     return result
 
 
+def action_create_smart_overlay(font, verbose=False, glyph=None, sourceGlyph=None,
+                                overlayGlyph=None, overlayComponent=None, anchor="center",
+                                overwrite=False, **_kwargs):
+    """Wrap each smart source layer at its own coordinates and center a master-specific overlay."""
+    source = glyph_for_name(font, sourceGlyph)
+    overlay = glyph_for_name(font, overlayGlyph)
+    existing = glyph_for_name(font, glyph)
+    if source is None or overlay is None or glyph in (sourceGlyph, overlayGlyph):
+        raise RuntimeError("A smart overlay needs a distinct target and both source glyphs.")
+    if existing is not None and not overwrite and not glyph_is_empty(existing):
+        raise RecipeStopped("Glyph %s already exists. Enable 'Overwrite glyphs' to replace it." % glyph)
+
+    copied = source.copyWithOptions_(63)
+    copied.name = glyph
+    copied.export = False
+    copied.unicodes = []
+    for layer in copied.layers:
+        original = source.layers[layer.layerId]
+        coordinates = dict(original.attributes["coordinates"] or {})
+        base = GSComponent(sourceGlyph)
+        base.automaticAlignment = False
+        master_bar, = [c for c in overlay.layers[original.associatedMasterId].components
+                if c.componentName == overlayComponent]
+        cx, cy = component_bounds_center_xy(master_bar)
+        bar = master_bar.copy()
+        bar.automaticAlignment = False
+        layer.shapes = [base, bar]
+        # The placement anchor belongs to the source. Let the component supply
+        # its anchors instead of storing duplicate anchors on the composite.
+        layer.anchors = []
+        for axis in glyph_smart_axes(source):
+            key = axis_identifier(axis)
+            value = coordinates.get(key, axis.defaultValue())
+            base.smartComponentValues[key] = value
+        point = original.anchors[anchor].position
+        bar.position = NSMakePoint(bar.position.x + point.x - cx, bar.position.y + point.y - cy)
+        layer.width = original.width
+    if existing is None:
+        font.glyphs.append(copied)
+        return copied
+    replace_smart_glyph_axes_and_layers(existing, copied)
+    existing.export = False
+    return existing
+
+
+def action_size_integral_crossbar(font, verbose=False, glyph=None, widthScale=1.0,
+                                 rotationBySlant=None, placementAnchor=None, serif="top", **_kwargs):
+    """Match each bar to the selected terminal outline and the master's minus thickness."""
+    target = font.glyphs[glyph]
+    integral = font.glyphs["_smart.integral"]
+    minus = font.glyphs["minus"]
+    for layer in target.layers:
+        source = integral.layers[layer.layerId]
+        if serif == "bottom":
+            terminal = min(source.paths, key=lambda path: path.bounds.origin.y)
+        else:
+            terminal = max(source.paths, key=lambda path: path.bounds.origin.y + path.bounds.size.height)
+        bar, = [c for c in layer.components if c.componentName == "_smart.minus"]
+        reference, = [c for c in minus.layers[layer.associatedMasterId].components
+                      if c.componentName == "_smart.minus"]
+        width_axis = smart_axis_id_for_component(font, bar, "width")
+        thickness_axis = smart_axis_id_for_component(font, bar, "Thickness")
+        bar.smartComponentValues[width_axis] = terminal.bounds.size.width * widthScale
+        bar.smartComponentValues[thickness_axis] = reference.smartComponentValues[thickness_axis]
+        if rotationBySlant is not None:
+            base, = [c for c in layer.components if c.componentName == "_smart.integral"]
+            slant = component_axis_value(font, base, "slant")
+            angle = rotationBySlant[format(slant, "g")]
+            if not set_component_rotation_preserving_bbox_center(bar, angle):
+                raise RuntimeError(f"{glyph}/{layer.name}: could not rotate the minus.")
+        if placementAnchor:
+            # Glyphs can prefer _center when the minus has several mark anchors.
+            bar.automaticAlignment = False
+            base, = [c for c in layer.components if c.componentName == integral.name]
+            destination = base.componentLayer.anchors[placementAnchor].position
+            attachment = bar.componentLayer.anchors["_" + placementAnchor].position
+            if not move_component_local_point_to(bar, attachment, transformed_point(base, destination)):
+                raise RuntimeError(f"{glyph}/{layer.name}: could not place bar at {placementAnchor}.")
+
+
+
+
+def action_expand_integral_wrapper(font, verbose=False, glyph=None, N=None, **_kwargs):
+    """Lift the resolved integral and crossbar into each generated layer."""
+    for name in variant_names(glyph, int(N)):
+        for layer in font.glyphs[name].layers:
+            wrapper, = layer.shapes
+            if wrapper.componentName != "_smart." + glyph:
+                raise ValueError(f"Unexpected wrapper in {name}/{layer.name}")
+            resolved = wrapper.componentLayer
+            if [c.componentName for c in resolved.shapes] != ["_smart.integral", "_smart.minus"]:
+                raise ValueError(f"Unexpected integral construction in {name}/{layer.name}")
+            children = [c.copy() for c in resolved.components]
+            for child in children:
+                child.automaticAlignment = False
+                child.applyTransform(wrapper.transform)
+            width = resolved.width
+            layer.shapes = children
+            layer.width = width
+
+
+def action_place_integral_components(font, verbose=False, glyph=None, overlay=None, N=None, **_kwargs):
+    """Place editable siblings using the overlay settings at the two height poles."""
+    helper = font.glyphs["_smart." + glyph]
+    poles = {}
+    for layer in helper.layers:
+        stroke, mark = layer.components
+        if (stroke.componentName, mark.componentName) != ("_smart.integral", overlay):
+            raise ValueError(f"Unexpected integral construction in {helper.name}/{layer.name}")
+        key = (layer.associatedMasterId, component_axis_value(font, stroke, "slant"),
+               component_axis_value(font, stroke, "height"))
+        if key in poles:
+            raise ValueError(f"Ambiguous integral pole {key}")
+        poles[key] = (stroke, mark)
+    for name in variant_names(glyph, int(N)):
+        for layer in font.glyphs[name].layers:
+            wrapper, = layer.components
+            height = component_axis_value(font, wrapper, "height")
+            slant = component_axis_value(font, wrapper, "slant")
+            key = (layer.associatedMasterId, slant)
+            stroke, low = poles[(*key, 0)]
+            _, high = poles[(*key, 100)]
+            fraction = height / 100
+            def interpolate(a, b):
+                return a + (b - a) * fraction
+            stroke = stroke.copy()
+            stroke.smartComponentValues[smart_axis_id_for_component(font, stroke, "height")] = height
+            mark = low.copy()
+            mark.automaticAlignment = False
+            for axis, value in dict(low.smartComponentValues).items():
+                mark.smartComponentValues[axis] = interpolate(value, high.smartComponentValues[axis])
+            mark.position = NSMakePoint(interpolate(low.position.x, high.position.x),
+                                        interpolate(low.position.y, high.position.y))
+            layer.shapes = [stroke, mark]
+
+
+def action_size_circled_dash(font, verbose=False, glyph=None, **_kwargs):
+    """Match the en dash's ink width and thickness in the corresponding master."""
+    for layer in font.glyphs[glyph].layers:
+        circle, dash = ordered_components_for_sequence(layer, ["operator.circle", "_smart.minus"])
+        bounds = matching_layer(font.glyphs["endash"], layer).bounds
+        for axis, value in (("width", bounds.size.width), ("Thickness", bounds.size.height)):
+            dash.smartComponentValues[smart_axis_id_for_component(font, dash, axis)] = value
+        cx, cy = component_bounds_center_xy(circle)
+        dx, dy = component_bounds_center_xy(dash)
+        move_component_by(dash, cx - dx, cy - dy)
+
+
+def action_size_circled_tack(font, verbose=False, glyph=None, counterFraction=0.6, **_kwargs):
+    """Turn the right-facing tack upright and fit it to the circle's counter."""
+    for layer in font.glyphs[glyph].layers:
+        circle, tack = ordered_components_for_sequence(layer, ["operator.circle", "_smart.tac"])
+        inner = min(circle.componentLayer.copyDecomposedLayer().paths,
+                    key=lambda path: path.bounds.size.width)
+        # Rotating the tack swaps its width and height, and the two stroke weights.
+        plus = first_matching_component(matching_layer(font.glyphs["plus.circled"], layer),
+                                        {"component": "_smart.plus"})
+        values = {
+            "Height": inner.bounds.size.width * counterFraction,
+            "Width": inner.bounds.size.height * counterFraction,
+            "Vthickness": component_axis_value(font, plus, "Hthickness"),
+            "Hthickness": component_axis_value(font, plus, "Vthickness"),
+        }
+        for axis, value in values.items():
+            tack.smartComponentValues[smart_axis_id_for_component(font, tack, axis)] = value
+        tack.rotation = 90
+
+
+def action_size_integral_times(font, verbose=False, glyph=None, widthScale=1.0,
+                               rotationBySlant=None, **_kwargs):
+    """Fit the unrotated cross to the upper serif, then rotate around the integral center."""
+    integral = font.glyphs["_smart.integral"]
+    for layer in font.glyphs[glyph].layers:
+        source = integral.layers[layer.layerId]
+        terminal = max(source.paths, key=lambda path: path.bounds.origin.y + path.bounds.size.height)
+        desired = terminal.bounds.size.width * widthScale
+        base, cross = layer.components
+        if base.componentName != integral.name or cross.componentName != "_smart.times":
+            raise ValueError(f"{glyph}/{layer.name}: expected integral and times components")
+        size = smart_axis_id_for_component(font, cross, "size")
+        # The size axis measures the diagonal construction, not its horizontal span.
+        # Measure its slope at the current master's actual stroke thickness.
+        cross.rotation = 0
+        cross.smartComponentValues[size] = 0
+        minimum = cross.bounds.size.width
+        cross.smartComponentValues[size] = 100
+        slope = (cross.bounds.size.width - minimum) / 100
+        if slope <= 0 or desired < minimum:
+            raise ValueError(f"{glyph}/{layer.name}: unreachable cross width {desired}")
+        cross.smartComponentValues[size] = (desired - minimum) / slope
+        if abs(cross.bounds.size.width - desired) > 1:
+            raise ValueError(f"{glyph}/{layer.name}: cross did not reach width {desired}")
+        slant = component_axis_value(font, base, "slant")
+        cross.rotation = rotationBySlant[format(slant, "g")]
+        cx, cy = component_bounds_center_xy(cross)
+        pt = source.anchors["center"].position
+        cross.position = NSMakePoint(cross.position.x + pt.x - cx, cross.position.y + pt.y - cy)
+
+
+def action_size_integral_rectangle(font, verbose=False, glyph=None, rotationBySlant=None, **_kwargs):
+    """Use the matching times integral's unrotated cross width as the square side."""
+    times = font.glyphs["_smart.timesIntegral"]
+    for layer in font.glyphs[glyph].layers:
+        base, rectangle = layer.components
+        cross, = [c for c in times.layers[layer.layerId].components if c.componentName == "_smart.times"]
+        side = cross.componentLayer.bounds.size.width
+        # createSmartOverlay copied the master rectangle, including both stroke thicknesses.
+        rectangle.automaticAlignment = False
+        for axis in ("horizontal", "vertical"):
+            rectangle.smartComponentValues[smart_axis_id_for_component(font, rectangle, axis)] = side
+        slant = component_axis_value(font, base, "slant")
+        rectangle.rotation = rotationBySlant[format(slant, "g")]
+        target = transformed_point(base, base.componentLayer.anchors["center"].position)
+        center = component_bounds_center_xy(rectangle)
+        if not move_component_by(rectangle, target[0] - center[0], target[1] - center[1]):
+            raise RuntimeError(f"{glyph}/{layer.name}: could not center the rectangle.")
+
+
+def action_map_layer_axis_to_component(font, verbose=False, glyph=None, fontAxis=None,
+                                       component=None, componentAxis=None, **_kwargs):
+    """Use each layer's font-axis coordinate as the nested smart component setting."""
+    axis, = [a for a in font.axes if a.axisTag == fontAxis]
+    for layer in font.glyphs[glyph].layers:
+        master = master_for_layer(font, layer)
+        coords = dict(layer.attributes["coordinates"] or {})
+        value = coords.get(axis.axisId, master.axes[list(font.axes).index(axis)])
+        item, = [c for c in layer.components if c.componentName == component]
+        with defer_component_alignment(layer):
+            item.smartComponentValues[smart_axis_id_for_component(font, item, componentAxis)] = value
+
+
 def action_set_glyph_metadata(
     font,
     verbose=False,
@@ -2244,14 +2489,15 @@ def action_set_glyph_metadata(
     return len(changed)
 
 
-def action_add_component(font, verbose=False, glyph=None, component=None, **_kwargs):
+def action_add_component(font, verbose=False, glyph=None, component=None, deferUpdates=False, **_kwargs):
     target_glyph = glyph_for_name(font, glyph)
     if target_glyph is None:
         raise RuntimeError("Missing glyph: %s" % glyph)
     changed = 0
     for layer in target_glyph.layers:
-        if append_component_to_layer(layer, component):
-            changed += 1
+        with defer_component_alignment(layer) if deferUpdates else nullcontext():
+            if append_component_to_layer(layer, component):
+                changed += 1
     log("%s: added component %s to %i layer(s)." % (glyph, component, changed), verbose)
     return changed
 
@@ -3488,7 +3734,7 @@ def action_flip_components_across_horizontal_line(
     return changed
 
 
-def action_rotate_components(font, verbose=False, glyph=None, components=None, degrees=0, variantCount=0, requireAll=False, **_kwargs):
+def action_rotate_components(font, verbose=False, glyph=None, components=None, degrees=0, variantCount=0, requireAll=False, angleFromLongEdge=False, **_kwargs):
     """Rotate each component about its final bounds, optionally including .sXX variants."""
     count = float(variantCount)
     if not math.isfinite(count) or count < 0 or not count.is_integer():
@@ -3509,7 +3755,12 @@ def action_rotate_components(font, verbose=False, glyph=None, components=None, d
                 if wanted_components and component_name(component) not in wanted_components:
                     continue
                 disable_component_alignment(component)
-                if set_component_rotation_preserving_bbox_center(component, degrees):
+                rotation = degrees
+                if angleFromLongEdge:
+                    bounds = component.componentLayer.bounds
+                    if bounds.size.height > bounds.size.width:
+                        rotation -= 90
+                if set_component_rotation_preserving_bbox_center(component, rotation):
                     changed += 1
                 else:
                     skipped += 1
@@ -4088,17 +4339,18 @@ def action_set_component_axis_value(
                     "%s/%s: calculated %s value must be positive; got %s."
                     % (target_glyph.name, layer_label(layer), axis, layer_value)
                 )
-            for component in layer_components(layer):
-                if not component_matches_filter(component, componentFilter):
-                    continue
-                axis_id = smart_axis_id_for_component(font, component, axis)
-                if axis_id is None:
-                    skipped += 1
-                    continue
-                if set_component_smart_value(component, axis_id, layer_value):
-                    changed += 1
-                else:
-                    skipped += 1
+            with defer_component_alignment(layer):
+                for component in layer_components(layer):
+                    if not component_matches_filter(component, componentFilter):
+                        continue
+                    axis_id = smart_axis_id_for_component(font, component, axis)
+                    if axis_id is None:
+                        skipped += 1
+                        continue
+                    if set_component_smart_value(component, axis_id, layer_value):
+                        changed += 1
+                    else:
+                        skipped += 1
     log("%s: set %s=%s on %i component(s) across %i glyph(s)%s." % (
         glyph,
         axis,
@@ -4469,6 +4721,15 @@ def action_create_smart_component_variants(font, verbose=False, glyph=None, valu
 ACTION_REGISTRY = {
     "createGlyph": action_create_glyph,
     "copyGlyphWithComponentReplacements": action_copy_glyph_with_component_replacements,
+    "expandIntegralWrapper": action_expand_integral_wrapper,
+    "sizeCircledDash": action_size_circled_dash,
+    "sizeCircledTack": action_size_circled_tack,
+    "placeIntegralComponents": action_place_integral_components,
+    "sizeIntegralTimes": action_size_integral_times,
+    "sizeIntegralRectangle": action_size_integral_rectangle,
+    "sizeIntegralCrossbar": action_size_integral_crossbar,
+    "mapLayerAxisToComponent": action_map_layer_axis_to_component,
+    "createSmartOverlay": action_create_smart_overlay,
     "copySmartGlyphWithComponentOffsets": action_copy_smart_glyph_with_component_offsets,
     "setGlyphMetadata": action_set_glyph_metadata,
     "addComponent": action_add_component,
@@ -4519,7 +4780,7 @@ def run_action(font, action, verbose=False, overwrite_glyphs=False):
     if function is None:
         raise RuntimeError("Unknown recipe function: %s" % function_name)
     arguments = dict(action.get("arguments", {}))
-    if function_name in ("createGlyph", "createSmartComponentVariants", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements"):
+    if function_name in ("createGlyph", "createSmartOverlay", "createSmartComponentVariants", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements"):
         arguments["overwrite"] = bool(overwrite_glyphs)
     return function(font, verbose=verbose, **arguments)
 
@@ -4530,7 +4791,7 @@ def glyph_names_touched_by_action(action):
 
     function_name = action.get("function")
     arguments = dict(action.get("arguments", {}))
-    if function_name in ("createGlyph", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements"):
+    if function_name in ("createGlyph", "createSmartOverlay", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements"):
         glyph_name = arguments.get("glyph")
         return [glyph_name] if glyph_name else []
 
@@ -4574,7 +4835,7 @@ def glyph_names_affected_by_action(action):
     return unique_strings(names)
 
 
-def refresh_recipe_spacing(font, glyph_names, verbose=False, metrics_masters_only=False):
+def refresh_recipe_spacing(font, glyph_names, verbose=False, metrics_masters_only=False, defer_spacing=False):
     """Refresh caches after all recipe edits, with component sources first.
 
     Respect automatic alignment, but do not apply metrics keys or assign saved
@@ -4621,7 +4882,7 @@ def refresh_recipe_spacing(font, glyph_names, verbose=False, metrics_masters_onl
     for name in ordered:
         for layer in layers[name]:
             try:
-                if metrics_masters_only and not is_master_layer(layer):
+                if defer_spacing or (metrics_masters_only and not is_master_layer(layer)):
                     # Full-coordinate intermediate layers can make metrics-key
                     # synchronization recursively interpolate a deep component
                     # tree. Invalidate them for normal on-demand updates instead.
@@ -4645,6 +4906,9 @@ def refresh_recipe_spacing(font, glyph_names, verbose=False, metrics_masters_onl
             except Exception as error:
                 raise RuntimeError("Could not refresh spacing on %s / %s [%s]: %s"
                                    % (name, layer_name(layer), layer_id(layer), error)) from error
+    if defer_spacing:
+        log("Deferred alignment and spacing on %i affected glyph(s)." % len(glyphs), verbose)
+        return refreshed
     log("Refreshed LSB/RSB on %i layer(s) in %i affected glyph(s)."
         % (refreshed, len(glyphs)), verbose)
     return refreshed
@@ -4663,6 +4927,23 @@ def run_recipe(recipe_file=DEFAULT_RECIPE_FILE, verbose=VERBOSE, overwrite_glyph
     log("Actions: %i" % len(actions), verbose)
     log("Overwrite glyphs: %s" % ("yes" if overwrite_glyphs else "no"), verbose)
     log("", verbose)
+    prior_widths = {}
+    prior_settings = {}
+    if overwrite_glyphs and recipe.get("preserveComponentSettings"):
+        target = font.glyphs[recipe["name"]]
+        if target is not None:
+            for layer in target.layers:
+                for i, component in enumerate(layer.components):
+                    values = component.pieceSettings()
+                    if values:
+                        prior_settings[(layer.layerId, i, component.componentName)] = dict(values)
+    if overwrite_glyphs and recipe.get("preserveExistingWidths"):
+        generated = {name for action in actions for name in glyph_names_touched_by_action(action)}
+        for name in generated:
+            existing = font.glyphs[name]
+            if existing is not None:
+                for layer in existing.layers:
+                    prior_widths[(name, layer.associatedMasterId, layer.name)] = layer.width
     touched_glyphs = []
     affected_glyphs = []
     font.disableUpdateInterface()
@@ -4676,12 +4957,26 @@ def run_recipe(recipe_file=DEFAULT_RECIPE_FILE, verbose=VERBOSE, overwrite_glyph
                 existing = glyph_for_name(font, arguments.get("glyph"))
             kept_dependency = existing is not None and not glyph_is_empty(existing)
             run_action(font, action, verbose=verbose, overwrite_glyphs=overwrite_glyphs)
+            if (prior_settings and action["function"] in ("addComponent", "addComponents")
+                    and arguments.get("glyph") == recipe["name"]):
+                for layer in font.glyphs[recipe["name"]].layers:
+                    for i, component in enumerate(layer.components):
+                        values = prior_settings.get((layer.layerId, i, component.componentName))
+                        if values:
+                            component.setPieceSettings_(values)
             touched_glyphs.extend(glyph_names_touched_by_action(action))
             if not kept_dependency:
                 affected_glyphs.extend(glyph_names_affected_by_action(action))
+        if prior_widths:
+            for name in unique_strings(touched_glyphs):
+                for layer in font.glyphs[name].layers:
+                    key = (name, layer.associatedMasterId, layer.name)
+                    if key in prior_widths:
+                        layer.width = prior_widths[key]
         refresh_recipe_spacing(
             font, affected_glyphs, verbose=verbose,
             metrics_masters_only=boolean_value(recipe.get("refreshMetricsMastersOnly", False)),
+            defer_spacing=boolean_value(recipe.get("deferSpacingRefresh", False)),
         )
     finally:
         font.enableUpdateInterface()

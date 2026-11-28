@@ -78,8 +78,10 @@ class NaryunionPrefilterTests(unittest.TestCase):
 
     def test_big_operator_size_variants_retained(self):
         for family in (
-            "naryunion.ssty1", "naryunion.ssty2",
-            "product", "coproduct", "nAryTimesOperator",
+            "naryunion.ssty1", "naryunion.ssty2", "summation.ssty1", "summation.ssty2",
+            "moduloTwoSum", "product", "coproduct", "nAryTimesOperator",
+            "narylogicaland", "narylogicalor", "twoLogicalAndOperator", "twoLogicalOrOperator",
+            "largeUpTack", "largeDownTack",
             "nAryCircledPlusOperator", "nAryCircledPlusOperator.ss16",
             "nAryCircledDotOperator",
             "nAryCircledTimesOperator", "nAryCircledTimesOperator.ss16",
@@ -107,6 +109,14 @@ class NaryunionPrefilterTests(unittest.TestCase):
         tags = {f.FeatureTag for f in font["GSUB"].table.FeatureList.FeatureRecord}
         self.assertIn("ss15", tags)
         self.assertIn("dtls", tags)
+        gsub = font["GSUB"].table
+        ssty = next(r.Feature for r in gsub.FeatureList.FeatureRecord if r.FeatureTag == "ssty")
+        self.assertIn(
+            ["summation.ssty1", "summation.ssty2"],
+            [list(sub.alternates["summation"]) for i in ssty.LookupListIndex
+             for sub in gsub.LookupList.Lookup[i].SubTable
+             if "summation" in getattr(sub, "alternates", {})],
+        )
         self.assertNotIn("ss17", tags)
 
     def test_idempotent(self):
@@ -184,32 +194,36 @@ class NaryunionPrefilterTests(unittest.TestCase):
         font.masters.append(glyphsLib.GSFontMaster())
         font.disableUpdateInterface = Mock()
         font.enableUpdateInterface = Mock()
-        wanted = {"A", "zero", "zero.ssty1", "plus", "union", "intersection",
-                  "plus.circled", "parallel.circled", "squaredplus",
-                  "squaredRisingDiagonalSlash", "squaredSquare", "space", ".notdef"}
-        omitted = {"naryunion", "naryunion.s20", "summation", "summation.s04",
-                   "product", "coproduct", "integral", "contourIntegral",
-                   "nAryCircledPlusOperator", "plus.s01", "rightArrow", "unused-helper",
-                   "bigwedge", "bigwedge.ss15"}
-        for name in wanted | omitted | {"_operator.circle", "_smart.circle.small"}:
+        wanted = {"A", "z", "Aitalic-math", "zitalic-math", "planckconstant",
+                  "plus", "minus", "equal", "plus.circled", "multiply.circled",
+                  "operator.circled", "space", ".notdef", "zero", "zero.ssty1",
+                  "parallel.circled", "squaredplus", "perpendicular.circled", "operator.circle"}
+        omitted = {"nAryCircledPlusOperator", "nArySquareUnionOperator",
+                   "union", "naryunion", "rightArrow", "unused-helper", "bigwedge"}
+        helpers = {"_smart.plus", "_smart.minus", "_smart.tac"}
+        for name in wanted | omitted | helpers:
             glyph = glyphsLib.GSGlyph(name)
             glyph.category = "Letter" if name == "A" else "Number" if name.startswith("zero") else "Symbol"
             glyph.subCategory = "Arrow" if name == "rightArrow" else "Math"
-            glyph.export = not name.startswith("_") and name != "unused-helper"
+            glyph.export = not name.startswith("_") and name not in {"unused-helper", "multiply.circled", "operator.circled"}
             font.glyphs.append(glyph)
         font.glyphs["bigwedge"].unicode = "22C0"
-        for parent, child in [("plus.circled", "_operator.circle"),
-                              ("_operator.circle", "_smart.circle.small")]:
+        for parent, child in [("plus", "_smart.plus"),
+                              ("_smart.plus", "_smart.minus")]:
             layer = glyphsLib.GSLayer()
             layer.components.append(glyphsLib.GSComponent(child))
             font.glyphs[parent].layers.append(layer)
+        perpendicular = glyphsLib.GSLayer()
+        perpendicular.components.extend([glyphsLib.GSComponent("operator.circle"),
+                                         glyphsLib.GSComponent("_smart.tac")])
+        font.glyphs["perpendicular.circled"].layers.append(perpendicular)
         master = font.masters[0]
         with contextlib.redirect_stdout(io.StringIO()):
             result = subset_for_operators(font, exclude=True)
         self.assertEqual(result["exporting"], wanted)
-        self.assertEqual(result["retained"], wanted | {"_operator.circle", "_smart.circle.small"})
+        self.assertEqual(result["retained"], wanted | helpers)
         self.assertEqual({g.name for g in font.glyphs}, result["retained"])
-        self.assertFalse(font.glyphs["_operator.circle"].export)
+        self.assertFalse(font.glyphs["_smart.plus"].export)
         self.assertIs(font.masters[0], master)
 
 

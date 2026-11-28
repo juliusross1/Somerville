@@ -1,14 +1,12 @@
-"""Export-only subsets for ordinary operators, big operators or naryunion.
+"""Prepare the in-memory Glyphs CLI font for build.sh.
 
-Passed directly to ``glyphs export --script`` by build.sh --bigoperators-only.
-Only the CLI's in-memory font is modified; this script never saves it. Excluded
-glyphs are removed from that font before export, so Glyphs does not process them.
-Component helpers remain available with their original export flags. Space and .notdef
-are retained as font infrastructure. Ordinary-operator mode includes letters,
-numerals and Math symbols, excluding large operators and size variants.
+Full builds resolve the double-vee helper, then initialize the MATH plug-in.
+Proof builds first prune glyphs and features to the selected subset, including
+its component dependencies. No step saves the source font.
 """
 
 from pathlib import Path
+from string import ascii_letters
 import os
 import re
 import runpy
@@ -17,32 +15,32 @@ from time import perf_counter
 
 PROOF_SYMBOL_FAMILIES = {
     "equal", "plus", "minus",
+    "narylogicaland", "narylogicalor", "twoLogicalAndOperator", "twoLogicalOrOperator",
+    "largeUpTack", "largeDownTack",
     "union", "intersection", "naryintersection",
     "nAryUnionOperatorWithPlus", "nAryUnionOperatorWithDot",
-    "summation", "product", "coproduct", "nAryTimesOperator",
+    "summation", "moduloTwoSum", "product", "coproduct", "nAryTimesOperator",
     "nAryCircledPlusOperator", "nAryCircledDotOperator", "nAryCircledTimesOperator",
     "nArySquareUnionOperator", "nArySquareIntersectionOperator",
 }
 
-LARGE_OPERATOR_CODEPOINTS = (
-    {0x220F, 0x2210, 0x2211, 0x2AFC, 0x2AFF}
-    | set(range(0x222B, 0x2234))
-    | set(range(0x22C0, 0x22C4))
-    | set(range(0x2A00, 0x2A1D))
+# Mathematical italic small h is encoded as U+210E (planckconstant).
+OPERATOR_PROOF = (
+    set(ascii_letters)
+    | {letter + "italic-math" for letter in ascii_letters if letter != "h"}
+    | {"planckconstant", "plus", "minus", "equal", ".notdef", "space"}
 )
 
 
-def is_large_operator(glyph):
-    name = glyph.name.lower()
-    if (name.startswith("nary") or ".nary" in name
-            or any(word in name for word in ("integral", "summation", "coproduct"))):
-        return True
-    if name.split(".", 1)[0] == "product":
-        return True
-    try:
-        return int(glyph.unicode, 16) in LARGE_OPERATOR_CODEPOINTS
-    except (TypeError, ValueError):
-        return False
+ENCLOSED_OPERATORS = {
+    "asteriskoperator.circled", "bar.circled", "circleWithHorizontalBar",
+    "dash.circled", "equals.circled", "fraction.circled", "greaterThan.circled",
+    "lessThan.circled", "minus.circled", "multiply.circled", "operator.circled",
+    "parallel.circled", "perpendicular.circled", "plus.circled",
+    "reverseSolidus.circled", "ringoperator.circled", "squaredAsterisk",
+    "squaredFallingDiagonalSlash", "squaredRisingDiagonalSlash", "squaredSquare",
+    "squaredcircle", "squareddotoperator", "squaredminus", "squaredplus", "squaredtimes",
+}
 
 
 def subset_for_operators(font, exclude=False):
@@ -89,39 +87,43 @@ def prune_substitutions(code, exporting):
     return "\n".join(kept)
 
 
-def subset_for_naryunion(font, exclude=False, letters=True, operators_only=False):
+def subset_for_naryunion(font, exclude=False, letters=True, operators_only=False, radicals_only=False):
     started = perf_counter()
     glyphs = {glyph.name: glyph for glyph in font.glyphs}
-    if not operators_only and "naryunion" not in glyphs:
-        raise ValueError("Naryunion prefilter requires the naryunion glyph.")
-    families = {"naryunion"}
-    if letters:
-        families.update(PROOF_SYMBOL_FAMILIES)
-        # Retain the small square forms too if added to the source later.
-        families.update(g.name for g in glyphs.values()
-                        if g.unicode in {"2293", "2294"})
-    keep = {
-        name for name, glyph in glyphs.items()
-        if glyph.export and (
-            (letters and glyph.category in {"Letter", "Number"}) or name in {"space", ".notdef"}
-            or name.split(".", 1)[0] in families
-        )
-    }
     if operators_only:
-        large_families = {name.split(".", 1)[0] for name, glyph in glyphs.items()
-                          if is_large_operator(glyph)}
+        keep = set()
+        for name, glyph in glyphs.items():
+            if (name == "perpendicular.circled" and "perpendicular" not in glyphs
+                    and any(c.componentName == "perpendicular"
+                            for layer in glyph.layers for c in layer.components)):
+                print("Operators proof: omitting legacy perpendicular.circled (missing perpendicular).", flush=True)
+                continue
+            if name in ENCLOSED_OPERATORS:
+                glyph.export = True
+            if glyph.export and (name in OPERATOR_PROOF or name in ENCLOSED_OPERATORS
+                                 or glyph.category in {"Letter", "Number"}):
+                keep.add(name)
+    else:
+        family = "radical" if radicals_only else "naryunion"
+        families = {family}
+        if radicals_only:
+            keep_signs = {"plus", "minus", "equal"}
+        else:
+            keep_signs = set()
+        if letters and not radicals_only:
+            families.update(PROOF_SYMBOL_FAMILIES)
+            # Retain the small square forms too if added to the source later.
+            families.update(g.name for g in glyphs.values()
+                            if g.unicode in {"2293", "2294"})
         keep = {
             name for name, glyph in glyphs.items()
             if glyph.export and (
-                glyph.category in {"Letter", "Number"}
-                or name in {"space", ".notdef"}
-                or (glyph.category == "Symbol" and glyph.subCategory == "Math"
-                    and name.split(".", 1)[0] not in large_families
-                    and not re.search(r"\.s\d+(?:\.|$)", name))
+                (letters and glyph.category in {"Letter", "Number"}) or name in {"space", ".notdef"} or name in keep_signs
+                or name.split(".", 1)[0] in families
             )
         }
-    if not operators_only and "naryunion" not in keep:
-        raise ValueError("naryunion is not enabled for export in the source.")
+        if family not in keep:
+            raise ValueError(f"{family} is missing or disabled for export.")
 
     # Walk only retained glyphs, never the thousands of discarded symbol layers.
     # Visit each glyph once, including nested/smart components and backup layers.
@@ -184,9 +186,60 @@ def subset_for_naryunion(font, exclude=False, letters=True, operators_only=False
     print("%s prefilter: %d exporting glyphs; disabled %d; "
           "%d retained glyphs including component helpers; removed %d; "
           "%.3f seconds (not saved)."
-          % ("Operators" if operators_only else "Naryunion",
+          % ("Operators" if operators_only else "Radicals" if radicals_only else "Naryunion",
              len(exporting), disabled, len(keep), removed, elapsed), flush=True)
     return {"exporting": exporting, "retained": keep, "removed": removed, "seconds": elapsed}
+
+
+def resolve_double_vee_components(font):
+    """Bake weight overrides at each height pole before Glyphs interpolates .sNN.
+
+    Only replace the helper's foreground shapes in the CLI export copy. Keep
+    the smart height axis, layer anchors and the outer size variants intact.
+    """
+    name = "_smart.twoLogicalOrOperator"
+    helper = font.glyphs[name]
+    if helper is None:
+        print(f"Double-vee filter: {name} absent from this export; skipped.", flush=True)
+        return
+    count = 0
+    for layer in helper.layers:
+        if len(layer.components):
+            resolved = layer.copyDecomposedLayer()
+            if not len(resolved.paths) or len(resolved.components):
+                raise ValueError(f"Could not resolve {name} layer {layer.name}")
+            layer.shapes = [path.copy() for path in resolved.paths]
+            count += 1
+    print(f"Double-vee filter: resolved nested components on {count} layers of {name}.", flush=True)
+
+
+def flatten_integral_helpers(font, fast=False):
+    """Resolve each integral helper at its stored height and slant poles once."""
+    names = ("_smart.timesIntegral", "_smart.averageSlashIntegral", "_smart.finitePartIntegral")
+    if fast:
+        # These four nested helpers are shared by the base glyphs and their
+        # size variants. Resolving the poles avoids decomposing every size.
+        names = ("_smart.contourIntegral", "_smart.dblIntegral",
+                 "_smart.tripleIntegral", "_smart.quadrupleIntegral")
+    for name in names:
+        helper = font.glyphs[name]
+        if helper is None:
+            continue
+        started = perf_counter()
+        count = 0
+        for layer in helper.layers:
+            if not len(layer.components):
+                continue
+            resolved = layer.copyDecomposedLayer()
+            if len(resolved.components) or not len(resolved.paths):
+                raise ValueError(f"Could not flatten {name} layer {layer.name}")
+            layer.shapes = [path.copy() for path in resolved.paths]
+            for anchor in resolved.anchors:
+                if layer.anchors[anchor.name] is None:
+                    layer.anchors.append(anchor.copy())
+            count += 1
+        print(f"Integral filter: flattened {count} layers of {name} "
+              f"in {perf_counter() - started:.2f}s.", flush=True)
 
 
 # Glyphs CLI executes --script without __file__ and with a non-main __name__.
@@ -197,9 +250,15 @@ if __name__ == "__main__" or "__file__" not in globals():
         for font in Glyphs.fonts:
             if os.environ.get("SOMERVILLE_OPERATORS_ONLY") == "1":
                 subset_for_operators(font, exclude=True)
-            else:
+            elif os.environ.get("SOMERVILLE_FULL_EXPORT") != "1":
                 subset_for_naryunion(font, exclude=True,
-                                    letters=os.environ.get("SOMERVILLE_UNION_ONLY") != "1")
+                                    letters=os.environ.get("SOMERVILLE_UNION_ONLY") != "1",
+                                    radicals_only=os.environ.get("SOMERVILLE_RADICALS_ONLY") == "1")
+            resolve_double_vee_components(font)
+            if os.environ.get("SOMERVILLE_FAST_EXPORT") == "1":
+                flatten_integral_helpers(font, fast=True)
+            elif os.environ.get("SOMERVILLE_FLATTEN_INTEGRALS") == "1":
+                flatten_integral_helpers(font)
     except Exception:
         import traceback
         traceback.print_exc()

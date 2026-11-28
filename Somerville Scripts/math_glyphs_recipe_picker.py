@@ -12,7 +12,7 @@ from AppKit import NSAttributedString, NSColor, NSForegroundColorAttributeName
 from GlyphsApp import Glyphs
 
 
-SCRIPT_VERSION = "2026-07-13 12:00 CDT multi-select-run"
+SCRIPT_VERSION = "2026-11-27 skip-component-scan"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 RECIPE_DIR = (
     os.path.join(SCRIPT_DIR, "recipes")
@@ -149,13 +149,14 @@ def colored_export_status(text, state):
     return text
 
 
-def created_glyph_names(file_name):
-    try:
-        _recipe, _template, _parameters, actions, _recipe_path, _template_path = (
-            math_glyphs_recipe_lib.expanded_actions_from_recipe(file_name)
-        )
-    except Exception:
-        return []
+def created_glyph_names(file_name, actions=None):
+    if actions is None:
+        try:
+            _recipe, _template, _parameters, actions, _recipe_path, _template_path = (
+                math_glyphs_recipe_lib.expanded_actions_from_recipe(file_name)
+            )
+        except Exception:
+            return []
 
     names = []
     for action in actions:
@@ -172,12 +173,12 @@ def created_glyph_names(file_name):
     return unique_names(names)
 
 
-def export_existence_status(file_name, runnable):
+def export_existence_status(file_name, runnable, actions=None):
     font = Glyphs.font
     if font is None:
         return "no font", "neutral"
 
-    names = created_glyph_names(file_name)
+    names = created_glyph_names(file_name, actions)
     if not names:
         return "none", "neutral"
 
@@ -211,12 +212,22 @@ def load_recipe_summary(file_name):
     kind = str(plist.get("kind", ""))
     name = str(plist.get("name", file_name))
     runnable = kind in RUNNABLE_RECIPE_KINDS
-    export_status, export_state = export_existence_status(file_name, runnable)
+    actions = None
+    status = "ready"
+    if runnable:
+        try:
+            actions = math_glyphs_recipe_lib.expanded_actions_from_recipe(file_name)[3]
+        except Exception as error:
+            return dict(file=file_name, name=name, runnable=False,
+                        status=str(error), exports="error", exportState="error")
+        if Glyphs.font is None:
+            status = "no font"
+    export_status, export_state = export_existence_status(file_name, runnable, actions)
     return dict(
         file=file_name,
         name=name,
         runnable=runnable,
-        status="ready",
+        status=status,
         exports=colored_export_status(export_status, export_state),
         exportState=export_state,
     )

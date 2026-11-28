@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- U+2296. Requires _operator.circle; retains the inner component's current size. -->
+<!-- U+2296. Requires operator.circle; retains the inner component's current size. -->
 <plist version="1.0">
 <dict>
 	<key>formatVersion</key>
@@ -21,7 +21,7 @@
 		<string>minus.circled</string>
 		<key>components</key>
 		<array>
-			<string>_operator.circle</string>
+			<string>operator.circle</string>
 			<string>_smart.minus</string>
 		</array>
 		<key>autoMatchingAnchors</key>
@@ -43,9 +43,23 @@
 		<key>setMetrics</key>
 		<true/>
 		<key>leftMetricsGlyph</key>
-		<string>_operator.circle</string>
+		<string>operator.circle</string>
 		<key>rightMetricsGlyph</key>
-		<string>_operator.circle</string>
+		<string>operator.circle</string>
 	</dict>
+	<key>postActions</key>
+	<array>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>enableComponentAlignment</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>minus.circled</string>
+			</dict>
+		</dict>
+	</array>
 </dict>
 </plist>

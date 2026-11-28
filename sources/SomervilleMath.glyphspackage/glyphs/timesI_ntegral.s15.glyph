@@ -1,0 +1,486 @@
+{
+color = 1;
+glyphname = timesIntegral.s15;
+layers = (
+{
+layerId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
+shapes = (
+{
+piece = {
+height = 75;
+slant = 0;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+piece = {
+Thickness = 21;
+size = 43.74751;
+};
+pos = (238,5);
+ref = _smart.times;
+},
+);
+width = 446;
+},
+{
+layerId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
+shapes = (
+{
+piece = {
+height = 75;
+slant = 0;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+piece = {
+Thickness = 21;
+size = 52.1763;
+};
+pos = (379.5,5);
+ref = _smart.times;
+},
+);
+width = 614;
+},
+{
+layerId = "F497C50F-30EB-4580-9148-0005B36D0333";
+shapes = (
+{
+piece = {
+height = 75;
+slant = 0;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+piece = {
+Thickness = 55;
+size = 65.67084;
+};
+pos = (337,5);
+ref = _smart.times;
+},
+);
+width = 654;
+},
+{
+layerId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
+shapes = (
+{
+piece = {
+height = 75;
+slant = 0;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+piece = {
+Thickness = 55;
+size = 65.44321;
+};
+pos = (397.25,5);
+ref = _smart.times;
+},
+);
+width = 754;
+},
+{
+layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
+shapes = (
+{
+piece = {
+height = 75;
+slant = 0;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+piece = {
+Thickness = 50;
+size = 49.42591;
+};
+pos = (288.5,1.25);
+ref = _smart.times;
+},
+);
+width = 592;
+},
+{
+layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
+shapes = (
+{
+piece = {
+height = 75;
+slant = 0;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+piece = {
+Thickness = 50;
+size = 48.85132;
+};
+pos = (314.5,5);
+ref = _smart.times;
+},
+);
+width = 664;
+},
+{
+layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
+shapes = (
+{
+piece = {
+height = 75;
+slant = 0;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+piece = {
+Thickness = 77;
+size = 58.42214;
+};
+pos = (317,5);
+ref = _smart.times;
+},
+);
+width = 664;
+},
+{
+layerId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
+shapes = (
+{
+piece = {
+height = 75;
+slant = 0;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+piece = {
+Thickness = 77;
+size = 57.34627;
+};
+pos = (374,5);
+ref = _smart.times;
+},
+);
+width = 798;
+},
+{
+associatedMasterId = "F497C50F-30EB-4580-9148-0005B36D0333";
+attr = {
+coordinates = (
+95,
+900,
+360,
+1200,
+5,
+5,
+200,
+100,
+100,
+);
+};
+layerId = "BE90600D-5B91-4FFE-881B-5CDBAAED5F61";
+name = "Needlepoint Black SemiCondensed Upright INSL=100";
+shapes = (
+{
+piece = {
+height = 75;
+slant = 100;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+angle = -15;
+piece = {
+Thickness = 55;
+size = 73.67583;
+};
+pos = (978.25,14);
+ref = _smart.times;
+},
+);
+width = 871;
+},
+{
+associatedMasterId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
+attr = {
+coordinates = (
+113,
+900,
+360,
+1200,
+5,
+5,
+200,
+100,
+100,
+);
+};
+layerId = "43537F13-56D6-42EC-90EA-3C6161BD2E8D";
+name = "Needlepoint Black SemiExpanded Upright INSL=100";
+shapes = (
+{
+piece = {
+height = 75;
+slant = 100;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+angle = -15;
+piece = {
+Thickness = 55;
+size = 72.20786;
+};
+pos = (1039.25,14);
+ref = _smart.times;
+},
+);
+width = 973;
+},
+{
+associatedMasterId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
+attr = {
+coordinates = (
+95,
+900,
+360,
+5,
+5,
+5,
+200,
+100,
+100,
+);
+};
+layerId = "5AA08C83-E5A9-40DD-875C-BDB15861ACAE";
+name = "Agate Black SemiCondensed Upright INSL=100";
+shapes = (
+{
+piece = {
+height = 75;
+slant = 100;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+angle = -15;
+piece = {
+Thickness = 77;
+size = 65.86168;
+};
+pos = (946,14);
+ref = _smart.times;
+},
+);
+width = 886;
+},
+{
+associatedMasterId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
+attr = {
+coordinates = (
+95,
+360,
+360,
+5,
+5,
+5,
+200,
+100,
+100,
+);
+};
+layerId = "53C7DD05-0F4F-4EB4-A0FF-A38E23B863D6";
+name = "Agate SemiCondensed Upright INSL=100";
+shapes = (
+{
+piece = {
+height = 75;
+slant = 100;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+angle = -15;
+piece = {
+Thickness = 50;
+size = 57.3874;
+};
+pos = (942.5,10.25);
+ref = _smart.times;
+},
+);
+width = 801;
+},
+{
+associatedMasterId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
+attr = {
+coordinates = (
+113,
+900,
+360,
+5,
+5,
+5,
+200,
+100,
+100,
+);
+};
+layerId = "A2E520A0-B13C-4747-9ED5-CF22B6F93724";
+name = "Agate Black SemiExpanded Upright INSL=100";
+shapes = (
+{
+piece = {
+height = 75;
+slant = 100;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+angle = -15;
+piece = {
+Thickness = 77;
+size = 63.48603;
+};
+pos = (993,14);
+ref = _smart.times;
+},
+);
+width = 1019;
+},
+{
+associatedMasterId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
+attr = {
+coordinates = (
+95,
+360,
+360,
+1200,
+5,
+5,
+200,
+100,
+100,
+);
+};
+layerId = "0808A7EC-46A4-4442-A068-C7E9A1337FFD";
+name = "Needlepoint SemiCondensed Upright INSL=100";
+shapes = (
+{
+piece = {
+height = 75;
+slant = 100;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+angle = -15;
+piece = {
+Thickness = 21;
+size = 53.62323;
+};
+pos = (890.5,14);
+ref = _smart.times;
+},
+);
+width = 746;
+},
+{
+associatedMasterId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
+attr = {
+coordinates = (
+113,
+360,
+360,
+1200,
+5,
+5,
+200,
+100,
+100,
+);
+};
+layerId = "DCE0FE69-DC66-4D50-9CD3-ED3073C6D507";
+name = "Needlepoint SemiExpanded Upright INSL=100";
+shapes = (
+{
+piece = {
+height = 75;
+slant = 100;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+angle = -15;
+piece = {
+Thickness = 21;
+size = 60.41153;
+};
+pos = (1013.75,14);
+ref = _smart.times;
+},
+);
+width = 853;
+},
+{
+associatedMasterId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
+attr = {
+coordinates = (
+113,
+360,
+360,
+5,
+5,
+5,
+200,
+100,
+100,
+);
+};
+layerId = "17526EFD-93FA-4AD2-8840-FF4AADE5CA35";
+name = "Agate SemiExpanded Upright INSL=100";
+shapes = (
+{
+piece = {
+height = 75;
+slant = 100;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+angle = -15;
+piece = {
+Thickness = 50;
+size = 55.5792;
+};
+pos = (1002.5,14);
+ref = _smart.times;
+},
+);
+width = 873;
+},
+);
+}

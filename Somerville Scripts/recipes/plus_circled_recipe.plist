@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- U+2295 uses _operator.circle and _smart.plus. N-ary actions are unchanged. -->
+<!-- U+2295 uses operator.circle and _smart.plus. N-ary actions are unchanged. -->
 <plist version="1.0">
 <dict>
 	<key>formatVersion</key>
@@ -46,7 +46,7 @@
 				<string>plus.circled</string>
 				<key>components</key>
 				<array>
-					<string>_operator.circle</string>
+					<string>operator.circle</string>
 					<string>_smart.plus</string>
 				</array>
 			</dict>
@@ -77,7 +77,7 @@
 				<string>plus.circled</string>
 				<key>components</key>
 				<array>
-					<string>_operator.circle</string>
+					<string>operator.circle</string>
 					<string>_smart.plus</string>
 				</array>
 				<key>enabled</key>
@@ -126,7 +126,7 @@
 				<string>plus.circled</string>
 				<key>components</key>
 				<array>
-					<string>_operator.circle</string>
+					<string>operator.circle</string>
 					<string>_smart.plus</string>
 				</array>
 				<key>pairs</key>
@@ -160,13 +160,13 @@
 				<true/>
 				<key>components</key>
 				<array>
-					<string>_operator.circle</string>
+					<string>operator.circle</string>
 					<string>_smart.plus</string>
 				</array>
 				<key>leftGlyph</key>
-				<string>_operator.circle</string>
+				<string>operator.circle</string>
 				<key>rightGlyph</key>
-				<string>_operator.circle</string>
+				<string>operator.circle</string>
 			</dict>
 		</dict>
 		<dict>
@@ -182,6 +182,17 @@
 				<true/>
 				<key>mastersOnly</key>
 				<true/>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>enableComponentAlignment</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>plus.circled</string>
 			</dict>
 		</dict>
 		<dict>

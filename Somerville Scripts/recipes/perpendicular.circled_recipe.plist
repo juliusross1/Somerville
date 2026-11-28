@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- U+29B9. Outer _operator.circle, centred perpendicular. -->
+<!-- U+29B9. Upright tack centered inside the operator circle. -->
 <plist version="1.0">
 <dict>
 	<key>formatVersion</key>
@@ -39,8 +39,8 @@
 				<string>perpendicular.circled</string>
 				<key>components</key>
 				<array>
-					<string>_operator.circle</string>
-					<string>perpendicular</string>
+					<string>operator.circle</string>
+					<string>_smart.tac</string>
 				</array>
 			</dict>
 		</dict>
@@ -55,6 +55,19 @@
 				<string>perpendicular.circled</string>
 				<key>enabled</key>
 				<true/>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>sizeCircledTack</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>perpendicular.circled</string>
+				<key>counterFraction</key>
+				<real>0.6</real>
 			</dict>
 		</dict>
 		<dict>
@@ -94,9 +107,9 @@
 				<key>glyph</key>
 				<string>perpendicular.circled</string>
 				<key>left</key>
-				<string>=_operator.circle</string>
+				<string>=operator.circle</string>
 				<key>right</key>
-				<string>=_operator.circle</string>
+				<string>=operator.circle</string>
 			</dict>
 		</dict>
 		<dict>
@@ -104,6 +117,17 @@
 			<string>call</string>
 			<key>function</key>
 			<string>updateMetrics</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>perpendicular.circled</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>enableComponentAlignment</string>
 			<key>arguments</key>
 			<dict>
 				<key>glyph</key>
