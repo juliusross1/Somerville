@@ -11,11 +11,15 @@ shapes = (
 ref = _operator.square;
 },
 {
-pos = (400,0);
+piece = {
+Thickness = 16;
+size = 68.63033;
+};
+pos = (395,0);
 ref = _smart.times;
 },
 );
-width = 800;
+width = 791;
 },
 {
 layerId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
@@ -26,11 +30,15 @@ shapes = (
 ref = _operator.square;
 },
 {
-pos = (425,0);
+piece = {
+Thickness = 16;
+size = 84.40632;
+};
+pos = (508,0);
 ref = _smart.times;
 },
 );
-width = 850;
+width = 1028;
 },
 {
 layerId = "F497C50F-30EB-4580-9148-0005B36D0333";
@@ -41,11 +49,15 @@ shapes = (
 ref = _operator.square;
 },
 {
-pos = (400,0);
+piece = {
+Thickness = 47;
+size = 68.68084;
+};
+pos = (474,0);
 ref = _smart.times;
 },
 );
-width = 800;
+width = 948;
 },
 {
 layerId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
@@ -56,11 +68,15 @@ shapes = (
 ref = _operator.square;
 },
 {
-pos = (425,0);
+piece = {
+Thickness = 47;
+size = 82.13993;
+};
+pos = (518,0);
 ref = _smart.times;
 },
 );
-width = 850;
+width = 1048;
 },
 {
 layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
@@ -71,11 +87,15 @@ shapes = (
 ref = _operator.square;
 },
 {
-pos = (800,0);
+piece = {
+Thickness = 58;
+size = 67.05897;
+};
+pos = (417,0);
 ref = _smart.times;
 },
 );
-width = 800;
+width = 835;
 },
 {
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
@@ -86,11 +106,15 @@ shapes = (
 ref = _operator.square;
 },
 {
-pos = (425,0);
+piece = {
+Thickness = 58;
+size = 80.35028;
+};
+pos = (529,0);
 ref = _smart.times;
 },
 );
-width = 850;
+width = 1100;
 },
 {
 layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
@@ -101,11 +125,15 @@ shapes = (
 ref = _operator.square;
 },
 {
-pos = (425,0);
+piece = {
+Thickness = 88;
+size = 64.97439;
+};
+pos = (433,0);
 ref = _smart.times;
 },
 );
-width = 850;
+width = 867;
 },
 {
 layerId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
@@ -117,13 +145,14 @@ ref = _operator.square;
 },
 {
 piece = {
-size = 2;
+Thickness = 88;
+size = 80.35028;
 };
-pos = (425,0);
+pos = (537,0);
 ref = _smart.times;
 },
 );
-width = 850;
+width = 1098;
 },
 );
 unicode = 8864;

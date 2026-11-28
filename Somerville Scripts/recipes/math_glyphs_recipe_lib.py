@@ -2265,6 +2265,46 @@ def action_create_smart_overlay(font, verbose=False, glyph=None, sourceGlyph=Non
     return existing
 
 
+def action_double_integral_stroke(font, verbose=False, glyph=None, sourceGlyph=None,
+                                  overwrite=False, **_kwargs):
+    source = font.glyphs[sourceGlyph]
+    existing = font.glyphs[glyph]
+    if existing is not None and not overwrite and not glyph_is_empty(existing):
+        raise RecipeStopped(f"{glyph} already exists.")
+    result = source.copyWithOptions_(63)
+    result.name = glyph
+    result.export = False
+    result.unicodes = []
+    for layer in result.layers:
+        reference = source.layers[layer.layerId]
+        integral, stroke = reference.components
+        if [integral.componentName, stroke.componentName] != ["_smart.integral", "_smart.minus"]:
+            raise ValueError(f"Unexpected components in {sourceGlyph}/{layer.name}")
+        equals_layer = font.glyphs["equal"].layers[layer.associatedMasterId]
+        bars = list(equals_layer.copyDecomposedLayer().paths)
+        if len(bars) != 2:
+            raise ValueError(f"Expected two bars in equal/{equals_layer.name}")
+        thickness = sum(bar.bounds.size.height for bar in bars) / 2
+        equal = GSComponent("equal")
+        base = integral.copy()
+        layer.shapes = [base, equal]
+        enable_component_alignment(base)
+        disable_component_alignment(equal)
+        target_width = round(stroke.bounds.size.width)
+        target_thickness = round(stroke.bounds.size.height)
+        equal.scale = (target_width / equals_layer.bounds.size.width, target_thickness / thickness)
+        bounds = equals_layer.bounds
+        cx = bounds.origin.x + bounds.size.width / 2
+        cy = bounds.origin.y + bounds.size.height / 2
+        x, y = component_bounds_center_xy(stroke)
+        equal.position = NSMakePoint(x - cx * equal.scale[0], y - cy * equal.scale[1])
+    if existing is None:
+        font.glyphs.append(result)
+    else:
+        replace_smart_glyph_axes_and_layers(existing, result)
+        existing.export = False
+
+
 def action_size_integral_crossbar(font, verbose=False, glyph=None, widthScale=1.0,
                                  rotationBySlant=None, placementAnchor=None, serif="top", **_kwargs):
     """Match each bar to the selected terminal outline and the master's minus thickness."""
@@ -2302,7 +2342,7 @@ def action_size_integral_crossbar(font, verbose=False, glyph=None, widthScale=1.
 
 
 
-def action_expand_integral_wrapper(font, verbose=False, glyph=None, N=None, **_kwargs):
+def action_expand_integral_wrapper(font, verbose=False, glyph=None, N=None, overlay="_smart.minus", **_kwargs):
     """Lift the resolved integral and crossbar into each generated layer."""
     for name in variant_names(glyph, int(N)):
         for layer in font.glyphs[name].layers:
@@ -2310,9 +2350,20 @@ def action_expand_integral_wrapper(font, verbose=False, glyph=None, N=None, **_k
             if wrapper.componentName != "_smart." + glyph:
                 raise ValueError(f"Unexpected wrapper in {name}/{layer.name}")
             resolved = wrapper.componentLayer
-            if [c.componentName for c in resolved.shapes] != ["_smart.integral", "_smart.minus"]:
+            if [c.componentName for c in resolved.shapes] != ["_smart.integral", overlay]:
                 raise ValueError(f"Unexpected integral construction in {name}/{layer.name}")
             children = [c.copy() for c in resolved.components]
+            if overlay == "equal":
+                integral, equal = children
+                bars = list(resolved.components[1].componentLayer.components)
+                if [c.componentName for c in bars] != ["_smart.minus", "_smart.minus"]:
+                    raise ValueError(f"Unexpected equals construction in {name}/{layer.name}")
+                children = [integral]
+                for bar in bars:
+                    child = bar.copy()
+                    child.automaticAlignment = False
+                    child.applyTransform(equal.transform)
+                    children.append(child)
             for child in children:
                 child.automaticAlignment = False
                 child.applyTransform(wrapper.transform)
@@ -2386,6 +2437,43 @@ def action_size_circled_tack(font, verbose=False, glyph=None, counterFraction=0.
         for axis, value in values.items():
             tack.smartComponentValues[smart_axis_id_for_component(font, tack, axis)] = value
         tack.rotation = 90
+
+
+def action_fit_dividing_tack(font, verbose=False, glyph=None, **_kwargs):
+    """Join the upright tack to the ring at the left, right and top."""
+    action_size_circled_tack(font, glyph=glyph, counterFraction=1.0)
+    for layer in font.glyphs[glyph].layers:
+        circle, tack = ordered_components_for_sequence(layer, ["operator.circle", "_smart.tac"])
+        outer, inner = sorted(circle.componentLayer.copyDecomposedLayer().paths,
+                              key=lambda path: -path.bounds.size.width)
+        width = (outer.bounds.size.width + inner.bounds.size.width) / 2
+        radius = (outer.bounds.size.height + inner.bounds.size.height) / 4
+        cx, cy = component_bounds_center_xy(circle)
+        for axis, target, actual in (("Height", width, tack.bounds.size.width),
+                                     ("Width", radius, tack.bounds.size.height)):
+            axis_id = smart_axis_id_for_component(font, tack, axis)
+            tack.smartComponentValues[axis_id] += target - actual
+        tx, ty = component_bounds_center_xy(tack)
+        stroke = component_axis_value(font, tack, "Vthickness")
+        move_component_by(tack, cx - tx, cy - tack.bounds.origin.y - stroke / 2)
+
+
+def action_fit_superimposed_times(font, verbose=False, glyph=None, **_kwargs):
+    """Extend the two diagonals to the ring in each master."""
+    for layer in font.glyphs[glyph].layers:
+        circle, cross = ordered_components_for_sequence(layer, ["operator.circle", "_smart.times"])
+        outer, inner = sorted(circle.componentLayer.copyDecomposedLayer().paths,
+                              key=lambda path: -path.bounds.size.width)
+        width = (outer.bounds.size.width + inner.bounds.size.width) / 2
+        height = (outer.bounds.size.height + inner.bounds.size.height) / 2
+        axis = smart_axis_id_for_component(font, cross, "size")
+        cross.smartComponentValues[axis] = 0
+        base = cross.bounds.size
+        cross.smartComponentValues[axis] = 100
+        step = cross.bounds.size
+        # Find where the diagonal meets the ellipse through the middle of the ring.
+        scale = 1 / math.hypot(base.width / width, base.height / height)
+        cross.smartComponentValues[axis] = 100 * base.width * (scale - 1) / (step.width - base.width)
 
 
 def action_size_integral_times(font, verbose=False, glyph=None, widthScale=1.0,
@@ -4723,10 +4811,13 @@ ACTION_REGISTRY = {
     "copyGlyphWithComponentReplacements": action_copy_glyph_with_component_replacements,
     "expandIntegralWrapper": action_expand_integral_wrapper,
     "sizeCircledDash": action_size_circled_dash,
+    "fitDividingTack": action_fit_dividing_tack,
+    "fitSuperimposedTimes": action_fit_superimposed_times,
     "sizeCircledTack": action_size_circled_tack,
     "placeIntegralComponents": action_place_integral_components,
     "sizeIntegralTimes": action_size_integral_times,
     "sizeIntegralRectangle": action_size_integral_rectangle,
+    "doubleIntegralStroke": action_double_integral_stroke,
     "sizeIntegralCrossbar": action_size_integral_crossbar,
     "mapLayerAxisToComponent": action_map_layer_axis_to_component,
     "createSmartOverlay": action_create_smart_overlay,

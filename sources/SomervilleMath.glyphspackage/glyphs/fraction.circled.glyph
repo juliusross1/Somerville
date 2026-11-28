@@ -11,11 +11,12 @@ shapes = (
 ref = operator.circle;
 },
 {
-angle = -45;
+angle = 45;
 piece = {
-width = 1;
+Thickness = 21;
+width = 755;
 };
-pos = (233,77);
+pos = (607,76);
 ref = _smart.minus;
 },
 );
@@ -30,11 +31,12 @@ shapes = (
 ref = operator.circle;
 },
 {
-angle = -45;
+angle = 45;
 piece = {
-width = 1;
+Thickness = 21;
+width = 829;
 };
-pos = (301,77);
+pos = (675,76);
 ref = _smart.minus;
 },
 );
@@ -49,11 +51,12 @@ shapes = (
 ref = operator.circle;
 },
 {
-angle = -45;
+angle = 45;
 piece = {
-width = 1;
+Thickness = 56;
+width = 658;
 };
-pos = (193,78);
+pos = (568,77);
 ref = _smart.minus;
 },
 );
@@ -68,11 +71,12 @@ shapes = (
 ref = operator.circle;
 },
 {
-angle = -45;
+angle = 45;
 piece = {
-width = 1;
+Thickness = 56;
+width = 742;
 };
-pos = (286,78);
+pos = (661,77);
 ref = _smart.minus;
 },
 );
@@ -87,11 +91,12 @@ shapes = (
 ref = operator.circle;
 },
 {
-angle = -45;
+angle = 45;
 piece = {
-width = 91;
+Thickness = 60;
+width = 654.66156;
 };
-pos = (232,77);
+pos = (607,76);
 ref = _smart.minus;
 },
 );
@@ -106,11 +111,12 @@ shapes = (
 ref = operator.circle;
 },
 {
-angle = -45;
+angle = 45;
 piece = {
-width = 1;
+Thickness = 60;
+width = 723;
 };
-pos = (301,77);
+pos = (674,74);
 ref = _smart.minus;
 },
 );
@@ -125,12 +131,12 @@ shapes = (
 ref = operator.circle;
 },
 {
-angle = -45;
+angle = 45;
 piece = {
-Thickness = 90.39878;
-width = 650.02832;
+Thickness = 101;
+width = 630.48883;
 };
-pos = (252,77);
+pos = (627,76);
 ref = _smart.minus;
 },
 );
@@ -145,8 +151,12 @@ shapes = (
 ref = operator.circle;
 },
 {
-angle = -45;
-pos = (301,77);
+angle = 45;
+piece = {
+Thickness = 101;
+width = 602;
+};
+pos = (675,76);
 ref = _smart.minus;
 },
 );

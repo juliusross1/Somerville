@@ -11,8 +11,9 @@ shapes = (
 ref = operator.circle;
 },
 {
-pos = (98,0);
+pos = (95,-106);
 ref = equal;
+scale = (1.0087,1.3977);
 },
 );
 width = 842;
@@ -26,8 +27,9 @@ shapes = (
 ref = operator.circle;
 },
 {
-pos = (152,-1);
+pos = (133,-69);
 ref = equal;
+scale = (1.0547,1.2579);
 },
 );
 width = 980;
@@ -41,8 +43,9 @@ shapes = (
 ref = operator.circle;
 },
 {
-pos = (69,0);
+pos = (100,12);
 ref = equal;
+scale = (0.9,0.9554);
 },
 );
 width = 763;
@@ -56,8 +59,9 @@ shapes = (
 ref = operator.circle;
 },
 {
-pos = (162,0);
+pos = (178,4);
 ref = equal;
+scale = (0.95,0.9821);
 },
 );
 width = 948;
@@ -71,8 +75,15 @@ shapes = (
 ref = operator.circle;
 },
 {
-pos = (98,-1);
+piece = {
+"Math Weight" = 360;
+"Optical size" = 5;
+Weight = 360;
+Width = 95;
+};
+pos = (98,12);
 ref = equal;
+scale = (1,0.95);
 },
 );
 width = 841;
@@ -86,8 +97,9 @@ shapes = (
 ref = operator.circle;
 },
 {
-pos = (167,-1);
+pos = (151,17);
 ref = equal;
+scale = (1.0491,0.9318);
 },
 );
 width = 977;
@@ -101,8 +113,9 @@ shapes = (
 ref = operator.circle;
 },
 {
-pos = (128,0);
+pos = (177,85);
 ref = equal;
+scale = (0.8449,0.6774);
 },
 );
 width = 881;
@@ -116,9 +129,9 @@ shapes = (
 ref = operator.circle;
 },
 {
-pos = (113,0);
+pos = (216,87);
 ref = equal;
-scale = (1.2,1);
+scale = (0.8696,0.6703);
 },
 );
 width = 977;
