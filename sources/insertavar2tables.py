@@ -58,7 +58,7 @@ WEIGHT_MIN, WEIGHT_MAX, MATH_BOOST = 360.0, 900.0, 200.0
 SCALE = 16384
 TOLERANCE = 3 / SCALE
 
-# Visible-axis labels from the tables in sommerville-guide.tex. STAT's
+# Visible-axis labels from the tables in somerville-guide.tex. STAT's
 # elidable flag describes the Regular style; it does not change fvar defaults.
 STAT_LABELS = {
     'wdth': ('Width', [(88, 'SemiCondensed'), (100, 'Regular'), (113, 'SemiExpanded')]),

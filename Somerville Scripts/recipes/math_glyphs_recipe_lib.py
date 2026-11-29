@@ -2342,6 +2342,48 @@ def action_size_integral_crossbar(font, verbose=False, glyph=None, widthScale=1.
 
 
 
+def action_expand_point_integral_endpoint(font, verbose=False, glyph=None, N=None, **_kwargs):
+    """At maximum height, expose the integral paths and bullet as sibling shapes."""
+    expand_integral_with_bullet(font.glyphs[variant_name(glyph, int(N))], glyph)
+
+
+def action_expand_integral_with_bullet(font, verbose=False, glyph=None, N=None, **_kwargs):
+    for name in variant_names(glyph, int(N)):
+        expand_integral_with_bullet(font.glyphs[name], glyph)
+
+
+def expand_integral_with_bullet(target, glyph):
+    replacements = []
+    for layer in target.layers:
+        wrapper, = layer.components
+        if wrapper.componentName != "_smart." + glyph:
+            raise ValueError(f"Unexpected component in {target.name}/{layer.name}")
+        resolved = wrapper.componentLayer
+        shapes = [shape.copy() for shape in resolved.shapes]
+        for shape in shapes:
+            if hasattr(shape, "componentName"):
+                disable_component_alignment(shape)
+            shape.applyTransform(wrapper.transform)
+        anchors = [anchor.copy() for anchor in resolved.anchors]
+        for anchor in anchors:
+            anchor.position = NSMakePoint(*transformed_point(wrapper, anchor.position))
+        trial = layer.copy()
+        trial.parent = target
+        trial.shapes = shapes
+        baseline = layer.copyDecomposedLayer()
+        if len(trial.components) != 1 or trial.components[0].componentName != "narymultisetmultiplication.bullet":
+            raise ValueError(f"Unexpected bullet in {target.name}/{layer.name}")
+        expected = baseline.bounds
+        actual = trial.bounds
+        if any(abs(a-b) > 1 for a,b in zip((*actual.origin, *actual.size), (*expected.origin, *expected.size))):
+            raise ValueError(f"Expanded bounds differ in {target.name}/{layer.name}")
+        replacements.append((layer, trial, anchors, layer.width))
+    for layer, trial, anchors, width in replacements:
+        layer.shapes = [shape.copy() for shape in trial.shapes]
+        layer.anchors = anchors
+        layer.width = width
+
+
 def action_expand_integral_wrapper(font, verbose=False, glyph=None, N=None, overlay="_smart.minus", **_kwargs):
     """Lift the resolved integral and crossbar into each generated layer."""
     for name in variant_names(glyph, int(N)):
@@ -4809,6 +4851,8 @@ def action_create_smart_component_variants(font, verbose=False, glyph=None, valu
 ACTION_REGISTRY = {
     "createGlyph": action_create_glyph,
     "copyGlyphWithComponentReplacements": action_copy_glyph_with_component_replacements,
+    "expandIntegralWithBullet": action_expand_integral_with_bullet,
+    "expandPointIntegralEndpoint": action_expand_point_integral_endpoint,
     "expandIntegralWrapper": action_expand_integral_wrapper,
     "sizeCircledDash": action_size_circled_dash,
     "fitDividingTack": action_fit_dividing_tack,

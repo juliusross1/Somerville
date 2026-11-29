@@ -1,14 +1,26 @@
 {
+color = 1;
 glyphname = contourIntegral.s04;
 layers = (
 {
 layerId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
 shapes = (
 {
+alignment = -1;
 piece = {
 height = 20;
+slant = 0;
 };
-ref = _smart.contourIntegral;
+ref = _smart.integral;
+},
+{
+alignment = -1;
+piece = {
+height = -80;
+};
+pos = (-38,-48);
+ref = _smart.circle.small;
+scale = (1.2,1.2);
 },
 );
 width = 458;
@@ -17,10 +29,21 @@ width = 458;
 layerId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
 shapes = (
 {
+alignment = -1;
 piece = {
 height = 20;
+slant = 0;
 };
-ref = _smart.contourIntegral;
+ref = _smart.integral;
+},
+{
+alignment = -1;
+piece = {
+height = -80;
+};
+pos = (42,-48);
+ref = _smart.circle.small;
+scale = (1.2,1.2);
 },
 );
 width = 662;
@@ -29,10 +52,21 @@ width = 662;
 layerId = "F497C50F-30EB-4580-9148-0005B36D0333";
 shapes = (
 {
+alignment = -1;
 piece = {
 height = 20;
+slant = 0;
 };
-ref = _smart.contourIntegral;
+ref = _smart.integral;
+},
+{
+alignment = -1;
+piece = {
+height = -81;
+};
+pos = (-2.8,-143.4);
+ref = _smart.circle.small;
+scale = (1.56,1.56);
 },
 );
 width = 670;
@@ -41,10 +75,21 @@ width = 670;
 layerId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
 shapes = (
 {
+alignment = -1;
 piece = {
 height = 20;
+slant = 0;
 };
-ref = _smart.contourIntegral;
+ref = _smart.integral;
+},
+{
+alignment = -1;
+piece = {
+height = -78.30746;
+};
+pos = (-15.8,-164.2);
+ref = _smart.circle.small;
+scale = (1.64,1.64);
 },
 );
 width = 785;
@@ -53,10 +98,21 @@ width = 785;
 layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
 shapes = (
 {
+alignment = -1;
 piece = {
 height = 20;
+slant = 0;
 };
-ref = _smart.contourIntegral;
+ref = _smart.integral;
+},
+{
+alignment = -1;
+piece = {
+height = -78.59341;
+};
+pos = (36.4,-22.4);
+ref = _smart.circle.small;
+scale = (1.1,1.1);
 },
 );
 width = 592;
@@ -65,10 +121,21 @@ width = 592;
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
 shapes = (
 {
+alignment = -1;
 piece = {
 height = 20;
+slant = 0;
 };
-ref = _smart.contourIntegral;
+ref = _smart.integral;
+},
+{
+alignment = -1;
+piece = {
+height = -80;
+};
+pos = (-32.8,-95.8);
+ref = _smart.circle.small;
+scale = (1.42,1.38);
 },
 );
 width = 670;
@@ -77,10 +144,21 @@ width = 670;
 layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
 shapes = (
 {
+alignment = -1;
 piece = {
 height = 20;
+slant = 0;
 };
-ref = _smart.contourIntegral;
+ref = _smart.integral;
+},
+{
+alignment = -1;
+piece = {
+height = -80;
+};
+pos = (31.4,-63.8);
+ref = _smart.circle.small;
+scale = (1.26,1.26);
 },
 );
 width = 658;
@@ -89,69 +167,24 @@ width = 658;
 layerId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
 shapes = (
 {
+alignment = -1;
 piece = {
 height = 20;
+slant = 0;
 };
-ref = _smart.contourIntegral;
+ref = _smart.integral;
+},
+{
+alignment = -1;
+piece = {
+height = -80;
+};
+pos = (71.4,-63.8);
+ref = _smart.circle.small;
+scale = (1.26,1.26);
 },
 );
 width = 804;
-},
-{
-associatedMasterId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
-attr = {
-coordinates = (
-95,
-360,
-360,
-1200,
-5,
-5,
-200,
-100,
-100,
-);
-};
-layerId = "52FA05BE-FB5B-46A5-8565-25A6CFF24A60";
-name = "Needlepoint SemiCondensed Upright Slant";
-shapes = (
-{
-piece = {
-height = 20;
-slant = 100;
-};
-ref = _smart.contourIntegral;
-},
-);
-width = 1077;
-},
-{
-associatedMasterId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
-attr = {
-coordinates = (
-113,
-360,
-360,
-1200,
-5,
-5,
-200,
-100,
-100,
-);
-};
-layerId = "DDB7F2C7-5517-4F00-902E-5588A1044B6A";
-name = "Needlepoint SemiExpanded Upright Slant";
-shapes = (
-{
-piece = {
-height = 20;
-slant = 100;
-};
-ref = _smart.contourIntegral;
-},
-);
-width = 1239;
 },
 {
 associatedMasterId = "F497C50F-30EB-4580-9148-0005B36D0333";
@@ -168,15 +201,26 @@ coordinates = (
 100,
 );
 };
-layerId = "61B0BD7A-77C7-43CB-BFCF-8F5A3B503479";
-name = "Needlepoint Black SemiCondensed Upright Slant";
+layerId = "E731B936-9A11-4557-B641-034BBCA3F51C";
+name = "Needlepoint Black SemiCondensed Upright INSL=100";
 shapes = (
 {
+alignment = -1;
 piece = {
 height = 20;
 slant = 100;
 };
-ref = _smart.contourIntegral;
+ref = _smart.integral;
+},
+{
+alignment = -1;
+angle = -14.6;
+piece = {
+height = -81;
+};
+pos = (172.8,-51);
+ref = _smart.circle.small;
+scale = (1.56,1.56);
 },
 );
 width = 1208;
@@ -196,74 +240,29 @@ coordinates = (
 100,
 );
 };
-layerId = "63FD9AA6-6E71-44AF-99D7-190F2EC47267";
-name = "Needlepoint Black SemiExpanded Upright Slant";
+layerId = "2A4F9AB5-63A1-495A-B1EF-440CF5D11909";
+name = "Needlepoint Black SemiExpanded Upright INSL=100";
 shapes = (
 {
+alignment = -1;
 piece = {
 height = 20;
 slant = 100;
 };
-ref = _smart.contourIntegral;
+ref = _smart.integral;
+},
+{
+alignment = -1;
+angle = -14.4;
+piece = {
+height = -78.30746;
+};
+pos = (158.8,-53.2);
+ref = _smart.circle.small;
+scale = (1.64,1.64);
 },
 );
 width = 1346;
-},
-{
-associatedMasterId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
-attr = {
-coordinates = (
-95,
-360,
-360,
-5,
-5,
-5,
-200,
-100,
-100,
-);
-};
-layerId = "82542CDD-DB02-4006-9C6C-8B7B114DD76A";
-name = "Agate SemiCondensed Upright Slant";
-shapes = (
-{
-piece = {
-height = 20;
-slant = 100;
-};
-ref = _smart.contourIntegral;
-},
-);
-width = 1129;
-},
-{
-associatedMasterId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
-attr = {
-coordinates = (
-113,
-360,
-360,
-5,
-5,
-5,
-200,
-100,
-100,
-);
-};
-layerId = "A2E9D839-C7BF-44D3-9F43-A5EA90A5938A";
-name = "Agate SemiExpanded Upright Slant";
-shapes = (
-{
-piece = {
-height = 20;
-slant = 100;
-};
-ref = _smart.contourIntegral;
-},
-);
-width = 1217;
 },
 {
 associatedMasterId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
@@ -280,18 +279,66 @@ coordinates = (
 100,
 );
 };
-layerId = "3F31032C-E094-461B-AAAB-9F6BB44D7A2B";
-name = "Agate Black SemiCondensed Upright Slant";
+layerId = "AF3ECB9E-66AF-4E5D-BDF8-06755773EA25";
+name = "Agate Black SemiCondensed Upright INSL=100";
 shapes = (
 {
+alignment = -1;
 piece = {
 height = 20;
 slant = 100;
 };
-ref = _smart.contourIntegral;
+ref = _smart.integral;
+},
+{
+alignment = -1;
+piece = {
+height = -80;
+};
+pos = (287.2,-63.8);
+ref = _smart.circle.small;
+scale = (1.26,1.26);
 },
 );
 width = 1200;
+},
+{
+associatedMasterId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
+attr = {
+coordinates = (
+95,
+360,
+360,
+5,
+5,
+5,
+200,
+100,
+100,
+);
+};
+layerId = "DC3984B8-08CE-41D6-AD80-31E4B829CDD7";
+name = "Agate SemiCondensed Upright INSL=100";
+shapes = (
+{
+alignment = -1;
+piece = {
+height = 20;
+slant = 100;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+piece = {
+height = -78.59341;
+};
+pos = (301.8,-22.4);
+ref = _smart.circle.small;
+scale = (1.1,1.1);
+},
+);
+width = 1129;
 },
 {
 associatedMasterId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
@@ -308,18 +355,145 @@ coordinates = (
 100,
 );
 };
-layerId = "E79A830A-0F12-4B3F-8099-2E4A26E4CB10";
-name = "Agate Black SemiExpanded Upright Slant";
+layerId = "65C06DD0-D5F1-4F05-BDD1-47DB79D0D2CC";
+name = "Agate Black SemiExpanded Upright INSL=100";
 shapes = (
 {
+alignment = -1;
 piece = {
 height = 20;
 slant = 100;
 };
-ref = _smart.contourIntegral;
+ref = _smart.integral;
+},
+{
+alignment = -1;
+piece = {
+height = -80;
+};
+pos = (317.2,-63.8);
+ref = _smart.circle.small;
+scale = (1.26,1.26);
 },
 );
 width = 1341;
+},
+{
+associatedMasterId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
+attr = {
+coordinates = (
+95,
+360,
+360,
+1200,
+5,
+5,
+200,
+100,
+100,
+);
+};
+layerId = "2F982437-1BFE-433A-84AA-B8CA1DBFE4CD";
+name = "Needlepoint SemiCondensed Upright INSL=100";
+shapes = (
+{
+alignment = -1;
+piece = {
+height = 20;
+slant = 100;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+angle = -15;
+piece = {
+height = -96;
+};
+pos = (243,11.8);
+ref = _smart.circle.small;
+scale = (1.2,1.2);
+},
+);
+width = 1077;
+},
+{
+associatedMasterId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
+attr = {
+coordinates = (
+113,
+360,
+360,
+1200,
+5,
+5,
+200,
+100,
+100,
+);
+};
+layerId = "11534B7C-B28A-4CC5-83E3-0CE1A0CBEC0E";
+name = "Needlepoint SemiExpanded Upright INSL=100";
+shapes = (
+{
+alignment = -1;
+piece = {
+height = 20;
+slant = 100;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+angle = -14.4;
+piece = {
+height = -80;
+};
+pos = (246.4,33.4);
+ref = _smart.circle.small;
+scale = (1.2,1.2);
+},
+);
+width = 1239;
+},
+{
+associatedMasterId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
+attr = {
+coordinates = (
+113,
+360,
+360,
+5,
+5,
+5,
+200,
+100,
+100,
+);
+};
+layerId = "91098292-906A-4C60-97C5-34C4340E3B65";
+name = "Agate SemiExpanded Upright INSL=100";
+shapes = (
+{
+alignment = -1;
+piece = {
+height = 20;
+slant = 100;
+};
+ref = _smart.integral;
+},
+{
+alignment = -1;
+angle = -12;
+piece = {
+height = -80;
+};
+pos = (180.6,-16.8);
+ref = _smart.circle.small;
+scale = (1.42,1.38);
+},
+);
+width = 1217;
 },
 );
 }
