@@ -5,7 +5,7 @@ if [ -z "${ZSH_VERSION:-}" ]; then
 fi
 
 usage() {
-  printf '%s\n' 'Usage: sources/build.sh [--fast-export | --flatten-integrals] [--radicals | --operators | --bigoperators-only | --union-only]' \
+  printf '%s\n' 'Usage: sources/build/build.sh [--fast-export | --flatten-integrals] [--radicals | --operators | --bigoperators-only | --union-only]' \
     '  --fast, --fast-export  Resolve the shared contour, double, triple and quadruple integral helpers on the export copy.' \
     '  --flatten-integrals  Decompose the times, average-slash and finite-part integral helpers in the export copy.' \
     '  --radicals        Export letters, numerals, + − = and the complete radical family.' \
@@ -49,11 +49,11 @@ export SOMERVILLE_OPERATORS_ONLY="$operators_only"
 . "$HOME/.zprofile"
 set -e
 
-source_dir="$(CDPATH= cd "$(dirname "$0")" && pwd -P)"
+build_dir="$(CDPATH= cd "$(dirname "$0")" && pwd -P)"
 # Glyphs runs one pre-export script: optionally prune to the proof subset,
 # resolve the nested double-vee weight overrides in memory, then initialize
 # the MATH plug-in. The editable .glyphspackage is never saved by this step.
-export_script="$source_dir/naryunion_prefilter.py"
+export_script="$build_dir/naryunion_prefilter.py"
 export SOMERVILLE_FULL_EXPORT=$(( ! (bigoperators_only || operators_only || radicals_only) ))
 context_options=()
 if (( bigoperators_only )); then
@@ -76,14 +76,14 @@ run_step() {
   printf 'Running:'
   printf ' %q' "$@"
   printf '\n'
-  python3 "$source_dir/run_cancellable.py" "$@"
+  python3 "$build_dir/run_cancellable.py" "$@"
 }
 
 printf 'Glyphs export (%s): prepare glyphs, then export the variable TTF.\n' "${1:-full font}"
 run_step glyphs export \
   --plugins "$HOME/Developer/Glyphs-MATH-Plugin/MATHPlugin.glyphsPlugin" \
   --script "$export_script" \
-  --config "$HOME/Documents/Somerville/sources/somerville-vf-export.json" \
+  --config "$build_dir/somerville-vf-export.json" \
   --format tt \
   --json-output "$export_report" \
   --output "$HOME/Documents/fontoutputs" || {
@@ -93,25 +93,25 @@ run_step glyphs export \
   }
 
 # Per-instance export failures can still return process status zero.
-run_step python3 "$source_dir/check_glyphs_export.py" \
+run_step python3 "$build_dir/check_glyphs_export.py" \
   "$export_report" "$HOME/Documents/fontoutputs/SomervilleMathVF.ttf" || {
     printf '%s\n' "Stopping build; ConTeXt and Skim were not run." >&2
     exit 1
   }
 
 # Add automatic script-axis mappings in place before ConTeXt loads the font.
-run_step "$source_dir/venv/bin/python" "$source_dir/insertavar2tables.py" \
+run_step "$build_dir/../venv/bin/python" "$build_dir/insertavar2tables.py" \
   "$HOME/Documents/fontoutputs/SomervilleMathVF.ttf" || {
     printf '%s\n' "avar v2 conversion failed; ConTeXt and Skim were not run." >&2
     exit 1
   }
 
 if (( bigoperators_only || operators_only || radicals_only )); then
-  run_step "$source_dir/venv/bin/python" "$source_dir/fix_variable_font_bounds.py" \
+  run_step "$build_dir/../venv/bin/python" "$build_dir/fix_variable_font_bounds.py" \
     "$HOME/Documents/fontoutputs/SomervilleMathVF.ttf"
 fi
 
-cd "$HOME/Documents/Somerville/test_documents/Somerville/context"
+cd "$build_dir/../../test_documents/Somerville/context"
 
 # ~/Documents/Somerville/sources/venv/bin/python ~/Documents/Somerville/instantiate_somerville.py \
 #  -i ~/Documents/fontoutputs/SomervilleMathVF.ttf \

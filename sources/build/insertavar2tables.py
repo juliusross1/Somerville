@@ -2,11 +2,11 @@
 """Add CSV-driven automatic STYA/STYB mappings to a fresh Somerville math VF.
 
 Usage (from the repository root):
-    sources/venv/bin/python sources/insertavar2tables.py FONT.ttf
-    sources/venv/bin/python sources/insertavar2tables.py FONT.ttf -o TEST.ttf
+    sources/venv/bin/python sources/build/insertavar2tables.py FONT.ttf
+    sources/venv/bin/python sources/build/insertavar2tables.py FONT.ttf -o TEST.ttf
 
 By default, update ~/Documents/fontoutputs/SomervilleMathVF.ttf atomically.
-Read ../axis-mappings-2.csv relative to this script, not the working directory.
+Read axis-mappings-2.csv relative to this script, not the working directory.
 Expose internal width 95 as user width 88, keeping 100 and 113 fixed
 and preserving the exported upper limit. Disable the source width
 Axis Mappings before export. Expose MGHT as 0..100, default 50. At 0/100
@@ -50,7 +50,7 @@ from fontTools.varLib.varStore import VarStoreInstancer
 
 
 DEFAULT_FONT = Path.home() / "Documents/fontoutputs/SomervilleMathVF.ttf"
-DEFAULT_CSV = Path(__file__).resolve().parent.parent / "axis-mappings-2.csv"
+DEFAULT_CSV = Path(__file__).resolve().parent / "axis-mappings-2.csv"
 COLUMNS = ("input_opsz", "output_opsz", "output_STYA", "output_STYB")
 DRIVEN = ("STYA", "STYB")
 DESIGN_MIN, DESIGN_MAX = 5.0, 1200.0

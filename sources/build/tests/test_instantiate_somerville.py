@@ -16,10 +16,10 @@ from fontTools.pens.basePen import NullPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.varStore import VarStoreInstancer
 
-import insertavar2tables
+from sources.build import insertavar2tables
 
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[3]
 SCRIPT = ROOT / 'instantiate_somerville.py'
 sys.path.insert(0, str(ROOT))
 import instantiate_somerville

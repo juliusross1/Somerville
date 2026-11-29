@@ -1,4 +1,4 @@
-"""Run with sources/venv/bin/python -m unittest discover -s sources -p test_naryunion_prefilter.py."""
+"""Run with sources/venv/bin/python -m unittest discover -s sources/build/tests -p test_naryunion_prefilter.py."""
 
 import contextlib
 import io
@@ -11,7 +11,7 @@ from glyphsLib.parser import Parser, load_glyphspackage
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.ttLib import TTFont
 
-from naryunion_prefilter import (feature_is_active, set_feature_active,
+from sources.build.naryunion_prefilter import (feature_is_active, set_feature_active,
                                 prune_substitutions, subset_for_naryunion,
                                 subset_for_operators)
 
@@ -19,7 +19,7 @@ from naryunion_prefilter import (feature_is_active, set_feature_active,
 class NaryunionPrefilterTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        package = Path(__file__).parent / "SomervilleMath.glyphspackage"
+        package = Path(__file__).resolve().parents[2] / "SomervilleMath.glyphspackage"
         data = load_glyphspackage(package)
         if data.get(".formatVersion") == 4:
             # glyphsLib needs the v3 node reader for v4's tuple nodes.

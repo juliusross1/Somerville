@@ -10,7 +10,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont, newTable
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 
-from fix_variable_font_bounds import fix_bounds, variable_bounds
+from sources.build.fix_variable_font_bounds import fix_bounds, variable_bounds
 
 
 def make_font():

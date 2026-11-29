@@ -1,6 +1,6 @@
 """Regression checks for the exported font's user-facing axis mappings.
 
-Run: sources/venv/bin/python -m unittest discover -s sources -p test_insertavar2tables.py
+Run: sources/venv/bin/python -m unittest discover -s sources/build/tests -p test_insertavar2tables.py
 """
 
 import contextlib
@@ -15,10 +15,10 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.models import normalizeValue, piecewiseLinearMap
 from fontTools.varLib.varStore import VarStoreInstancer
 
-import insertavar2tables as converter
+from sources.build import insertavar2tables as converter
 
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[3]
 FRESH_FONT = ROOT / "fonts/SomervilleMath/SomervilleMathVF.ttf"
 
 
