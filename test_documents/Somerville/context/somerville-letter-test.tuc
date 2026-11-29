@@ -368,20 +368,18 @@ if not utilitydata.structures then utilitydata.structures = { } end
 if not utilitydata.structures.references then utilitydata.structures.references = { } end
 
 utilitydata.structures.references.referred={
- { 1, 1 },
- { 1, 7 },
- { 2, 11 },
- { 2, 18 },
- { 3, 30 },
- { 4, 39 },
- { 5, 50 },
- { 6, 65 },
- { 7, 81 },
- { 8, 94 },
- { 9, 103 },
- { 10, 114 },
- { 11, 126 },
- { 12, 135 },
+ { 1, 11 },
+ { 2, 26 },
+ { 3, 46 },
+ { 4, 66 },
+ { 5, 81 },
+ { 6, 96 },
+ { 7, 111 },
+ { 8, 131 },
+ { 9, 146 },
+ { 10, 161 },
+ { 11, 176 },
+ { 12, 191 },
 }
 
 if not utilitydata.job then utilitydata.job = { } end

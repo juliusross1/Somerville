@@ -6,7 +6,8 @@
 userdata = userdata or {}
 
 -- Names and fallback values follow the guide's axis reference tables.
--- Without an instance, omitted axes remain omitted.
+-- Omitted axes use the font defaults.
+-- I think if Hans supports stat and or instances then we can remove a lot of this code
 local function axisname(value)
     return tostring(value):lower():gsub("[%s_%-]+", "")
 end
@@ -37,7 +38,7 @@ function userdata.somervilleaxes(axes, bold, text)
     -- Resolve the base first so explicit axes win regardless of input order.
     for key, value in pairs(settings) do
         if axisname(key) == "instance" then
-            local name = axisname(value):gsub("^somerville", "")
+            local name = axisname(value):gsub("^somm?erville", "")
             if name == "" then name = "regular" end
             local instance = userdata.somervilleinstances[name]
                           or userdata.somervilleinstances.regular
@@ -48,8 +49,8 @@ function userdata.somervilleaxes(axes, bold, text)
     end
     for key, value in pairs(settings) do
         local option = axisname(key)
-        if option ~= "instance" and option ~= "mathfeatures" then
-            local tag = axistags[axisname(key)]
+        if option ~= "mathfeatures" and (axistags[option] or #key == 4) then
+            local tag = axistags[option]
             local targetkey, targetvalue = key, value
             if tag then
                 local names = namedaxes[tag]
@@ -86,7 +87,7 @@ end
 \stopluacode
 
 
-\unexpanded\gdef\setupSomerville#1#2{%
+\unexpanded\gdef\defineSomervilleFonts#1#2{%
   \definefontfeature[#2-math-axes]
     [\cldcontext{userdata.somervillemathfeatures("\luaescapestring{#1}")}]
     [axis={\cldcontext{userdata.somervilleaxes("\luaescapestring{#1}")}},%
@@ -118,35 +119,24 @@ end
     \definefontsynonym[MathRoman]
       [file:SomervilleMathVF.ttf]
       [features={math\mathsizesuffix,mathextra,#2-math-axes}]
-  \stoptypescript
-  \definetypeface[#2][rm][serif][#2-text][default]%
-  \definetypeface[#2][tt][mono][modern][default]%
-  \definetypeface[#2][mm][math][#2][default]%
-}
+  \stoptypescript}
 
-
-
-% Explicit named instances, independent of the fonts' fvar instance records.
-% To restore the old discovery implementation, use type-imp-somerville-fvar.mkxl.
-% #1: typeface; #2: math user coordinates; #3: text user coordinates.
-\unexpanded\gdef\defineSomervilleAxisTypeface#1#2#3{%
-  \definefontfeature[#1-math-axes]
-    [axis={#2},goodies={somerville}]%
-  \definefontfeature[#1-text-axes][default][axis={#3}]%
-  \starttypescript[serif][#1-text]
-    \definefontsynonym[Serif][file:PlayfairRomanVF.ttf][features=#1-text-axes]
-    \definefontsynonym[SerifItalic][file:PlayfairItalicVF.ttf][features=#1-text-axes]
-    \definefontsynonym[SerifSlanted][SerifItalic]
-  \stoptypescript
-  \starttypescript[math][#1]
-    \definefontsynonym[MathRoman][file:SomervilleMathVF.ttf]
-      [features={math\mathsizesuffix,mathextra,#1-math-axes}]
-  \stoptypescript
+\unexpanded\gdef\defineSomervilleBodyfont#1{%
   \definetypeface[#1][rm][serif][#1-text][default]%
-  \definetypeface[#1][mm][math][#1][default]%
-  \definetypeface[#1][ss][sans][modern][default]%
   \definetypeface[#1][tt][mono][modern][default]%
+  \definetypeface[#1][mm][math][#1][default]%
 }
+
+\unexpanded\gdef\setupSomerville#1#2{%
+  \defineSomervilleFonts{#1}{#2}%
+  \defineSomervilleBodyfont{#2}}
+
+% ConTeXt loads each named bodyfont on first selection.
+\unexpanded\gdef\registerSomervilleInstance#1#2{%
+  \defineSomervilleFonts{instance=#1}{#2}%
+  \starttypescript[#2]
+    \defineSomervilleBodyfont{#2}%
+  \stoptypescript}
 
 \startluacode
 -- Snapshot of sources/SomervilleMath.glyphspackage/fontinfo.plist.
@@ -449,9 +439,10 @@ for _, entry in ipairs(instances) do
     for _, coordinates in pairs(userdata.somervilleinstances[key]) do
         for tag, value in pairs(coordinates) do coordinates[tag] = tonumber(value) end
     end
-    context.defineSomervilleAxisTypeface(name,mathaxes,textaxes)
+    context.registerSomervilleInstance(key,name)
+    context.registerSomervilleInstance(key,(name:gsub("^somerville", "sommerville")))
     if entry[1] == "Regular" then
-        context.defineSomervilleAxisTypeface("somerville",mathaxes,textaxes)
+        context.setupSomerville("instance=regular","somerville")
     end
 end
 \stopluacode

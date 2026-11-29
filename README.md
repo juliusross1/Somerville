@@ -28,14 +28,14 @@ There are some features in Somerville that are not present in any existing math 
 
 ## Sample Documents
 
-## Building a naryunion proof
+## Building reduced proofs
 
 Run `sources/build.sh --bigoperators-only` to export a reduced proofing font before
 the usual axis conversion, ConTeXt build, and Skim preview. The separate
 `sources/naryunion_prefilter.py` runs inside the Glyphs CLI and only changes its
 in-memory font; it never saves the source package. It retains the source's
 exporting letters and numerals, `= + −`, round union/intersection and their n-ary forms,
-the n-ary square union/intersection, all their size and ss15 variants, recursive
+single and double n-ary AND/OR, large up and down tacks, the n-ary square union/intersection, all their size and ss15 variants, recursive
 components, and space/.notdef where present. Small square union/intersection
 are retained if present in the source (currently they are absent). Other numbers and symbols are
 removed from the CLI's in-memory font before variable export, so Glyphs avoids
@@ -47,10 +47,17 @@ without the option follows the normal export path.
 The letter test disables math expansion because its default vector assumes
 omitted symbols exist. This also allows direct editor builds with a reduced font.
 
+Use `sources/build.sh --operators` for +, −, =, ⊕, ⊗, ⊙, A–Z, a–z and their
+mathematical italics. The build retains component dependencies.
+Like the other reduced builds, this filters only the in-memory export font.
+
+Use `sources/build.sh --radicals` to export letters, numerals, +, −, =, the square root
+and all its size variants, including their component dependencies.
+
 For an even smaller variable proof, use `sources/build.sh --union-only`. It also
 excludes letters, retaining only the union family, its components, and font
 infrastructure. Other math in the sample will be missing or use fallbacks.
-Both subset modes preserve all masters and variable axes, and keep autohinting.
+All subset modes preserve all masters and variable axes, and keep autohinting.
 After axis conversion, `sources/fix_variable_font_bounds.py` expands the generated
 TTF's `head` bounding box to enclose variable outlines. This prevents ConTeXt/PDF
 clipping of wide instances (notably the largest union), without changing glyph

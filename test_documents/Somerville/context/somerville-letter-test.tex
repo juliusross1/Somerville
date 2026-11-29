@@ -6,7 +6,7 @@
 
 %\definepapersize[somerville-wide][width=315mm,height=297mm]
 %\setuppapersize[somerville-wide][somerville-wide]
-\definepapersize[somerville-long][width=350mm,height=594mm]
+\definepapersize[somerville-long][width=460mm,height=594mm]
 \setuppapersize[somerville-long][somerville-long]
 \definefontfeature[mathextra][{ss15=yes}]
 
@@ -25,7 +25,7 @@
 \definecolor[guide-paper][h=FBF4D8]
 \setupbackgrounds[page][background=color,backgroundcolor=guide-paper]
 
-\setupbodyfont[somerville-regular]
+\setupbodyfont[somerville]
 \setupinteraction[state=start,color=,contrastcolor=,style=]
 
 % Keep the viewer's current horizontal/vertical position and zoom on every jump.
@@ -60,14 +60,15 @@ end
 %\def\LetterTestOpticalSizes{micro}
 
 % Width columns, in display order. Edit this comma-separated list.
-% Available: semicondensed, regular, semiexpanded.
-\def\LetterTestWidths{semicondensed,regular,semiexpanded}
-%\def\LetterTestWidths{semicondensed}
+% Available: semicondensed, regular, slightlyexpanded, semiexpanded.
+\def\LetterTestWidths{semicondensed,regular,slightlyexpanded,semiexpanded}
+%\def\LetterTestWidths{semicondensed,semiexpanded}
 %\def\LetterTestWidths{semiexpanded}
 
 
 \getparameters[LetterTestWidthTitle]
-  [semicondensed=SemiCondensed,regular=Regular,semiexpanded=SemiExpanded]
+  [semicondensed=SemiCondensed,regular=Regular,
+   slightlyexpanded={Slightly Expanded},semiexpanded=SemiExpanded]
 
 % Internal coordinates for the table labels; changing the list needs no edits here.
 \getparameters[LetterTestOpticalCoordinate]
@@ -75,52 +76,21 @@ end
    subheading=640,trumpet=700,headline=800,display=900,titling=980,
    hairline=1020,needlepoint=1200]
 
-% Derive navigation from the selected lists, including their endpoints.
-\unexpanded\def\LetterTestRegisterNeighbor#1{%
-  \setxvalue{LetterTestPrevious\testnavigationprefix:#1}{\testprevious}%
-  \setvalue{LetterTestNext\testnavigationprefix:#1}{}%
-  \ifx\testprevious\empty\else
-    \setvalue{LetterTestNext\testnavigationprefix:\testprevious}{#1}%
-  \fi
-  \edef\testprevious{#1}%
+% Each link changes one axis and preserves the viewer's position and zoom.
+\definecolor[lettertestinactive][s=.46]
+\unexpanded\def\LetterTestMenuItem#1#2#3{%
+  \hbox{\doifelse{#1}{#2}
+    {\color[black]{#1}}
+    {\goto{\color[lettertestinactive]{#1}}[lettertestview(#3)]}}%
 }
-\def\testnavigationprefix{Weight}
-\let\testprevious\empty
-\processcommacommand[\LetterTestWeights]\LetterTestRegisterNeighbor
-\def\testnavigationprefix{Optical}
-\let\testprevious\empty
-\processcommacommand[\LetterTestOpticalSizes]\LetterTestRegisterNeighbor
-
-% Draw arrows independently of the test font's glyph coverage.
-\startuniqueMPgraphic{LetterTestUpArrow}
-  drawarrow (0,0)--(0,5pt) withpen pencircle scaled .35pt;
-  setbounds currentpicture to unitsquare xscaled 4pt yscaled 6pt
-    shifted (-2pt,-.5pt);
-\stopuniqueMPgraphic
-\startuniqueMPgraphic{LetterTestDownArrow}
-  drawarrow (0,5pt)--(0,0) withpen pencircle scaled .35pt;
-  setbounds currentpicture to unitsquare xscaled 4pt yscaled 6pt
-    shifted (-2pt,-.5pt);
-\stopuniqueMPgraphic
-
-\unexpanded\def\LetterTestNavigation#1#2#3{%
-  \edef\testnext{\getvalue{LetterTestNext#1:#2}}%
-  \edef\testprevious{\getvalue{LetterTestPrevious#1:#2}}%
-  \ifx\testnext\empty\else
-    \doifelse{#1}{Weight}
-      {\edef\testdestination{lettertest:\testopticalsize:\testnext}}
-      {\edef\testdestination{lettertest:\testnext:\testweight}}%
-    \goto{\uniqueMPgraphic{LetterTestUpArrow}}[lettertestview(\testdestination)]\hskip.4em\relax%
-  \fi
-  #3%
-  \ifx\testprevious\empty\else
-    \doifelse{#1}{Weight}
-      {\edef\testdestination{lettertest:\testopticalsize:\testprevious}}
-      {\edef\testdestination{lettertest:\testprevious:\testweight}}%
-    \hskip.4em\goto{\uniqueMPgraphic{LetterTestDownArrow}}[lettertestview(\testdestination)]%
-  \fi
-}
-
+\unexpanded\def\LetterTestOpticalItem#1{%
+  \LetterTestMenuItem{#1}{\testopticalsize}{lettertest:#1:\testweight}}
+\unexpanded\def\LetterTestWeightItem#1{%
+  \LetterTestMenuItem{#1}{\testweight}{lettertest:\testopticalsize:#1}}
+\unexpanded\def\LetterTestMenu{%
+  \vtop{\processcommacommand[\LetterTestOpticalSizes]\LetterTestOpticalItem
+    \vskip.8em
+    \processcommacommand[\LetterTestWeights]\LetterTestWeightItem}}
 \unexpanded\def\LetterTestCell#1{%
   \bTD[align=normal]
     \switchtobodyfont[#1]%
@@ -130,24 +100,30 @@ end
 
 \unexpanded\def\LetterTestLabel#1{%
   \bTD
-    \switchtobodyfont[somerville-regular,6pt]%
+    \switchtobodyfont[somerville,6pt]%
     #1%
   \eTD
 }
 
 \unexpanded\def\LetterTestWeightRow#1{%
-  \lowercase{\def\testweightsuffix{-#1}}%
-  \doif{#1}{Regular}{\let\testweightsuffix\empty}%
   \bTR
-    \LetterTestLabel{\LetterTestNavigation{Weight}{#1}{#1}}%
+    \bTD[align={flushleft,high}]\switchtobodyfont[somerville,8pt]\LetterTestMenu\eTD%
     \processcommacommand[\LetterTestWidths]\LetterTestWidthCell
   \eTR
 }
 
+\def\LetterTestFontName#1{lettertest-\testopticalsize-\testweight-#1}
+
+\unexpanded\def\LetterTestRegisterWidth#1{%
+  \def\testwidthaxis{#1}%
+  \doif{#1}{slightlyexpanded}{\def\testwidthaxis{107}}%
+  \expanded{\setupSomerville
+    {wght=\testweight,opsz=\testopticalsize,wdth=\testwidthaxis}
+    {\LetterTestFontName{#1}}}%
+}
+
 \unexpanded\def\LetterTestWidthCell#1{%
-  \edef\testwidthsuffix{-#1}%
-  \doif{#1}{regular}{\let\testwidthsuffix\empty}%
-  \expanded{\LetterTestCell{somerville-\testopticalsize\testwidthsuffix\testweightsuffix}}%
+  \expanded{\LetterTestCell{\LetterTestFontName{#1}}}%
 }
 
 \unexpanded\def\LetterTestWidthHeading#1{%
@@ -157,6 +133,7 @@ end
 % One weight per page keeps each optical-size header's links tied to that weight.
 \unexpanded\def\LetterTestWeightTable#1{%
   \def\testweight{#1}%
+  \processcommacommand[\LetterTestWidths]\LetterTestRegisterWidth
   \pagereference[lettertest:\testopticalsize:#1]%
   \getbuffer[lettertest-table]%
   \page
@@ -308,162 +285,113 @@ end
 %\m{TEST CMAP ∩︀ \quad ∪︀ \quad ⋂︀ \quad ⋃︀}
 
 %\break[5pt]
-% Focus this sample on union, intersection, square union and square intersection.
+
+
+\startbuffer[radicals]
+\startformula
+  r=\sqrt{x^2+y^2},
+  \qquad
+  x=\frac{-b\pm\sqrt{b^2-4ac}}{2a},
+  \qquad
+  x_{\mathrm{rms}}=\sqrt{\frac{\sum{x_i^2}_{i=1}^{n}}{n}}.
+\stopformula
+
+\startformula
+  \sqrt{1+\frac{x^2}{1+\sqrt{1+x^2}}}
+    =\sqrt[4]{1+x^2},
+  \qquad
+  \sqrt{\frac{1+\frac{x^2}{1+y^2}}{1+\frac{y^2}{1+x^2}}}
+    =\sqrt{\frac{1+x^2}{1+y^2}}.
+\stopformula
+
+
+
+\stopbuffer
+\getbuffer[radicals]
+
+
+
+\startbuffer[plusminus]
 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.
-Ut labore et dolore magna aliqua, quis nostrud exercitation ullamco laboris nisi.
+Ut labore et dolore \m{A\oplus B + C = C - E + F = g = L = = = M +y+x+i+ P} magna aliqua, quis nostrud exercitation ullamco laboris nisi.
 Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.
-Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.
-%mathaxisontop
-
-\m{{\rm HMN}= \bigudot \bigudot \bigudot \bigsqcup}
-
-\m{\sum \sum_{i=1}^n \prod_{i=1}^n \bigudot_{i=1}^n \bigudot{i=1}^n \coprod_{i=1}^n {\rm HMN} } 
-
-
-
-
-Let \m{A_1,\ldots,A_n} be subsets of a common set. Their union is \m{\prod}
-
-\m{U=\bigoplus{A_i}_{i=1}^{n}}, while their common part is \m{\bigudot}
-\m{I=\bigudot_{i=1}^n b_i = \prod{A_i}_{i=1}^n= \bigudot{A_i}_{i=1}^{n}}
-
-\m{\sum{A_i}_{i=1}^{n} \bigsqcap_i\bigoplus}. \crlf Intersecting each set with a fixed set \m{B}
-gives the distributive identity
-
-\m{ \prod{A}\bigsqcap{A}}
 \startformula
- \bigoplus{k=1}^n {\rm H}_i =\bigudot{B\cap A_i}_{i=1}^{n} = \bigudot
+A\oplus B + C = C - E + F = g = L = y = x = i +u+v+w
 \stopformula
-In a distributive lattice, square union denotes join and square intersection
- denotes meet. For elements \m{x_1,\ldots,x_n}, write
-\m{p=\bigoplus{x_i}_{i=1}^{n}} and
-\m{q=\sum{x_i}_{i=1}^{n}}. Reversing the order of the elements does not change their meet:
-%\startformula
-%  \bigsqcap{x_i}_{i=1}^{n}
-%  =\bigsqcap{x_{n+1-i}}_{i=1}^{n}.
-%\stopformula
-
-%Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a
-%ante venenatis dapibus posuere velit aliquet. Aenean eu leo quam; pellentesque
-%ornare sem lacinia quam venenatis vestibulum.
-
-% Now let \m{A_{ij}} be sets indexed by \m{1\leq i\leq n} and
-% \m{1\leq j\leq m}. Let \m{F} contain all functions choosing one column index
-% for each row. Choosing one set from each row gives
-% \startformula
-%   \bigcap \bigudot{A_{ij}}
-%   =\bigudot \bigcap{A_{i,f(i)}}
-% \stopformula
-% \startformula
-%   \bigcap_{i=1}^{n} \bigudot{A_{ij}}_{j=1}^{m}
-%   =\bigudot_{f\in F} \bigcap{A_{i,f(i)}}_{i=1}^{n}.
-% \stopformula
-% For lattice elements \m{x_{ij}}, finite distributivity gives the corresponding
-% identity with joins and meets:
-% \startformula
-%   \bigsqcap{\bigsqcup{x_{ij}}_{j=1}^{m}}_{i=1}^{n}
-%   =\bigsqcup{\bigsqcap{x_{i,f(i)}}_{i=1}^{n}}_{f\in F}.
-% \stopformula
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed odio dui.
-Cras mattis consectetur purus sit amet fermentum. Maecenas faucibus mollis
-interdum; nulla vitae elit libero, a pharetra \m{\bigoplus A_i \bigudot \bigoplus} augue.
-
-%\startformula  
-%  \bigsqcap[size=48pt]{\bigsqcup[size=48pt]{x_{ij}}_{j=1}^{m}}_{i=1}^{n}
-%  =\bigsqcup[size=48pt]{\bigsqcap[size=48pt]{x_{i,f(i)}}_{i=1}^{n}}_{f\in F}.
-%\stopformula
+\stopbuffer
 
 
 
-%\m{ x\in H\cup H\cap H}
-%% Letter Test
-% \m{|x|.|y|.|{\rm H}|.{|\testletter|}. (\testletter).
-% \testletter___{\rm H}^^^{\rm H}\cdot \testletter^{\rm H}_{\rm H} \cdot \testletter^{\rm H}_{\rm H}^^^{\rm H}___{\rm H}\cdot
-% \testletter___{I}^^^{I}\cdot \testletter^I_I \cdot \testletter^I_I^^^I___I \cdot
-% \testletter^2.\cdot \dot{\testletter} \cdot \hat{\testletter} }\crlf
-
-% Larger set identity: 55pt outer operators and 40pt inner operators.
-% \startformula
-%   \bigcap[size=55pt]{\bigudot[size=40pt]{A_{ij}}_{j=1}^{m}}_{i=1}^{n}
-%   =\bigoplus[size=55pt]{\bigcap[size=40pt]{A_{i,f(i)}}_{i=1}^{n}}_{f\in F}.
-% \stopformula
-
-% \startformula
-% \bigoplus  \bigoplus[size=8pt]{\bigsqcup[size=12pt]{A_{ij}}_{j=1}^{m}}_{i=1}^{n}
-%   =\bigoplus[size=8pt]{\bigcap[size=12pt]{A_{i,f(i)}}_{i=1}^{n}}_{f\in F}.
-% \stopformula
-
+\startbuffer[bigoperators]
 \startformula
-\bigudot  \bigudot  \bigsqcup  \bigudot   \bigudot[size=8pt]{\bigudot[size=12pt]{A_{ij}}_{j=1}^{m}}_{i=1}^{n}
-  =\bigcap[size=8pt]{\bigudot[size=12pt]{A_{i,f(i)}}_{i=1}^{n}}_{f\in F}.
+\bigotimes A \bigotimes B = C + D \bigotimes{i=1}^n C_i = \frac{a}{b} = \bigoplus{i=1}^n
+\stopformula
+\startformula
+\mathop{\otimes} x+y=z+A \mathop{\oplus} B = C \mathop{\otimes} D \mathop{\ominus}  C_i = \frac{a}{b} = \mathop{⦵}M\mathop{⊛}M\mathop{⦶}M\mathop{⊝}M\mathop{⊜}M\mathop{⊘}M\mathop{⧁}M\mathop{⧀}M\mathop{⊖}M\mathop{⦷}M
+\stopformula
+\startformula
+\mathop{⧆}+M+\mathop{⧄}M\mathop{⧅}M\mathop{⧈}M\mathop{⊡}M+M\mathop{⊟}M\mathop{⊞}M\mathop{⊠}M\mathop{⊠}M
 \stopformula
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.
-Ut labore et dolore magna aliqua, quis nostrud exercitation ullamco laboris nisi.
 
 
 \startformula
- \bigoplus  \bigudot   \bigsqcup[size=12pt]{\bigudot[size=12pt]{A_{ij}}_{j=1}^{m}}_{i=1}^{n}
-  =\prod[size=12pt]{\sum[size=12pt]{A_{i,f(i)}}_{i=1}^{n}}_{f\in F}.
+  \bigoplus \quad \bigtop \qquad
+  \bigwedge \quad \bigvee \qquad
+  \bigdoublewedge \quad \bigdoublevee \qquad
+  \sum \quad \bigoplus \quad \coprod
 \stopformula
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.
-Ut labore et dolore magna aliqua, quis nostrud exercitation ullamco laboris nisi.
-
-
 \startformula
-  \bigoplus[size=55pt]{\bigsqcup[size=40pt]{A_{ij}}_{j=1}^{m}}_{i=1}^{n}
-  =\bigudot[size=55pt]{\sum[size=40pt]{A_{i,f(i)}}_{i=1}^{n}}_{f\in F}.
+  \bigwedge \quad \bigvee \qquad
+  \bigcap \quad \bigcup \qquad
+  \bigotimes \quad \bigsqcup \qquad
+  \bigoplus \quad \bigotimes \quad \bigodot
 \stopformula
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.
-Ut labore et dolore magna aliqua, quis nostrud exercitation ullamco laboris nisi.
-
-
-% \startformula
-%   \bigoplus[size=55pt]\bigudot[size=55pt]{\prod[size=55pt]{A_{ij}}_{j=1}^{m}}_{i=1}^{n}
-%   =\bigoplus[size=55pt]{\bigotimes[size=40pt]{A_{i,f(i)}}_{i=1}^{n}}_{f\in F}.
-% \stopformula
-
 \startformula
-  \bigoplus[size=55pt]\bigcap[size=55pt]{\bigudot[size=55pt]{A_{ij}}_{j=1}^{m}}_{i=1}^{n}
-  =\bigudot[size=55pt]{\bigsqcup[size=40pt]{A_{i,f(i)}}_{i=1}^{n}}_{f\in F}.
+  \bigbottom[size=16pt]{\frac{A_i}{B_i}}  \bigoplus[size=16pt]{B_i} 
+  \bigwedge[size=16pt]{P_i}_{i=1}^{n} \bigotimes[size=16pt]{Q_i}_{i=1}^{n}
 \stopformula
+\startformula
+  \bigdoublewedge[size=24pt]{P_i}_{i=1}^{n} 
+  \bigotimes[size=24pt]{Q_i}_{i=1}^{n}
+\stopformula
+\stopbuffer
 
 \startbuffer[allbigoperators]
+\getbuffer[bigoperators]
+
 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.
 Ut labore et dolore magna aliqua, quis nostrud exercitation ullamco laboris nisi.
 
 
 \startformula
-  \sum[size=26pt]{\frac{
+  \bigoplus[size=26pt]{\frac{
     \bigudot{\frac{\bigcap{A_i}}{\bigsqcup{B_i}}}
   }{
-    \bigoplus{\frac{\bigotimes{C_k}}{\bigsqcap{D_l}}}
+    \sum{\frac{\bigotimes{C_k}}{\bigsqcap{D_l}}}
   }}
-  \prod[size=26pt]{\frac{
-    \bigoplus{\frac{\bigudot{E_i}}{\bigoplus{F_j}}}
+  \bigoplus[size=26pt]{\frac{
+    \sum{\frac{\bigudot{E_i}}{\sum{F_j}}}
   }{
-    \coprod{\frac{\sum{a_k}}{\prod{b_l}}}
+    \bigvee{\frac{\sum{a_k}}{\prod{b_l}}}
   }}
-  \bigoplus[size=28pt]{\frac{
-    \bigsqcup{\frac{\bigudot[size=4pt]{G_i}}{\bigudot{H_i}}}
+  \sum[size=28pt]{\frac{
+    \bigsqcup{\frac{\bigudot[size=4pt]{G_i}}{\bigoplus{H_i}}}
   }
   {
-    \bigoplus{\frac{\bigsqcap{K_k}}{\bigoplus{L_l}}}
+    \bigoplus{\frac{\bigsqcap{K_k}}{\sum{L_l}}}
   }}
   \stopformula
   \startformula
-  \biguplus[size=26pt]{\frac{
-    \bigoplus{\frac{M_i}{N_j}}
+  \bigdoublevee[size=26pt]\biguplus[size=26pt]{\frac{
+    \sum{\frac{M_i}{N_j}}
   }{
-    \sum{\frac{P_k}{Q_l}}
-  }}.
+    \modtwosum{\frac{P_k}{Q_l}}
+  }}\bigdoublewedge[size=26pt]\bigoplus[size=26pt]
 \stopformula
 
 \stopbuffer
-\getbuffer[allbigoperators]
+%\getbuffer[allbigoperators]
 %% Letter scripts comparison test
 % \doloopoverlist{x,y,u,w,m,n}
 % {\edef\letterA{\recursestring}
@@ -481,8 +409,7 @@ Ut labore et dolore magna aliqua, quis nostrud exercitation ullamco laboris nisi
 \bTABLE[frame=off,align=middle,offset=4pt]
   \bTABLEhead
   \bTR
-    \LetterTestLabel{\LetterTestNavigation{Optical}{\testopticalsize}{\testopticalsize}%
-      \crlf internal opsz: \testopticalcoordinate}
+    \LetterTestLabel{internal opsz: \testopticalcoordinate}
     \processcommacommand[\LetterTestWidths]\LetterTestWidthHeading
   \eTR
   \eTABLEhead
@@ -499,8 +426,8 @@ Ut labore et dolore magna aliqua, quis nostrud exercitation ullamco laboris nisi
 % Optical-size comparison; edit \LetterTestOpticalSizes above.
 \startbuffer[optical-comparison]
 \begingroup
-% Keep the same typesetting size across all optical instances.
-\switchtobodyfont[somerville-regular,8pt]
+% Keep the same typesetting size across all optical sizes.
+\switchtobodyfont[somerville,8pt]
 \doloopoverlist{s}{
 \edef\testletter{\recursestring}
 
@@ -512,8 +439,8 @@ Ut labore et dolore magna aliqua, quis nostrud exercitation ullamco laboris nisi
 
 \starttext
 
-\startbuffer[bigoperators]
-\setupbodyfont[sommerville]
+\startbuffer[nested-bigoperators]
+\setupbodyfont[somerville]
 \startformula
 {%
   \math{\displaystyle
@@ -524,11 +451,11 @@ Ut labore et dolore magna aliqua, quis nostrud exercitation ullamco laboris nisi
             \frac{
               \bigcap
             }{
-              \bigoplus
+              \sum
             }
           }
         }{
-          \bigoplus{
+          \sum{
             \frac{
               \bigotimes
             }{
@@ -538,7 +465,7 @@ Ut labore et dolore magna aliqua, quis nostrud exercitation ullamco laboris nisi
         }
       }
     }
-      \bigoplus{
+      \sum{
       \bigcap{
         \frac{
           \bigudot{
@@ -551,7 +478,7 @@ Ut labore et dolore magna aliqua, quis nostrud exercitation ullamco laboris nisi
         }{
           \bigotimes{
             \frac{
-              \bigoplus \sum 
+              \sum \sum 
             }{
               \coprod \bigudot
             }
@@ -559,7 +486,7 @@ Ut labore et dolore magna aliqua, quis nostrud exercitation ullamco laboris nisi
         }
       }
     }
-          \bigoplus{
+          \sum{
       \bigcap{
         \frac{
           \bigudot{
@@ -572,7 +499,7 @@ Ut labore et dolore magna aliqua, quis nostrud exercitation ullamco laboris nisi
         }{
           \bigotimes{
             \frac{
-              \bigoplus \sum 
+              \sum \sum 
             }{
               \coprod \bigudot
             }

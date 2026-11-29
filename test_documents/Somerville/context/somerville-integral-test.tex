@@ -3,26 +3,21 @@
 
 %\definepapersize[somerville-wide][width=315mm,height=297mm]
 %\setuppapersize[somerville-wide][somerville-wide]
-\definefontfeature[mathextra][{ss15=no}]
+\definefontfeature[mathextra][ss15=no]
 
 \input type-imp-somerville.mkxl
 
-% Override Integral Slant in every named math instance in this test only.
-% Preserve each instance's other axes and math goodies (including italic corrections).
-\startluacode
-for name, feature in table.sortedhash(fonts.specifiers.contextsetups) do
-    if name:match("^somerville.*%-math%-axes$") and type(feature.axis) == "string" then
-        local axes, count = feature.axis:gsub("[Ii][Nn][Ss][Ll]=[^,]+", "INSL=100")
-        assert(count == 1, "Missing Integral Slant coordinate in " .. name)
-        context.definefontfeature({ name }, { axis = axes, goodies = feature.goodies })
-    end
-end
-\stopluacode
+\definemathoperator[somervillepointint][integrals][left="2A15]
+
+\def\PoleSlants{0,25,50,75,100}
+\unexpanded\def\RegisterPoleSlant#1{%
+  \setupSomerville{opsz=regular,wght=regular,wdth=regular,INSL=#1}{pole-slant-#1}}
+\processcommacommand[\PoleSlants]\RegisterPoleSlant
 
 \setupbodyfontenvironment[default][em=italic]
 
 
-\setupbodyfont[somerville-regular]
+\setupbodyfont[somerville]
 \setupinteraction[state=start,color=,contrastcolor=,style=]
 
 \startluacode
@@ -115,25 +110,30 @@ end
 
 \unexpanded\def\LetterTestLabel#1{%
   \bTD
-    \switchtobodyfont[somerville-regular,6pt]%
+    \switchtobodyfont[somerville,6pt]%
     #1%
   \eTD
 }
 
+\def\IntegralFontName#1{integral-\testopticalsize-\testweight-#1}
+\def\IntegralWidths{semicondensed,regular,semiexpanded}
+\unexpanded\def\RegisterIntegralWidth#1{%
+  \expanded{\setupSomerville
+    {opsz=\testopticalsize,wght=\testweight,wdth=#1,INSL=0}
+    {\IntegralFontName{#1}}}}
+\unexpanded\def\IntegralWidthCell#1{%
+  \expanded{\LetterTestCell{\IntegralFontName{#1}}}}
 \unexpanded\def\LetterTestWeightRow#1{%
-  \lowercase{\def\testweightsuffix{-#1}}%
-  \doif{#1}{Regular}{\let\testweightsuffix\empty}%
   \bTR
     \LetterTestLabel{\LetterTestNavigation{Weight}{#1}{#1}}%
-    \expanded{\LetterTestCell{somerville-\testopticalsize-semicondensed\testweightsuffix}}%
-    \expanded{\LetterTestCell{somerville-\testopticalsize\testweightsuffix}}%
-    \expanded{\LetterTestCell{somerville-\testopticalsize-semiexpanded\testweightsuffix}}%
+    \processcommacommand[\IntegralWidths]\IntegralWidthCell
   \eTR
 }
 
 % One weight per page keeps each optical-size header's links tied to that weight.
 \unexpanded\def\LetterTestWeightTable#1{%
   \def\testweight{#1}%
+  \processcommacommand[\IntegralWidths]\RegisterIntegralWidth
   \pagereference[lettertest:\testopticalsize:#1]%
   \getbuffer[lettertest-table]%
 %  \page
@@ -152,7 +152,7 @@ end
 }
 
 \startbuffer[lettertest]
-\dm{ \int[size=0,bottom={\rm H},top={\rm H}] \int[size=10pt,bottom={\rm H},top={\rm H}] \int[size=80pt,bottom={\rm H},top={\rm H}]}
+\dm{ \somervillepointint[size=0,bottom={\rm H},top={\rm H}] \somervillepointint[size=10pt,bottom={\rm H},top={\rm H}] \somervillepointint[size=80pt,bottom={\rm H},top={\rm H}]}
 \stopbuffer
 
 \startbuffer[lettertest-table]
@@ -182,7 +182,7 @@ end
 \startbuffer[optical-comparison]
 \begingroup
 % Keep the same typesetting size across all optical instances.
-\switchtobodyfont[somerville-regular,8pt]
+\switchtobodyfont[somerville,8pt]
 \doloopoverlist{s}{
 \edef\testletter{\recursestring}
 \getbuffer[lettertables]
@@ -191,7 +191,20 @@ end
 \endgroup
 \stopbuffer
 
+\unexpanded\def\PoleSample#1#2{%
+  \bTD\switchtobodyfont[pole-slant-#1]%
+    \dm{\somervillepointint[size=#2]}\eTD}
+\unexpanded\def\PoleRow#1{%
+  \bTR\bTD #1\eTD\PoleSample{#1}{0}\PoleSample{#1}{20pt}\PoleSample{#1}{48pt}\eTR}
+
 \starttext
+\subject{Integral around a point (U+2A15)}
+Regular weight, width and optical size.
+\bTABLE[frame=off,align=middle,offset=5pt]
+  \bTR\bTH INSL\eTH\bTH Base\eTH\bTH 20 pt\eTH\bTH 48 pt\eTH\eTR
+  \processcommacommand[\PoleSlants]\PoleRow
+\eTABLE
+\page
 \getbuffer[optical-comparison]
 \stoptext
 

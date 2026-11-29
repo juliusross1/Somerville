@@ -4,15 +4,14 @@ utilitydata.comment={
  ["escape"]="[===[ ... ]===]",
  ["file"]="somerville-integral-test",
  ["format"]="cont-en",
- ["stamp"]="2026.10.01 18:42",
+ ["stamp"]="2026.10.31 00:52",
  ["version"]=0x1.547ae147ae148p+0,
 }
 
 if not utilitydata.job then utilitydata.job = { } end
 if not utilitydata.job.variables then utilitydata.job.variables = { } end
 
-utilitydata.job.variables.checksums={
-}
+utilitydata.job.variables.checksums={}
 
 if not utilitydata.job then utilitydata.job = { } end
 if not utilitydata.job.variables then utilitydata.job.variables = { } end
@@ -42,32 +41,27 @@ utilitydata.job.positions.collected={
   ["x_y_w_h"]={},
   ["y_w_h_d"]={},
  },
- ["user"]={},
 }
 
 if not utilitydata.job then utilitydata.job = { } end
 if not utilitydata.job.datasets then utilitydata.job.datasets = { } end
 
-utilitydata.job.datasets.collected={
-}
+utilitydata.job.datasets.collected={}
 
 if not utilitydata.job then utilitydata.job = { } end
 if not utilitydata.job.pagestates then utilitydata.job.pagestates = { } end
 
-utilitydata.job.pagestates.collected={
-}
+utilitydata.job.pagestates.collected={}
 
 if not utilitydata.structures then utilitydata.structures = { } end
 if not utilitydata.structures.specials then utilitydata.structures.specials = { } end
 
-utilitydata.structures.specials.collected={
-}
+utilitydata.structures.specials.collected={}
 
 if not utilitydata.structures then utilitydata.structures = { } end
 if not utilitydata.structures.sections then utilitydata.structures.sections = { } end
 
-utilitydata.structures.sections.collected={
-}
+utilitydata.structures.sections.collected={}
 
 if not utilitydata.structures then utilitydata.structures = { } end
 if not utilitydata.structures.counters then utilitydata.structures.counters = { } end
@@ -119,10 +113,10 @@ utilitydata.structures.counters.collected={
   { 0 },
  },
  ["realpage"]={
-  { 2 },
+  { 3 },
  },
  ["subpage"]={
-  { 2 },
+  { 3 },
  },
  ["table"]={
   { 0 },
@@ -131,7 +125,7 @@ utilitydata.structures.counters.collected={
   { 0 },
  },
  ["userpage"]={
-  { 2 },
+  { 3 },
  },
 }
 
@@ -139,6 +133,20 @@ if not utilitydata.structures then utilitydata.structures = { } end
 if not utilitydata.structures.lists then utilitydata.structures.lists = { } end
 
 utilitydata.structures.lists.collected={
+ {
+  ["metadata"]=1,
+  ["numberdata"]=3,
+  ["references"]={
+   ["internal"]=1,
+   ["realpage"]=1,
+   ["section"]=0,
+  },
+  ["titledata"]={
+   ["bookmark"]="Integral around a point (U+2A15)",
+   ["label"]="section",
+   ["title"]="Integral around a point (U+2A15)",
+  },
+ },
 }
 
 if not utilitydata.structures then utilitydata.structures = { } end
@@ -148,15 +156,22 @@ utilitydata.structures.pages.collected={
  {
   ["block"]="bodypart",
   ["number"]=1,
-  ["numberdata"]=1,
-  ["prefixdata"]=2,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
   ["state"]="start",
  },
  {
   ["block"]="bodypart",
   ["number"]=2,
-  ["numberdata"]=1,
-  ["prefixdata"]=2,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=3,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
   ["state"]="start",
  },
 }
@@ -167,176 +182,176 @@ if not utilitydata.structures.references then utilitydata.structures.references 
 utilitydata.structures.references.collected={
  [""]={
   ["lettertest:micro:Black"]={
-   ["metadata"]=3,
+   ["metadata"]=6,
    ["references"]={
     ["block"]="bodypart",
-    ["internal"]=4,
-    ["realpage"]=1,
+    ["internal"]=5,
+    ["realpage"]=2,
     ["reference"]="lettertest:micro:Black",
     ["section"]=0,
     ["view"]="fit",
    },
   },
   ["lettertest:micro:Bold"]={
-   ["metadata"]=3,
+   ["metadata"]=6,
    ["references"]={
     ["block"]="bodypart",
-    ["internal"]=3,
-    ["realpage"]=1,
+    ["internal"]=4,
+    ["realpage"]=2,
     ["reference"]="lettertest:micro:Bold",
     ["section"]=0,
     ["view"]="fit",
    },
   },
   ["lettertest:micro:Regular"]={
-   ["metadata"]=3,
+   ["metadata"]=6,
    ["references"]={
     ["block"]="bodypart",
-    ["internal"]=2,
-    ["realpage"]=1,
+    ["internal"]=3,
+    ["realpage"]=2,
     ["reference"]="lettertest:micro:Regular",
     ["section"]=0,
     ["view"]="fit",
    },
   },
   ["lettertest:micro:SemiLight"]={
-   ["metadata"]=3,
+   ["metadata"]=6,
    ["references"]={
     ["block"]="bodypart",
-    ["internal"]=1,
-    ["realpage"]=1,
+    ["internal"]=2,
+    ["realpage"]=2,
     ["reference"]="lettertest:micro:SemiLight",
     ["section"]=0,
     ["view"]="fit",
    },
   },
   ["lettertest:needlepoint:Black"]={
-   ["metadata"]=3,
+   ["metadata"]=6,
    ["references"]={
     ["block"]="bodypart",
-    ["internal"]=16,
-    ["realpage"]=2,
+    ["internal"]=17,
+    ["realpage"]=3,
     ["reference"]="lettertest:needlepoint:Black",
     ["section"]=0,
     ["view"]="fit",
    },
   },
   ["lettertest:needlepoint:Bold"]={
-   ["metadata"]=3,
+   ["metadata"]=6,
    ["references"]={
     ["block"]="bodypart",
-    ["internal"]=15,
-    ["realpage"]=2,
+    ["internal"]=16,
+    ["realpage"]=3,
     ["reference"]="lettertest:needlepoint:Bold",
     ["section"]=0,
     ["view"]="fit",
    },
   },
   ["lettertest:needlepoint:Regular"]={
-   ["metadata"]=3,
+   ["metadata"]=6,
    ["references"]={
     ["block"]="bodypart",
-    ["internal"]=14,
-    ["realpage"]=2,
+    ["internal"]=15,
+    ["realpage"]=3,
     ["reference"]="lettertest:needlepoint:Regular",
     ["section"]=0,
     ["view"]="fit",
    },
   },
   ["lettertest:needlepoint:SemiLight"]={
-   ["metadata"]=3,
+   ["metadata"]=6,
    ["references"]={
     ["block"]="bodypart",
-    ["internal"]=13,
-    ["realpage"]=2,
+    ["internal"]=14,
+    ["realpage"]=3,
     ["reference"]="lettertest:needlepoint:SemiLight",
     ["section"]=0,
     ["view"]="fit",
    },
   },
   ["lettertest:regular:Black"]={
-   ["metadata"]=3,
+   ["metadata"]=6,
    ["references"]={
     ["block"]="bodypart",
-    ["internal"]=8,
-    ["realpage"]=1,
+    ["internal"]=9,
+    ["realpage"]=2,
     ["reference"]="lettertest:regular:Black",
     ["section"]=0,
     ["view"]="fit",
    },
   },
   ["lettertest:regular:Bold"]={
-   ["metadata"]=3,
+   ["metadata"]=6,
    ["references"]={
     ["block"]="bodypart",
-    ["internal"]=7,
-    ["realpage"]=1,
+    ["internal"]=8,
+    ["realpage"]=2,
     ["reference"]="lettertest:regular:Bold",
     ["section"]=0,
     ["view"]="fit",
    },
   },
   ["lettertest:regular:Regular"]={
-   ["metadata"]=3,
+   ["metadata"]=6,
    ["references"]={
     ["block"]="bodypart",
-    ["internal"]=6,
-    ["realpage"]=1,
+    ["internal"]=7,
+    ["realpage"]=2,
     ["reference"]="lettertest:regular:Regular",
     ["section"]=0,
     ["view"]="fit",
    },
   },
   ["lettertest:regular:SemiLight"]={
-   ["metadata"]=3,
+   ["metadata"]=6,
    ["references"]={
     ["block"]="bodypart",
-    ["internal"]=5,
-    ["realpage"]=1,
+    ["internal"]=6,
+    ["realpage"]=2,
     ["reference"]="lettertest:regular:SemiLight",
     ["section"]=0,
     ["view"]="fit",
    },
   },
   ["lettertest:titling:Black"]={
-   ["metadata"]=3,
+   ["metadata"]=6,
    ["references"]={
     ["block"]="bodypart",
-    ["internal"]=12,
-    ["realpage"]=2,
+    ["internal"]=13,
+    ["realpage"]=3,
     ["reference"]="lettertest:titling:Black",
     ["section"]=0,
     ["view"]="fit",
    },
   },
   ["lettertest:titling:Bold"]={
-   ["metadata"]=3,
+   ["metadata"]=6,
    ["references"]={
     ["block"]="bodypart",
-    ["internal"]=11,
-    ["realpage"]=2,
+    ["internal"]=12,
+    ["realpage"]=3,
     ["reference"]="lettertest:titling:Bold",
     ["section"]=0,
     ["view"]="fit",
    },
   },
   ["lettertest:titling:Regular"]={
-   ["metadata"]=3,
+   ["metadata"]=6,
    ["references"]={
     ["block"]="bodypart",
-    ["internal"]=10,
-    ["realpage"]=2,
+    ["internal"]=11,
+    ["realpage"]=3,
     ["reference"]="lettertest:titling:Regular",
     ["section"]=0,
     ["view"]="fit",
    },
   },
   ["lettertest:titling:SemiLight"]={
-   ["metadata"]=3,
+   ["metadata"]=6,
    ["references"]={
     ["block"]="bodypart",
-    ["internal"]=9,
-    ["realpage"]=2,
+    ["internal"]=10,
+    ["realpage"]=3,
     ["reference"]="lettertest:titling:SemiLight",
     ["section"]=0,
     ["view"]="fit",
@@ -349,95 +364,101 @@ if not utilitydata.structures then utilitydata.structures = { } end
 if not utilitydata.structures.references then utilitydata.structures.references = { } end
 
 utilitydata.structures.references.referred={
- { 1, 1 },
- { 1, 5 },
- { 1, 9 },
- { 1, 13 },
- { 1, 22 },
- { 1, 29 },
- { 1, 37 },
- { 1, 48 },
- { 2, 60 },
- { 2, 72 },
- { 2, 79 },
- { 2, 90 },
- { 2, 102 },
- { 2, 112 },
+ { 2, 1 },
+ { 2, 5 },
+ { 2, 9 },
+ { 2, 13 },
+ { 2, 22 },
+ { 2, 29 },
+ { 2, 37 },
+ { 2, 48 },
+ { 3, 60 },
+ { 3, 72 },
+ { 3, 79 },
+ { 3, 90 },
+ { 3, 102 },
+ { 3, 112 },
 }
 
 if not utilitydata.job then utilitydata.job = { } end
 if not utilitydata.job.parwrappers then utilitydata.job.parwrappers = { } end
 
-utilitydata.job.parwrappers.collected={
-}
+utilitydata.job.parwrappers.collected={}
 
 if not utilitydata.job then utilitydata.job = { } end
 if not utilitydata.job.objects then utilitydata.job.objects = { } end
 
-utilitydata.job.objects.collected={
-}
+utilitydata.job.objects.collected={}
 
 if not utilitydata.structures then utilitydata.structures = { } end
 if not utilitydata.structures.itemgroups then utilitydata.structures.itemgroups = { } end
 
-utilitydata.structures.itemgroups.collected={
-}
+utilitydata.structures.itemgroups.collected={}
 
 if not utilitydata.structures then utilitydata.structures = { } end
 if not utilitydata.structures.synonyms then utilitydata.structures.synonyms = { } end
 
-utilitydata.structures.synonyms.collected={
-}
+utilitydata.structures.synonyms.collected={}
 
 if not utilitydata.structures then utilitydata.structures = { } end
 if not utilitydata.structures.registers then utilitydata.structures.registers = { } end
 
-utilitydata.structures.registers.collected={
-}
+utilitydata.structures.registers.collected={}
 
 if not utilitydata.structures then utilitydata.structures = { } end
 if not utilitydata.structures.blocks then utilitydata.structures.blocks = { } end
 
-utilitydata.structures.blocks.collected={
-}
+utilitydata.structures.blocks.collected={}
 
 if not utilitydata.job then utilitydata.job = { } end
 if not utilitydata.job.linkedlists then utilitydata.job.linkedlists = { } end
 
-utilitydata.job.linkedlists.collected={
-}
+utilitydata.job.linkedlists.collected={}
 
 if not utilitydata.job then utilitydata.job = { } end
 if not utilitydata.job.files then utilitydata.job.files = { } end
 
-utilitydata.job.files.collected={
-}
+utilitydata.job.files.collected={}
 
 if not utilitydata.publications then utilitydata.publications = { } end
 
-utilitydata.publications.collected={
-}
+utilitydata.publications.collected={}
 
 if not utilitydata.job then utilitydata.job = { } end
 if not utilitydata.job.meshedup then utilitydata.job.meshedup = { } end
 
-utilitydata.job.meshedup.collected={
-}
+utilitydata.job.meshedup.collected={}
 
 if not utilitydata.job then utilitydata.job = { } end
 if not utilitydata.job.fileobjreferences then utilitydata.job.fileobjreferences = { } end
 
-utilitydata.job.fileobjreferences.collected={
-}
+utilitydata.job.fileobjreferences.collected={}
 
 if not utilitydata.job then utilitydata.job = { } end
 if not utilitydata.job.embedded then utilitydata.job.embedded = { } end
 
-utilitydata.job.embedded.collected={
-}
+utilitydata.job.embedded.collected={}
 
 utilitydata.job.packed={
  ["index"]={
+  {
+   ["catcodes"]=9,
+   ["coding"]="tex",
+   ["kind"]="section",
+   ["level"]=3,
+   ["name"]="subject",
+   ["nolist"]=true,
+  },
+  { 0, 0, 0 },
+  {
+   ["block"]="bodypart",
+   ["conversionset"]="default",
+   ["hidenumber"]=true,
+   ["language"]="en",
+   ["numbers"]=2,
+   ["separatorset"]="default",
+   ["set"]="all",
+  },
   {
    ["conversionset"]="pagenumber",
   },
