@@ -2,7 +2,7 @@
 
 ## About
 
-![Somerville mathematics font sample](images/somervillesample.png)
+![Somerville mathematics font sample](images/somerville.png)
 
 Somerville is an experimental variable mathematics font based on [Playfair](xxx.forthehearts.net).
 
