@@ -32,6 +32,8 @@ There are some features in Somerville that are not present in most math fonts:
 ## Sample Documents
 [Mechanism of the Heavens (PDF)](test_documents/Somerville/context/mechanism%20of%20the%20heavens/mechanism.pdf)
 
+[Unstable products of smooth curves (PDF)](test_documents/Somerville/context/unstableproductsofcurves/unstable_context.pdf)
+
 ## About the Name
 [Mary Somerville](https://en.wikipedia.org/wiki/Mary_Somerville) was a Scottish mathematician.
 

@@ -1,0 +1,793 @@
+% !TEX program = context
+% !TEX root = unstable_context.tex
+\usepath[..]
+\input type-imp-somerville.mkxl
+\setupbodyfont[somerville,11pt]
+% Use Latin Modern Math for the eight missing glyphs in this Somerville proof.
+\definefont[PaperMathSupplement][file:latinmodern-math.otf sa 1]
+\def\PaperSymbol#1{\text{\PaperMathSupplement\char"#1\relax}}
+\def\PaperSigma{\mathord{\PaperSymbol{03A3}}}
+\def\PaperAlpha{\mathord{\PaperSymbol{1D6FC}}}
+\def\PaperDelta{\mathord{\PaperSymbol{1D6FF}}}
+\def\PaperChi{\mathord{\PaperSymbol{1D712}}}
+\def\PaperEpsilon{\mathord{\PaperSymbol{1D716}}}
+\def\PaperColon{\mathpunct{\PaperSymbol{003A}}}
+\def\PaperMuchGreater{\mathrel{\PaperSymbol{226B}}}
+\def\PaperSubset{\mathrel{\PaperSymbol{2282}}}
+\setupbodyfontenvironment[default][em=italic]
+\setuppapersize[letter]
+\setuplayout[backspace=33mm,width=150mm,topspace=19mm,header=8mm,height=242mm,footer=8mm]
+\setupindenting[yes,medium,next]
+\setupinteraction[state=start,title={Unstable products of smooth curves},author={J. Ross},color=,contrastcolor=]
+\setuppagenumbering[location={footer,middle}]
+\setuphead[section][style=\bfb,align=middle,before={\blank[big]},after={\blank[small]}]
+\setuphead[subsubject][style=\bf]
+\setupformulas[location=right,way=bysection,prefix=yes,prefixsegments=section]
+\setupenumerations[alternative=serried,distance=.5em,width=fit,headstyle=bold,style=italic,
+  way=bysection,prefix=yes,prefixsegments=section,after={\blank[small]},before={\blank[small]}]
+\defineenumeration[thm][text=Theorem,counter=formula]
+\defineenumeration[lem][text=Lemma,counter=formula]
+\defineenumeration[cor][text=Corollary,counter=formula]
+\defineenumeration[defn][text=Definition,counter=formula,style=normal]
+\defineenumeration[rmk][text=Remark,counter=formula,style=normal]
+\definestartstop[paperproof][before={\blank[small]\noindentation{\it Proof.}\enspace},after={\unskip\nobreak\hfill\math{\square}\par\blank[small]}]
+\starttext
+\midaligned{\itx This version if for proofing and may differ from the original}
+\blank[big]
+\midaligned{\bfb Unstable products of smooth curves}
+\blank[medium]
+\midaligned{J. Ross}
+\blank[big]
+\startnarrower[2*middle]
+\noindentation{\bf Abstract.}\enspace We give examples of smooth manifolds with negative first Chern class
+  which are slope unstable with respect to certain polarisations, and
+  so have K\"ahler classes that do not admit any constant scalar
+  curvature K\"ahler metrics.  These manifolds also have unstable
+  Hilbert and Chow points. We compare this to the work of
+  Song-Weinkove on the J-flow.
+\stopnarrower
+
+
+
+\section{Introduction}
+
+A central problem in K\"ahler geometry is finding necessary and
+sufficient conditions for a K\"ahler class on a complex manifold $X$
+to admit a constant scalar curvature K\"ahler (cscK) metric.  It is
+well known that when the first Chern class of $X$ is negative, there
+exists a K\"ahler-Einstein (and hence cscK) metric in $-c_1(X)$
+[\goto{1}[bib:1], \goto{22}[bib:22]].
+Thus by a deformation argument due to LeBrun-Simanca
+[\goto{13}[bib:13]] there exists a cscK metric in
+each class in an open neighborhood around $-c_1(X)$.
+
+It has been an element of folklore that if $c_1(X)$ is negative then
+every K\"ahler class on $X$ admits a cscK metric.  We prove in this paper that
+this is not the case by showing that this fails on the product of
+certain non-generic smooth curves.  
+
+The cscK problem is related to the stability of $X$.  A conjecture of Yau
+states that a rational K\"ahler class $\Omega$ should admit a cscK
+metric if and only if the pair $(X,\Omega)$ is “stable” in the sense
+of geometric invariant theory [\goto{23}[bib:23]].  The
+precise definition of stability, called K-stability, was introduced by
+Tian
+[\goto{19}[bib:19], \goto{20}[bib:20]]
+and expanded by Donaldson [\goto{8}[bib:8]].  One
+direction of the conjecture has essentially be proved: the
+existence of a cscK metric implies stability (see
+(\in[thm:donaldsoncscK])).
+
+To show that certain K\"ahler classes do not admit cscK metrics we
+shall use an obstruction for K-stability (and hence for cscK metrics)
+of Thomas and the author called slope stability
+[\goto{16}[bib:16], \goto{17}[bib:17]].
+The main results of this paper are the following: \blank[.2cm]
+
+{\bf Theorem \in[cor:main]. }{\it For $g\ge 5$ there exist
+  smooth curves $C$ of genus $g$ such that $X=C\times C$ is not slope
+  semistable with respect to certain polarisations.  Thus there are
+  K\"ahler classes on $X$ that do not admit K\"ahler metrics of
+  constant scalar curvature.} \blank[.2cm]
+
+Moreover this gives the first example of a manifold with negative first
+Chern class whose Hilbert and Chow points are unstable in the sense of
+geometric invariant theory.  \blank[.2cm]
+
+{\bf Theorem \in[thm:unstablehilbertchow]. }{\it For $g\ge 5$ there
+  exist smooth curves $C$ of genus $g$ such that $C\times C$ is not
+  asymptotically Hilbert semistable (resp.\ not asymptotically Chow
+  semistable) with respect to certain polarisations.}  \blank[.2cm]
+
+
+
+
+
+
+
+More specifically these results holds if $C$ admits a simple branched
+cover to $\mathbb{P}^1$ of degree $d$ with $2\le d-1<\sqrt g$
+(\in[thm:maintheorem]).  Such curves are non-generic, since a
+general curve of genus $g$ admits a branched cover to $\mathbb{P}^1$ of
+degree
+
+\startformula
+d_0=\Big[\frac{g+1}{2}\Big]+1
+\stopformula
+ and none of degree $d<d_0$.
+([\goto{10}[bib:10]] p.\ 261).
+
+Given a simple branched cover $\pi\PaperColon{} C\to \mathbb{P}^1$ of degree
+$d$, consider the fibre product $C\times_{\pi} C\PaperSubset{} X$.  This
+contains the diagonal $\Delta$ and we let $Z$ be the residual divisor
+(i.e.\ $Z+\Delta=C\times_{\pi} C$). We will show that if $2\le
+d-1<\sqrt g$ then $Z$ has negative self-intersection, and the
+“slope” of $Z$ as defined in Section \in[sec:slope] is less than
+that of $X$, which proves instability.
+
+As suggested by Chen, such an example leads one to try and better
+understand the obstruction to finding cscK metrics in these classes.
+In particular one technique studied by Chen
+[\goto{3}[bib:3]], Donaldson
+[\goto{7}[bib:7]], Weinkove
+[\goto{21}[bib:21]] and Song-Weinkove
+[\goto{18}[bib:18]] is that of the J-flow.  We comment
+in Section \in[sec:mabuchi] as to what some of these results of
+[\goto{18}[bib:18]] say when applied to products of
+curves.  \blank[.1cm]
+
+{\bf Acknowledgments} I would like to thank Richard Thomas for
+comments on the first draft of this paper, as well as continued
+encouragement.  I also thank Xiuxiong Chen, Ian Morrison, Sean Paul,
+Michael Thaddeus and Ben Weinkove for useful conversations.
+Lazarsfeld's book [\goto{12}[bib:12]] has been extremely
+helpful.  \blank[.1cm]
+
+{\bf Notation } By a polarisation on a variety $X$ we mean a choice of
+ample divisor which we usually denote by $L$ and will write $c_1(L)$ for
+the first Chern class of the associated line bundle. A $\mathbb{Q}$-divisor is a formal sum of divisors with rational coefficients, and
+an ample $\mathbb{Q}$-divisor is one which can be written as a sum of
+ample divisors (again with rational coefficients).  The space of
+$\mathbb{Q}$-divisors modulo numerical equivalence is denoted $N^1(X)_{\mathbb{Q}}$.  Abusing notation we will often not distinguish between a $\mathbb{Q}$-divisor and its class in $N^1(X)_{\mathbb{Q}}$.
+
+
+
+
+\section[sec:slope]{Slope stability for  Varieties}
+
+The original link between K-stability and cscK metrics is due to Tian
+[\goto{19}[bib:19], \goto{20}[bib:20]].  For slope stability we
+require the definition of K-stability used by Donaldson
+[\goto{8}[bib:8]] (the
+relation between the two definitions can be found in
+[\goto{15}[bib:15]]).
+
+\startthm[thm:donaldsoncscK]
+  Fix a polarised manifold $(X,L)$.  If there exists a constant scalar
+  curvature K\"ahler metric in $c_1(L)$ then $(X,L)$ is K-semistable.
+\stopthm
+\startpaperproof
+  This is proved by in [\goto{6}[bib:6]].  Alternatively one can
+  use the existence of a cscK metric to show that the Mabuchi
+  functional is bounded from below
+  [\goto{9}[bib:9], \goto{3}[bib:3]] which in
+  turn implies K-semistability
+  [\goto{15}[bib:15]].
+\stoppaperproof
+
+The notion of slope stability for polarised varieties was introduced
+in [\goto{16}[bib:16], \goto{17}[bib:17]]
+as a necessary condition for K-stability.  The general idea is that a
+non-generic subscheme of a polarised variety $(X,L)$ with certain
+numerical properties will have a slope that is too small, and this
+forces $(X,L)$ to be unstable.
+
+Let $Z$ be a subscheme of a polarised variety $(X,L)$ and let
+$\pi\PaperColon{} \widehat X\to X$ be the blowup of $X$ along $Z$ with
+exceptional divisor $E$.  For sufficiently small positive $c$ the divisor
+$\pi^* L-cE$ is ample; so we can define the Seshadri constant of $Z$ as
+
+\startformula
+\PaperEpsilon{}(Z,L) = \text{sup}\{ c\in \mathbb{Q}\PaperColon{} \pi^* L-cE \text{ is ample}\}.
+\stopformula
+  
+
+Write the Hilbert polynomial of $L$ as $\PaperChi{}(kL) = a_0k^n +
+a_1k^{n-1} + \cdots$ where $n=\dim X$.  For fixed $x\in\mathbb{Q}$ we
+define $a_i(x)$ by
+
+\startformula
+\PaperChi{}(k(\pi^*L-xE)) = a_0(x)k^n + a_1(x) k^{n-1} + \cdots \text{for all } kx\in\mathbb{N}.
+\stopformula
+
+As $\PaperChi{}(k\pi^*L-rE)$ is a polynomial in two variables of total
+degree at most $n$, we have that $a_i(x)$ is a polynomial and so
+extends to all real $x$.  We let $\tilde{a}_i(x)= a_i -a_i(x)$ and for
+$0<c\le \PaperEpsilon{}(Z,L)$ the slope of $X$ and $Z$ is defined to be
+([\goto{16}[bib:16]] (3.1,3.14)),
+\startformula
+\startalign
+  \NC \mu(X,L) \NC =  \frac{a_1}{a_0}, \NR
+  \NC \mu_c(\mathcal{O}_Z,L) \NC =  \frac{\int_0^c \tilde{a}_1(x) + \frac{\tilde{a}'_0(x)}{2}dx }{\int_0^c \tilde{a}_0(x) dx}, \NR
+\stopalign
+\stopformula
+which are both finite (ibid. (4.21)).  
+
+\startdefn 
+  We say that $(X,L)$ is {\bf slope semistable with respect to a
+    subscheme} $Z$ if
+    
+\startformula
+\mu(X,L)\le \mu_c(\mathcal{O}_Z,L) \text{ for all } 0<c\le
+  \PaperEpsilon{}(Z,L).
+\stopformula
+
+  We say $(X,L)$ is {\bf slope semistable} if it is
+  slope semistable with respect to all subschemes.
+\stopdefn
+
+Since the property of being slope semistable is invariant under
+replacing $L$ by some power (ibid. (3.10)), we extend the notion of
+slope semistability to ample $\mathbb{Q}$-divisors.
+
+The definition of the slopes are made so that if $(X,L)$ is not slope
+semistable with respect to $Z$ then the degeneration to the normal
+cone of $Z$ prevents $(X,L)$ being K-semistable:
+
+\startthm[thm:slopeimpliesKstability]
+  If $(X,L)$ is not slope semistable then it is not K-semistable.
+\stopthm
+\startpaperproof
+  See [\goto{17}[bib:17]] (4.18);  when
+  $X$ and $Z$ are smooth this is proved in
+  [\goto{16}[bib:16]] (4.2).
+\stoppaperproof
+
+
+
+\subsubject{Slope stability for smooth surfaces}
+
+In this paper we will only consider the case that $X$ is a smooth
+surface and $Z$ is a curve.  Then the blowup of $X$ along $Z$ is just
+$X$ itself, so
+
+\startformula
+\PaperEpsilon{}(Z,L) = \sup\{ c\in \mathbb{Q} \PaperColon{} L-cZ \text{ is ample} \}.
+\stopformula
+
+
+Letting $K$ be the canonical divisor of $X$, a simple application of
+the Riemann-Roch theorem to calculate $a_0(x)$ and $a_1(x)$ yields
+([\goto{16}[bib:16]] (5.4)),
+\placeformula[eq:slopeonsurfaces]
+\startformula
+\startalign
+  \NC \mu(X,L) \NC =  -\frac{K.L}{L^2}, \NR
+  \NC \mu_c(\mathcal{O}_Z,L) \NC =  \frac{3(2L.Z-c(K.Z+Z^2))}{2c(3L.Z-cZ^2)}. \NR
+\stopalign
+\stopformula 
+Notice that in this case $\PaperEpsilon{}(Z,L)$ as well as the slopes
+$\mu_c(\mathcal{O}_Z,L)$ and $\mu(X,L)$ depend only on the class of $L$ and $Z$
+modulo numerical equivalence.  We extend the equations
+(\in[eq:slopeonsurfaces]) to any class $L$ in $N^1(X)_{\mathbb{Q}}$
+which is not necessarily ample (in which case they may no longer be
+finite).
+
+\subsubject{Hilbert and Chow stability}
+
+Slope stability also gives an obstruction to the classical notions of
+stability for projective varieties.  For $r\PaperMuchGreater{} 0$ consider the
+embedding of $X$ via the linear series $|rL|$ into $\mathbb{P}^{N(r)}$.  Up
+to change of change of coordinates, this determines a point
+$\text{Hilb}(X,L^r)$ in the Hilbert scheme of $\mathbb{P}^{N(r)}$ (resp.\ a
+point $\text{Chow}(X,L^r)$ in the Chow variety).  The action of the
+automorphism group of $\mathbb{P}^{N(r)}$ induces a linearised action on the
+Hilbert scheme (resp.\ Chow variety), and one can apply the notions of
+geometric invariant theory to these spaces (see
+[\goto{14}[bib:14]]).
+\startdefn
+  We say that $(X,L)$ is asymptotically Hilbert (resp.\ Chow)
+  semi\-stable if for $r\PaperMuchGreater{} 0$ the point $\text{Hilb}(X,L^r)$ (resp.
+  $\text{Chow}(X,L^r)$) is semistable in the sense of geometric
+  invariant theory.
+\stopdefn
+
+\startthm[thm:slopeimplieshilbertchowstability]
+  If $(X,L)$ is not slope semistable then it is neither asymptotically
+  Hilbert nor asymptotically Chow semistable.
+\stopthm
+\startpaperproof
+  The follows from (\in[thm:slopeimpliesKstability]) as
+  asymptotic Hilbert (resp.\ Chow) semistability implies
+  K-semistability ([\goto{17}[bib:17]] (4.18)).
+\stoppaperproof
+
+\section{Unstable products of Curves}
+
+We start with some standard material on the ample cone of products of
+curves, all of which can be found in [\goto{12}[bib:12]].  Fix
+a smooth curve $C$ of genus $g\ge 2$ and let $X=C\times C$.  If
+$\pi_i$ is the projection onto the $i$-th factor, and $p$ is a fixed
+point in $C$ then the class $f_i$ of the fibre $\pi_i^{-1}(p)$ in
+$N^1(X)_{\mathbb{Q}}$ is independent of $p$.  The class of the canonical
+divisor of $X$ is $K=(2g-2)(f_1+f_2)$ which is ample, so $X$ has
+negative first Chern class.  Letting $\PaperDelta{}$ be the class of the
+diagonal we see that $f_i^2=0$, $f_1.f_2=1$, $f_i.\PaperDelta{}=1$ and
+$\PaperDelta{}^2=2-2g$.
+
+
+
+
+Let $f=f_1+f_2$ and for convenience make the change of variables
+$\PaperDelta{}'=\PaperDelta{}-f$.  Then we have the following intersection numbers on
+$X$:
+
+\startformula
+f^2 =2, \PaperDelta{}'.f=0,\text{and} \PaperDelta{}'^2=-2g.
+\stopformula
+
+
+Now consider the $\mathbb{Q}$-divisor
+
+\startformula
+L_t = tf-\PaperDelta{}'
+\stopformula
+
+which is ample for $t\PaperMuchGreater{} 0$.  We define
+
+\startformula
+s_C = \text{inf}\{ t: L_t \text{ is ample} \}.
+\stopformula
+
+Clearly $s_C\ge \sqrt g$ for if $L_t$ is ample then $0<L_t^2=2t^2-2g$.
+In fact conjecturally $s_C=\sqrt g$ for “most” curves (see Remark
+\in[rmk:generalcurve]). \blank[.3cm]
+
+Recall that a branched cover from a curve to $\mathbb{P}^1$ is said to be
+simple if it has only ramifications which are locally $z\mapsto z^2$
+and no two ramification points map to the same point in $\mathbb{P}^1$.
+Given a simple branched cover $\pi\PaperColon{} C\to\mathbb{P}^1$ of degree
+$d$, consider the fibre product $C\times_\pi C\PaperSubset{} X$.  This
+contains the diagonal $\Delta$ and we let $Z$ be the residual divisor
+so $Z+\Delta = C\times_\pi C$.
+
+\startlem[lem:classofZ]
+  The class of $Z$ in $N^1(X)_{\mathbb{Q}}$ is $(d-1)f-\PaperDelta{}'$,  so $Z$
+  has self-intersection $ Z^2 = 2(d-1)^2-2g.$
+\stoplem
+\startpaperproof
+  In the product $\mathbb{P}^1\times \mathbb{P}^1$ let $F_i$, $i=1,2$ be the
+  numerical class of the coordinate planes and $D$ be the class of the
+  diagonal.  Then $D = F_1 + F_2$ so
+
+\startformula
+Z + \PaperDelta{} = C\times_\pi C = (\pi\times\pi)^* (D) = (\pi\times\pi)^*(F_1 + F_2) = df_1+df_2 = df.
+\stopformula
+
+Hence $Z = df- \PaperDelta{} = (d-1)f-\PaperDelta{}'$ as claimed.
+\stoppaperproof
+
+
+
+
+
+
+
+
+
+We will be interested in the case when $2\le d-1<\sqrt g$. Then $Z^2$
+is negative, and we will show that $X$ is not slope semistable with
+respect to $Z$ for suitable polarisations.
+
+
+
+
+\startthm[thm:kouvidakis] {\tf (Kouvidakis [\goto{11}[bib:11]])}
+  Suppose $C$ is a smooth curve of genus $g\ge 2$ which admits a
+  simple branched cover to $\mathbb{P}^1$ of degree $d$ with $d-1\le
+  \sqrt g $.  Then $s_C=\frac{g}{d-1}$.\
+\stopthm
+\startpaperproof
+See [\goto{12}[bib:12]] Theorem 1.5.8.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\stoppaperproof
+
+
+
+\startthm[thm:maintheorem]
+  Suppose $C$ is a smooth curve of genus $g$ which admits a
+  simple branched cover $\pi\PaperColon{} C\to \mathbb{P}^1$ of degree $d$
+  with $2\le d-1<\sqrt{g}$.
+
+  Then $X=C\times C$ is not slope semistable with respect $L_t$ for
+  $t$ sufficiently close to $s_C$.
+\stopthm
+\startpaperproof
+
+  Let $t>s_C$ so $L_t$ is ample.  The canonical divisor of $X$ is
+  $K=(2g-2)f$ so from (\in[eq:slopeonsurfaces])
+  \placeformula[eq:slopeofX]
+\startformula
+\mu(X,L_t) = -\frac{K.L_t}{L_t^2} = -\frac{t(2g-2)}{t^2-g}.
+\stopformula
+
+  By (\in[thm:kouvidakis]), $s_C=\frac{g}{d-1}$.  Letting $Z$ be
+  the curve from Lemma \in[lem:classofZ] whose class is
+  $(d-1)f-\PaperDelta{}'$ we now bound the Seshadri constant of $Z$.  Since
+  
+\startformula
+t-(d-1)>s_C-(d-1)= \frac{g}{d-1}-(d-1)>0
+\stopformula
+
+  we have that $L_t-Z = tf-\PaperDelta{}' - ((d-1)f-\PaperDelta{}') = (t-(d-1))f$ is
+  ample.  Thus $\PaperEpsilon{}(Z,L_t)\ge 1$.
+
+  To calculate the slope of $Z$ we need the quantities
+\placeformula[eq:intersectionnumbers]
+\startformula
+\startalign
+  \NC L_t.Z \NC =  (tf-\PaperDelta{}').((d-1)f-\PaperDelta{}') \NR
+  \NC \NC =  2t(d-1) -2g, \NR
+  \NC K.Z\NC =  (2g-2)f.((d-1)f-\PaperDelta{}')= 2(2g-2)(d-1), \NR
+  \NC Z^2 \NC =   ((d-1)f-\PaperDelta{}')^2 =  2(d-1)^2-2g. \NR
+\stopalign
+\stopformula
+Thus from (\in[eq:slopeonsurfaces]),
+\placeformula[eq:slopeofZ]
+\startformula
+\startalign
+  \NC \mu_1(\mathcal{O}_Z,L_t) \NC = \frac{3(2L_t.Z-(K.Z+Z^2))}{2(3L_t.Z-Z^2)} \NR
+  \NC \NC =  \frac{3( 4t(d-1) - 4g - 2(2g-2)(d-1) - 2(d-1)^2+2g)}{2(6t(d-1)-6g-2(d-1)^2+2g)} . \NR
+\stopalign
+\stopformula
+We claim that $\mu_1(\mathcal{O}_Z,L_t)<\mu(X,L_t)$ as $t$ tends to
+$s_C=\frac{g}{d-1}$ from above.  Since this is an open condition it is
+sufficient to show that it holds when $t=s_C$.  By (\in[eq:slopeofX],
+\in[eq:slopeofZ]),
+\startformula
+\startalign
+  \NC \mu(X,L_{s_C}) \NC =  -\frac{(2g-2)(d-1)}{g-(d-1)^2}, \NR
+  \NC \mu_1(\mathcal{O}_Z,L_{s_C})\NC = \frac{3(g-(2g-2)(d-1)-(d-1)^2)}{2(g-(d-1)^2)} \NR
+\stopalign
+\stopformula
+(notice that our assumption $d-1<\sqrt g$ ensures that both of these
+are finite).  Hence as $d-1\ge 2$,
+
+  \startformula
+\startalign
+  \NC 2(g-(d-1)^2)\NC .(\mu_1(\mathcal{O}_Z,L_{s_C}) - \mu(X,L_{s_C})) \NR
+  \NC \NC =3g-3(2g-2)(d-1)-3(d-1)^2 +2(2g-2)(d-1) \NR
+  \NC \NC =3g-(2g-2)(d-1) -3(d-1)^2 \NR
+  \NC \NC \le 3g-2(2g-2)-12<0. \NR
+\stopalign
+\stopformula
+  Thus $\PaperEpsilon{}(Z,L_t)\ge 1$ and
+$\mu_1(\mathcal{O}_Z,L_t)<\mu(X,L_t)$ as $t$ tends to $s_C$ from above, which
+proves that $(X,L_t)$ is not slope semistable.
+\stoppaperproof
+
+
+\startthm[cor:main]
+  For $g\ge 5$ there exist smooth curves $C$ of genus $g$ such that
+  $X=C\times C$ is not slope semistable with respect to certain
+  polarisations.  Thus there are K\"ahler classes on $X$ that do not
+  admit K\"ahler metrics of constant scalar curvature.
+\stopthm
+\startpaperproof
+  By the Riemann existence theorem there exist smooth curves of genus
+  $g$ which admit a simple branched covering over $\mathbb{P}^1$ of
+  degree $2\le d-1<\sqrt g$ (in fact one can even take $d=3$).  So by
+  (\in[thm:maintheorem]), $X=C\times C$ is not slope stable
+  with respect to certain polarisations and thus not K-semistable by
+  (\in[thm:slopeimpliesKstability]).  The application to cscK
+  metrics comes from (\in[thm:donaldsoncscK]).
+\stoppaperproof
+
+\startthm[thm:unstablehilbertchow]
+  For $g\ge 5$ there exist smooth curves $C$ of genus $g$ such that
+  $X=C\times C$ is not asymptotically Hilbert semistable (resp.\ not
+  asymptotically Chow semistable) with respect to suitable
+  polarisations.
+\stopthm
+\startpaperproof
+  This follows from (\in[cor:main]) and
+  (\in[thm:slopeimplieshilbertchowstability]).
+\stoppaperproof
+
+\startrmk
+  Let $(X_i,L_i)$ $i=1,2$ be polarised manifolds and $\pi_i\PaperColon{}
+  X_1\times X_2\to X_i$ be the projection maps.  If $L=\pi_1^*L_1+
+  \pi_2^*L_2$ then
+  
+\startformula
+\mu(X_1\times X_2,L)= \mu(X_1,L_1) + \mu(X_2,L_2).
+\stopformula
+
+  Moreover if
+  $Z$ is subscheme of $X_1$ then one can calculate the slope of
+  $Z\times X_2\PaperSubset{} X_1\times X_2$ is $\mu_c(\mathcal{O}_{Z\times X_1}, L) =
+  \mu_c(\mathcal{O}_{Z},L_1) + \mu(X_2,L_2)$.  Thus if $(X_1,L_1)$ is slope
+  unstable so is the product $(X_1\times X_2,L)$.  
+  
+  So by taking the product of an slope unstable surface with any
+  manifold with negative first Chern class, we get manifolds of any
+  dimension $n\ge 2$ with negative first Chern class which have
+  K\"ahler classes that do not admit cscK metrics.
+\stoprmk
+
+\section[sec:mabuchi]{The J-flow on products of curves}
+
+The Mabuchi functional for a given K\"ahler class $\Omega$ on a
+complex manifold $X$ has as its critical points the metrics which are
+cscK.  Conjecturally the existence of a cscK metric in $\Omega$ is
+equivalent to the properness of the Mabuchi functional.  This is known
+to be true when $\Omega$ is proportional to the canonical class
+[\goto{2}[bib:2], \goto{20}[bib:20]];
+and when $\Omega$ admits a cscK metric the Mabuchi functional is
+necessarily bounded from below
+[\goto{4}[bib:4], \goto{9}[bib:9]]
+
+
+
+Now suppose that $X$ has negative first Chern class.  Chen [\goto{3}[bib:3]] introduces
+a flow on K\"ahler manifolds, called the J-flow, and points out that
+convergence of this flow implies lower boundedness of the Mabuchi
+functional.  In [\goto{21}[bib:21]] it is shown that on a
+surface with negative first Chern class, the J-flow converges as long
+as the class $-2\left(\int_X c_1(X).\Omega\right) \Omega + \left(\int_X \Omega^2\right) c_1(X)$ is
+positive.
+
+The following theorem is a particular case of Theorems 1.2 and 1.4 in
+[\goto{18}[bib:18]] applied to polarised surfaces.
+
+\startthm[thm:jflow]
+  Let $(X,L)$ be a polarised surface and define a divisor by
+
+\startformula
+\PaperAlpha{}= 2(K.L) L - (L^2)K.
+\stopformula
+
+\startitemize
+\item If $\PaperAlpha{}$ is ample then the J-flow converges and the Mabuchi
+  functional is proper on the class $c_1(L)$.
+\item If $\PaperAlpha{}$ is not ample then there exist $m$ irreducible curves
+  $E_i$ of negative self intersection and positive numbers $a_i$ such
+  that
+  \placeformula[eq:wminusexceptional]
+\startformula
+\PaperAlpha{} - \sum_{i=1}^m a_iE_i \text{ is ample}.
+\stopformula
+\stopitemize
+\stopthm
+
+In fact if $\PaperAlpha{}$ is not ample then the J-flow “blows up” along the
+intersection of all divisors in the linear series $|\PaperSigma{} a_iE_i|$
+[\goto{18}[bib:18]].
+
+From this theorem one might expect that $(X,L)$ is stable if $\PaperAlpha{}$ is
+ample, and perhaps that if $\PaperAlpha{}$ is not ample that the $E_i$ witness
+instability of $(X,L)$ (c.f.\ [\goto{18}[bib:18]] Remark
+4.7).
+
+When $C$ is a curve, $X=C\times C$ and $L=L_t=tf-\PaperDelta{}'$ with $t>s_C$
+it is easy to determine when $\PaperAlpha{}$ is ample.
+
+\startlem[lem:w] Let $L=L_t=tf-\PaperDelta{} '$ with $t>s_C$.  Then $\PaperAlpha{}=2(K.L)L-(L^2)K$ is ample if and
+  only if $t^2+g>2ts_C$ if and only if $t> s_C + \sqrt{s_C^2-g}$.
+\stoplem
+\startpaperproof
+  As $L_t^2 = 2t^2-2g$ and $K.L_t=2t(2g-2)$ we have
+  \startformula
+\startalign
+  \NC \PaperAlpha{} \NC =  4t(2g-2)(tf-\PaperDelta{}') - (2t^2-2g)(2g-2)f \NR
+  \NC \NC =  2(2g-2)( (t^2+g)f-2t\PaperDelta{}') \NR
+\stopalign
+\stopformula
+  which is ample if and only if $t^2+g>2ts_C$ which occurs if and only
+  if $h(t) = t^2-2ts_C+g>0$.  But the roots of $h$ are $s_C\pm
+  \sqrt{s_C^2-g}$ and $s_C\ge \sqrt g$ so the lemma follows.
+\stoppaperproof
+
+  Thus one can deduce properness of the Mabuchi functional when
+  $s_C=\sqrt g$. 
+
+
+\startcor
+  If $s_C=\sqrt{g}$ then the Mabuchi function is proper on any class on
+  $X=C\times C$ of the form $c_1(L_t)$ for $t>s_C$.
+\stopcor
+
+
+
+
+\startrmk[rmk:generalcurve]
+  If $g$ is a perfect square and $C$ is very general curve of
+  genus $g$ then $s_C=\sqrt{g}$ ([\goto{12}[bib:12]] Corollary
+  1.5.9).  If the Nagata conjecture holds and $g\ge 10$ then
+  the same conclusion holds without the hypothesis that $g$ is a
+  perfect square [\goto{5}[bib:5]].  
+
+
+
+
+\stoprmk
+
+\startrmk
+  Let $C$ be as in (\in[thm:maintheorem]) and $X=C\times C$.
+  It would be interesting to know if the Mabuchi functional is bounded
+  on the class $c_1(L_t)$ if and only if $t>s_C+\sqrt{s_C^2-g}$.
+
+  It is not the case that the curve $Z=(d-1)f-\PaperDelta{}'$ from  (\in[thm:maintheorem]) always slope destabilises when
+  $t<s_C+\sqrt{s_C^2-g}$.  For example let $C$ be a curve of genus $g=5$
+  admitting a simple branched cover to $\mathbb{P}^1$ of degree $d=3$.
+  Then $s_C=5/2$ so $s_C+\sqrt{s_C^2-g}=\frac{5+\sqrt{5}}{2}>3$.  Put
+  $t=3$ so $L_3=3f-\PaperDelta{}'$ is ample.  The slope of $Z$ is
+  
+\startformula
+\mu_c(\mathcal{O}_Z,L) = \frac{3(2-15c)}{2c(3+c)}
+\stopformula
+
+  which is greater than
+  $\mu(X,L)= -6$ for all $c>0$.  
+  
+  By the previous lemma $\PaperAlpha{}$ is not ample.  It is unfortunately not the
+  case that any divisor satisfying (\in[eq:wminusexceptional])
+  necessarily destabilise (c.f.\ [\goto{18}[bib:18]]
+  Remark 4.7) because in the example above, $\PaperAlpha{}-33Z= 158f-63\PaperDelta{}'$ is
+  ample.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\stoprmk
+
+
+\subject{References}
+\switchtobodyfont[small]\setupalign[tolerant,stretch]
+\startitemize[n,packed][left={[},right={]},stopper=,width=2.5em]
+\item[bib:1] T.~Aubin.
+ \'{E}quations du type {M}onge-{A}mp\`ere sur les vari\'et\'es
+  k\"ahleriennes compactes.
+ {\em C. R. Acad. Sci. Paris S\'er. A-B}, 283(3):Aiii, A119--A121,
+  1976.
+
+\item[bib:2] S.~Bando and T.~Mabuchi.
+ Uniqueness of {E}instein {K}\"ahler metrics modulo connected group
+  actions.
+ In {\em Algebraic geometry, Sendai, 1985}, volume~10 of {\em Adv.
+  Stud. Pure Math.}, pages 11--40. North-Holland, 1987.
+
+\item[bib:3] X.X. Chen.
+ On the lower bound of the {M}abuchi energy and its application.
+ {\em Internat. Math. Res. Notices}, (12):607--623, 2000.
+
+\item[bib:4] X.X. Chen and G.~Tian.
+ Geometry of {K}\"ahler metrics and holomorphic foliation by discs.
+ math.DG/0409433.
+
+\item[bib:5] C.~Ciliberto and A.~Kouvidakis.
+ On the symmetric product of a curve with general moduli.
+ {\em Geom. Dedicata}, 78(3):327--343, 1999.
+
+\item[bib:6] S.~Donaldson.
+ Lower bounds on the calabi functional.
+ math.DG/0506501.
+
+\item[bib:7] S.~Donaldson.
+ Moment maps and diffeomorphisms.
+ {\em Asian J. Math.}, 3(1):1--15, 1999.
+ Sir Michael Atiyah: a great mathematician of the twentieth century.
+
+\item[bib:8] S.~Donaldson.
+ Scalar curvature and stability of toric varieties.
+ {\em Journal of Differential Geometry}, 62:289--349, 2002.
+
+\item[bib:9] S.~Donaldson.
+ Scalar curvature and projective embeddings, {II}.
+ {\em The Quaterly Journal of Mathematics}, 2005.
+
+\item[bib:10] P.~Griffiths and J.~Harris.
+ {\em Principles of Algebraic Geometry}.
+ Wiley Classics Library. Wiley, 1978.
+
+\item[bib:11] A.~Kouvidakis.
+ Divisors on symmetric products of curves.
+ {\em Trans. Amer. Math. Soc.}, 337(1):117--128, 1993.
+
+\item[bib:12] R.~Lazarsfeld.
+ {\em Positivity in algebraic geometry. {I}}.
+ Ergebnisse der Mathematik und ihrer Grenzgebiete. 3. Folge.
+
+\item[bib:13] C.~LeBrun and S.~R. Simanca.
+ Extremal {K}\"ahler metrics and complex deformation theory.
+ {\em Geom. Funct. Anal.}, 4(3):298--336, 1994.
+
+\item[bib:14] D.~Mumford.
+ Stability of projective varieties.
+ {\em Enseignement Mathématique (2)}, 23(1-2):39--110, 1977.
+
+\item[bib:15] S.~Paul and G.~Tian.
+ Analysis of geometric stability.
+ {\em Int. Math. Res. Not.}, (48):2555--2591, 2004.
+
+\item[bib:16] J.~Ross and R.~P. Thomas.
+ An obstruction to the existence of constant scalar curvature
+  {K}\"ahler metrics.
+ math.DG/0412518.
+
+\item[bib:17] J.~Ross and R.~P. Thomas.
+ A study of the {H}ilbert-{M}umford criterion for the stability of
+  projective varieties.
+ math.AG/0412519.
+
+\item[bib:18] J.~Song and B.~Weinkove.
+ On the convergence and singularities of the {J}-flow with
+  applications to the mabuchi energy.
+ math.DG/0410418.
+
+\item[bib:19] G.~Tian.
+ The {$K$}-energy on hypersurfaces and stability.
+ {\em Comm. Anal. Geom.}, 2(2):239--265, 1994.
+
+\item[bib:20] G.~Tian.
+ K\"ahler-{E}instein metrics with positive scalar curvature.
+ {\em Invent. Math.}, 130(1):1--37, 1997.
+
+\item[bib:21] B.~Weinkove.
+ On the {J}-flow in higher dimensions and the lower boundedness of the
+  {M}abuchi energy.
+ math.DG/0309404.
+
+\item[bib:22] S.~T Yau.
+ On the {R}icci curvature of a compact {K}\"ahler manifold and the
+  complex {M}onge-{A}mp\`ere equation. {I}.
+ {\em Comm. Pure Appl. Math.}, 31(3):339--411, 1978.
+
+\item[bib:23] S.~T. Yau.
+ Open problems in geometry.
+ In {\em Differential geometry: partial differential equations on
+  manifolds (Los Angeles, CA, 1990)}, volume~54 of {\em Proc. Sympos. Pure
+  Math.}, pages 1--28. Amer. Math. Soc., Providence, RI, 1993.
+
+\stopitemize
+\blank[big]
+{\tfx\tt jaross@math.columbia.edu}\par
+Department of Mathematics, Columbia University, New York, NY 10027. USA.
+\stoptext
