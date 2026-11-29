@@ -1,0 +1,1530 @@
+local utilitydata = { }
+
+utilitydata.comment={
+ ["escape"]="[===[ ... ]===]",
+ ["file"]="unimath-symbols-context",
+ ["format"]="cont-en",
+ ["stamp"]="2026.10.31 00:52",
+ ["version"]=0x1.547ae147ae148p+0,
+}
+
+if not utilitydata.job then utilitydata.job = { } end
+if not utilitydata.job.variables then utilitydata.job.variables = { } end
+
+utilitydata.job.variables.checksums={}
+
+if not utilitydata.job then utilitydata.job = { } end
+if not utilitydata.job.variables then utilitydata.job.variables = { } end
+
+utilitydata.job.variables.collected={
+ ["macros"]={},
+ ["randomseed"]=0x1.fa1ab0f0637bcp-1,
+ ["sectionblockorder"]={},
+}
+
+if not utilitydata.job then utilitydata.job = { } end
+if not utilitydata.job.structure then utilitydata.job.structure = { } end
+
+utilitydata.job.structure.collected={
+ ["branches"]={},
+ ["name"]="",
+ ["type"]="text",
+}
+
+if not utilitydata.job then utilitydata.job = { } end
+if not utilitydata.job.positions then utilitydata.job.positions = { } end
+
+utilitydata.job.positions.collected={
+ ["shared"]={
+  ["x_h_d"]={},
+  ["x_h_d_hs"]={},
+  ["x_y_w_h"]={},
+  ["y_w_h_d"]={},
+ },
+}
+
+if not utilitydata.job then utilitydata.job = { } end
+if not utilitydata.job.datasets then utilitydata.job.datasets = { } end
+
+utilitydata.job.datasets.collected={}
+
+if not utilitydata.job then utilitydata.job = { } end
+if not utilitydata.job.pagestates then utilitydata.job.pagestates = { } end
+
+utilitydata.job.pagestates.collected={}
+
+if not utilitydata.structures then utilitydata.structures = { } end
+if not utilitydata.structures.specials then utilitydata.structures.specials = { } end
+
+utilitydata.structures.specials.collected={}
+
+if not utilitydata.structures then utilitydata.structures = { } end
+if not utilitydata.structures.sections then utilitydata.structures.sections = { } end
+
+utilitydata.structures.sections.collected={}
+
+if not utilitydata.structures then utilitydata.structures = { } end
+if not utilitydata.structures.counters then utilitydata.structures.counters = { } end
+
+utilitydata.structures.counters.collected={
+ ["chemical"]={
+  { 0 },
+ },
+ ["combination"]={
+  { 0 },
+ },
+ ["endnote"]={
+  { 0 },
+ },
+ ["figure"]={
+  { 0 },
+ },
+ ["float"]={
+  { 0 },
+ },
+ ["footnote"]={
+  { 0 },
+ },
+ ["formula"]={
+  { 0 },
+ },
+ ["graphic"]={
+  { 0 },
+ },
+ ["intermezzo"]={
+  { 0 },
+ },
+ ["itemgroup:itemize"]={
+  { 0 },
+ },
+ ["itemgroup:itemize:note"]={
+  { 0 },
+ },
+ ["linenote"]={
+  { 0 },
+ },
+ ["mathnote"]={
+  { 0 },
+ },
+ ["paragraph"]={
+  { 0 },
+ },
+ ["publicationnote"]={
+  { 0 },
+ },
+ ["realpage"]={
+  { 148 },
+ },
+ ["subpage"]={
+  { 148 },
+ },
+ ["table"]={
+  { 0 },
+ },
+ ["textnote:note"]={
+  { 0 },
+ },
+ ["userpage"]={
+  { 148 },
+ },
+}
+
+if not utilitydata.structures then utilitydata.structures = { } end
+if not utilitydata.structures.lists then utilitydata.structures.lists = { } end
+
+utilitydata.structures.lists.collected={
+ {
+  ["metadata"]=1,
+  ["numberdata"]=3,
+  ["references"]={
+   ["internal"]=1,
+   ["realpage"]=1,
+   ["section"]=0,
+  },
+  ["titledata"]={
+   ["bookmark"]="Unicode math symbols",
+   ["label"]="section",
+   ["title"]="Unicode math symbols",
+  },
+ },
+ {
+  ["metadata"]=1,
+  ["numberdata"]=3,
+  ["references"]={
+   ["internal"]=2,
+   ["realpage"]=1,
+   ["section"]=0,
+  },
+  ["titledata"]={
+   ["bookmark"]="Contents",
+   ["label"]="section",
+   ["title"]="Contents",
+  },
+ },
+}
+
+if not utilitydata.structures then utilitydata.structures = { } end
+if not utilitydata.structures.pages then utilitydata.structures.pages = { } end
+
+utilitydata.structures.pages.collected={
+ {
+  ["block"]="bodypart",
+  ["number"]=1,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=2,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=3,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=4,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=5,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=6,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=7,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=8,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=9,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=10,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=11,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=12,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=13,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=14,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=15,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=16,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=17,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=18,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=19,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=20,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=21,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=22,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=23,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=24,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=25,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=26,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=27,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=28,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=29,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=30,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=31,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=32,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=33,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=34,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=35,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=36,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=37,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=38,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=39,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=40,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=41,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=42,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=43,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=44,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=45,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=46,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=47,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=48,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=49,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=50,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=51,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=52,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=53,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=54,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=55,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=56,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=57,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=58,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=59,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=60,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=61,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=62,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=63,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=64,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=65,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=66,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=67,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=68,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=69,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=70,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=71,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=72,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=73,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=74,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=75,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=76,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=77,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=78,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=79,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=80,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=81,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=82,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=83,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=84,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=85,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=86,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=87,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=88,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=89,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=90,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=91,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=92,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=93,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=94,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=95,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=96,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=97,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=98,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=99,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=100,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=101,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=102,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=103,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=104,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=105,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=106,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=107,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=108,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=109,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=110,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=111,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=112,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=113,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=114,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=115,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=116,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=117,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=118,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=119,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=120,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=121,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=122,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=123,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=124,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=125,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=126,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=127,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=128,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=129,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=130,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=131,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=132,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=133,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=134,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=135,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=136,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=137,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=138,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=139,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=140,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=141,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=142,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=143,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=144,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=145,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=146,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=147,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+ {
+  ["block"]="bodypart",
+  ["number"]=148,
+  ["numberdata"]=4,
+  ["prefixdata"]=5,
+  ["state"]="start",
+ },
+}
+
+if not utilitydata.structures then utilitydata.structures = { } end
+if not utilitydata.structures.references then utilitydata.structures.references = { } end
+
+utilitydata.structures.references.collected={
+ [""]={
+  ["class1"]={
+   ["entries"]={
+    ["text"]="Opening symbols",
+   },
+   ["metadata"]=6,
+   ["references"]={
+    ["block"]="bodypart",
+    ["internal"]=3,
+    ["realpage"]=2,
+    ["reference"]="class1",
+    ["section"]=0,
+    ["used"]="fit",
+    ["view"]="fit",
+   },
+  },
+  ["class10"]={
+   ["entries"]={
+    ["text"]="Binary relations",
+   },
+   ["metadata"]=6,
+   ["references"]={
+    ["block"]="bodypart",
+    ["internal"]=12,
+    ["realpage"]=16,
+    ["reference"]="class10",
+    ["section"]=0,
+    ["used"]="fit",
+    ["view"]="fit",
+   },
+  },
+  ["class11"]={
+   ["entries"]={
+    ["text"]="Ordinary symbols",
+   },
+   ["metadata"]=6,
+   ["references"]={
+    ["block"]="bodypart",
+    ["internal"]=13,
+    ["realpage"]=24,
+    ["reference"]="class11",
+    ["section"]=0,
+    ["used"]="fit",
+    ["view"]="fit",
+   },
+  },
+  ["class12"]={
+   ["entries"]={
+    ["text"]="Relation symbols",
+   },
+   ["metadata"]=6,
+   ["references"]={
+    ["block"]="bodypart",
+    ["internal"]=14,
+    ["realpage"]=46,
+    ["reference"]="class12",
+    ["section"]=0,
+    ["used"]="fit",
+    ["view"]="fit",
+   },
+  },
+  ["class13"]={
+   ["entries"]={
+    ["text"]="Alphabetical symbols",
+   },
+   ["metadata"]=6,
+   ["references"]={
+    ["block"]="bodypart",
+    ["internal"]=15,
+    ["realpage"]=73,
+    ["reference"]="class13",
+    ["section"]=0,
+    ["used"]="fit",
+    ["view"]="fit",
+   },
+  },
+  ["class2"]={
+   ["entries"]={
+    ["text"]="Closing symbols",
+   },
+   ["metadata"]=6,
+   ["references"]={
+    ["block"]="bodypart",
+    ["internal"]=4,
+    ["realpage"]=4,
+    ["reference"]="class2",
+    ["section"]=0,
+    ["used"]="fit",
+    ["view"]="fit",
+   },
+  },
+  ["class3"]={
+   ["entries"]={
+    ["text"]="Fence symbols",
+   },
+   ["metadata"]=6,
+   ["references"]={
+    ["block"]="bodypart",
+    ["internal"]=5,
+    ["realpage"]=6,
+    ["reference"]="class3",
+    ["section"]=0,
+    ["used"]="fit",
+    ["view"]="fit",
+   },
+  },
+  ["class4"]={
+   ["entries"]={
+    ["text"]="Punctuation symbols",
+   },
+   ["metadata"]=6,
+   ["references"]={
+    ["block"]="bodypart",
+    ["internal"]=6,
+    ["realpage"]=7,
+    ["reference"]="class4",
+    ["section"]=0,
+    ["used"]="fit",
+    ["view"]="fit",
+   },
+  },
+  ["class5"]={
+   ["entries"]={
+    ["text"]="Over symbols",
+   },
+   ["metadata"]=6,
+   ["references"]={
+    ["block"]="bodypart",
+    ["internal"]=7,
+    ["realpage"]=8,
+    ["reference"]="class5",
+    ["section"]=0,
+    ["used"]="fit",
+    ["view"]="fit",
+   },
+  },
+  ["class6"]={
+   ["entries"]={
+    ["text"]="Under symbols",
+   },
+   ["metadata"]=6,
+   ["references"]={
+    ["block"]="bodypart",
+    ["internal"]=8,
+    ["realpage"]=9,
+    ["reference"]="class6",
+    ["section"]=0,
+    ["used"]="fit",
+    ["view"]="fit",
+   },
+  },
+  ["class7"]={
+   ["entries"]={
+    ["text"]="Accents",
+   },
+   ["metadata"]=6,
+   ["references"]={
+    ["block"]="bodypart",
+    ["internal"]=9,
+    ["realpage"]=10,
+    ["reference"]="class7",
+    ["section"]=0,
+    ["used"]="fit",
+    ["view"]="fit",
+   },
+  },
+  ["class8"]={
+   ["entries"]={
+    ["text"]="Bottom accents",
+   },
+   ["metadata"]=6,
+   ["references"]={
+    ["block"]="bodypart",
+    ["internal"]=10,
+    ["realpage"]=12,
+    ["reference"]="class8",
+    ["section"]=0,
+    ["used"]="fit",
+    ["view"]="fit",
+   },
+  },
+  ["class9"]={
+   ["entries"]={
+    ["text"]="Big operators",
+   },
+   ["metadata"]=6,
+   ["references"]={
+    ["block"]="bodypart",
+    ["internal"]=11,
+    ["realpage"]=13,
+    ["reference"]="class9",
+    ["section"]=0,
+    ["used"]="fit",
+    ["view"]="fit",
+   },
+  },
+ },
+}
+
+if not utilitydata.structures then utilitydata.structures = { } end
+if not utilitydata.structures.references then utilitydata.structures.references = { } end
+
+utilitydata.structures.references.referred={
+ { 1, 1 },
+}
+
+if not utilitydata.job then utilitydata.job = { } end
+if not utilitydata.job.parwrappers then utilitydata.job.parwrappers = { } end
+
+utilitydata.job.parwrappers.collected={}
+
+if not utilitydata.job then utilitydata.job = { } end
+if not utilitydata.job.objects then utilitydata.job.objects = { } end
+
+utilitydata.job.objects.collected={}
+
+if not utilitydata.structures then utilitydata.structures = { } end
+if not utilitydata.structures.itemgroups then utilitydata.structures.itemgroups = { } end
+
+utilitydata.structures.itemgroups.collected={}
+
+if not utilitydata.structures then utilitydata.structures = { } end
+if not utilitydata.structures.synonyms then utilitydata.structures.synonyms = { } end
+
+utilitydata.structures.synonyms.collected={}
+
+if not utilitydata.structures then utilitydata.structures = { } end
+if not utilitydata.structures.registers then utilitydata.structures.registers = { } end
+
+utilitydata.structures.registers.collected={}
+
+if not utilitydata.structures then utilitydata.structures = { } end
+if not utilitydata.structures.blocks then utilitydata.structures.blocks = { } end
+
+utilitydata.structures.blocks.collected={}
+
+if not utilitydata.job then utilitydata.job = { } end
+if not utilitydata.job.linkedlists then utilitydata.job.linkedlists = { } end
+
+utilitydata.job.linkedlists.collected={}
+
+if not utilitydata.job then utilitydata.job = { } end
+if not utilitydata.job.files then utilitydata.job.files = { } end
+
+utilitydata.job.files.collected={}
+
+if not utilitydata.publications then utilitydata.publications = { } end
+
+utilitydata.publications.collected={}
+
+if not utilitydata.job then utilitydata.job = { } end
+if not utilitydata.job.meshedup then utilitydata.job.meshedup = { } end
+
+utilitydata.job.meshedup.collected={}
+
+if not utilitydata.job then utilitydata.job = { } end
+if not utilitydata.job.fileobjreferences then utilitydata.job.fileobjreferences = { } end
+
+utilitydata.job.fileobjreferences.collected={}
+
+if not utilitydata.job then utilitydata.job = { } end
+if not utilitydata.job.embedded then utilitydata.job.embedded = { } end
+
+utilitydata.job.embedded.collected={}
+
+utilitydata.job.packed={
+ ["index"]={
+  {
+   ["catcodes"]=9,
+   ["coding"]="tex",
+   ["kind"]="section",
+   ["level"]=3,
+   ["name"]="subject",
+   ["nolist"]=true,
+  },
+  { 0, 0, 0 },
+  {
+   ["block"]="bodypart",
+   ["conversionset"]="default",
+   ["hidenumber"]=true,
+   ["language"]="en",
+   ["numbers"]=2,
+   ["separatorset"]="default",
+   ["set"]="all",
+  },
+  {
+   ["conversionset"]="pagenumber",
+  },
+  {
+   ["connector"]="–",
+   ["prefix"]="no",
+   ["set"]="part",
+  },
+  {
+   ["catcodes"]=9,
+   ["kind"]="full",
+  },
+ },
+ ["keys"]={
+  ["directives"]=true,
+  ["metadata"]=true,
+  ["numberdata"]=true,
+  ["numbers"]=true,
+  ["ownnumbers"]=true,
+  ["pagedata"]=true,
+  ["prefixdata"]=true,
+  ["processors"]=true,
+  ["sectiondata"]=true,
+  ["specification"]=true,
+ },
+ ["skip"]={
+  ["datasets"]=true,
+  ["positions"]=true,
+  ["userdata"]=true,
+ },
+ ["version"]=0x1.051eb851eb852p+0,
+}
+
+return utilitydata

@@ -24,7 +24,7 @@ There are some features in Somerville that are not present in any existing math 
 - Integrals have addition variation (Integral Slant axis).
 
 ## Sample and Usage
-[Somerville Guide (PDF)](test_documents/Somerville/context/somerville-guide.pdf)
+[Somerville Guide (PDF)](test_documents/Somerville/context/somerville-guide/somerville-guide.pdf)
 
 ## Sample Documents
 [Mechanism of the Heavens (PDF)](test_documents/Somerville/context/mechanism%20of%20the%20heavens/mechanism.pdf)

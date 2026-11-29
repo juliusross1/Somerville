@@ -1,0 +1,2965 @@
+% !TEX root = unimath-symbols-context.tex
+% ConTeXt LMTX. Build with: context unimath-symbols-context.tex
+% Set SOMERVILLE_MATH_FONT or STIX_MATH_FONT to override the font file.
+% Symbol commands, classes and ordering from Will Robertson et al., unicode-math
+% (LPPL 1.3c or later). Character names from the Unicode Character Database.
+\setuppapersize[A4]
+\setuplayout[backspace=16mm,width=178mm,topspace=15mm,height=267mm,header=0mm,footer=9mm]
+\setupinteraction[state=start,color=black,contrastcolor=black,title={Unicode math symbols}]
+\setupbodyfont[modern,10pt]
+\setuppagenumbering[location=]
+\setupfootertexts[\tfx Unicode math symbols][\tfx\pagenumber]
+\definecolor[ink][h=214F58]
+\definecolor[muted][h=526971]
+\definecolor[rulegray][h=C6D1D2]
+\input ../type-imp-somerville.mkxl
+\startluacode
+local function selectfile(env,choices)
+    local given=os.getenv(env)
+    if given and given~="" then assert(io.exists(given),given); return given end
+    for _,v in ipairs(choices) do if io.exists(v) then return v end end
+    return choices[#choices]
+end
+local home=os.getenv("HOME")
+local stix={"/opt/homebrew/opt/texlive/share/texmf-dist/fonts/opentype/public/stix2-otf/STIXTwoMath-Regular.otf"}
+stix[#stix+1]="STIXTwoMath-Regular.otf"
+context.definefont({"SpecStix"},{"file:"..selectfile("STIX_MATH_FONT",stix).." at 14pt"})
+context.definefont({"SpecSom"},{"file:"..selectfile("SOMERVILLE_MATH_FONT",{home.."/Documents/fontoutputs/SomervilleMathVF.ttf","SomervilleMathVF.ttf"}).."*somerville-regular-math-axes at 16pt"})
+\stopluacode
+\definefont[SpecLm][file:latinmodern-math.otf at 14pt]
+\definefont[SpecPagella][file:texgyrepagella-math.otf at 14pt]
+\definefont[SpecXCharter][file:XCharter-Math.otf at 14pt]
+\def\sample#1#2{\hbox to 18mm{\hss{#1\iffontchar\font"#2\relax\char"#2\relax\else\switchtobodyfont[modern,8pt]\rowdetail{–}\fi}\hss}}
+\def\headcell#1{\hbox to 18mm{\hss\tfx\bf #1\hss}}
+\def\linebar{\color[rulegray]{\hrule height .4pt}}
+\def\labels{\linebar\vskip4pt\hbox{\hbox to 17mm{\tfx\bf Unicode\hfil}\headcell{Latin Modern}\headcell{STIX Two}\headcell{Pagella}\headcell{XCharter}\headcell{Somerville}\hskip3mm\tfx\bf Unicode name / macro}\vskip4pt\linebar\vskip3pt}
+\def\rowdetail{\color[muted]}
+\def\entry#1#2#3{%
+  \begingroup\SpecSom\iffontchar\font"#1\relax
+    \endgroup\entrybody{#1}{#2}{#3}%
+  \else
+    \endgroup{\let\rowdetail\firstofoneargument\color[red]{\entrybody{#1}{#2}{#3}}}%
+  \fi\nointerlineskip}
+\def\entrybody#1#2#3{\vbox{\hbox to \textwidth{\vrule width0pt height13pt depth10pt\hbox to 17mm{\ttx U+#1\hfil}\sample\SpecLm{#1}\sample\SpecStix{#1}\sample\SpecPagella{#1}\sample\SpecXCharter{#1}\sample\SpecSom{#1}\hskip3mm{\vtop{\setbox0=\hbox{\tfx #3}\ifdim\wd0>67mm\scale[width=67mm]{\box0}\else\box0\fi\hbox{\rowdetail{\ttx\backslash #2}}}}\hfil}}}
+\setupwhitespace[none]
+\starttext
+\subject{Unicode math symbols}
+Latin Modern Math, STIX Two Math, TeX Gyre Pagella Math, and XCharter Math are shown at 14\,pt, and Somerville Math Regular at 16\,pt. Each row shows the encoded glyph, its Unicode name and its \type{unicode-math} command. A dash marks a missing glyph. Red rows mark glyphs missing from Somerville. Combining marks are shown in isolation.\par
+\blank[big]
+\subject{Contents}
+\hbox to 95mm{\goto{1. Opening symbols}[class1]\hfil 2}\blank[small]
+\hbox to 95mm{\goto{2. Closing symbols}[class2]\hfil 4}\blank[small]
+\hbox to 95mm{\goto{3. Fence symbols}[class3]\hfil 6}\blank[small]
+\hbox to 95mm{\goto{4. Punctuation symbols}[class4]\hfil 7}\blank[small]
+\hbox to 95mm{\goto{5. Over symbols}[class5]\hfil 8}\blank[small]
+\hbox to 95mm{\goto{6. Under symbols}[class6]\hfil 9}\blank[small]
+\hbox to 95mm{\goto{7. Accents}[class7]\hfil 10}\blank[small]
+\hbox to 95mm{\goto{8. Bottom accents}[class8]\hfil 12}\blank[small]
+\hbox to 95mm{\goto{9. Big operators}[class9]\hfil 13}\blank[small]
+\hbox to 95mm{\goto{10. Binary relations}[class10]\hfil 16}\blank[small]
+\hbox to 95mm{\goto{11. Ordinary symbols}[class11]\hfil 24}\blank[small]
+\hbox to 95mm{\goto{12. Relation symbols}[class12]\hfil 46}\blank[small]
+\hbox to 95mm{\goto{13. Alphabetical symbols}[class13]\hfil 73}\blank[small]
+\page
+\reference[class1]{Opening symbols}
+\noindent{\ss\bfb\color[ink]{1. Opening symbols}}\par
+{\ss\tfx\color[muted]{U+0028 – U+2987}}\par\blank[small]\labels
+\entry{0028}{lparen}{Left parenthesis}
+\entry{005B}{lbrack}{Left square bracket}
+\entry{007B}{lbrace}{Left curly bracket}
+\entry{221A}{sqrt}{Square root}
+\entry{221B}{cuberoot}{Cube root}
+\entry{221C}{fourthroot}{Fourth root}
+\entry{2308}{lceil}{Left ceiling}
+\entry{230A}{lfloor}{Left floor}
+\entry{231C}{ulcorner}{Top left corner}
+\entry{231E}{llcorner}{Bottom left corner}
+\entry{23B0}{lmoustache}{Upper left or lower right curly bracket section}
+\entry{2772}{lbrbrak}{Light left tortoise shell bracket ornament}
+\entry{27C5}{lbag}{Left s-shaped bag delimiter}
+\entry{27CC}{longdivision}{Long division}
+\entry{27E6}{lBrack}{Mathematical left white square bracket}
+\entry{27E8}{langle}{Mathematical left angle bracket}
+\entry{27EA}{lAngle}{Mathematical left double angle bracket}
+\entry{27EC}{Lbrbrak}{Mathematical left white tortoise shell bracket}
+\entry{27EE}{lgroup}{Mathematical left flattened parenthesis}
+\entry{2983}{lBrace}{Left white curly bracket}
+\entry{2985}{lParen}{Left white parenthesis}
+\entry{2987}{llparenthesis}{Z notation left image bracket}
+\page
+\noindent{\ss\bfb\color[ink]{1. Opening symbols}}\par
+{\ss\tfx\color[muted]{U+2989 – U+29FC}}\par\blank[small]\labels
+\entry{2989}{llangle}{Z notation left binding bracket}
+\entry{298B}{lbrackubar}{Left square bracket with underbar}
+\entry{298D}{lbrackultick}{Left square bracket with tick in top corner}
+\entry{298F}{lbracklltick}{Left square bracket with tick in bottom corner}
+\entry{2991}{langledot}{Left angle bracket with dot}
+\entry{2993}{lparenless}{Left arc less-than bracket}
+\entry{2995}{Lparengtr}{Double left arc greater-than bracket}
+\entry{2997}{lblkbrbrak}{Left black tortoise shell bracket}
+\entry{29D8}{lvzigzag}{Left wiggly fence}
+\entry{29DA}{Lvzigzag}{Left double wiggly fence}
+\entry{29FC}{lcurvyangle}{Left-pointing curved angle bracket}
+\page
+\reference[class2]{Closing symbols}
+\noindent{\ss\bfb\color[ink]{2. Closing symbols}}\par
+{\ss\tfx\color[muted]{U+0021 – U+298E}}\par\blank[small]\labels
+\entry{0021}{mathexclam}{Exclamation mark}
+\entry{0029}{rparen}{Right parenthesis}
+\entry{005D}{rbrack}{Right square bracket}
+\entry{007D}{rbrace}{Right curly bracket}
+\entry{2309}{rceil}{Right ceiling}
+\entry{230B}{rfloor}{Right floor}
+\entry{231D}{urcorner}{Top right corner}
+\entry{231F}{lrcorner}{Bottom right corner}
+\entry{23B1}{rmoustache}{Upper right or lower left curly bracket section}
+\entry{2773}{rbrbrak}{Light right tortoise shell bracket ornament}
+\entry{27C6}{rbag}{Right s-shaped bag delimiter}
+\entry{27E7}{rBrack}{Mathematical right white square bracket}
+\entry{27E9}{rangle}{Mathematical right angle bracket}
+\entry{27EB}{rAngle}{Mathematical right double angle bracket}
+\entry{27ED}{Rbrbrak}{Mathematical right white tortoise shell bracket}
+\entry{27EF}{rgroup}{Mathematical right flattened parenthesis}
+\entry{2984}{rBrace}{Right white curly bracket}
+\entry{2986}{rParen}{Right white parenthesis}
+\entry{2988}{rrparenthesis}{Z notation right image bracket}
+\entry{298A}{rrangle}{Z notation right binding bracket}
+\entry{298C}{rbrackubar}{Right square bracket with underbar}
+\entry{298E}{rbracklrtick}{Right square bracket with tick in bottom corner}
+\page
+\noindent{\ss\bfb\color[ink]{2. Closing symbols}}\par
+{\ss\tfx\color[muted]{U+2990 – U+29FD}}\par\blank[small]\labels
+\entry{2990}{rbrackurtick}{Right square bracket with tick in top corner}
+\entry{2992}{rangledot}{Right angle bracket with dot}
+\entry{2994}{rparengtr}{Right arc greater-than bracket}
+\entry{2996}{Rparenless}{Double right arc less-than bracket}
+\entry{2998}{rblkbrbrak}{Right black tortoise shell bracket}
+\entry{29D9}{rvzigzag}{Right wiggly fence}
+\entry{29DB}{Rvzigzag}{Right double wiggly fence}
+\entry{29FD}{rcurvyangle}{Right-pointing curved angle bracket}
+\page
+\reference[class3]{Fence symbols}
+\noindent{\ss\bfb\color[ink]{3. Fence symbols}}\par
+{\ss\tfx\color[muted]{U+007C – U+2980}}\par\blank[small]\labels
+\entry{007C}{vert}{Vertical line}
+\entry{2016}{Vert}{Double vertical line}
+\entry{2980}{Vvert}{Triple vertical bar delimiter}
+\page
+\reference[class4]{Punctuation symbols}
+\noindent{\ss\bfb\color[ink]{4. Punctuation symbols}}\par
+{\ss\tfx\color[muted]{U+002C – U+003B}}\par\blank[small]\labels
+\entry{002C}{mathcomma}{Comma}
+\entry{003A}{mathcolon}{Colon}
+\entry{003B}{mathsemicolon}{Semicolon}
+\page
+\reference[class5]{Over symbols}
+\noindent{\ss\bfb\color[ink]{5. Over symbols}}\par
+{\ss\tfx\color[muted]{U+23B4 – U+23DE}}\par\blank[small]\labels
+\entry{23B4}{overbracket}{Top square bracket}
+\entry{23DC}{overparen}{Top parenthesis}
+\entry{23DE}{overbrace}{Top curly bracket}
+\page
+\reference[class6]{Under symbols}
+\noindent{\ss\bfb\color[ink]{6. Under symbols}}\par
+{\ss\tfx\color[muted]{U+23B5 – U+23DF}}\par\blank[small]\labels
+\entry{23B5}{underbracket}{Bottom square bracket}
+\entry{23DD}{underparen}{Bottom parenthesis}
+\entry{23DF}{underbrace}{Bottom curly bracket}
+\page
+\reference[class7]{Accents}
+\noindent{\ss\bfb\color[ink]{7. Accents}}\par
+{\ss\tfx\color[muted]{U+0300 – U+0338}}\par\blank[small]\labels
+\entry{0300}{grave}{Combining grave accent}
+\entry{0301}{acute}{Combining acute accent}
+\entry{0302}{hat}{Combining circumflex accent}
+\entry{0302}{widehat}{Combining circumflex accent}
+\entry{0303}{tilde}{Combining tilde}
+\entry{0303}{widetilde}{Combining tilde}
+\entry{0304}{bar}{Combining macron}
+\entry{0305}{overbar}{Combining overline}
+\entry{0305}{wideoverbar}{Combining overline}
+\entry{0306}{breve}{Combining breve}
+\entry{0306}{widebreve}{Combining breve}
+\entry{0307}{dot}{Combining dot above}
+\entry{0308}{ddot}{Combining diaeresis}
+\entry{0309}{ovhook}{Combining hook above}
+\entry{030A}{ocirc}{Combining ring above}
+\entry{030C}{check}{Combining caron}
+\entry{030C}{widecheck}{Combining caron}
+\entry{0310}{candra}{Combining candrabindu}
+\entry{0312}{oturnedcomma}{Combining turned comma above}
+\entry{0315}{ocommatopright}{Combining comma above right}
+\entry{031A}{droang}{Combining left angle above}
+\entry{0338}{notaccent}{Combining long solidus overlay}
+\page
+\noindent{\ss\bfb\color[ink]{7. Accents}}\par
+{\ss\tfx\color[muted]{U+20D0 – U+20F0}}\par\blank[small]\labels
+\entry{20D0}{leftharpoonaccent}{Combining left harpoon above}
+\entry{20D0}{overleftharpoon}{Combining left harpoon above}
+\entry{20D1}{rightharpoonaccent}{Combining right harpoon above}
+\entry{20D1}{overrightharpoon}{Combining right harpoon above}
+\entry{20D2}{vertoverlay}{Combining long vertical line overlay}
+\entry{20D6}{overleftarrow}{Combining left arrow above}
+\entry{20D7}{vec}{Combining right arrow above}
+\entry{20D7}{overrightarrow}{Combining right arrow above}
+\entry{20DB}{dddot}{Combining three dots above}
+\entry{20DC}{ddddot}{Combining four dots above}
+\entry{20E1}{overleftrightarrow}{Combining left right arrow above}
+\entry{20E7}{annuity}{Combining annuity symbol}
+\entry{20E9}{widebridgeabove}{Combining wide bridge above}
+\entry{20F0}{asteraccent}{Combining asterisk above}
+\page
+\reference[class8]{Bottom accents}
+\noindent{\ss\bfb\color[ink]{8. Bottom accents}}\par
+{\ss\tfx\color[muted]{U+0330 – U+20EF}}\par\blank[small]\labels
+\entry{0330}{wideutilde}{Combining tilde below}
+\entry{0332}{mathunderbar}{Combining low line}
+\entry{034D}{underleftrightarrow}{Combining left right arrow below}
+\entry{20E8}{threeunderdot}{Combining triple underdot}
+\entry{20EC}{underrightharpoondown}{Combining rightwards harpoon with barb downwards}
+\entry{20ED}{underleftharpoondown}{Combining leftwards harpoon with barb downwards}
+\entry{20EE}{underleftarrow}{Combining left arrow below}
+\entry{20EF}{underrightarrow}{Combining right arrow below}
+\page
+\reference[class9]{Big operators}
+\noindent{\ss\bfb\color[ink]{9. Big operators}}\par
+{\ss\tfx\color[muted]{U+2140 – U+27D9}}\par\blank[small]\labels
+\entry{2140}{Bbbsum}{Double-struck n-ary summation}
+\entry{220F}{prod}{N-ary product}
+\entry{2210}{coprod}{N-ary coproduct}
+\entry{2211}{sum}{N-ary summation}
+\entry{222B}{int}{Integral}
+\entry{222C}{iint}{Double integral}
+\entry{222D}{iiint}{Triple integral}
+\entry{222E}{oint}{Contour integral}
+\entry{222F}{oiint}{Surface integral}
+\entry{2230}{oiiint}{Volume integral}
+\entry{2231}{intclockwise}{Clockwise integral}
+\entry{2232}{varointclockwise}{Clockwise contour integral}
+\entry{2233}{ointctrclockwise}{Anticlockwise contour integral}
+\entry{22C0}{bigwedge}{N-ary logical and}
+\entry{22C1}{bigvee}{N-ary logical or}
+\entry{22C2}{bigcap}{N-ary intersection}
+\entry{22C3}{bigcup}{N-ary union}
+\entry{27D5}{leftouterjoin}{Left outer join}
+\entry{27D6}{rightouterjoin}{Right outer join}
+\entry{27D7}{fullouterjoin}{Full outer join}
+\entry{27D8}{bigbot}{Large up tack}
+\entry{27D9}{bigtop}{Large down tack}
+\page
+\noindent{\ss\bfb\color[ink]{9. Big operators}}\par
+{\ss\tfx\color[muted]{U+29F8 – U+2A13}}\par\blank[small]\labels
+\entry{29F8}{xsol}{Big solidus}
+\entry{29F9}{xbsol}{Big reverse solidus}
+\entry{2A00}{bigodot}{N-ary circled dot operator}
+\entry{2A01}{bigoplus}{N-ary circled plus operator}
+\entry{2A02}{bigotimes}{N-ary circled times operator}
+\entry{2A03}{bigcupdot}{N-ary union operator with dot}
+\entry{2A04}{biguplus}{N-ary union operator with plus}
+\entry{2A05}{bigsqcap}{N-ary square intersection operator}
+\entry{2A06}{bigsqcup}{N-ary square union operator}
+\entry{2A07}{conjquant}{Two logical and operator}
+\entry{2A08}{disjquant}{Two logical or operator}
+\entry{2A09}{bigtimes}{N-ary times operator}
+\entry{2A0A}{modtwosum}{Modulo two sum}
+\entry{2A0B}{sumint}{Summation with integral}
+\entry{2A0C}{iiiint}{Quadruple integral operator}
+\entry{2A0D}{intbar}{Finite part integral}
+\entry{2A0E}{intBar}{Integral with double stroke}
+\entry{2A0F}{fint}{Integral average with slash}
+\entry{2A10}{cirfnint}{Circulation function}
+\entry{2A11}{awint}{Anticlockwise integration}
+\entry{2A12}{rppolint}{Line integration with rectangular path around pole}
+\entry{2A13}{scpolint}{Line integration with semicircular path around pole}
+\page
+\noindent{\ss\bfb\color[ink]{9. Big operators}}\par
+{\ss\tfx\color[muted]{U+2A14 – U+1EEF1}}\par\blank[small]\labels
+\entry{2A14}{npolint}{Line integration not including the pole}
+\entry{2A15}{pointint}{Integral around a point operator}
+\entry{2A16}{sqint}{Quaternion integral operator}
+\entry{2A17}{intlarhk}{Integral with leftwards arrow with hook}
+\entry{2A18}{intx}{Integral with times sign}
+\entry{2A19}{intcap}{Integral with intersection}
+\entry{2A1A}{intcup}{Integral with union}
+\entry{2A1B}{upint}{Integral with overbar}
+\entry{2A1C}{lowint}{Integral with underbar}
+\entry{2A1D}{Join}{Join}
+\entry{2A1E}{bigtriangleleft}{Large left triangle operator}
+\entry{2A1F}{zcmp}{Z notation schema composition}
+\entry{2A20}{zpipe}{Z notation schema piping}
+\entry{2A21}{zproject}{Z notation schema projection}
+\entry{2AFC}{biginterleave}{Large triple vertical bar operator}
+\entry{2AFF}{bigtalloblong}{N-ary white vertical bar}
+\entry{1EEF0}{arabicmaj}{Arabic mathematical operator meem with hah with tatweel}
+\entry{1EEF1}{arabichad}{Arabic mathematical operator hah with dal}
+\page
+\reference[class10]{Binary relations}
+\noindent{\ss\bfb\color[ink]{10. Binary relations}}\par
+{\ss\tfx\color[muted]{U+002B – U+2229}}\par\blank[small]\labels
+\entry{002B}{mathplus}{Plus sign}
+\entry{00B1}{pm}{Plus-minus sign}
+\entry{00B7}{cdotp}{Middle dot}
+\entry{00D7}{times}{Multiplication sign}
+\entry{00F7}{div}{Division sign}
+\entry{2020}{dagger}{Dagger}
+\entry{2021}{ddagger}{Double dagger}
+\entry{2022}{smblkcircle}{Bullet}
+\entry{2040}{tieconcat}{Character tie}
+\entry{2044}{fracslash}{Fraction slash}
+\entry{214B}{upand}{Turned ampersand}
+\entry{2212}{minus}{Minus sign}
+\entry{2213}{mp}{Minus-or-plus sign}
+\entry{2214}{dotplus}{Dot plus}
+\entry{2215}{divslash}{Division slash}
+\entry{2216}{setminus}{Set minus}
+\entry{2217}{ast}{Asterisk operator}
+\entry{2218}{vysmwhtcircle}{Ring operator}
+\entry{2219}{vysmblkcircle}{Bullet operator}
+\entry{2227}{wedge}{Logical and}
+\entry{2228}{vee}{Logical or}
+\entry{2229}{cap}{Intersection}
+\page
+\noindent{\ss\bfb\color[ink]{10. Binary relations}}\par
+{\ss\tfx\color[muted]{U+222A – U+22A1}}\par\blank[small]\labels
+\entry{222A}{cup}{Union}
+\entry{2238}{dotminus}{Dot minus}
+\entry{223E}{invlazys}{Inverted lazy s}
+\entry{2240}{wr}{Wreath product}
+\entry{228C}{cupleftarrow}{Multiset}
+\entry{228D}{cupdot}{Multiset multiplication}
+\entry{228E}{uplus}{Multiset union}
+\entry{2293}{sqcap}{Square cap}
+\entry{2294}{sqcup}{Square cup}
+\entry{2295}{oplus}{Circled plus}
+\entry{2296}{ominus}{Circled minus}
+\entry{2297}{otimes}{Circled times}
+\entry{2298}{oslash}{Circled division slash}
+\entry{2299}{odot}{Circled dot operator}
+\entry{229A}{circledcirc}{Circled ring operator}
+\entry{229B}{circledast}{Circled asterisk operator}
+\entry{229C}{circledequal}{Circled equals}
+\entry{229D}{circleddash}{Circled dash}
+\entry{229E}{boxplus}{Squared plus}
+\entry{229F}{boxminus}{Squared minus}
+\entry{22A0}{boxtimes}{Squared times}
+\entry{22A1}{boxdot}{Squared dot operator}
+\page
+\noindent{\ss\bfb\color[ink]{10. Binary relations}}\par
+{\ss\tfx\color[muted]{U+22BA – U+25C1}}\par\blank[small]\labels
+\entry{22BA}{intercal}{Intercalate}
+\entry{22BB}{veebar}{Xor}
+\entry{22BC}{barwedge}{Nand}
+\entry{22BD}{barvee}{Nor}
+\entry{22C4}{smwhtdiamond}{Diamond operator}
+\entry{22C5}{cdot}{Dot operator}
+\entry{22C6}{star}{Star operator}
+\entry{22C7}{divideontimes}{Division times}
+\entry{22C9}{ltimes}{Left normal factor semidirect product}
+\entry{22CA}{rtimes}{Right normal factor semidirect product}
+\entry{22CB}{leftthreetimes}{Left semidirect product}
+\entry{22CC}{rightthreetimes}{Right semidirect product}
+\entry{22CE}{curlyvee}{Curly logical or}
+\entry{22CF}{curlywedge}{Curly logical and}
+\entry{22D2}{Cap}{Double intersection}
+\entry{22D3}{Cup}{Double union}
+\entry{2305}{varbarwedge}{Projective}
+\entry{2306}{vardoublebarwedge}{Perspective}
+\entry{233D}{obar}{Apl functional symbol circle stile}
+\entry{25B3}{bigtriangleup}{White up-pointing triangle}
+\entry{25B7}{triangleright}{White right-pointing triangle}
+\entry{25C1}{triangleleft}{White left-pointing triangle}
+\page
+\noindent{\ss\bfb\color[ink]{10. Binary relations}}\par
+{\ss\tfx\color[muted]{U+25CB – U+29C8}}\par\blank[small]\labels
+\entry{25CB}{mdlgwhtcircle}{White circle}
+\entry{25EB}{boxbar}{White square with vertical bisecting line}
+\entry{27C7}{veedot}{Or with dot inside}
+\entry{27D1}{wedgedot}{And with dot}
+\entry{27E0}{lozengeminus}{Lozenge divided by horizontal rule}
+\entry{27E1}{concavediamond}{White concave-sided diamond}
+\entry{27E2}{concavediamondtickleft}{White concave-sided diamond with leftwards tick}
+\entry{27E3}{concavediamondtickright}{White concave-sided diamond with rightwards tick}
+\entry{27E4}{whitesquaretickleft}{White square with leftwards tick}
+\entry{27E5}{whitesquaretickright}{White square with rightwards tick}
+\entry{29B5}{circlehbar}{Circle with horizontal bar}
+\entry{29B6}{circledvert}{Circled vertical bar}
+\entry{29B7}{circledparallel}{Circled parallel}
+\entry{29B8}{obslash}{Circled reverse solidus}
+\entry{29B9}{operp}{Circled perpendicular}
+\entry{29C0}{olessthan}{Circled less-than}
+\entry{29C1}{ogreaterthan}{Circled greater-than}
+\entry{29C4}{boxdiag}{Squared rising diagonal slash}
+\entry{29C5}{boxbslash}{Squared falling diagonal slash}
+\entry{29C6}{boxast}{Squared asterisk}
+\entry{29C7}{boxcircle}{Squared small circle}
+\entry{29C8}{boxbox}{Squared square}
+\page
+\noindent{\ss\bfb\color[ink]{10. Binary relations}}\par
+{\ss\tfx\color[muted]{U+29CD – U+2A2B}}\par\blank[small]\labels
+\entry{29CD}{triangleserifs}{Triangle with serifs at bottom}
+\entry{29D6}{hourglass}{White hourglass}
+\entry{29D7}{blackhourglass}{Black hourglass}
+\entry{29E2}{shuffle}{Shuffle product}
+\entry{29EB}{mdlgblklozenge}{Black lozenge}
+\entry{29F5}{reversesolidus}{Reverse solidus operator}
+\entry{29F6}{dsol}{Solidus with overbar}
+\entry{29F7}{rsolbar}{Reverse solidus with horizontal stroke}
+\entry{29FA}{doubleplus}{Double plus}
+\entry{29FB}{tripleplus}{Triple plus}
+\entry{29FE}{tplus}{Tiny}
+\entry{29FF}{tminus}{Miny}
+\entry{2A22}{ringplus}{Plus sign with small circle above}
+\entry{2A23}{plushat}{Plus sign with circumflex accent above}
+\entry{2A24}{simplus}{Plus sign with tilde above}
+\entry{2A25}{plusdot}{Plus sign with dot below}
+\entry{2A26}{plussim}{Plus sign with tilde below}
+\entry{2A27}{plussubtwo}{Plus sign with subscript two}
+\entry{2A28}{plustrif}{Plus sign with black triangle}
+\entry{2A29}{commaminus}{Minus sign with comma above}
+\entry{2A2A}{minusdot}{Minus sign with dot below}
+\entry{2A2B}{minusfdots}{Minus sign with falling dots}
+\page
+\noindent{\ss\bfb\color[ink]{10. Binary relations}}\par
+{\ss\tfx\color[muted]{U+2A2C – U+2A41}}\par\blank[small]\labels
+\entry{2A2C}{minusrdots}{Minus sign with rising dots}
+\entry{2A2D}{opluslhrim}{Plus sign in left half circle}
+\entry{2A2E}{oplusrhrim}{Plus sign in right half circle}
+\entry{2A2F}{vectimes}{Vector or cross product}
+\entry{2A30}{dottimes}{Multiplication sign with dot above}
+\entry{2A31}{timesbar}{Multiplication sign with underbar}
+\entry{2A32}{btimes}{Semidirect product with bottom closed}
+\entry{2A33}{smashtimes}{Smash product}
+\entry{2A34}{otimeslhrim}{Multiplication sign in left half circle}
+\entry{2A35}{otimesrhrim}{Multiplication sign in right half circle}
+\entry{2A36}{otimeshat}{Circled multiplication sign with circumflex accent}
+\entry{2A37}{Otimes}{Multiplication sign in double circle}
+\entry{2A38}{odiv}{Circled division sign}
+\entry{2A39}{triangleplus}{Plus sign in triangle}
+\entry{2A3A}{triangleminus}{Minus sign in triangle}
+\entry{2A3B}{triangletimes}{Multiplication sign in triangle}
+\entry{2A3C}{intprod}{Interior product}
+\entry{2A3D}{intprodr}{Righthand interior product}
+\entry{2A3E}{fcmp}{Z notation relational composition}
+\entry{2A3F}{amalg}{Amalgamation or coproduct}
+\entry{2A40}{capdot}{Intersection with dot}
+\entry{2A41}{uminus}{Union with minus sign}
+\page
+\noindent{\ss\bfb\color[ink]{10. Binary relations}}\par
+{\ss\tfx\color[muted]{U+2A42 – U+2A57}}\par\blank[small]\labels
+\entry{2A42}{barcup}{Union with overbar}
+\entry{2A43}{barcap}{Intersection with overbar}
+\entry{2A44}{capwedge}{Intersection with logical and}
+\entry{2A45}{cupvee}{Union with logical or}
+\entry{2A46}{cupovercap}{Union above intersection}
+\entry{2A47}{capovercup}{Intersection above union}
+\entry{2A48}{cupbarcap}{Union above bar above intersection}
+\entry{2A49}{capbarcup}{Intersection above bar above union}
+\entry{2A4A}{twocups}{Union beside and joined with union}
+\entry{2A4B}{twocaps}{Intersection beside and joined with intersection}
+\entry{2A4C}{closedvarcup}{Closed union with serifs}
+\entry{2A4D}{closedvarcap}{Closed intersection with serifs}
+\entry{2A4E}{Sqcap}{Double square intersection}
+\entry{2A4F}{Sqcup}{Double square union}
+\entry{2A50}{closedvarcupsmashprod}{Closed union with serifs and smash product}
+\entry{2A51}{wedgeodot}{Logical and with dot above}
+\entry{2A52}{veeodot}{Logical or with dot above}
+\entry{2A53}{Wedge}{Double logical and}
+\entry{2A54}{Vee}{Double logical or}
+\entry{2A55}{wedgeonwedge}{Two intersecting logical and}
+\entry{2A56}{veeonvee}{Two intersecting logical or}
+\entry{2A57}{bigslopedvee}{Sloping large or}
+\page
+\noindent{\ss\bfb\color[ink]{10. Binary relations}}\par
+{\ss\tfx\color[muted]{U+2A58 – U+2AFE}}\par\blank[small]\labels
+\entry{2A58}{bigslopedwedge}{Sloping large and}
+\entry{2A5A}{wedgemidvert}{Logical and with middle stem}
+\entry{2A5B}{veemidvert}{Logical or with middle stem}
+\entry{2A5C}{midbarwedge}{Logical and with horizontal dash}
+\entry{2A5D}{midbarvee}{Logical or with horizontal dash}
+\entry{2A5E}{doublebarwedge}{Logical and with double overbar}
+\entry{2A5F}{wedgebar}{Logical and with underbar}
+\entry{2A60}{wedgedoublebar}{Logical and with double underbar}
+\entry{2A61}{varveebar}{Small vee with underbar}
+\entry{2A62}{doublebarvee}{Logical or with double overbar}
+\entry{2A63}{veedoublebar}{Logical or with double underbar}
+\entry{2A64}{dsub}{Z notation domain antirestriction}
+\entry{2A65}{rsub}{Z notation range antirestriction}
+\entry{2A71}{eqqplus}{Equals sign above plus sign}
+\entry{2A72}{pluseqq}{Plus sign above equals sign}
+\entry{2AF4}{interleave}{Triple vertical bar binary relation}
+\entry{2AF5}{nhVvert}{Triple vertical bar with horizontal stroke}
+\entry{2AF6}{threedotcolon}{Triple colon operator}
+\entry{2AFB}{trslash}{Triple solidus binary relation}
+\entry{2AFD}{sslash}{Double solidus operator}
+\entry{2AFE}{talloblong}{White vertical bar}
+\page
+\reference[class11]{Ordinary symbols}
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+0023 – U+2033}}\par\blank[small]\labels
+\entry{0023}{mathoctothorpe}{Number sign}
+\entry{0024}{mathdollar}{Dollar sign}
+\entry{0025}{mathpercent}{Percent sign}
+\entry{0026}{mathampersand}{Ampersand}
+\entry{002E}{mathperiod}{Full stop}
+\entry{002F}{mathslash}{Solidus}
+\entry{003F}{mathquestion}{Question mark}
+\entry{0040}{mathatsign}{Commercial at}
+\entry{005C}{backslash}{Reverse solidus}
+\entry{00A3}{mathsterling}{Pound sign}
+\entry{00A5}{mathyen}{Yen sign}
+\entry{00A7}{mathsection}{Section sign}
+\entry{00AC}{neg}{Not sign}
+\entry{00B6}{mathparagraph}{Pilcrow sign}
+\entry{01B5}{Zbar}{Latin capital letter z with stroke}
+\entry{03F6}{upbackepsilon}{Greek reversed lunate epsilon symbol}
+\entry{2015}{horizbar}{Horizontal bar}
+\entry{2017}{twolowline}{Double low line}
+\entry{2025}{enleadertwodots}{Two dot leader}
+\entry{2026}{unicodeellipsis}{Horizontal ellipsis}
+\entry{2032}{prime}{Prime}
+\entry{2033}{dprime}{Double prime}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+2034 – U+2143}}\par\blank[small]\labels
+\entry{2034}{trprime}{Triple prime}
+\entry{2035}{backprime}{Reversed prime}
+\entry{2036}{backdprime}{Reversed double prime}
+\entry{2037}{backtrprime}{Reversed triple prime}
+\entry{2038}{caretinsert}{Caret}
+\entry{203C}{Exclam}{Double exclamation mark}
+\entry{2043}{hyphenbullet}{Hyphen bullet}
+\entry{2047}{Question}{Double question mark}
+\entry{2057}{qprime}{Quadruple prime}
+\entry{20AC}{euro}{Euro sign}
+\entry{20DD}{enclosecircle}{Combining enclosing circle}
+\entry{20DE}{enclosesquare}{Combining enclosing square}
+\entry{20DF}{enclosediamond}{Combining enclosing diamond}
+\entry{20E4}{enclosetriangle}{Combining enclosing upward pointing triangle}
+\entry{2107}{Eulerconst}{Euler constant}
+\entry{210E}{Planckconst}{Planck constant}
+\entry{2127}{mho}{Inverted ohm sign}
+\entry{2132}{Finv}{Turned capital f}
+\entry{213C}{Bbbpi}{Double-struck small pi}
+\entry{2141}{Game}{Turned sans-serif capital g}
+\entry{2142}{sansLturned}{Turned sans-serif capital l}
+\entry{2143}{sansLmirrored}{Reversed sans-serif capital l}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+2144 – U+21E7}}\par\blank[small]\labels
+\entry{2144}{Yup}{Turned sans-serif capital y}
+\entry{2145}{mitBbbD}{Double-struck italic capital d}
+\entry{2146}{mitBbbd}{Double-struck italic small d}
+\entry{2147}{mitBbbe}{Double-struck italic small e}
+\entry{2148}{mitBbbi}{Double-struck italic small i}
+\entry{2149}{mitBbbj}{Double-struck italic small j}
+\entry{214A}{PropertyLine}{Property line}
+\entry{21A8}{updownarrowbar}{Up down arrow with base}
+\entry{21B4}{linefeed}{Rightwards arrow with corner downwards}
+\entry{21B5}{carriagereturn}{Downwards arrow with corner leftwards}
+\entry{21B8}{barovernorthwestarrow}{North west arrow to long bar}
+\entry{21B9}{barleftarrowrightarrowbar}{Leftwards arrow to bar over rightwards arrow to bar}
+\entry{21BA}{acwopencirclearrow}{Anticlockwise open circle arrow}
+\entry{21BB}{cwopencirclearrow}{Clockwise open circle arrow}
+\entry{21DE}{nHuparrow}{Upwards arrow with double stroke}
+\entry{21DF}{nHdownarrow}{Downwards arrow with double stroke}
+\entry{21E0}{leftdasharrow}{Leftwards dashed arrow}
+\entry{21E1}{updasharrow}{Upwards dashed arrow}
+\entry{21E2}{rightdasharrow}{Rightwards dashed arrow}
+\entry{21E3}{downdasharrow}{Downwards dashed arrow}
+\entry{21E6}{leftwhitearrow}{Leftwards white arrow}
+\entry{21E7}{upwhitearrow}{Upwards white arrow}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+21E8 – U+22B9}}\par\blank[small]\labels
+\entry{21E8}{rightwhitearrow}{Rightwards white arrow}
+\entry{21E9}{downwhitearrow}{Downwards white arrow}
+\entry{21EA}{whitearrowupfrombar}{Upwards white arrow from bar}
+\entry{2200}{forall}{For all}
+\entry{2201}{complement}{Complement}
+\entry{2203}{exists}{There exists}
+\entry{2204}{nexists}{There does not exist}
+\entry{2205}{varnothing}{Empty set}
+\entry{2206}{increment}{Increment}
+\entry{220E}{QED}{End of proof}
+\entry{221A}{surd}{Square root}
+\entry{221E}{infty}{Infinity}
+\entry{221F}{rightangle}{Right angle}
+\entry{2220}{angle}{Angle}
+\entry{2221}{measuredangle}{Measured angle}
+\entry{2222}{sphericalangle}{Spherical angle}
+\entry{2234}{therefore}{Therefore}
+\entry{2235}{because}{Because}
+\entry{223F}{sinewave}{Sine wave}
+\entry{22A4}{top}{Down tack}
+\entry{22A5}{bot}{Up tack}
+\entry{22B9}{hermitmatrix}{Hermitian conjugate matrix}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+22BE – U+239B}}\par\blank[small]\labels
+\entry{22BE}{measuredrightangle}{Right angle with arc}
+\entry{22BF}{varlrtriangle}{Right triangle}
+\entry{22EF}{unicodecdots}{Midline horizontal ellipsis}
+\entry{2300}{diameter}{Diameter sign}
+\entry{2302}{house}{House}
+\entry{2310}{invnot}{Reversed not sign}
+\entry{2311}{sqlozenge}{Square lozenge}
+\entry{2312}{profline}{Arc}
+\entry{2313}{profsurf}{Segment}
+\entry{2317}{viewdata}{Viewdata square}
+\entry{2319}{turnednot}{Turned not sign}
+\entry{2320}{inttop}{Top half integral}
+\entry{2321}{intbottom}{Bottom half integral}
+\entry{232C}{varhexagonlrbonds}{Benzene ring}
+\entry{2332}{conictaper}{Conical taper}
+\entry{2336}{topbot}{Apl functional symbol i-beam}
+\entry{2340}{APLnotbackslash}{Apl functional symbol backslash bar}
+\entry{2353}{APLboxupcaret}{Apl functional symbol quad up caret}
+\entry{2370}{APLboxquestion}{Apl functional symbol quad question}
+\entry{237C}{rangledownzigzagarrow}{Right angle with downwards zigzag arrow}
+\entry{2394}{hexagon}{Software-function symbol}
+\entry{239B}{lparenuend}{Left parenthesis upper hook}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+239C – U+23A6}}\par\blank[small]\labels
+\entry{239C}{lparenextender}{Left parenthesis extension}
+\entry{239D}{lparenlend}{Left parenthesis lower hook}
+\entry{239E}{rparenuend}{Right parenthesis upper hook}
+\entry{239F}{rparenextender}{Right parenthesis extension}
+\entry{23A0}{rparenlend}{Right parenthesis lower hook}
+\entry{23A1}{lbrackuend}{Left square bracket upper corner}
+\entry{23A2}{lbrackextender}{Left square bracket extension}
+\entry{23A3}{lbracklend}{Left square bracket lower corner}
+\entry{23A4}{rbrackuend}{Right square bracket upper corner}
+\entry{23A5}{rbrackextender}{Right square bracket extension}
+\entry{23A6}{rbracklend}{Right square bracket lower corner}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+23A7 – U+23B3}}\par\blank[small]\labels
+\entry{23A7}{lbraceuend}{Left curly bracket upper hook}
+\entry{23A8}{lbracemid}{Left curly bracket middle piece}
+\entry{23A9}{lbracelend}{Left curly bracket lower hook}
+\entry{23AA}{vbraceextender}{Curly bracket extension}
+\entry{23AB}{rbraceuend}{Right curly bracket upper hook}
+\entry{23AC}{rbracemid}{Right curly bracket middle piece}
+\entry{23AD}{rbracelend}{Right curly bracket lower hook}
+\entry{23AE}{intextender}{Integral extension}
+\entry{23AF}{harrowextender}{Horizontal line extension}
+\entry{23B2}{sumtop}{Summation top}
+\entry{23B3}{sumbottom}{Summation bottom}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+23B6 – U+2591}}\par\blank[small]\labels
+\entry{23B6}{bbrktbrk}{Bottom square bracket over top square bracket}
+\entry{23B7}{sqrtbottom}{Radical symbol bottom}
+\entry{23B8}{lvboxline}{Left vertical box line}
+\entry{23B9}{rvboxline}{Right vertical box line}
+\entry{23CE}{varcarriagereturn}{Return symbol}
+\entry{23E0}{obrbrak}{Top tortoise shell bracket}
+\entry{23E1}{ubrbrak}{Bottom tortoise shell bracket}
+\entry{23E2}{trapezium}{White trapezium}
+\entry{23E3}{benzenr}{Benzene ring with circle}
+\entry{23E4}{strns}{Straightness}
+\entry{23E5}{fltns}{Flatness}
+\entry{23E6}{accurrent}{Ac current}
+\entry{23E7}{elinters}{Electrical intersection}
+\entry{2422}{blanksymbol}{Blank symbol}
+\entry{2423}{mathvisiblespace}{Open box}
+\entry{2506}{bdtriplevdash}{Box drawings light triple dash vertical}
+\entry{2580}{blockuphalf}{Upper half block}
+\entry{2584}{blocklowhalf}{Lower half block}
+\entry{2588}{blockfull}{Full block}
+\entry{258C}{blocklefthalf}{Left half block}
+\entry{2590}{blockrighthalf}{Right half block}
+\entry{2591}{blockqtrshaded}{Light shade}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+2592 – U+25B4}}\par\blank[small]\labels
+\entry{2592}{blockhalfshaded}{Medium shade}
+\entry{2593}{blockthreeqtrshaded}{Dark shade}
+\entry{25A0}{mdlgblksquare}{Black square}
+\entry{25A1}{mdlgwhtsquare}{White square}
+\entry{25A2}{squoval}{White square with rounded corners}
+\entry{25A3}{blackinwhitesquare}{White square containing black small square}
+\entry{25A4}{squarehfill}{Square with horizontal fill}
+\entry{25A5}{squarevfill}{Square with vertical fill}
+\entry{25A6}{squarehvfill}{Square with orthogonal crosshatch fill}
+\entry{25A7}{squarenwsefill}{Square with upper left to lower right fill}
+\entry{25A8}{squareneswfill}{Square with upper right to lower left fill}
+\entry{25A9}{squarecrossfill}{Square with diagonal crosshatch fill}
+\entry{25AA}{smblksquare}{Black small square}
+\entry{25AB}{smwhtsquare}{White small square}
+\entry{25AC}{hrectangleblack}{Black rectangle}
+\entry{25AD}{hrectangle}{White rectangle}
+\entry{25AE}{vrectangleblack}{Black vertical rectangle}
+\entry{25AF}{vrectangle}{White vertical rectangle}
+\entry{25B0}{parallelogramblack}{Black parallelogram}
+\entry{25B1}{parallelogram}{White parallelogram}
+\entry{25B2}{bigblacktriangleup}{Black up-pointing triangle}
+\entry{25B4}{blacktriangle}{Black up-pointing small triangle}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+25B6 – U+25CE}}\par\blank[small]\labels
+\entry{25B6}{blacktriangleright}{Black right-pointing triangle}
+\entry{25B8}{smallblacktriangleright}{Black right-pointing small triangle}
+\entry{25B9}{smalltriangleright}{White right-pointing small triangle}
+\entry{25BA}{blackpointerright}{Black right-pointing pointer}
+\entry{25BB}{whitepointerright}{White right-pointing pointer}
+\entry{25BC}{bigblacktriangledown}{Black down-pointing triangle}
+\entry{25BD}{bigtriangledown}{White down-pointing triangle}
+\entry{25BE}{blacktriangledown}{Black down-pointing small triangle}
+\entry{25BF}{triangledown}{White down-pointing small triangle}
+\entry{25C0}{blacktriangleleft}{Black left-pointing triangle}
+\entry{25C2}{smallblacktriangleleft}{Black left-pointing small triangle}
+\entry{25C3}{smalltriangleleft}{White left-pointing small triangle}
+\entry{25C4}{blackpointerleft}{Black left-pointing pointer}
+\entry{25C5}{whitepointerleft}{White left-pointing pointer}
+\entry{25C6}{mdlgblkdiamond}{Black diamond}
+\entry{25C7}{mdlgwhtdiamond}{White diamond}
+\entry{25C8}{blackinwhitediamond}{White diamond containing black small diamond}
+\entry{25C9}{fisheye}{Fisheye}
+\entry{25CA}{mdlgwhtlozenge}{Lozenge}
+\entry{25CC}{dottedcircle}{Dotted circle}
+\entry{25CD}{circlevertfill}{Circle with vertical fill}
+\entry{25CE}{bullseye}{Bullseye}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+25CF – U+25E4}}\par\blank[small]\labels
+\entry{25CF}{mdlgblkcircle}{Black circle}
+\entry{25D0}{circlelefthalfblack}{Circle with left half black}
+\entry{25D1}{circlerighthalfblack}{Circle with right half black}
+\entry{25D2}{circlebottomhalfblack}{Circle with lower half black}
+\entry{25D3}{circletophalfblack}{Circle with upper half black}
+\entry{25D4}{circleurquadblack}{Circle with upper right quadrant black}
+\entry{25D5}{blackcircleulquadwhite}{Circle with all but upper left quadrant black}
+\entry{25D6}{blacklefthalfcircle}{Left half black circle}
+\entry{25D7}{blackrighthalfcircle}{Right half black circle}
+\entry{25D8}{inversebullet}{Inverse bullet}
+\entry{25D9}{inversewhitecircle}{Inverse white circle}
+\entry{25DA}{invwhiteupperhalfcircle}{Upper half inverse white circle}
+\entry{25DB}{invwhitelowerhalfcircle}{Lower half inverse white circle}
+\entry{25DC}{ularc}{Upper left quadrant circular arc}
+\entry{25DD}{urarc}{Upper right quadrant circular arc}
+\entry{25DE}{lrarc}{Lower right quadrant circular arc}
+\entry{25DF}{llarc}{Lower left quadrant circular arc}
+\entry{25E0}{topsemicircle}{Upper half circle}
+\entry{25E1}{botsemicircle}{Lower half circle}
+\entry{25E2}{lrblacktriangle}{Black lower right triangle}
+\entry{25E3}{llblacktriangle}{Black lower left triangle}
+\entry{25E4}{ulblacktriangle}{Black upper left triangle}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+25E5 – U+25FB}}\par\blank[small]\labels
+\entry{25E5}{urblacktriangle}{Black upper right triangle}
+\entry{25E6}{smwhtcircle}{White bullet}
+\entry{25E7}{squareleftblack}{Square with left half black}
+\entry{25E8}{squarerightblack}{Square with right half black}
+\entry{25E9}{squareulblack}{Square with upper left diagonal half black}
+\entry{25EA}{squarelrblack}{Square with lower right diagonal half black}
+\entry{25EC}{trianglecdot}{White up-pointing triangle with dot}
+\entry{25ED}{triangleleftblack}{Up-pointing triangle with left half black}
+\entry{25EE}{trianglerightblack}{Up-pointing triangle with right half black}
+\entry{25EF}{lgwhtcircle}{Large circle}
+\entry{25F0}{squareulquad}{White square with upper left quadrant}
+\entry{25F1}{squarellquad}{White square with lower left quadrant}
+\entry{25F2}{squarelrquad}{White square with lower right quadrant}
+\entry{25F3}{squareurquad}{White square with upper right quadrant}
+\entry{25F4}{circleulquad}{White circle with upper left quadrant}
+\entry{25F5}{circlellquad}{White circle with lower left quadrant}
+\entry{25F6}{circlelrquad}{White circle with lower right quadrant}
+\entry{25F7}{circleurquad}{White circle with upper right quadrant}
+\entry{25F8}{ultriangle}{Upper left triangle}
+\entry{25F9}{urtriangle}{Upper right triangle}
+\entry{25FA}{lltriangle}{Lower left triangle}
+\entry{25FB}{mdwhtsquare}{White medium square}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+25FC – U+2667}}\par\blank[small]\labels
+\entry{25FC}{mdblksquare}{Black medium square}
+\entry{25FD}{mdsmwhtsquare}{White medium small square}
+\entry{25FE}{mdsmblksquare}{Black medium small square}
+\entry{25FF}{lrtriangle}{Lower right triangle}
+\entry{2605}{bigstar}{Black star}
+\entry{2606}{bigwhitestar}{White star}
+\entry{2609}{astrosun}{Sun}
+\entry{2621}{danger}{Caution sign}
+\entry{263B}{blacksmiley}{Black smiling face}
+\entry{263C}{sun}{White sun with rays}
+\entry{263D}{rightmoon}{First quarter moon}
+\entry{263E}{leftmoon}{Last quarter moon}
+\entry{2640}{female}{Female sign}
+\entry{2642}{male}{Male sign}
+\entry{2660}{spadesuit}{Black spade suit}
+\entry{2661}{heartsuit}{White heart suit}
+\entry{2662}{diamondsuit}{White diamond suit}
+\entry{2663}{clubsuit}{Black club suit}
+\entry{2664}{varspadesuit}{White spade suit}
+\entry{2665}{varheartsuit}{Black heart suit}
+\entry{2666}{vardiamondsuit}{Black diamond suit}
+\entry{2667}{varclubsuit}{White club suit}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+2669 – U+26B2}}\par\blank[small]\labels
+\entry{2669}{quarternote}{Quarter note}
+\entry{266A}{eighthnote}{Eighth note}
+\entry{266B}{twonotes}{Beamed eighth notes}
+\entry{266D}{flat}{Music flat sign}
+\entry{266E}{natural}{Music natural sign}
+\entry{266F}{sharp}{Music sharp sign}
+\entry{267E}{acidfree}{Permanent paper sign}
+\entry{2680}{dicei}{Die face-1}
+\entry{2681}{diceii}{Die face-2}
+\entry{2682}{diceiii}{Die face-3}
+\entry{2683}{diceiv}{Die face-4}
+\entry{2684}{dicev}{Die face-5}
+\entry{2685}{dicevi}{Die face-6}
+\entry{2686}{circledrightdot}{White circle with dot right}
+\entry{2687}{circledtwodots}{White circle with two dots}
+\entry{2688}{blackcircledrightdot}{Black circle with white dot right}
+\entry{2689}{blackcircledtwodots}{Black circle with two white dots}
+\entry{26A5}{Hermaphrodite}{Male and female sign}
+\entry{26AA}{mdwhtcircle}{Medium white circle}
+\entry{26AB}{mdblkcircle}{Medium black circle}
+\entry{26AC}{mdsmwhtcircle}{Medium small white circle}
+\entry{26B2}{neuter}{Neuter}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+2713 – U+2934}}\par\blank[small]\labels
+\entry{2713}{checkmark}{Check mark}
+\entry{2720}{maltese}{Maltese cross}
+\entry{272A}{circledstar}{Circled white star}
+\entry{2736}{varstar}{Six pointed black star}
+\entry{273D}{dingasterisk}{Heavy teardrop-spoked asterisk}
+\entry{279B}{draftingarrow}{Drafting point rightwards arrow}
+\entry{27C0}{threedangle}{Three dimensional angle}
+\entry{27C1}{whiteinwhitetriangle}{White triangle containing small white triangle}
+\entry{27C3}{subsetcirc}{Open subset}
+\entry{27C4}{supsetcirc}{Open superset}
+\entry{27CB}{diagup}{Mathematical rising diagonal}
+\entry{27CD}{diagdown}{Mathematical falling diagonal}
+\entry{27D0}{diamondcdot}{White diamond with centred dot}
+\entry{292B}{rdiagovfdiag}{Rising diagonal crossing falling diagonal}
+\entry{292C}{fdiagovrdiag}{Falling diagonal crossing rising diagonal}
+\entry{292D}{seovnearrow}{South east arrow crossing north east arrow}
+\entry{292E}{neovsearrow}{North east arrow crossing south east arrow}
+\entry{292F}{fdiagovnearrow}{Falling diagonal crossing north east arrow}
+\entry{2930}{rdiagovsearrow}{Rising diagonal crossing south east arrow}
+\entry{2931}{neovnwarrow}{North east arrow crossing north west arrow}
+\entry{2932}{nwovnearrow}{North west arrow crossing north east arrow}
+\entry{2934}{uprightcurvearrow}{Arrow pointing rightwards then curving upwards}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+2935 – U+29AC}}\par\blank[small]\labels
+\entry{2935}{downrightcurvedarrow}{Arrow pointing rightwards then curving downwards}
+\entry{2981}{mdsmblkcircle}{Z notation spot}
+\entry{2999}{fourvdots}{Dotted fence}
+\entry{299A}{vzigzag}{Vertical zigzag line}
+\entry{299B}{measuredangleleft}{Measured angle opening left}
+\entry{299C}{rightanglesqr}{Right angle variant with square}
+\entry{299D}{rightanglemdot}{Measured right angle with dot}
+\entry{299E}{angles}{Angle with s inside}
+\entry{299F}{angdnr}{Acute angle}
+\entry{29A0}{gtlpar}{Spherical angle opening left}
+\entry{29A1}{sphericalangleup}{Spherical angle opening up}
+\entry{29A2}{turnangle}{Turned angle}
+\entry{29A3}{revangle}{Reversed angle}
+\entry{29A4}{angleubar}{Angle with underbar}
+\entry{29A5}{revangleubar}{Reversed angle with underbar}
+\entry{29A6}{wideangledown}{Oblique angle opening up}
+\entry{29A7}{wideangleup}{Oblique angle opening down}
+\entry{29A8}{measanglerutone}{Measured angle with open arm ending in arrow pointing up and right}
+\entry{29A9}{measanglelutonw}{Measured angle with open arm ending in arrow pointing up and left}
+\entry{29AA}{measanglerdtose}{Measured angle with open arm ending in arrow pointing down and right}
+\entry{29AB}{measangleldtosw}{Measured angle with open arm ending in arrow pointing down and left}
+\entry{29AC}{measangleurtone}{Measured angle with open arm ending in arrow pointing right and up}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+29AD – U+29DD}}\par\blank[small]\labels
+\entry{29AD}{measangleultonw}{Measured angle with open arm ending in arrow pointing left and up}
+\entry{29AE}{measangledrtose}{Measured angle with open arm ending in arrow pointing right and down}
+\entry{29AF}{measangledltosw}{Measured angle with open arm ending in arrow pointing left and down}
+\entry{29B0}{revemptyset}{Reversed empty set}
+\entry{29B1}{emptysetobar}{Empty set with overbar}
+\entry{29B2}{emptysetocirc}{Empty set with small circle above}
+\entry{29B3}{emptysetoarr}{Empty set with right arrow above}
+\entry{29B4}{emptysetoarrl}{Empty set with left arrow above}
+\entry{29BA}{obot}{Circle divided by horizontal bar and top half divided by vertical bar}
+\entry{29BB}{olcross}{Circle with superimposed x}
+\entry{29BC}{odotslashdot}{Circled anticlockwise-rotated division sign}
+\entry{29BD}{uparrowoncircle}{Up arrow through circle}
+\entry{29BE}{circledwhitebullet}{Circled white bullet}
+\entry{29BF}{circledbullet}{Circled bullet}
+\entry{29C2}{cirscir}{Circle with small circle to the right}
+\entry{29C3}{cirE}{Circle with two horizontal strokes to the right}
+\entry{29C9}{boxonbox}{Two joined squares}
+\entry{29CA}{triangleodot}{Triangle with dot above}
+\entry{29CB}{triangleubar}{Triangle with underbar}
+\entry{29CC}{triangles}{S in triangle}
+\entry{29DC}{iinfin}{Incomplete infinity}
+\entry{29DD}{tieinfty}{Tie over infinity}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+29DE – U+2B17}}\par\blank[small]\labels
+\entry{29DE}{nvinfty}{Infinity negated with vertical bar}
+\entry{29E0}{laplac}{Square with contoured outline}
+\entry{29E7}{thermod}{Thermodynamic}
+\entry{29E8}{downtriangleleftblack}{Down-pointing triangle with left half black}
+\entry{29E9}{downtrianglerightblack}{Down-pointing triangle with right half black}
+\entry{29EA}{blackdiamonddownarrow}{Black diamond with down arrow}
+\entry{29EC}{circledownarrow}{White circle with down arrow}
+\entry{29ED}{blackcircledownarrow}{Black circle with down arrow}
+\entry{29EE}{errbarsquare}{Error-barred white square}
+\entry{29EF}{errbarblacksquare}{Error-barred black square}
+\entry{29F0}{errbardiamond}{Error-barred white diamond}
+\entry{29F1}{errbarblackdiamond}{Error-barred black diamond}
+\entry{29F2}{errbarcircle}{Error-barred white circle}
+\entry{29F3}{errbarblackcircle}{Error-barred black circle}
+\entry{2AE1}{perps}{Perpendicular with s}
+\entry{2AF1}{topcir}{Down tack with circle below}
+\entry{2B12}{squaretopblack}{Square with top half black}
+\entry{2B13}{squarebotblack}{Square with bottom half black}
+\entry{2B14}{squareurblack}{Square with upper right diagonal half black}
+\entry{2B15}{squarellblack}{Square with lower left diagonal half black}
+\entry{2B16}{diamondleftblack}{Diamond with left half black}
+\entry{2B17}{diamondrightblack}{Diamond with right half black}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+2B18 – U+2B2D}}\par\blank[small]\labels
+\entry{2B18}{diamondtopblack}{Diamond with top half black}
+\entry{2B19}{diamondbotblack}{Diamond with bottom half black}
+\entry{2B1A}{dottedsquare}{Dotted square}
+\entry{2B1B}{lgblksquare}{Black large square}
+\entry{2B1C}{lgwhtsquare}{White large square}
+\entry{2B1D}{vysmblksquare}{Black very small square}
+\entry{2B1E}{vysmwhtsquare}{White very small square}
+\entry{2B1F}{pentagonblack}{Black pentagon}
+\entry{2B20}{pentagon}{White pentagon}
+\entry{2B21}{varhexagon}{White hexagon}
+\entry{2B22}{varhexagonblack}{Black hexagon}
+\entry{2B23}{hexagonblack}{Horizontal black hexagon}
+\entry{2B24}{lgblkcircle}{Black large circle}
+\entry{2B25}{mdblkdiamond}{Black medium diamond}
+\entry{2B26}{mdwhtdiamond}{White medium diamond}
+\entry{2B27}{mdblklozenge}{Black medium lozenge}
+\entry{2B28}{mdwhtlozenge}{White medium lozenge}
+\entry{2B29}{smblkdiamond}{Black small diamond}
+\entry{2B2A}{smblklozenge}{Black small lozenge}
+\entry{2B2B}{smwhtlozenge}{White small lozenge}
+\entry{2B2C}{blkhorzoval}{Black horizontal ellipse}
+\entry{2B2D}{whthorzoval}{White horizontal ellipse}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+2B2E – U+1D7DA}}\par\blank[small]\labels
+\entry{2B2E}{blkvertoval}{Black vertical ellipse}
+\entry{2B2F}{whtvertoval}{White vertical ellipse}
+\entry{2B50}{medwhitestar}{White medium star}
+\entry{2B51}{medblackstar}{Black small star}
+\entry{2B52}{smwhitestar}{White small star}
+\entry{2B53}{rightpentagonblack}{Black right-pointing pentagon}
+\entry{2B54}{rightpentagon}{White right-pointing pentagon}
+\entry{3012}{postalmark}{Postal mark}
+\entry{3030}{hzigzag}{Wavy dash}
+\entry{1D7CE}{mbfzero}{Mathematical bold digit zero}
+\entry{1D7CF}{mbfone}{Mathematical bold digit one}
+\entry{1D7D0}{mbftwo}{Mathematical bold digit two}
+\entry{1D7D1}{mbfthree}{Mathematical bold digit three}
+\entry{1D7D2}{mbffour}{Mathematical bold digit four}
+\entry{1D7D3}{mbffive}{Mathematical bold digit five}
+\entry{1D7D4}{mbfsix}{Mathematical bold digit six}
+\entry{1D7D5}{mbfseven}{Mathematical bold digit seven}
+\entry{1D7D6}{mbfeight}{Mathematical bold digit eight}
+\entry{1D7D7}{mbfnine}{Mathematical bold digit nine}
+\entry{1D7D8}{Bbbzero}{Mathematical double-struck digit zero}
+\entry{1D7D9}{Bbbone}{Mathematical double-struck digit one}
+\entry{1D7DA}{Bbbtwo}{Mathematical double-struck digit two}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+1D7DB – U+1D7F0}}\par\blank[small]\labels
+\entry{1D7DB}{Bbbthree}{Mathematical double-struck digit three}
+\entry{1D7DC}{Bbbfour}{Mathematical double-struck digit four}
+\entry{1D7DD}{Bbbfive}{Mathematical double-struck digit five}
+\entry{1D7DE}{Bbbsix}{Mathematical double-struck digit six}
+\entry{1D7DF}{Bbbseven}{Mathematical double-struck digit seven}
+\entry{1D7E0}{Bbbeight}{Mathematical double-struck digit eight}
+\entry{1D7E1}{Bbbnine}{Mathematical double-struck digit nine}
+\entry{1D7E2}{msanszero}{Mathematical sans-serif digit zero}
+\entry{1D7E3}{msansone}{Mathematical sans-serif digit one}
+\entry{1D7E4}{msanstwo}{Mathematical sans-serif digit two}
+\entry{1D7E5}{msansthree}{Mathematical sans-serif digit three}
+\entry{1D7E6}{msansfour}{Mathematical sans-serif digit four}
+\entry{1D7E7}{msansfive}{Mathematical sans-serif digit five}
+\entry{1D7E8}{msanssix}{Mathematical sans-serif digit six}
+\entry{1D7E9}{msansseven}{Mathematical sans-serif digit seven}
+\entry{1D7EA}{msanseight}{Mathematical sans-serif digit eight}
+\entry{1D7EB}{msansnine}{Mathematical sans-serif digit nine}
+\entry{1D7EC}{mbfsanszero}{Mathematical sans-serif bold digit zero}
+\entry{1D7ED}{mbfsansone}{Mathematical sans-serif bold digit one}
+\entry{1D7EE}{mbfsanstwo}{Mathematical sans-serif bold digit two}
+\entry{1D7EF}{mbfsansthree}{Mathematical sans-serif bold digit three}
+\entry{1D7F0}{mbfsansfour}{Mathematical sans-serif bold digit four}
+\page
+\noindent{\ss\bfb\color[ink]{11. Ordinary symbols}}\par
+{\ss\tfx\color[muted]{U+1D7F1 – U+1D7FF}}\par\blank[small]\labels
+\entry{1D7F1}{mbfsansfive}{Mathematical sans-serif bold digit five}
+\entry{1D7F2}{mbfsanssix}{Mathematical sans-serif bold digit six}
+\entry{1D7F3}{mbfsansseven}{Mathematical sans-serif bold digit seven}
+\entry{1D7F4}{mbfsanseight}{Mathematical sans-serif bold digit eight}
+\entry{1D7F5}{mbfsansnine}{Mathematical sans-serif bold digit nine}
+\entry{1D7F6}{mttzero}{Mathematical monospace digit zero}
+\entry{1D7F7}{mttone}{Mathematical monospace digit one}
+\entry{1D7F8}{mtttwo}{Mathematical monospace digit two}
+\entry{1D7F9}{mttthree}{Mathematical monospace digit three}
+\entry{1D7FA}{mttfour}{Mathematical monospace digit four}
+\entry{1D7FB}{mttfive}{Mathematical monospace digit five}
+\entry{1D7FC}{mttsix}{Mathematical monospace digit six}
+\entry{1D7FD}{mttseven}{Mathematical monospace digit seven}
+\entry{1D7FE}{mtteight}{Mathematical monospace digit eight}
+\entry{1D7FF}{mttnine}{Mathematical monospace digit nine}
+\page
+\reference[class12]{Relation symbols}
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+003C – U+21A1}}\par\blank[small]\labels
+\entry{003C}{less}{Less-than sign}
+\entry{003D}{equal}{Equals sign}
+\entry{003E}{greater}{Greater-than sign}
+\entry{2050}{closure}{Close up}
+\entry{2190}{leftarrow}{Leftwards arrow}
+\entry{2191}{uparrow}{Upwards arrow}
+\entry{2192}{rightarrow}{Rightwards arrow}
+\entry{2193}{downarrow}{Downwards arrow}
+\entry{2194}{leftrightarrow}{Left right arrow}
+\entry{2195}{updownarrow}{Up down arrow}
+\entry{2196}{nwarrow}{North west arrow}
+\entry{2197}{nearrow}{North east arrow}
+\entry{2198}{searrow}{South east arrow}
+\entry{2199}{swarrow}{South west arrow}
+\entry{219A}{nleftarrow}{Leftwards arrow with stroke}
+\entry{219B}{nrightarrow}{Rightwards arrow with stroke}
+\entry{219C}{leftwavearrow}{Leftwards wave arrow}
+\entry{219D}{rightwavearrow}{Rightwards wave arrow}
+\entry{219E}{twoheadleftarrow}{Leftwards two headed arrow}
+\entry{219F}{twoheaduparrow}{Upwards two headed arrow}
+\entry{21A0}{twoheadrightarrow}{Rightwards two headed arrow}
+\entry{21A1}{twoheaddownarrow}{Downwards two headed arrow}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+21A2 – U+21BE}}\par\blank[small]\labels
+\entry{21A2}{leftarrowtail}{Leftwards arrow with tail}
+\entry{21A3}{rightarrowtail}{Rightwards arrow with tail}
+\entry{21A4}{mapsfrom}{Leftwards arrow from bar}
+\entry{21A5}{mapsup}{Upwards arrow from bar}
+\entry{21A6}{mapsto}{Rightwards arrow from bar}
+\entry{21A7}{mapsdown}{Downwards arrow from bar}
+\entry{21A9}{hookleftarrow}{Leftwards arrow with hook}
+\entry{21AA}{hookrightarrow}{Rightwards arrow with hook}
+\entry{21AB}{looparrowleft}{Leftwards arrow with loop}
+\entry{21AC}{looparrowright}{Rightwards arrow with loop}
+\entry{21AD}{leftrightsquigarrow}{Left right wave arrow}
+\entry{21AE}{nleftrightarrow}{Left right arrow with stroke}
+\entry{21AF}{downzigzagarrow}{Downwards zigzag arrow}
+\entry{21B0}{Lsh}{Upwards arrow with tip leftwards}
+\entry{21B1}{Rsh}{Upwards arrow with tip rightwards}
+\entry{21B2}{Ldsh}{Downwards arrow with tip leftwards}
+\entry{21B3}{Rdsh}{Downwards arrow with tip rightwards}
+\entry{21B6}{curvearrowleft}{Anticlockwise top semicircle arrow}
+\entry{21B7}{curvearrowright}{Clockwise top semicircle arrow}
+\entry{21BC}{leftharpoonup}{Leftwards harpoon with barb upwards}
+\entry{21BD}{leftharpoondown}{Leftwards harpoon with barb downwards}
+\entry{21BE}{upharpoonright}{Upwards harpoon with barb rightwards}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+21BF – U+21D4}}\par\blank[small]\labels
+\entry{21BF}{upharpoonleft}{Upwards harpoon with barb leftwards}
+\entry{21C0}{rightharpoonup}{Rightwards harpoon with barb upwards}
+\entry{21C1}{rightharpoondown}{Rightwards harpoon with barb downwards}
+\entry{21C2}{downharpoonright}{Downwards harpoon with barb rightwards}
+\entry{21C3}{downharpoonleft}{Downwards harpoon with barb leftwards}
+\entry{21C4}{rightleftarrows}{Rightwards arrow over leftwards arrow}
+\entry{21C5}{updownarrows}{Upwards arrow leftwards of downwards arrow}
+\entry{21C6}{leftrightarrows}{Leftwards arrow over rightwards arrow}
+\entry{21C7}{leftleftarrows}{Leftwards paired arrows}
+\entry{21C8}{upuparrows}{Upwards paired arrows}
+\entry{21C9}{rightrightarrows}{Rightwards paired arrows}
+\entry{21CA}{downdownarrows}{Downwards paired arrows}
+\entry{21CB}{leftrightharpoons}{Leftwards harpoon over rightwards harpoon}
+\entry{21CC}{rightleftharpoons}{Rightwards harpoon over leftwards harpoon}
+\entry{21CD}{nLeftarrow}{Leftwards double arrow with stroke}
+\entry{21CE}{nLeftrightarrow}{Left right double arrow with stroke}
+\entry{21CF}{nRightarrow}{Rightwards double arrow with stroke}
+\entry{21D0}{Leftarrow}{Leftwards double arrow}
+\entry{21D1}{Uparrow}{Upwards double arrow}
+\entry{21D2}{Rightarrow}{Rightwards double arrow}
+\entry{21D3}{Downarrow}{Downwards double arrow}
+\entry{21D4}{Leftrightarrow}{Left right double arrow}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+21D5 – U+21FE}}\par\blank[small]\labels
+\entry{21D5}{Updownarrow}{Up down double arrow}
+\entry{21D6}{Nwarrow}{North west double arrow}
+\entry{21D7}{Nearrow}{North east double arrow}
+\entry{21D8}{Searrow}{South east double arrow}
+\entry{21D9}{Swarrow}{South west double arrow}
+\entry{21DA}{Lleftarrow}{Leftwards triple arrow}
+\entry{21DB}{Rrightarrow}{Rightwards triple arrow}
+\entry{21DC}{leftsquigarrow}{Leftwards squiggle arrow}
+\entry{21DD}{rightsquigarrow}{Rightwards squiggle arrow}
+\entry{21E4}{barleftarrow}{Leftwards arrow to bar}
+\entry{21E5}{rightarrowbar}{Rightwards arrow to bar}
+\entry{21F4}{circleonrightarrow}{Right arrow with small circle}
+\entry{21F5}{downuparrows}{Downwards arrow leftwards of upwards arrow}
+\entry{21F6}{rightthreearrows}{Three rightwards arrows}
+\entry{21F7}{nvleftarrow}{Leftwards arrow with vertical stroke}
+\entry{21F8}{nvrightarrow}{Rightwards arrow with vertical stroke}
+\entry{21F9}{nvleftrightarrow}{Left right arrow with vertical stroke}
+\entry{21FA}{nVleftarrow}{Leftwards arrow with double vertical stroke}
+\entry{21FB}{nVrightarrow}{Rightwards arrow with double vertical stroke}
+\entry{21FC}{nVleftrightarrow}{Left right arrow with double vertical stroke}
+\entry{21FD}{leftarrowtriangle}{Leftwards open-headed arrow}
+\entry{21FE}{rightarrowtriangle}{Rightwards open-headed arrow}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+21FF – U+2243}}\par\blank[small]\labels
+\entry{21FF}{leftrightarrowtriangle}{Left right open-headed arrow}
+\entry{2208}{in}{Element of}
+\entry{2209}{notin}{Not an element of}
+\entry{220A}{smallin}{Small element of}
+\entry{220B}{ni}{Contains as member}
+\entry{220C}{nni}{Does not contain as member}
+\entry{220D}{smallni}{Small contains as member}
+\entry{221D}{propto}{Proportional to}
+\entry{2223}{mid}{Divides}
+\entry{2224}{nmid}{Does not divide}
+\entry{2225}{parallel}{Parallel to}
+\entry{2226}{nparallel}{Not parallel to}
+\entry{2236}{mathratio}{Ratio}
+\entry{2237}{Colon}{Proportion}
+\entry{2239}{dashcolon}{Excess}
+\entry{223A}{dotsminusdots}{Geometric proportion}
+\entry{223B}{kernelcontraction}{Homothetic}
+\entry{223C}{sim}{Tilde operator}
+\entry{223D}{backsim}{Reversed tilde}
+\entry{2241}{nsim}{Not tilde}
+\entry{2242}{eqsim}{Minus tilde}
+\entry{2243}{simeq}{Asymptotically equal to}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+2243 – U+2257}}\par\blank[small]\labels
+\entry{2243}{sime}{Asymptotically equal to}
+\entry{2244}{nsime}{Not asymptotically equal to}
+\entry{2244}{nsimeq}{Not asymptotically equal to}
+\entry{2245}{cong}{Approximately equal to}
+\entry{2246}{simneqq}{Approximately but not actually equal to}
+\entry{2247}{ncong}{Neither approximately nor actually equal to}
+\entry{2248}{approx}{Almost equal to}
+\entry{2249}{napprox}{Not almost equal to}
+\entry{224A}{approxeq}{Almost equal or equal to}
+\entry{224B}{approxident}{Triple tilde}
+\entry{224C}{backcong}{All equal to}
+\entry{224D}{asymp}{Equivalent to}
+\entry{224E}{Bumpeq}{Geometrically equivalent to}
+\entry{224F}{bumpeq}{Difference between}
+\entry{2250}{doteq}{Approaches the limit}
+\entry{2251}{Doteq}{Geometrically equal to}
+\entry{2252}{fallingdotseq}{Approximately equal to or the image of}
+\entry{2253}{risingdotseq}{Image of or approximately equal to}
+\entry{2254}{coloneq}{Colon equals}
+\entry{2255}{eqcolon}{Equals colon}
+\entry{2256}{eqcirc}{Ring in equal to}
+\entry{2257}{circeq}{Ring equal to}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+2258 – U+226D}}\par\blank[small]\labels
+\entry{2258}{arceq}{Corresponds to}
+\entry{2259}{wedgeq}{Estimates}
+\entry{225A}{veeeq}{Equiangular to}
+\entry{225B}{stareq}{Star equals}
+\entry{225C}{triangleq}{Delta equal to}
+\entry{225D}{eqdef}{Equal to by definition}
+\entry{225E}{measeq}{Measured by}
+\entry{225F}{questeq}{Questioned equal to}
+\entry{2260}{ne}{Not equal to}
+\entry{2261}{equiv}{Identical to}
+\entry{2262}{nequiv}{Not identical to}
+\entry{2263}{Equiv}{Strictly equivalent to}
+\entry{2264}{leq}{Less-than or equal to}
+\entry{2265}{geq}{Greater-than or equal to}
+\entry{2266}{leqq}{Less-than over equal to}
+\entry{2267}{geqq}{Greater-than over equal to}
+\entry{2268}{lneqq}{Less-than but not equal to}
+\entry{2269}{gneqq}{Greater-than but not equal to}
+\entry{226A}{ll}{Much less-than}
+\entry{226B}{gg}{Much greater-than}
+\entry{226C}{between}{Between}
+\entry{226D}{nasymp}{Not equivalent to}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+226E – U+2283}}\par\blank[small]\labels
+\entry{226E}{nless}{Not less-than}
+\entry{226F}{ngtr}{Not greater-than}
+\entry{2270}{nleq}{Neither less-than nor equal to}
+\entry{2271}{ngeq}{Neither greater-than nor equal to}
+\entry{2272}{lesssim}{Less-than or equivalent to}
+\entry{2273}{gtrsim}{Greater-than or equivalent to}
+\entry{2274}{nlesssim}{Neither less-than nor equivalent to}
+\entry{2275}{ngtrsim}{Neither greater-than nor equivalent to}
+\entry{2276}{lessgtr}{Less-than or greater-than}
+\entry{2277}{gtrless}{Greater-than or less-than}
+\entry{2278}{nlessgtr}{Neither less-than nor greater-than}
+\entry{2279}{ngtrless}{Neither greater-than nor less-than}
+\entry{227A}{prec}{Precedes}
+\entry{227B}{succ}{Succeeds}
+\entry{227C}{preccurlyeq}{Precedes or equal to}
+\entry{227D}{succcurlyeq}{Succeeds or equal to}
+\entry{227E}{precsim}{Precedes or equivalent to}
+\entry{227F}{succsim}{Succeeds or equivalent to}
+\entry{2280}{nprec}{Does not precede}
+\entry{2281}{nsucc}{Does not succeed}
+\entry{2282}{subset}{Subset of}
+\entry{2283}{supset}{Superset of}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+2284 – U+22AD}}\par\blank[small]\labels
+\entry{2284}{nsubset}{Not a subset of}
+\entry{2285}{nsupset}{Not a superset of}
+\entry{2286}{subseteq}{Subset of or equal to}
+\entry{2287}{supseteq}{Superset of or equal to}
+\entry{2288}{nsubseteq}{Neither a subset of nor equal to}
+\entry{2289}{nsupseteq}{Neither a superset of nor equal to}
+\entry{228A}{subsetneq}{Subset of with not equal to}
+\entry{228B}{supsetneq}{Superset of with not equal to}
+\entry{228F}{sqsubset}{Square image of}
+\entry{2290}{sqsupset}{Square original of}
+\entry{2291}{sqsubseteq}{Square image of or equal to}
+\entry{2292}{sqsupseteq}{Square original of or equal to}
+\entry{22A2}{vdash}{Right tack}
+\entry{22A3}{dashv}{Left tack}
+\entry{22A6}{assert}{Assertion}
+\entry{22A7}{models}{Models}
+\entry{22A8}{vDash}{True}
+\entry{22A9}{Vdash}{Forces}
+\entry{22AA}{Vvdash}{Triple vertical bar right turnstile}
+\entry{22AB}{VDash}{Double vertical bar double right turnstile}
+\entry{22AC}{nvdash}{Does not prove}
+\entry{22AD}{nvDash}{Not true}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+22AE – U+22DA}}\par\blank[small]\labels
+\entry{22AE}{nVdash}{Does not force}
+\entry{22AF}{nVDash}{Negated double vertical bar double right turnstile}
+\entry{22B0}{prurel}{Precedes under relation}
+\entry{22B1}{scurel}{Succeeds under relation}
+\entry{22B2}{vartriangleleft}{Normal subgroup of}
+\entry{22B3}{vartriangleright}{Contains as normal subgroup}
+\entry{22B4}{trianglelefteq}{Normal subgroup of or equal to}
+\entry{22B5}{trianglerighteq}{Contains as normal subgroup or equal to}
+\entry{22B6}{origof}{Original of}
+\entry{22B7}{imageof}{Image of}
+\entry{22B8}{multimap}{Multimap}
+\entry{22C8}{bowtie}{Bowtie}
+\entry{22CD}{backsimeq}{Reversed tilde equals}
+\entry{22D0}{Subset}{Double subset}
+\entry{22D1}{Supset}{Double superset}
+\entry{22D4}{pitchfork}{Pitchfork}
+\entry{22D5}{equalparallel}{Equal and parallel to}
+\entry{22D6}{lessdot}{Less-than with dot}
+\entry{22D7}{gtrdot}{Greater-than with dot}
+\entry{22D8}{lll}{Very much less-than}
+\entry{22D9}{ggg}{Very much greater-than}
+\entry{22DA}{lesseqgtr}{Less-than equal to or greater-than}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+22DB – U+22F1}}\par\blank[small]\labels
+\entry{22DB}{gtreqless}{Greater-than equal to or less-than}
+\entry{22DC}{eqless}{Equal to or less-than}
+\entry{22DD}{eqgtr}{Equal to or greater-than}
+\entry{22DE}{curlyeqprec}{Equal to or precedes}
+\entry{22DF}{curlyeqsucc}{Equal to or succeeds}
+\entry{22E0}{npreccurlyeq}{Does not precede or equal}
+\entry{22E1}{nsucccurlyeq}{Does not succeed or equal}
+\entry{22E2}{nsqsubseteq}{Not square image of or equal to}
+\entry{22E3}{nsqsupseteq}{Not square original of or equal to}
+\entry{22E4}{sqsubsetneq}{Square image of or not equal to}
+\entry{22E5}{sqsupsetneq}{Square original of or not equal to}
+\entry{22E6}{lnsim}{Less-than but not equivalent to}
+\entry{22E7}{gnsim}{Greater-than but not equivalent to}
+\entry{22E8}{precnsim}{Precedes but not equivalent to}
+\entry{22E9}{succnsim}{Succeeds but not equivalent to}
+\entry{22EA}{nvartriangleleft}{Not normal subgroup of}
+\entry{22EB}{nvartriangleright}{Does not contain as normal subgroup}
+\entry{22EC}{ntrianglelefteq}{Not normal subgroup of or equal to}
+\entry{22ED}{ntrianglerighteq}{Does not contain as normal subgroup or equal}
+\entry{22EE}{vdots}{Vertical ellipsis}
+\entry{22F0}{adots}{Up right diagonal ellipsis}
+\entry{22F1}{ddots}{Down right diagonal ellipsis}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+22F2 – U+27D2}}\par\blank[small]\labels
+\entry{22F2}{disin}{Element of with long horizontal stroke}
+\entry{22F3}{varisins}{Element of with vertical bar at end of horizontal stroke}
+\entry{22F4}{isins}{Small element of with vertical bar at end of horizontal stroke}
+\entry{22F5}{isindot}{Element of with dot above}
+\entry{22F6}{varisinobar}{Element of with overbar}
+\entry{22F7}{isinobar}{Small element of with overbar}
+\entry{22F8}{isinvb}{Element of with underbar}
+\entry{22F9}{isinE}{Element of with two horizontal strokes}
+\entry{22FA}{nisd}{Contains with long horizontal stroke}
+\entry{22FB}{varnis}{Contains with vertical bar at end of horizontal stroke}
+\entry{22FC}{nis}{Small contains with vertical bar at end of horizontal stroke}
+\entry{22FD}{varniobar}{Contains with overbar}
+\entry{22FE}{niobar}{Small contains with overbar}
+\entry{22FF}{bagmember}{Z notation bag membership}
+\entry{2322}{frown}{Frown}
+\entry{2323}{smile}{Smile}
+\entry{233F}{APLnotslash}{Apl functional symbol slash bar}
+\entry{25B5}{vartriangle}{White up-pointing small triangle}
+\entry{27C2}{perp}{Perpendicular}
+\entry{27C8}{bsolhsub}{Reverse solidus preceding subset}
+\entry{27C9}{suphsol}{Superset preceding solidus}
+\entry{27D2}{upin}{Element of opening upwards}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+27D3 – U+27FD}}\par\blank[small]\labels
+\entry{27D3}{pullback}{Lower right corner with dot}
+\entry{27D4}{pushout}{Upper left corner with dot}
+\entry{27DA}{DashVDash}{Left and right double turnstile}
+\entry{27DB}{dashVdash}{Left and right tack}
+\entry{27DC}{multimapinv}{Left multimap}
+\entry{27DD}{vlongdash}{Long right tack}
+\entry{27DE}{longdashv}{Long left tack}
+\entry{27DF}{cirbot}{Up tack with circle above}
+\entry{27F0}{UUparrow}{Upwards quadruple arrow}
+\entry{27F1}{DDownarrow}{Downwards quadruple arrow}
+\entry{27F2}{acwgapcirclearrow}{Anticlockwise gapped circle arrow}
+\entry{27F3}{cwgapcirclearrow}{Clockwise gapped circle arrow}
+\entry{27F4}{rightarrowonoplus}{Right arrow with circled plus}
+\entry{27F5}{longleftarrow}{Long leftwards arrow}
+\entry{27F6}{longrightarrow}{Long rightwards arrow}
+\entry{27F7}{longleftrightarrow}{Long left right arrow}
+\entry{27F8}{Longleftarrow}{Long leftwards double arrow}
+\entry{27F9}{Longrightarrow}{Long rightwards double arrow}
+\entry{27FA}{Longleftrightarrow}{Long left right double arrow}
+\entry{27FB}{longmapsfrom}{Long leftwards arrow from bar}
+\entry{27FC}{longmapsto}{Long rightwards arrow from bar}
+\entry{27FD}{Longmapsfrom}{Long leftwards double arrow from bar}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+27FE – U+2913}}\par\blank[small]\labels
+\entry{27FE}{Longmapsto}{Long rightwards double arrow from bar}
+\entry{27FF}{longrightsquigarrow}{Long rightwards squiggle arrow}
+\entry{2900}{nvtwoheadrightarrow}{Rightwards two-headed arrow with vertical stroke}
+\entry{2901}{nVtwoheadrightarrow}{Rightwards two-headed arrow with double vertical stroke}
+\entry{2902}{nvLeftarrow}{Leftwards double arrow with vertical stroke}
+\entry{2903}{nvRightarrow}{Rightwards double arrow with vertical stroke}
+\entry{2904}{nvLeftrightarrow}{Left right double arrow with vertical stroke}
+\entry{2905}{twoheadmapsto}{Rightwards two-headed arrow from bar}
+\entry{2906}{Mapsfrom}{Leftwards double arrow from bar}
+\entry{2907}{Mapsto}{Rightwards double arrow from bar}
+\entry{2908}{downarrowbarred}{Downwards arrow with horizontal stroke}
+\entry{2909}{uparrowbarred}{Upwards arrow with horizontal stroke}
+\entry{290A}{Uuparrow}{Upwards triple arrow}
+\entry{290B}{Ddownarrow}{Downwards triple arrow}
+\entry{290C}{leftbkarrow}{Leftwards double dash arrow}
+\entry{290D}{rightbkarrow}{Rightwards double dash arrow}
+\entry{290E}{leftdbkarrow}{Leftwards triple dash arrow}
+\entry{290F}{dbkarrow}{Rightwards triple dash arrow}
+\entry{2910}{drbkarrow}{Rightwards two-headed triple dash arrow}
+\entry{2911}{rightdotarrow}{Rightwards arrow with dotted stem}
+\entry{2912}{baruparrow}{Upwards arrow to bar}
+\entry{2913}{downarrowbar}{Downwards arrow to bar}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+2914 – U+2929}}\par\blank[small]\labels
+\entry{2914}{nvrightarrowtail}{Rightwards arrow with tail with vertical stroke}
+\entry{2915}{nVrightarrowtail}{Rightwards arrow with tail with double vertical stroke}
+\entry{2916}{twoheadrightarrowtail}{Rightwards two-headed arrow with tail}
+\entry{2917}{nvtwoheadrightarrowtail}{Rightwards two-headed arrow with tail with vertical stroke}
+\entry{2918}{nVtwoheadrightarrowtail}{Rightwards two-headed arrow with tail with double vertical stroke}
+\entry{2919}{lefttail}{Leftwards arrow-tail}
+\entry{291A}{righttail}{Rightwards arrow-tail}
+\entry{291B}{leftdbltail}{Leftwards double arrow-tail}
+\entry{291C}{rightdbltail}{Rightwards double arrow-tail}
+\entry{291D}{diamondleftarrow}{Leftwards arrow to black diamond}
+\entry{291E}{rightarrowdiamond}{Rightwards arrow to black diamond}
+\entry{291F}{diamondleftarrowbar}{Leftwards arrow from bar to black diamond}
+\entry{2920}{barrightarrowdiamond}{Rightwards arrow from bar to black diamond}
+\entry{2921}{nwsearrow}{North west and south east arrow}
+\entry{2922}{neswarrow}{North east and south west arrow}
+\entry{2923}{hknwarrow}{North west arrow with hook}
+\entry{2924}{hknearrow}{North east arrow with hook}
+\entry{2925}{hksearrow}{South east arrow with hook}
+\entry{2926}{hkswarrow}{South west arrow with hook}
+\entry{2927}{tona}{North west arrow and north east arrow}
+\entry{2928}{toea}{North east arrow and south east arrow}
+\entry{2929}{tosa}{South east arrow and south west arrow}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+292A – U+2949}}\par\blank[small]\labels
+\entry{292A}{towa}{South west arrow and north west arrow}
+\entry{2933}{rightcurvedarrow}{Wave arrow pointing directly right}
+\entry{2936}{leftdowncurvedarrow}{Arrow pointing downwards then curving leftwards}
+\entry{2937}{rightdowncurvedarrow}{Arrow pointing downwards then curving rightwards}
+\entry{2938}{cwrightarcarrow}{Right-side arc clockwise arrow}
+\entry{2939}{acwleftarcarrow}{Left-side arc anticlockwise arrow}
+\entry{293A}{acwoverarcarrow}{Top arc anticlockwise arrow}
+\entry{293B}{acwunderarcarrow}{Bottom arc anticlockwise arrow}
+\entry{293C}{curvearrowrightminus}{Top arc clockwise arrow with minus}
+\entry{293D}{curvearrowleftplus}{Top arc anticlockwise arrow with plus}
+\entry{293E}{cwundercurvearrow}{Lower right semicircular clockwise arrow}
+\entry{293F}{ccwundercurvearrow}{Lower left semicircular anticlockwise arrow}
+\entry{2940}{acwcirclearrow}{Anticlockwise closed circle arrow}
+\entry{2941}{cwcirclearrow}{Clockwise closed circle arrow}
+\entry{2942}{rightarrowshortleftarrow}{Rightwards arrow above short leftwards arrow}
+\entry{2943}{leftarrowshortrightarrow}{Leftwards arrow above short rightwards arrow}
+\entry{2944}{shortrightarrowleftarrow}{Short rightwards arrow above leftwards arrow}
+\entry{2945}{rightarrowplus}{Rightwards arrow with plus below}
+\entry{2946}{leftarrowplus}{Leftwards arrow with plus below}
+\entry{2947}{rightarrowx}{Rightwards arrow through x}
+\entry{2948}{leftrightarrowcircle}{Left right arrow through small circle}
+\entry{2949}{twoheaduparrowcircle}{Upwards two-headed arrow from small circle}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+294A – U+295F}}\par\blank[small]\labels
+\entry{294A}{leftrightharpoonupdown}{Left barb up right barb down harpoon}
+\entry{294B}{leftrightharpoondownup}{Left barb down right barb up harpoon}
+\entry{294C}{updownharpoonrightleft}{Up barb right down barb left harpoon}
+\entry{294D}{updownharpoonleftright}{Up barb left down barb right harpoon}
+\entry{294E}{leftrightharpoonupup}{Left barb up right barb up harpoon}
+\entry{294F}{updownharpoonrightright}{Up barb right down barb right harpoon}
+\entry{2950}{leftrightharpoondowndown}{Left barb down right barb down harpoon}
+\entry{2951}{updownharpoonleftleft}{Up barb left down barb left harpoon}
+\entry{2952}{barleftharpoonup}{Leftwards harpoon with barb up to bar}
+\entry{2953}{rightharpoonupbar}{Rightwards harpoon with barb up to bar}
+\entry{2954}{barupharpoonright}{Upwards harpoon with barb right to bar}
+\entry{2955}{downharpoonrightbar}{Downwards harpoon with barb right to bar}
+\entry{2956}{barleftharpoondown}{Leftwards harpoon with barb down to bar}
+\entry{2957}{rightharpoondownbar}{Rightwards harpoon with barb down to bar}
+\entry{2958}{barupharpoonleft}{Upwards harpoon with barb left to bar}
+\entry{2959}{downharpoonleftbar}{Downwards harpoon with barb left to bar}
+\entry{295A}{leftharpoonupbar}{Leftwards harpoon with barb up from bar}
+\entry{295B}{barrightharpoonup}{Rightwards harpoon with barb up from bar}
+\entry{295C}{upharpoonrightbar}{Upwards harpoon with barb right from bar}
+\entry{295D}{bardownharpoonright}{Downwards harpoon with barb right from bar}
+\entry{295E}{leftharpoondownbar}{Leftwards harpoon with barb down from bar}
+\entry{295F}{barrightharpoondown}{Rightwards harpoon with barb down from bar}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+2960 – U+2975}}\par\blank[small]\labels
+\entry{2960}{upharpoonleftbar}{Upwards harpoon with barb left from bar}
+\entry{2961}{bardownharpoonleft}{Downwards harpoon with barb left from bar}
+\entry{2962}{leftharpoonsupdown}{Leftwards harpoon with barb up above leftwards harpoon with barb down}
+\entry{2963}{upharpoonsleftright}{Upwards harpoon with barb left beside upwards harpoon with barb right}
+\entry{2964}{rightharpoonsupdown}{Rightwards harpoon with barb up above rightwards harpoon with barb down}
+\entry{2965}{downharpoonsleftright}{Downwards harpoon with barb left beside downwards harpoon with barb right}
+\entry{2966}{leftrightharpoonsup}{Leftwards harpoon with barb up above rightwards harpoon with barb up}
+\entry{2967}{leftrightharpoonsdown}{Leftwards harpoon with barb down above rightwards harpoon with barb down}
+\entry{2968}{rightleftharpoonsup}{Rightwards harpoon with barb up above leftwards harpoon with barb up}
+\entry{2969}{rightleftharpoonsdown}{Rightwards harpoon with barb down above leftwards harpoon with barb down}
+\entry{296A}{leftharpoonupdash}{Leftwards harpoon with barb up above long dash}
+\entry{296B}{dashleftharpoondown}{Leftwards harpoon with barb down below long dash}
+\entry{296C}{rightharpoonupdash}{Rightwards harpoon with barb up above long dash}
+\entry{296D}{dashrightharpoondown}{Rightwards harpoon with barb down below long dash}
+\entry{296E}{updownharpoonsleftright}{Upwards harpoon with barb left beside downwards harpoon with barb right}
+\entry{296F}{downupharpoonsleftright}{Downwards harpoon with barb left beside upwards harpoon with barb right}
+\entry{2970}{rightimply}{Right double arrow with rounded head}
+\entry{2971}{equalrightarrow}{Equals sign above rightwards arrow}
+\entry{2972}{similarrightarrow}{Tilde operator above rightwards arrow}
+\entry{2973}{leftarrowsimilar}{Leftwards arrow above tilde operator}
+\entry{2974}{rightarrowsimilar}{Rightwards arrow above tilde operator}
+\entry{2975}{rightarrowapprox}{Rightwards arrow above almost equal to}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+2976 – U+29E3}}\par\blank[small]\labels
+\entry{2976}{ltlarr}{Less-than above leftwards arrow}
+\entry{2977}{leftarrowless}{Leftwards arrow through less-than}
+\entry{2978}{gtrarr}{Greater-than above rightwards arrow}
+\entry{2979}{subrarr}{Subset above rightwards arrow}
+\entry{297A}{leftarrowsubset}{Leftwards arrow through subset}
+\entry{297B}{suplarr}{Superset above leftwards arrow}
+\entry{297C}{leftfishtail}{Left fish tail}
+\entry{297D}{rightfishtail}{Right fish tail}
+\entry{297E}{upfishtail}{Up fish tail}
+\entry{297F}{downfishtail}{Down fish tail}
+\entry{2982}{typecolon}{Z notation type colon}
+\entry{29CE}{rtriltri}{Right triangle above left triangle}
+\entry{29CF}{ltrivb}{Left triangle beside vertical bar}
+\entry{29D0}{vbrtri}{Vertical bar beside right triangle}
+\entry{29D1}{lfbowtie}{Bowtie with left half black}
+\entry{29D2}{rfbowtie}{Bowtie with right half black}
+\entry{29D3}{fbowtie}{Black bowtie}
+\entry{29D4}{lftimes}{Times with left half black}
+\entry{29D5}{rftimes}{Times with right half black}
+\entry{29DF}{dualmap}{Double-ended multimap}
+\entry{29E1}{lrtriangleeq}{Increases as}
+\entry{29E3}{eparsl}{Equals sign and slanted parallel}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+29E4 – U+2A78}}\par\blank[small]\labels
+\entry{29E4}{smeparsl}{Equals sign and slanted parallel with tilde above}
+\entry{29E5}{eqvparsl}{Identical to and slanted parallel}
+\entry{29E6}{gleichstark}{Gleich stark}
+\entry{29F4}{ruledelayed}{Rule-delayed}
+\entry{2A59}{veeonwedge}{Logical or overlapping logical and}
+\entry{2A66}{eqdot}{Equals sign with dot below}
+\entry{2A67}{dotequiv}{Identical with dot above}
+\entry{2A68}{equivVert}{Triple horizontal bar with double vertical stroke}
+\entry{2A69}{equivVvert}{Triple horizontal bar with triple vertical stroke}
+\entry{2A6A}{dotsim}{Tilde operator with dot above}
+\entry{2A6B}{simrdots}{Tilde operator with rising dots}
+\entry{2A6C}{simminussim}{Similar minus similar}
+\entry{2A6D}{congdot}{Congruent with dot above}
+\entry{2A6E}{asteq}{Equals with asterisk}
+\entry{2A6F}{hatapprox}{Almost equal to with circumflex accent}
+\entry{2A70}{approxeqq}{Approximately equal or equal to}
+\entry{2A73}{eqqsim}{Equals sign above tilde operator}
+\entry{2A74}{Coloneq}{Double colon equal}
+\entry{2A75}{eqeq}{Two consecutive equals signs}
+\entry{2A76}{eqeqeq}{Three consecutive equals signs}
+\entry{2A77}{ddotseq}{Equals sign with two dots above and two dots below}
+\entry{2A78}{equivDD}{Equivalent with four dots above}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+2A79 – U+2A8E}}\par\blank[small]\labels
+\entry{2A79}{ltcir}{Less-than with circle inside}
+\entry{2A7A}{gtcir}{Greater-than with circle inside}
+\entry{2A7B}{ltquest}{Less-than with question mark above}
+\entry{2A7C}{gtquest}{Greater-than with question mark above}
+\entry{2A7D}{leqslant}{Less-than or slanted equal to}
+\entry{2A7E}{geqslant}{Greater-than or slanted equal to}
+\entry{2A7F}{lesdot}{Less-than or slanted equal to with dot inside}
+\entry{2A80}{gesdot}{Greater-than or slanted equal to with dot inside}
+\entry{2A81}{lesdoto}{Less-than or slanted equal to with dot above}
+\entry{2A82}{gesdoto}{Greater-than or slanted equal to with dot above}
+\entry{2A83}{lesdotor}{Less-than or slanted equal to with dot above right}
+\entry{2A84}{gesdotol}{Greater-than or slanted equal to with dot above left}
+\entry{2A85}{lessapprox}{Less-than or approximate}
+\entry{2A86}{gtrapprox}{Greater-than or approximate}
+\entry{2A87}{lneq}{Less-than and single-line not equal to}
+\entry{2A88}{gneq}{Greater-than and single-line not equal to}
+\entry{2A89}{lnapprox}{Less-than and not approximate}
+\entry{2A8A}{gnapprox}{Greater-than and not approximate}
+\entry{2A8B}{lesseqqgtr}{Less-than above double-line equal above greater-than}
+\entry{2A8C}{gtreqqless}{Greater-than above double-line equal above less-than}
+\entry{2A8D}{lsime}{Less-than above similar or equal}
+\entry{2A8E}{gsime}{Greater-than above similar or equal}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+2A8F – U+2AA4}}\par\blank[small]\labels
+\entry{2A8F}{lsimg}{Less-than above similar above greater-than}
+\entry{2A90}{gsiml}{Greater-than above similar above less-than}
+\entry{2A91}{lgE}{Less-than above greater-than above double-line equal}
+\entry{2A92}{glE}{Greater-than above less-than above double-line equal}
+\entry{2A93}{lesges}{Less-than above slanted equal above greater-than above slanted equal}
+\entry{2A94}{gesles}{Greater-than above slanted equal above less-than above slanted equal}
+\entry{2A95}{eqslantless}{Slanted equal to or less-than}
+\entry{2A96}{eqslantgtr}{Slanted equal to or greater-than}
+\entry{2A97}{elsdot}{Slanted equal to or less-than with dot inside}
+\entry{2A98}{egsdot}{Slanted equal to or greater-than with dot inside}
+\entry{2A99}{eqqless}{Double-line equal to or less-than}
+\entry{2A9A}{eqqgtr}{Double-line equal to or greater-than}
+\entry{2A9B}{eqqslantless}{Double-line slanted equal to or less-than}
+\entry{2A9C}{eqqslantgtr}{Double-line slanted equal to or greater-than}
+\entry{2A9D}{simless}{Similar or less-than}
+\entry{2A9E}{simgtr}{Similar or greater-than}
+\entry{2A9F}{simlE}{Similar above less-than above equals sign}
+\entry{2AA0}{simgE}{Similar above greater-than above equals sign}
+\entry{2AA1}{Lt}{Double nested less-than}
+\entry{2AA2}{Gt}{Double nested greater-than}
+\entry{2AA3}{partialmeetcontraction}{Double nested less-than with underbar}
+\entry{2AA4}{glj}{Greater-than overlapping less-than}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+2AA5 – U+2ABA}}\par\blank[small]\labels
+\entry{2AA5}{gla}{Greater-than beside less-than}
+\entry{2AA6}{ltcc}{Less-than closed by curve}
+\entry{2AA7}{gtcc}{Greater-than closed by curve}
+\entry{2AA8}{lescc}{Less-than closed by curve above slanted equal}
+\entry{2AA9}{gescc}{Greater-than closed by curve above slanted equal}
+\entry{2AAA}{smt}{Smaller than}
+\entry{2AAB}{lat}{Larger than}
+\entry{2AAC}{smte}{Smaller than or equal to}
+\entry{2AAD}{late}{Larger than or equal to}
+\entry{2AAE}{bumpeqq}{Equals sign with bumpy above}
+\entry{2AAF}{preceq}{Precedes above single-line equals sign}
+\entry{2AB0}{succeq}{Succeeds above single-line equals sign}
+\entry{2AB1}{precneq}{Precedes above single-line not equal to}
+\entry{2AB2}{succneq}{Succeeds above single-line not equal to}
+\entry{2AB3}{preceqq}{Precedes above equals sign}
+\entry{2AB4}{succeqq}{Succeeds above equals sign}
+\entry{2AB5}{precneqq}{Precedes above not equal to}
+\entry{2AB6}{succneqq}{Succeeds above not equal to}
+\entry{2AB7}{precapprox}{Precedes above almost equal to}
+\entry{2AB8}{succapprox}{Succeeds above almost equal to}
+\entry{2AB9}{precnapprox}{Precedes above not almost equal to}
+\entry{2ABA}{succnapprox}{Succeeds above not almost equal to}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+2ABB – U+2AD0}}\par\blank[small]\labels
+\entry{2ABB}{Prec}{Double precedes}
+\entry{2ABC}{Succ}{Double succeeds}
+\entry{2ABD}{subsetdot}{Subset with dot}
+\entry{2ABE}{supsetdot}{Superset with dot}
+\entry{2ABF}{subsetplus}{Subset with plus sign below}
+\entry{2AC0}{supsetplus}{Superset with plus sign below}
+\entry{2AC1}{submult}{Subset with multiplication sign below}
+\entry{2AC2}{supmult}{Superset with multiplication sign below}
+\entry{2AC3}{subedot}{Subset of or equal to with dot above}
+\entry{2AC4}{supedot}{Superset of or equal to with dot above}
+\entry{2AC5}{subseteqq}{Subset of above equals sign}
+\entry{2AC6}{supseteqq}{Superset of above equals sign}
+\entry{2AC7}{subsim}{Subset of above tilde operator}
+\entry{2AC8}{supsim}{Superset of above tilde operator}
+\entry{2AC9}{subsetapprox}{Subset of above almost equal to}
+\entry{2ACA}{supsetapprox}{Superset of above almost equal to}
+\entry{2ACB}{subsetneqq}{Subset of above not equal to}
+\entry{2ACC}{supsetneqq}{Superset of above not equal to}
+\entry{2ACD}{lsqhook}{Square left open box operator}
+\entry{2ACE}{rsqhook}{Square right open box operator}
+\entry{2ACF}{csub}{Closed subset}
+\entry{2AD0}{csup}{Closed superset}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+2AD1 – U+2AE7}}\par\blank[small]\labels
+\entry{2AD1}{csube}{Closed subset or equal to}
+\entry{2AD2}{csupe}{Closed superset or equal to}
+\entry{2AD3}{subsup}{Subset above superset}
+\entry{2AD4}{supsub}{Superset above subset}
+\entry{2AD5}{subsub}{Subset above subset}
+\entry{2AD6}{supsup}{Superset above superset}
+\entry{2AD7}{suphsub}{Superset beside subset}
+\entry{2AD8}{supdsub}{Superset beside and joined by dash with subset}
+\entry{2AD9}{forkv}{Element of opening downwards}
+\entry{2ADA}{topfork}{Pitchfork with tee top}
+\entry{2ADB}{mlcp}{Transversal intersection}
+\entry{2ADC}{forks}{Forking}
+\entry{2ADD}{forksnot}{Nonforking}
+\entry{2ADE}{shortlefttack}{Short left tack}
+\entry{2ADF}{shortdowntack}{Short down tack}
+\entry{2AE0}{shortuptack}{Short up tack}
+\entry{2AE2}{vDdash}{Vertical bar triple right turnstile}
+\entry{2AE3}{dashV}{Double vertical bar left turnstile}
+\entry{2AE4}{Dashv}{Vertical bar double left turnstile}
+\entry{2AE5}{DashV}{Double vertical bar double left turnstile}
+\entry{2AE6}{varVdash}{Long dash from left member of double vertical}
+\entry{2AE7}{Barv}{Short down tack with overbar}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+2AE8 – U+2B36}}\par\blank[small]\labels
+\entry{2AE8}{vBar}{Short up tack with underbar}
+\entry{2AE9}{vBarv}{Short up tack above short down tack}
+\entry{2AEA}{barV}{Double down tack}
+\entry{2AEB}{Vbar}{Double up tack}
+\entry{2AEC}{Not}{Double stroke not sign}
+\entry{2AED}{bNot}{Reversed double stroke not sign}
+\entry{2AEE}{revnmid}{Does not divide with reversed negation slash}
+\entry{2AEF}{cirmid}{Vertical line with circle above}
+\entry{2AF0}{midcir}{Vertical line with circle below}
+\entry{2AF2}{nhpar}{Parallel with horizontal stroke}
+\entry{2AF3}{parsim}{Parallel with tilde operator}
+\entry{2AF7}{lllnest}{Triple nested less-than}
+\entry{2AF8}{gggnest}{Triple nested greater-than}
+\entry{2AF9}{leqqslant}{Double-line slanted less-than or equal to}
+\entry{2AFA}{geqqslant}{Double-line slanted greater-than or equal to}
+\entry{2B30}{circleonleftarrow}{Left arrow with small circle}
+\entry{2B31}{leftthreearrows}{Three leftwards arrows}
+\entry{2B32}{leftarrowonoplus}{Left arrow with circled plus}
+\entry{2B33}{longleftsquigarrow}{Long leftwards squiggle arrow}
+\entry{2B34}{nvtwoheadleftarrow}{Leftwards two-headed arrow with vertical stroke}
+\entry{2B35}{nVtwoheadleftarrow}{Leftwards two-headed arrow with double vertical stroke}
+\entry{2B36}{twoheadmapsfrom}{Leftwards two-headed arrow from bar}
+\page
+\noindent{\ss\bfb\color[ink]{12. Relation symbols}}\par
+{\ss\tfx\color[muted]{U+2B37 – U+2B4C}}\par\blank[small]\labels
+\entry{2B37}{twoheadleftdbkarrow}{Leftwards two-headed triple dash arrow}
+\entry{2B38}{leftdotarrow}{Leftwards arrow with dotted stem}
+\entry{2B39}{nvleftarrowtail}{Leftwards arrow with tail with vertical stroke}
+\entry{2B3A}{nVleftarrowtail}{Leftwards arrow with tail with double vertical stroke}
+\entry{2B3B}{twoheadleftarrowtail}{Leftwards two-headed arrow with tail}
+\entry{2B3C}{nvtwoheadleftarrowtail}{Leftwards two-headed arrow with tail with vertical stroke}
+\entry{2B3D}{nVtwoheadleftarrowtail}{Leftwards two-headed arrow with tail with double vertical stroke}
+\entry{2B3E}{leftarrowx}{Leftwards arrow through x}
+\entry{2B3F}{leftcurvedarrow}{Wave arrow pointing directly left}
+\entry{2B40}{equalleftarrow}{Equals sign above leftwards arrow}
+\entry{2B41}{bsimilarleftarrow}{Reverse tilde operator above leftwards arrow}
+\entry{2B42}{leftarrowbackapprox}{Leftwards arrow above reverse almost equal to}
+\entry{2B43}{rightarrowgtr}{Rightwards arrow through greater-than}
+\entry{2B44}{rightarrowsupset}{Rightwards arrow through superset}
+\entry{2B45}{LLeftarrow}{Leftwards quadruple arrow}
+\entry{2B46}{RRightarrow}{Rightwards quadruple arrow}
+\entry{2B47}{bsimilarrightarrow}{Reverse tilde operator above rightwards arrow}
+\entry{2B48}{rightarrowbackapprox}{Rightwards arrow above reverse almost equal to}
+\entry{2B49}{similarleftarrow}{Tilde operator above leftwards arrow}
+\entry{2B4A}{leftarrowapprox}{Leftwards arrow above almost equal to}
+\entry{2B4B}{leftarrowbsimilar}{Leftwards arrow above reverse tilde operator}
+\entry{2B4C}{rightarrowbsimilar}{Rightwards arrow above reverse tilde operator}
+\page
+\reference[class13]{Alphabetical symbols}
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Upright, Greek, uppercase}}\par\blank[small]\labels
+\entry{0391}{mupAlpha}{Greek capital letter alpha}
+\entry{0392}{mupBeta}{Greek capital letter beta}
+\entry{0393}{mupGamma}{Greek capital letter gamma}
+\entry{0394}{mupDelta}{Greek capital letter delta}
+\entry{0395}{mupEpsilon}{Greek capital letter epsilon}
+\entry{0396}{mupZeta}{Greek capital letter zeta}
+\entry{0397}{mupEta}{Greek capital letter eta}
+\entry{0398}{mupTheta}{Greek capital letter theta}
+\entry{0399}{mupIota}{Greek capital letter iota}
+\entry{039A}{mupKappa}{Greek capital letter kappa}
+\entry{039B}{mupLambda}{Greek capital letter lamda}
+\entry{039C}{mupMu}{Greek capital letter mu}
+\entry{039D}{mupNu}{Greek capital letter nu}
+\entry{039E}{mupXi}{Greek capital letter xi}
+\entry{039F}{mupOmicron}{Greek capital letter omicron}
+\entry{03A0}{mupPi}{Greek capital letter pi}
+\entry{03A1}{mupRho}{Greek capital letter rho}
+\entry{03A3}{mupSigma}{Greek capital letter sigma}
+\entry{03A4}{mupTau}{Greek capital letter tau}
+\entry{03A5}{mupUpsilon}{Greek capital letter upsilon}
+\entry{03A6}{mupPhi}{Greek capital letter phi}
+\entry{03A7}{mupChi}{Greek capital letter chi}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Upright, Greek, uppercase}}\par\blank[small]\labels
+\entry{03A8}{mupPsi}{Greek capital letter psi}
+\entry{03A9}{mupOmega}{Greek capital letter omega}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Upright, Greek, lowercase}}\par\blank[small]\labels
+\entry{03B1}{mupalpha}{Greek small letter alpha}
+\entry{03B2}{mupbeta}{Greek small letter beta}
+\entry{03B3}{mupgamma}{Greek small letter gamma}
+\entry{03B4}{mupdelta}{Greek small letter delta}
+\entry{03B5}{mupvarepsilon}{Greek small letter epsilon}
+\entry{03B6}{mupzeta}{Greek small letter zeta}
+\entry{03B7}{mupeta}{Greek small letter eta}
+\entry{03B8}{muptheta}{Greek small letter theta}
+\entry{03B9}{mupiota}{Greek small letter iota}
+\entry{03BA}{mupkappa}{Greek small letter kappa}
+\entry{03BB}{muplambda}{Greek small letter lamda}
+\entry{03BC}{mupmu}{Greek small letter mu}
+\entry{03BD}{mupnu}{Greek small letter nu}
+\entry{03BE}{mupxi}{Greek small letter xi}
+\entry{03BF}{mupomicron}{Greek small letter omicron}
+\entry{03C0}{muppi}{Greek small letter pi}
+\entry{03C1}{muprho}{Greek small letter rho}
+\entry{03C2}{mupvarsigma}{Greek small letter final sigma}
+\entry{03C3}{mupsigma}{Greek small letter sigma}
+\entry{03C4}{muptau}{Greek small letter tau}
+\entry{03C5}{mupupsilon}{Greek small letter upsilon}
+\entry{03C6}{mupvarphi}{Greek small letter phi}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Upright, Greek, lowercase}}\par\blank[small]\labels
+\entry{03C7}{mupchi}{Greek small letter chi}
+\entry{03C8}{muppsi}{Greek small letter psi}
+\entry{03C9}{mupomega}{Greek small letter omega}
+\entry{03D1}{mupvartheta}{Greek theta symbol}
+\entry{03D5}{mupphi}{Greek phi symbol}
+\entry{03D6}{mupvarpi}{Greek pi symbol}
+\entry{03DC}{upDigamma}{Greek letter digamma}
+\entry{03DD}{updigamma}{Greek small letter digamma}
+\entry{03F0}{mupvarkappa}{Greek kappa symbol}
+\entry{03F1}{mupvarrho}{Greek rho symbol}
+\entry{03F4}{mupvarTheta}{Greek capital theta symbol}
+\entry{03F5}{mupepsilon}{Greek lunate epsilon symbol}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Italic, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D434}{mitA}{Mathematical italic capital a}
+\entry{1D435}{mitB}{Mathematical italic capital b}
+\entry{1D436}{mitC}{Mathematical italic capital c}
+\entry{1D437}{mitD}{Mathematical italic capital d}
+\entry{1D438}{mitE}{Mathematical italic capital e}
+\entry{1D439}{mitF}{Mathematical italic capital f}
+\entry{1D43A}{mitG}{Mathematical italic capital g}
+\entry{1D43B}{mitH}{Mathematical italic capital h}
+\entry{1D43C}{mitI}{Mathematical italic capital i}
+\entry{1D43D}{mitJ}{Mathematical italic capital j}
+\entry{1D43E}{mitK}{Mathematical italic capital k}
+\entry{1D43F}{mitL}{Mathematical italic capital l}
+\entry{1D440}{mitM}{Mathematical italic capital m}
+\entry{1D441}{mitN}{Mathematical italic capital n}
+\entry{1D442}{mitO}{Mathematical italic capital o}
+\entry{1D443}{mitP}{Mathematical italic capital p}
+\entry{1D444}{mitQ}{Mathematical italic capital q}
+\entry{1D445}{mitR}{Mathematical italic capital r}
+\entry{1D446}{mitS}{Mathematical italic capital s}
+\entry{1D447}{mitT}{Mathematical italic capital t}
+\entry{1D448}{mitU}{Mathematical italic capital u}
+\entry{1D449}{mitV}{Mathematical italic capital v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Italic, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D44A}{mitW}{Mathematical italic capital w}
+\entry{1D44B}{mitX}{Mathematical italic capital x}
+\entry{1D44C}{mitY}{Mathematical italic capital y}
+\entry{1D44D}{mitZ}{Mathematical italic capital z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Italic, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D44E}{mita}{Mathematical italic small a}
+\entry{1D44F}{mitb}{Mathematical italic small b}
+\entry{1D450}{mitc}{Mathematical italic small c}
+\entry{1D451}{mitd}{Mathematical italic small d}
+\entry{1D452}{mite}{Mathematical italic small e}
+\entry{1D453}{mitf}{Mathematical italic small f}
+\entry{1D454}{mitg}{Mathematical italic small g}
+\entry{1D456}{miti}{Mathematical italic small i}
+\entry{1D457}{mitj}{Mathematical italic small j}
+\entry{1D458}{mitk}{Mathematical italic small k}
+\entry{1D459}{mitl}{Mathematical italic small l}
+\entry{1D45A}{mitm}{Mathematical italic small m}
+\entry{1D45B}{mitn}{Mathematical italic small n}
+\entry{1D45C}{mito}{Mathematical italic small o}
+\entry{1D45D}{mitp}{Mathematical italic small p}
+\entry{1D45E}{mitq}{Mathematical italic small q}
+\entry{1D45F}{mitr}{Mathematical italic small r}
+\entry{1D460}{mits}{Mathematical italic small s}
+\entry{1D461}{mitt}{Mathematical italic small t}
+\entry{1D462}{mitu}{Mathematical italic small u}
+\entry{1D463}{mitv}{Mathematical italic small v}
+\entry{1D464}{mitw}{Mathematical italic small w}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Italic, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D465}{mitx}{Mathematical italic small x}
+\entry{1D466}{mity}{Mathematical italic small y}
+\entry{1D467}{mitz}{Mathematical italic small z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Italic, Greek, uppercase}}\par\blank[small]\labels
+\entry{1D6E2}{mitAlpha}{Mathematical italic capital alpha}
+\entry{1D6E3}{mitBeta}{Mathematical italic capital beta}
+\entry{1D6E4}{mitGamma}{Mathematical italic capital gamma}
+\entry{1D6E5}{mitDelta}{Mathematical italic capital delta}
+\entry{1D6E6}{mitEpsilon}{Mathematical italic capital epsilon}
+\entry{1D6E7}{mitZeta}{Mathematical italic capital zeta}
+\entry{1D6E8}{mitEta}{Mathematical italic capital eta}
+\entry{1D6E9}{mitTheta}{Mathematical italic capital theta}
+\entry{1D6EA}{mitIota}{Mathematical italic capital iota}
+\entry{1D6EB}{mitKappa}{Mathematical italic capital kappa}
+\entry{1D6EC}{mitLambda}{Mathematical italic capital lamda}
+\entry{1D6ED}{mitMu}{Mathematical italic capital mu}
+\entry{1D6EE}{mitNu}{Mathematical italic capital nu}
+\entry{1D6EF}{mitXi}{Mathematical italic capital xi}
+\entry{1D6F0}{mitOmicron}{Mathematical italic capital omicron}
+\entry{1D6F1}{mitPi}{Mathematical italic capital pi}
+\entry{1D6F2}{mitRho}{Mathematical italic capital rho}
+\entry{1D6F3}{mitvarTheta}{Mathematical italic capital theta symbol}
+\entry{1D6F4}{mitSigma}{Mathematical italic capital sigma}
+\entry{1D6F5}{mitTau}{Mathematical italic capital tau}
+\entry{1D6F6}{mitUpsilon}{Mathematical italic capital upsilon}
+\entry{1D6F7}{mitPhi}{Mathematical italic capital phi}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Italic, Greek, uppercase}}\par\blank[small]\labels
+\entry{1D6F8}{mitChi}{Mathematical italic capital chi}
+\entry{1D6F9}{mitPsi}{Mathematical italic capital psi}
+\entry{1D6FA}{mitOmega}{Mathematical italic capital omega}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Italic, Greek, lowercase}}\par\blank[small]\labels
+\entry{1D6FC}{mitalpha}{Mathematical italic small alpha}
+\entry{1D6FD}{mitbeta}{Mathematical italic small beta}
+\entry{1D6FE}{mitgamma}{Mathematical italic small gamma}
+\entry{1D6FF}{mitdelta}{Mathematical italic small delta}
+\entry{1D700}{mitvarepsilon}{Mathematical italic small epsilon}
+\entry{1D701}{mitzeta}{Mathematical italic small zeta}
+\entry{1D702}{miteta}{Mathematical italic small eta}
+\entry{1D703}{mittheta}{Mathematical italic small theta}
+\entry{1D704}{mitiota}{Mathematical italic small iota}
+\entry{1D705}{mitkappa}{Mathematical italic small kappa}
+\entry{1D706}{mitlambda}{Mathematical italic small lamda}
+\entry{1D707}{mitmu}{Mathematical italic small mu}
+\entry{1D708}{mitnu}{Mathematical italic small nu}
+\entry{1D709}{mitxi}{Mathematical italic small xi}
+\entry{1D70A}{mitomicron}{Mathematical italic small omicron}
+\entry{1D70B}{mitpi}{Mathematical italic small pi}
+\entry{1D70C}{mitrho}{Mathematical italic small rho}
+\entry{1D70D}{mitvarsigma}{Mathematical italic small final sigma}
+\entry{1D70E}{mitsigma}{Mathematical italic small sigma}
+\entry{1D70F}{mittau}{Mathematical italic small tau}
+\entry{1D710}{mitupsilon}{Mathematical italic small upsilon}
+\entry{1D711}{mitvarphi}{Mathematical italic small phi}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Italic, Greek, lowercase}}\par\blank[small]\labels
+\entry{1D712}{mitchi}{Mathematical italic small chi}
+\entry{1D713}{mitpsi}{Mathematical italic small psi}
+\entry{1D714}{mitomega}{Mathematical italic small omega}
+\entry{1D715}{mitpartial}{Mathematical italic partial differential}
+\entry{1D716}{mitepsilon}{Mathematical italic epsilon symbol}
+\entry{1D717}{mitvartheta}{Mathematical italic theta symbol}
+\entry{1D718}{mitvarkappa}{Mathematical italic kappa symbol}
+\entry{1D719}{mitphi}{Mathematical italic phi symbol}
+\entry{1D71A}{mitvarrho}{Mathematical italic rho symbol}
+\entry{1D71B}{mitvarpi}{Mathematical italic pi symbol}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Script, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D49C}{mscrA}{Mathematical script capital a}
+\entry{1D49E}{mscrC}{Mathematical script capital c}
+\entry{1D49F}{mscrD}{Mathematical script capital d}
+\entry{1D4A2}{mscrG}{Mathematical script capital g}
+\entry{1D4A5}{mscrJ}{Mathematical script capital j}
+\entry{1D4A6}{mscrK}{Mathematical script capital k}
+\entry{1D4A9}{mscrN}{Mathematical script capital n}
+\entry{1D4AA}{mscrO}{Mathematical script capital o}
+\entry{1D4AB}{mscrP}{Mathematical script capital p}
+\entry{1D4AC}{mscrQ}{Mathematical script capital q}
+\entry{1D4AE}{mscrS}{Mathematical script capital s}
+\entry{1D4AF}{mscrT}{Mathematical script capital t}
+\entry{1D4B0}{mscrU}{Mathematical script capital u}
+\entry{1D4B1}{mscrV}{Mathematical script capital v}
+\entry{1D4B2}{mscrW}{Mathematical script capital w}
+\entry{1D4B3}{mscrX}{Mathematical script capital x}
+\entry{1D4B4}{mscrY}{Mathematical script capital y}
+\entry{1D4B5}{mscrZ}{Mathematical script capital z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Script, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D4B6}{mscra}{Mathematical script small a}
+\entry{1D4B7}{mscrb}{Mathematical script small b}
+\entry{1D4B8}{mscrc}{Mathematical script small c}
+\entry{1D4B9}{mscrd}{Mathematical script small d}
+\entry{1D4BB}{mscrf}{Mathematical script small f}
+\entry{1D4BD}{mscrh}{Mathematical script small h}
+\entry{1D4BE}{mscri}{Mathematical script small i}
+\entry{1D4BF}{mscrj}{Mathematical script small j}
+\entry{1D4C0}{mscrk}{Mathematical script small k}
+\entry{1D4C1}{mscrl}{Mathematical script small l}
+\entry{1D4C2}{mscrm}{Mathematical script small m}
+\entry{1D4C3}{mscrn}{Mathematical script small n}
+\entry{1D4C5}{mscrp}{Mathematical script small p}
+\entry{1D4C6}{mscrq}{Mathematical script small q}
+\entry{1D4C7}{mscrr}{Mathematical script small r}
+\entry{1D4C8}{mscrs}{Mathematical script small s}
+\entry{1D4C9}{mscrt}{Mathematical script small t}
+\entry{1D4CA}{mscru}{Mathematical script small u}
+\entry{1D4CB}{mscrv}{Mathematical script small v}
+\entry{1D4CC}{mscrw}{Mathematical script small w}
+\entry{1D4CD}{mscrx}{Mathematical script small x}
+\entry{1D4CE}{mscry}{Mathematical script small y}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Script, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D4CF}{mscrz}{Mathematical script small z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Fraktur, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D504}{mfrakA}{Mathematical fraktur capital a}
+\entry{1D505}{mfrakB}{Mathematical fraktur capital b}
+\entry{1D507}{mfrakD}{Mathematical fraktur capital d}
+\entry{1D508}{mfrakE}{Mathematical fraktur capital e}
+\entry{1D509}{mfrakF}{Mathematical fraktur capital f}
+\entry{1D50A}{mfrakG}{Mathematical fraktur capital g}
+\entry{1D50D}{mfrakJ}{Mathematical fraktur capital j}
+\entry{1D50E}{mfrakK}{Mathematical fraktur capital k}
+\entry{1D50F}{mfrakL}{Mathematical fraktur capital l}
+\entry{1D510}{mfrakM}{Mathematical fraktur capital m}
+\entry{1D511}{mfrakN}{Mathematical fraktur capital n}
+\entry{1D512}{mfrakO}{Mathematical fraktur capital o}
+\entry{1D513}{mfrakP}{Mathematical fraktur capital p}
+\entry{1D514}{mfrakQ}{Mathematical fraktur capital q}
+\entry{1D516}{mfrakS}{Mathematical fraktur capital s}
+\entry{1D517}{mfrakT}{Mathematical fraktur capital t}
+\entry{1D518}{mfrakU}{Mathematical fraktur capital u}
+\entry{1D519}{mfrakV}{Mathematical fraktur capital v}
+\entry{1D51A}{mfrakW}{Mathematical fraktur capital w}
+\entry{1D51B}{mfrakX}{Mathematical fraktur capital x}
+\entry{1D51C}{mfrakY}{Mathematical fraktur capital y}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Fraktur, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D51E}{mfraka}{Mathematical fraktur small a}
+\entry{1D51F}{mfrakb}{Mathematical fraktur small b}
+\entry{1D520}{mfrakc}{Mathematical fraktur small c}
+\entry{1D521}{mfrakd}{Mathematical fraktur small d}
+\entry{1D522}{mfrake}{Mathematical fraktur small e}
+\entry{1D523}{mfrakf}{Mathematical fraktur small f}
+\entry{1D524}{mfrakg}{Mathematical fraktur small g}
+\entry{1D525}{mfrakh}{Mathematical fraktur small h}
+\entry{1D526}{mfraki}{Mathematical fraktur small i}
+\entry{1D527}{mfrakj}{Mathematical fraktur small j}
+\entry{1D528}{mfrakk}{Mathematical fraktur small k}
+\entry{1D529}{mfrakl}{Mathematical fraktur small l}
+\entry{1D52A}{mfrakm}{Mathematical fraktur small m}
+\entry{1D52B}{mfrakn}{Mathematical fraktur small n}
+\entry{1D52C}{mfrako}{Mathematical fraktur small o}
+\entry{1D52D}{mfrakp}{Mathematical fraktur small p}
+\entry{1D52E}{mfrakq}{Mathematical fraktur small q}
+\entry{1D52F}{mfrakr}{Mathematical fraktur small r}
+\entry{1D530}{mfraks}{Mathematical fraktur small s}
+\entry{1D531}{mfrakt}{Mathematical fraktur small t}
+\entry{1D532}{mfraku}{Mathematical fraktur small u}
+\entry{1D533}{mfrakv}{Mathematical fraktur small v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Fraktur, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D534}{mfrakw}{Mathematical fraktur small w}
+\entry{1D535}{mfrakx}{Mathematical fraktur small x}
+\entry{1D536}{mfraky}{Mathematical fraktur small y}
+\entry{1D537}{mfrakz}{Mathematical fraktur small z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Blackboard, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D538}{BbbA}{Mathematical double-struck capital a}
+\entry{1D539}{BbbB}{Mathematical double-struck capital b}
+\entry{1D53B}{BbbD}{Mathematical double-struck capital d}
+\entry{1D53C}{BbbE}{Mathematical double-struck capital e}
+\entry{1D53D}{BbbF}{Mathematical double-struck capital f}
+\entry{1D53E}{BbbG}{Mathematical double-struck capital g}
+\entry{1D540}{BbbI}{Mathematical double-struck capital i}
+\entry{1D541}{BbbJ}{Mathematical double-struck capital j}
+\entry{1D542}{BbbK}{Mathematical double-struck capital k}
+\entry{1D543}{BbbL}{Mathematical double-struck capital l}
+\entry{1D544}{BbbM}{Mathematical double-struck capital m}
+\entry{1D546}{BbbO}{Mathematical double-struck capital o}
+\entry{1D54A}{BbbS}{Mathematical double-struck capital s}
+\entry{1D54B}{BbbT}{Mathematical double-struck capital t}
+\entry{1D54C}{BbbU}{Mathematical double-struck capital u}
+\entry{1D54D}{BbbV}{Mathematical double-struck capital v}
+\entry{1D54E}{BbbW}{Mathematical double-struck capital w}
+\entry{1D54F}{BbbX}{Mathematical double-struck capital x}
+\entry{1D550}{BbbY}{Mathematical double-struck capital y}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Blackboard, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D552}{Bbba}{Mathematical double-struck small a}
+\entry{1D553}{Bbbb}{Mathematical double-struck small b}
+\entry{1D554}{Bbbc}{Mathematical double-struck small c}
+\entry{1D555}{Bbbd}{Mathematical double-struck small d}
+\entry{1D556}{Bbbe}{Mathematical double-struck small e}
+\entry{1D557}{Bbbf}{Mathematical double-struck small f}
+\entry{1D558}{Bbbg}{Mathematical double-struck small g}
+\entry{1D559}{Bbbh}{Mathematical double-struck small h}
+\entry{1D55A}{Bbbi}{Mathematical double-struck small i}
+\entry{1D55B}{Bbbj}{Mathematical double-struck small j}
+\entry{1D55C}{Bbbk}{Mathematical double-struck small k}
+\entry{1D55D}{Bbbl}{Mathematical double-struck small l}
+\entry{1D55E}{Bbbm}{Mathematical double-struck small m}
+\entry{1D55F}{Bbbn}{Mathematical double-struck small n}
+\entry{1D560}{Bbbo}{Mathematical double-struck small o}
+\entry{1D561}{Bbbp}{Mathematical double-struck small p}
+\entry{1D562}{Bbbq}{Mathematical double-struck small q}
+\entry{1D563}{Bbbr}{Mathematical double-struck small r}
+\entry{1D564}{Bbbs}{Mathematical double-struck small s}
+\entry{1D565}{Bbbt}{Mathematical double-struck small t}
+\entry{1D566}{Bbbu}{Mathematical double-struck small u}
+\entry{1D567}{Bbbv}{Mathematical double-struck small v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Blackboard, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D568}{Bbbw}{Mathematical double-struck small w}
+\entry{1D569}{Bbbx}{Mathematical double-struck small x}
+\entry{1D56A}{Bbby}{Mathematical double-struck small y}
+\entry{1D56B}{Bbbz}{Mathematical double-struck small z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Sans serif, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D5A0}{msansA}{Mathematical sans-serif capital a}
+\entry{1D5A1}{msansB}{Mathematical sans-serif capital b}
+\entry{1D5A2}{msansC}{Mathematical sans-serif capital c}
+\entry{1D5A3}{msansD}{Mathematical sans-serif capital d}
+\entry{1D5A4}{msansE}{Mathematical sans-serif capital e}
+\entry{1D5A5}{msansF}{Mathematical sans-serif capital f}
+\entry{1D5A6}{msansG}{Mathematical sans-serif capital g}
+\entry{1D5A7}{msansH}{Mathematical sans-serif capital h}
+\entry{1D5A8}{msansI}{Mathematical sans-serif capital i}
+\entry{1D5A9}{msansJ}{Mathematical sans-serif capital j}
+\entry{1D5AA}{msansK}{Mathematical sans-serif capital k}
+\entry{1D5AB}{msansL}{Mathematical sans-serif capital l}
+\entry{1D5AC}{msansM}{Mathematical sans-serif capital m}
+\entry{1D5AD}{msansN}{Mathematical sans-serif capital n}
+\entry{1D5AE}{msansO}{Mathematical sans-serif capital o}
+\entry{1D5AF}{msansP}{Mathematical sans-serif capital p}
+\entry{1D5B0}{msansQ}{Mathematical sans-serif capital q}
+\entry{1D5B1}{msansR}{Mathematical sans-serif capital r}
+\entry{1D5B2}{msansS}{Mathematical sans-serif capital s}
+\entry{1D5B3}{msansT}{Mathematical sans-serif capital t}
+\entry{1D5B4}{msansU}{Mathematical sans-serif capital u}
+\entry{1D5B5}{msansV}{Mathematical sans-serif capital v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Sans serif, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D5B6}{msansW}{Mathematical sans-serif capital w}
+\entry{1D5B7}{msansX}{Mathematical sans-serif capital x}
+\entry{1D5B8}{msansY}{Mathematical sans-serif capital y}
+\entry{1D5B9}{msansZ}{Mathematical sans-serif capital z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Sans serif, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D5BA}{msansa}{Mathematical sans-serif small a}
+\entry{1D5BB}{msansb}{Mathematical sans-serif small b}
+\entry{1D5BC}{msansc}{Mathematical sans-serif small c}
+\entry{1D5BD}{msansd}{Mathematical sans-serif small d}
+\entry{1D5BE}{msanse}{Mathematical sans-serif small e}
+\entry{1D5BF}{msansf}{Mathematical sans-serif small f}
+\entry{1D5C0}{msansg}{Mathematical sans-serif small g}
+\entry{1D5C1}{msansh}{Mathematical sans-serif small h}
+\entry{1D5C2}{msansi}{Mathematical sans-serif small i}
+\entry{1D5C3}{msansj}{Mathematical sans-serif small j}
+\entry{1D5C4}{msansk}{Mathematical sans-serif small k}
+\entry{1D5C5}{msansl}{Mathematical sans-serif small l}
+\entry{1D5C6}{msansm}{Mathematical sans-serif small m}
+\entry{1D5C7}{msansn}{Mathematical sans-serif small n}
+\entry{1D5C8}{msanso}{Mathematical sans-serif small o}
+\entry{1D5C9}{msansp}{Mathematical sans-serif small p}
+\entry{1D5CA}{msansq}{Mathematical sans-serif small q}
+\entry{1D5CB}{msansr}{Mathematical sans-serif small r}
+\entry{1D5CC}{msanss}{Mathematical sans-serif small s}
+\entry{1D5CD}{msanst}{Mathematical sans-serif small t}
+\entry{1D5CE}{msansu}{Mathematical sans-serif small u}
+\entry{1D5CF}{msansv}{Mathematical sans-serif small v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Sans serif, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D5D0}{msansw}{Mathematical sans-serif small w}
+\entry{1D5D1}{msansx}{Mathematical sans-serif small x}
+\entry{1D5D2}{msansy}{Mathematical sans-serif small y}
+\entry{1D5D3}{msansz}{Mathematical sans-serif small z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Italic sans serif, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D608}{mitsansA}{Mathematical sans-serif italic capital a}
+\entry{1D609}{mitsansB}{Mathematical sans-serif italic capital b}
+\entry{1D60A}{mitsansC}{Mathematical sans-serif italic capital c}
+\entry{1D60B}{mitsansD}{Mathematical sans-serif italic capital d}
+\entry{1D60C}{mitsansE}{Mathematical sans-serif italic capital e}
+\entry{1D60D}{mitsansF}{Mathematical sans-serif italic capital f}
+\entry{1D60E}{mitsansG}{Mathematical sans-serif italic capital g}
+\entry{1D60F}{mitsansH}{Mathematical sans-serif italic capital h}
+\entry{1D610}{mitsansI}{Mathematical sans-serif italic capital i}
+\entry{1D611}{mitsansJ}{Mathematical sans-serif italic capital j}
+\entry{1D612}{mitsansK}{Mathematical sans-serif italic capital k}
+\entry{1D613}{mitsansL}{Mathematical sans-serif italic capital l}
+\entry{1D614}{mitsansM}{Mathematical sans-serif italic capital m}
+\entry{1D615}{mitsansN}{Mathematical sans-serif italic capital n}
+\entry{1D616}{mitsansO}{Mathematical sans-serif italic capital o}
+\entry{1D617}{mitsansP}{Mathematical sans-serif italic capital p}
+\entry{1D618}{mitsansQ}{Mathematical sans-serif italic capital q}
+\entry{1D619}{mitsansR}{Mathematical sans-serif italic capital r}
+\entry{1D61A}{mitsansS}{Mathematical sans-serif italic capital s}
+\entry{1D61B}{mitsansT}{Mathematical sans-serif italic capital t}
+\entry{1D61C}{mitsansU}{Mathematical sans-serif italic capital u}
+\entry{1D61D}{mitsansV}{Mathematical sans-serif italic capital v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Italic sans serif, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D61E}{mitsansW}{Mathematical sans-serif italic capital w}
+\entry{1D61F}{mitsansX}{Mathematical sans-serif italic capital x}
+\entry{1D620}{mitsansY}{Mathematical sans-serif italic capital y}
+\entry{1D621}{mitsansZ}{Mathematical sans-serif italic capital z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Italic sans serif, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D622}{mitsansa}{Mathematical sans-serif italic small a}
+\entry{1D623}{mitsansb}{Mathematical sans-serif italic small b}
+\entry{1D624}{mitsansc}{Mathematical sans-serif italic small c}
+\entry{1D625}{mitsansd}{Mathematical sans-serif italic small d}
+\entry{1D626}{mitsanse}{Mathematical sans-serif italic small e}
+\entry{1D627}{mitsansf}{Mathematical sans-serif italic small f}
+\entry{1D628}{mitsansg}{Mathematical sans-serif italic small g}
+\entry{1D629}{mitsansh}{Mathematical sans-serif italic small h}
+\entry{1D62A}{mitsansi}{Mathematical sans-serif italic small i}
+\entry{1D62B}{mitsansj}{Mathematical sans-serif italic small j}
+\entry{1D62C}{mitsansk}{Mathematical sans-serif italic small k}
+\entry{1D62D}{mitsansl}{Mathematical sans-serif italic small l}
+\entry{1D62E}{mitsansm}{Mathematical sans-serif italic small m}
+\entry{1D62F}{mitsansn}{Mathematical sans-serif italic small n}
+\entry{1D630}{mitsanso}{Mathematical sans-serif italic small o}
+\entry{1D631}{mitsansp}{Mathematical sans-serif italic small p}
+\entry{1D632}{mitsansq}{Mathematical sans-serif italic small q}
+\entry{1D633}{mitsansr}{Mathematical sans-serif italic small r}
+\entry{1D634}{mitsanss}{Mathematical sans-serif italic small s}
+\entry{1D635}{mitsanst}{Mathematical sans-serif italic small t}
+\entry{1D636}{mitsansu}{Mathematical sans-serif italic small u}
+\entry{1D637}{mitsansv}{Mathematical sans-serif italic small v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Italic sans serif, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D638}{mitsansw}{Mathematical sans-serif italic small w}
+\entry{1D639}{mitsansx}{Mathematical sans-serif italic small x}
+\entry{1D63A}{mitsansy}{Mathematical sans-serif italic small y}
+\entry{1D63B}{mitsansz}{Mathematical sans-serif italic small z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Typewriter, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D670}{mttA}{Mathematical monospace capital a}
+\entry{1D671}{mttB}{Mathematical monospace capital b}
+\entry{1D672}{mttC}{Mathematical monospace capital c}
+\entry{1D673}{mttD}{Mathematical monospace capital d}
+\entry{1D674}{mttE}{Mathematical monospace capital e}
+\entry{1D675}{mttF}{Mathematical monospace capital f}
+\entry{1D676}{mttG}{Mathematical monospace capital g}
+\entry{1D677}{mttH}{Mathematical monospace capital h}
+\entry{1D678}{mttI}{Mathematical monospace capital i}
+\entry{1D679}{mttJ}{Mathematical monospace capital j}
+\entry{1D67A}{mttK}{Mathematical monospace capital k}
+\entry{1D67B}{mttL}{Mathematical monospace capital l}
+\entry{1D67C}{mttM}{Mathematical monospace capital m}
+\entry{1D67D}{mttN}{Mathematical monospace capital n}
+\entry{1D67E}{mttO}{Mathematical monospace capital o}
+\entry{1D67F}{mttP}{Mathematical monospace capital p}
+\entry{1D680}{mttQ}{Mathematical monospace capital q}
+\entry{1D681}{mttR}{Mathematical monospace capital r}
+\entry{1D682}{mttS}{Mathematical monospace capital s}
+\entry{1D683}{mttT}{Mathematical monospace capital t}
+\entry{1D684}{mttU}{Mathematical monospace capital u}
+\entry{1D685}{mttV}{Mathematical monospace capital v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Typewriter, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D686}{mttW}{Mathematical monospace capital w}
+\entry{1D687}{mttX}{Mathematical monospace capital x}
+\entry{1D688}{mttY}{Mathematical monospace capital y}
+\entry{1D689}{mttZ}{Mathematical monospace capital z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Typewriter, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D68A}{mtta}{Mathematical monospace small a}
+\entry{1D68B}{mttb}{Mathematical monospace small b}
+\entry{1D68C}{mttc}{Mathematical monospace small c}
+\entry{1D68D}{mttd}{Mathematical monospace small d}
+\entry{1D68E}{mtte}{Mathematical monospace small e}
+\entry{1D68F}{mttf}{Mathematical monospace small f}
+\entry{1D690}{mttg}{Mathematical monospace small g}
+\entry{1D691}{mtth}{Mathematical monospace small h}
+\entry{1D692}{mtti}{Mathematical monospace small i}
+\entry{1D693}{mttj}{Mathematical monospace small j}
+\entry{1D694}{mttk}{Mathematical monospace small k}
+\entry{1D695}{mttl}{Mathematical monospace small l}
+\entry{1D696}{mttm}{Mathematical monospace small m}
+\entry{1D697}{mttn}{Mathematical monospace small n}
+\entry{1D698}{mtto}{Mathematical monospace small o}
+\entry{1D699}{mttp}{Mathematical monospace small p}
+\entry{1D69A}{mttq}{Mathematical monospace small q}
+\entry{1D69B}{mttr}{Mathematical monospace small r}
+\entry{1D69C}{mtts}{Mathematical monospace small s}
+\entry{1D69D}{mttt}{Mathematical monospace small t}
+\entry{1D69E}{mttu}{Mathematical monospace small u}
+\entry{1D69F}{mttv}{Mathematical monospace small v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Normal weight / Typewriter, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D6A0}{mttw}{Mathematical monospace small w}
+\entry{1D6A1}{mttx}{Mathematical monospace small x}
+\entry{1D6A2}{mtty}{Mathematical monospace small y}
+\entry{1D6A3}{mttz}{Mathematical monospace small z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D400}{mbfA}{Mathematical bold capital a}
+\entry{1D401}{mbfB}{Mathematical bold capital b}
+\entry{1D402}{mbfC}{Mathematical bold capital c}
+\entry{1D403}{mbfD}{Mathematical bold capital d}
+\entry{1D404}{mbfE}{Mathematical bold capital e}
+\entry{1D405}{mbfF}{Mathematical bold capital f}
+\entry{1D406}{mbfG}{Mathematical bold capital g}
+\entry{1D407}{mbfH}{Mathematical bold capital h}
+\entry{1D408}{mbfI}{Mathematical bold capital i}
+\entry{1D409}{mbfJ}{Mathematical bold capital j}
+\entry{1D40A}{mbfK}{Mathematical bold capital k}
+\entry{1D40B}{mbfL}{Mathematical bold capital l}
+\entry{1D40C}{mbfM}{Mathematical bold capital m}
+\entry{1D40D}{mbfN}{Mathematical bold capital n}
+\entry{1D40E}{mbfO}{Mathematical bold capital o}
+\entry{1D40F}{mbfP}{Mathematical bold capital p}
+\entry{1D410}{mbfQ}{Mathematical bold capital q}
+\entry{1D411}{mbfR}{Mathematical bold capital r}
+\entry{1D412}{mbfS}{Mathematical bold capital s}
+\entry{1D413}{mbfT}{Mathematical bold capital t}
+\entry{1D414}{mbfU}{Mathematical bold capital u}
+\entry{1D415}{mbfV}{Mathematical bold capital v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D416}{mbfW}{Mathematical bold capital w}
+\entry{1D417}{mbfX}{Mathematical bold capital x}
+\entry{1D418}{mbfY}{Mathematical bold capital y}
+\entry{1D419}{mbfZ}{Mathematical bold capital z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D41A}{mbfa}{Mathematical bold small a}
+\entry{1D41B}{mbfb}{Mathematical bold small b}
+\entry{1D41C}{mbfc}{Mathematical bold small c}
+\entry{1D41D}{mbfd}{Mathematical bold small d}
+\entry{1D41E}{mbfe}{Mathematical bold small e}
+\entry{1D41F}{mbff}{Mathematical bold small f}
+\entry{1D420}{mbfg}{Mathematical bold small g}
+\entry{1D421}{mbfh}{Mathematical bold small h}
+\entry{1D422}{mbfi}{Mathematical bold small i}
+\entry{1D423}{mbfj}{Mathematical bold small j}
+\entry{1D424}{mbfk}{Mathematical bold small k}
+\entry{1D425}{mbfl}{Mathematical bold small l}
+\entry{1D426}{mbfm}{Mathematical bold small m}
+\entry{1D427}{mbfn}{Mathematical bold small n}
+\entry{1D428}{mbfo}{Mathematical bold small o}
+\entry{1D429}{mbfp}{Mathematical bold small p}
+\entry{1D42A}{mbfq}{Mathematical bold small q}
+\entry{1D42B}{mbfr}{Mathematical bold small r}
+\entry{1D42C}{mbfs}{Mathematical bold small s}
+\entry{1D42D}{mbft}{Mathematical bold small t}
+\entry{1D42E}{mbfu}{Mathematical bold small u}
+\entry{1D42F}{mbfv}{Mathematical bold small v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D430}{mbfw}{Mathematical bold small w}
+\entry{1D431}{mbfx}{Mathematical bold small x}
+\entry{1D432}{mbfy}{Mathematical bold small y}
+\entry{1D433}{mbfz}{Mathematical bold small z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold, Greek, uppercase}}\par\blank[small]\labels
+\entry{1D6A8}{mbfAlpha}{Mathematical bold capital alpha}
+\entry{1D6A9}{mbfBeta}{Mathematical bold capital beta}
+\entry{1D6AA}{mbfGamma}{Mathematical bold capital gamma}
+\entry{1D6AB}{mbfDelta}{Mathematical bold capital delta}
+\entry{1D6AC}{mbfEpsilon}{Mathematical bold capital epsilon}
+\entry{1D6AD}{mbfZeta}{Mathematical bold capital zeta}
+\entry{1D6AE}{mbfEta}{Mathematical bold capital eta}
+\entry{1D6AF}{mbfTheta}{Mathematical bold capital theta}
+\entry{1D6B0}{mbfIota}{Mathematical bold capital iota}
+\entry{1D6B1}{mbfKappa}{Mathematical bold capital kappa}
+\entry{1D6B2}{mbfLambda}{Mathematical bold capital lamda}
+\entry{1D6B3}{mbfMu}{Mathematical bold capital mu}
+\entry{1D6B4}{mbfNu}{Mathematical bold capital nu}
+\entry{1D6B5}{mbfXi}{Mathematical bold capital xi}
+\entry{1D6B6}{mbfOmicron}{Mathematical bold capital omicron}
+\entry{1D6B7}{mbfPi}{Mathematical bold capital pi}
+\entry{1D6B8}{mbfRho}{Mathematical bold capital rho}
+\entry{1D6B9}{mbfvarTheta}{Mathematical bold capital theta symbol}
+\entry{1D6BA}{mbfSigma}{Mathematical bold capital sigma}
+\entry{1D6BB}{mbfTau}{Mathematical bold capital tau}
+\entry{1D6BC}{mbfUpsilon}{Mathematical bold capital upsilon}
+\entry{1D6BD}{mbfPhi}{Mathematical bold capital phi}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold, Greek, uppercase}}\par\blank[small]\labels
+\entry{1D6BE}{mbfChi}{Mathematical bold capital chi}
+\entry{1D6BF}{mbfPsi}{Mathematical bold capital psi}
+\entry{1D6C0}{mbfOmega}{Mathematical bold capital omega}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold, Greek, lowercase}}\par\blank[small]\labels
+\entry{1D6C2}{mbfalpha}{Mathematical bold small alpha}
+\entry{1D6C3}{mbfbeta}{Mathematical bold small beta}
+\entry{1D6C4}{mbfgamma}{Mathematical bold small gamma}
+\entry{1D6C5}{mbfdelta}{Mathematical bold small delta}
+\entry{1D6C6}{mbfvarepsilon}{Mathematical bold small epsilon}
+\entry{1D6C7}{mbfzeta}{Mathematical bold small zeta}
+\entry{1D6C8}{mbfeta}{Mathematical bold small eta}
+\entry{1D6C9}{mbftheta}{Mathematical bold small theta}
+\entry{1D6CA}{mbfiota}{Mathematical bold small iota}
+\entry{1D6CB}{mbfkappa}{Mathematical bold small kappa}
+\entry{1D6CC}{mbflambda}{Mathematical bold small lamda}
+\entry{1D6CD}{mbfmu}{Mathematical bold small mu}
+\entry{1D6CE}{mbfnu}{Mathematical bold small nu}
+\entry{1D6CF}{mbfxi}{Mathematical bold small xi}
+\entry{1D6D0}{mbfomicron}{Mathematical bold small omicron}
+\entry{1D6D1}{mbfpi}{Mathematical bold small pi}
+\entry{1D6D2}{mbfrho}{Mathematical bold small rho}
+\entry{1D6D3}{mbfvarsigma}{Mathematical bold small final sigma}
+\entry{1D6D4}{mbfsigma}{Mathematical bold small sigma}
+\entry{1D6D5}{mbftau}{Mathematical bold small tau}
+\entry{1D6D6}{mbfupsilon}{Mathematical bold small upsilon}
+\entry{1D6D7}{mbfvarphi}{Mathematical bold small phi}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold, Greek, lowercase}}\par\blank[small]\labels
+\entry{1D6D8}{mbfchi}{Mathematical bold small chi}
+\entry{1D6D9}{mbfpsi}{Mathematical bold small psi}
+\entry{1D6DA}{mbfomega}{Mathematical bold small omega}
+\entry{1D6DB}{mbfpartial}{Mathematical bold partial differential}
+\entry{1D6DC}{mbfepsilon}{Mathematical bold epsilon symbol}
+\entry{1D6DD}{mbfvartheta}{Mathematical bold theta symbol}
+\entry{1D6DE}{mbfvarkappa}{Mathematical bold kappa symbol}
+\entry{1D6DF}{mbfphi}{Mathematical bold phi symbol}
+\entry{1D6E0}{mbfvarrho}{Mathematical bold rho symbol}
+\entry{1D6E1}{mbfvarpi}{Mathematical bold pi symbol}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold italic, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D468}{mbfitA}{Mathematical bold italic capital a}
+\entry{1D469}{mbfitB}{Mathematical bold italic capital b}
+\entry{1D46A}{mbfitC}{Mathematical bold italic capital c}
+\entry{1D46B}{mbfitD}{Mathematical bold italic capital d}
+\entry{1D46C}{mbfitE}{Mathematical bold italic capital e}
+\entry{1D46D}{mbfitF}{Mathematical bold italic capital f}
+\entry{1D46E}{mbfitG}{Mathematical bold italic capital g}
+\entry{1D46F}{mbfitH}{Mathematical bold italic capital h}
+\entry{1D470}{mbfitI}{Mathematical bold italic capital i}
+\entry{1D471}{mbfitJ}{Mathematical bold italic capital j}
+\entry{1D472}{mbfitK}{Mathematical bold italic capital k}
+\entry{1D473}{mbfitL}{Mathematical bold italic capital l}
+\entry{1D474}{mbfitM}{Mathematical bold italic capital m}
+\entry{1D475}{mbfitN}{Mathematical bold italic capital n}
+\entry{1D476}{mbfitO}{Mathematical bold italic capital o}
+\entry{1D477}{mbfitP}{Mathematical bold italic capital p}
+\entry{1D478}{mbfitQ}{Mathematical bold italic capital q}
+\entry{1D479}{mbfitR}{Mathematical bold italic capital r}
+\entry{1D47A}{mbfitS}{Mathematical bold italic capital s}
+\entry{1D47B}{mbfitT}{Mathematical bold italic capital t}
+\entry{1D47C}{mbfitU}{Mathematical bold italic capital u}
+\entry{1D47D}{mbfitV}{Mathematical bold italic capital v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold italic, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D47E}{mbfitW}{Mathematical bold italic capital w}
+\entry{1D47F}{mbfitX}{Mathematical bold italic capital x}
+\entry{1D480}{mbfitY}{Mathematical bold italic capital y}
+\entry{1D481}{mbfitZ}{Mathematical bold italic capital z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold italic, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D482}{mbfita}{Mathematical bold italic small a}
+\entry{1D483}{mbfitb}{Mathematical bold italic small b}
+\entry{1D484}{mbfitc}{Mathematical bold italic small c}
+\entry{1D485}{mbfitd}{Mathematical bold italic small d}
+\entry{1D486}{mbfite}{Mathematical bold italic small e}
+\entry{1D487}{mbfitf}{Mathematical bold italic small f}
+\entry{1D488}{mbfitg}{Mathematical bold italic small g}
+\entry{1D489}{mbfith}{Mathematical bold italic small h}
+\entry{1D48A}{mbfiti}{Mathematical bold italic small i}
+\entry{1D48B}{mbfitj}{Mathematical bold italic small j}
+\entry{1D48C}{mbfitk}{Mathematical bold italic small k}
+\entry{1D48D}{mbfitl}{Mathematical bold italic small l}
+\entry{1D48E}{mbfitm}{Mathematical bold italic small m}
+\entry{1D48F}{mbfitn}{Mathematical bold italic small n}
+\entry{1D490}{mbfito}{Mathematical bold italic small o}
+\entry{1D491}{mbfitp}{Mathematical bold italic small p}
+\entry{1D492}{mbfitq}{Mathematical bold italic small q}
+\entry{1D493}{mbfitr}{Mathematical bold italic small r}
+\entry{1D494}{mbfits}{Mathematical bold italic small s}
+\entry{1D495}{mbfitt}{Mathematical bold italic small t}
+\entry{1D496}{mbfitu}{Mathematical bold italic small u}
+\entry{1D497}{mbfitv}{Mathematical bold italic small v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold italic, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D498}{mbfitw}{Mathematical bold italic small w}
+\entry{1D499}{mbfitx}{Mathematical bold italic small x}
+\entry{1D49A}{mbfity}{Mathematical bold italic small y}
+\entry{1D49B}{mbfitz}{Mathematical bold italic small z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold italic, Greek, uppercase}}\par\blank[small]\labels
+\entry{1D71C}{mbfitAlpha}{Mathematical bold italic capital alpha}
+\entry{1D71D}{mbfitBeta}{Mathematical bold italic capital beta}
+\entry{1D71E}{mbfitGamma}{Mathematical bold italic capital gamma}
+\entry{1D71F}{mbfitDelta}{Mathematical bold italic capital delta}
+\entry{1D720}{mbfitEpsilon}{Mathematical bold italic capital epsilon}
+\entry{1D721}{mbfitZeta}{Mathematical bold italic capital zeta}
+\entry{1D722}{mbfitEta}{Mathematical bold italic capital eta}
+\entry{1D723}{mbfitTheta}{Mathematical bold italic capital theta}
+\entry{1D724}{mbfitIota}{Mathematical bold italic capital iota}
+\entry{1D725}{mbfitKappa}{Mathematical bold italic capital kappa}
+\entry{1D726}{mbfitLambda}{Mathematical bold italic capital lamda}
+\entry{1D727}{mbfitMu}{Mathematical bold italic capital mu}
+\entry{1D728}{mbfitNu}{Mathematical bold italic capital nu}
+\entry{1D729}{mbfitXi}{Mathematical bold italic capital xi}
+\entry{1D72A}{mbfitOmicron}{Mathematical bold italic capital omicron}
+\entry{1D72B}{mbfitPi}{Mathematical bold italic capital pi}
+\entry{1D72C}{mbfitRho}{Mathematical bold italic capital rho}
+\entry{1D72D}{mbfitvarTheta}{Mathematical bold italic capital theta symbol}
+\entry{1D72E}{mbfitSigma}{Mathematical bold italic capital sigma}
+\entry{1D72F}{mbfitTau}{Mathematical bold italic capital tau}
+\entry{1D730}{mbfitUpsilon}{Mathematical bold italic capital upsilon}
+\entry{1D731}{mbfitPhi}{Mathematical bold italic capital phi}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold italic, Greek, uppercase}}\par\blank[small]\labels
+\entry{1D732}{mbfitChi}{Mathematical bold italic capital chi}
+\entry{1D733}{mbfitPsi}{Mathematical bold italic capital psi}
+\entry{1D734}{mbfitOmega}{Mathematical bold italic capital omega}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold italic, Greek, lowercase}}\par\blank[small]\labels
+\entry{1D736}{mbfitalpha}{Mathematical bold italic small alpha}
+\entry{1D737}{mbfitbeta}{Mathematical bold italic small beta}
+\entry{1D738}{mbfitgamma}{Mathematical bold italic small gamma}
+\entry{1D739}{mbfitdelta}{Mathematical bold italic small delta}
+\entry{1D73A}{mbfitvarepsilon}{Mathematical bold italic small epsilon}
+\entry{1D73B}{mbfitzeta}{Mathematical bold italic small zeta}
+\entry{1D73C}{mbfiteta}{Mathematical bold italic small eta}
+\entry{1D73D}{mbfittheta}{Mathematical bold italic small theta}
+\entry{1D73E}{mbfitiota}{Mathematical bold italic small iota}
+\entry{1D73F}{mbfitkappa}{Mathematical bold italic small kappa}
+\entry{1D740}{mbfitlambda}{Mathematical bold italic small lamda}
+\entry{1D741}{mbfitmu}{Mathematical bold italic small mu}
+\entry{1D742}{mbfitnu}{Mathematical bold italic small nu}
+\entry{1D743}{mbfitxi}{Mathematical bold italic small xi}
+\entry{1D744}{mbfitomicron}{Mathematical bold italic small omicron}
+\entry{1D745}{mbfitpi}{Mathematical bold italic small pi}
+\entry{1D746}{mbfitrho}{Mathematical bold italic small rho}
+\entry{1D747}{mbfitvarsigma}{Mathematical bold italic small final sigma}
+\entry{1D748}{mbfitsigma}{Mathematical bold italic small sigma}
+\entry{1D749}{mbfittau}{Mathematical bold italic small tau}
+\entry{1D74A}{mbfitupsilon}{Mathematical bold italic small upsilon}
+\entry{1D74B}{mbfitvarphi}{Mathematical bold italic small phi}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold italic, Greek, lowercase}}\par\blank[small]\labels
+\entry{1D74C}{mbfitchi}{Mathematical bold italic small chi}
+\entry{1D74D}{mbfitpsi}{Mathematical bold italic small psi}
+\entry{1D74E}{mbfitomega}{Mathematical bold italic small omega}
+\entry{1D74F}{mbfitpartial}{Mathematical bold italic partial differential}
+\entry{1D750}{mbfitepsilon}{Mathematical bold italic epsilon symbol}
+\entry{1D751}{mbfitvartheta}{Mathematical bold italic theta symbol}
+\entry{1D752}{mbfitvarkappa}{Mathematical bold italic kappa symbol}
+\entry{1D753}{mbfitphi}{Mathematical bold italic phi symbol}
+\entry{1D754}{mbfitvarrho}{Mathematical bold italic rho symbol}
+\entry{1D755}{mbfitvarpi}{Mathematical bold italic pi symbol}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold script, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D4D0}{mbfscrA}{Mathematical bold script capital a}
+\entry{1D4D1}{mbfscrB}{Mathematical bold script capital b}
+\entry{1D4D2}{mbfscrC}{Mathematical bold script capital c}
+\entry{1D4D3}{mbfscrD}{Mathematical bold script capital d}
+\entry{1D4D4}{mbfscrE}{Mathematical bold script capital e}
+\entry{1D4D5}{mbfscrF}{Mathematical bold script capital f}
+\entry{1D4D6}{mbfscrG}{Mathematical bold script capital g}
+\entry{1D4D7}{mbfscrH}{Mathematical bold script capital h}
+\entry{1D4D8}{mbfscrI}{Mathematical bold script capital i}
+\entry{1D4D9}{mbfscrJ}{Mathematical bold script capital j}
+\entry{1D4DA}{mbfscrK}{Mathematical bold script capital k}
+\entry{1D4DB}{mbfscrL}{Mathematical bold script capital l}
+\entry{1D4DC}{mbfscrM}{Mathematical bold script capital m}
+\entry{1D4DD}{mbfscrN}{Mathematical bold script capital n}
+\entry{1D4DE}{mbfscrO}{Mathematical bold script capital o}
+\entry{1D4DF}{mbfscrP}{Mathematical bold script capital p}
+\entry{1D4E0}{mbfscrQ}{Mathematical bold script capital q}
+\entry{1D4E1}{mbfscrR}{Mathematical bold script capital r}
+\entry{1D4E2}{mbfscrS}{Mathematical bold script capital s}
+\entry{1D4E3}{mbfscrT}{Mathematical bold script capital t}
+\entry{1D4E4}{mbfscrU}{Mathematical bold script capital u}
+\entry{1D4E5}{mbfscrV}{Mathematical bold script capital v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold script, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D4E6}{mbfscrW}{Mathematical bold script capital w}
+\entry{1D4E7}{mbfscrX}{Mathematical bold script capital x}
+\entry{1D4E8}{mbfscrY}{Mathematical bold script capital y}
+\entry{1D4E9}{mbfscrZ}{Mathematical bold script capital z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold script, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D4EA}{mbfscra}{Mathematical bold script small a}
+\entry{1D4EB}{mbfscrb}{Mathematical bold script small b}
+\entry{1D4EC}{mbfscrc}{Mathematical bold script small c}
+\entry{1D4ED}{mbfscrd}{Mathematical bold script small d}
+\entry{1D4EE}{mbfscre}{Mathematical bold script small e}
+\entry{1D4EF}{mbfscrf}{Mathematical bold script small f}
+\entry{1D4F0}{mbfscrg}{Mathematical bold script small g}
+\entry{1D4F1}{mbfscrh}{Mathematical bold script small h}
+\entry{1D4F2}{mbfscri}{Mathematical bold script small i}
+\entry{1D4F3}{mbfscrj}{Mathematical bold script small j}
+\entry{1D4F4}{mbfscrk}{Mathematical bold script small k}
+\entry{1D4F5}{mbfscrl}{Mathematical bold script small l}
+\entry{1D4F6}{mbfscrm}{Mathematical bold script small m}
+\entry{1D4F7}{mbfscrn}{Mathematical bold script small n}
+\entry{1D4F8}{mbfscro}{Mathematical bold script small o}
+\entry{1D4F9}{mbfscrp}{Mathematical bold script small p}
+\entry{1D4FA}{mbfscrq}{Mathematical bold script small q}
+\entry{1D4FB}{mbfscrr}{Mathematical bold script small r}
+\entry{1D4FC}{mbfscrs}{Mathematical bold script small s}
+\entry{1D4FD}{mbfscrt}{Mathematical bold script small t}
+\entry{1D4FE}{mbfscru}{Mathematical bold script small u}
+\entry{1D4FF}{mbfscrv}{Mathematical bold script small v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold script, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D500}{mbfscrw}{Mathematical bold script small w}
+\entry{1D501}{mbfscrx}{Mathematical bold script small x}
+\entry{1D502}{mbfscry}{Mathematical bold script small y}
+\entry{1D503}{mbfscrz}{Mathematical bold script small z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold fraktur, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D56C}{mbffrakA}{Mathematical bold fraktur capital a}
+\entry{1D56D}{mbffrakB}{Mathematical bold fraktur capital b}
+\entry{1D56E}{mbffrakC}{Mathematical bold fraktur capital c}
+\entry{1D56F}{mbffrakD}{Mathematical bold fraktur capital d}
+\entry{1D570}{mbffrakE}{Mathematical bold fraktur capital e}
+\entry{1D571}{mbffrakF}{Mathematical bold fraktur capital f}
+\entry{1D572}{mbffrakG}{Mathematical bold fraktur capital g}
+\entry{1D573}{mbffrakH}{Mathematical bold fraktur capital h}
+\entry{1D574}{mbffrakI}{Mathematical bold fraktur capital i}
+\entry{1D575}{mbffrakJ}{Mathematical bold fraktur capital j}
+\entry{1D576}{mbffrakK}{Mathematical bold fraktur capital k}
+\entry{1D577}{mbffrakL}{Mathematical bold fraktur capital l}
+\entry{1D578}{mbffrakM}{Mathematical bold fraktur capital m}
+\entry{1D579}{mbffrakN}{Mathematical bold fraktur capital n}
+\entry{1D57A}{mbffrakO}{Mathematical bold fraktur capital o}
+\entry{1D57B}{mbffrakP}{Mathematical bold fraktur capital p}
+\entry{1D57C}{mbffrakQ}{Mathematical bold fraktur capital q}
+\entry{1D57D}{mbffrakR}{Mathematical bold fraktur capital r}
+\entry{1D57E}{mbffrakS}{Mathematical bold fraktur capital s}
+\entry{1D57F}{mbffrakT}{Mathematical bold fraktur capital t}
+\entry{1D580}{mbffrakU}{Mathematical bold fraktur capital u}
+\entry{1D581}{mbffrakV}{Mathematical bold fraktur capital v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold fraktur, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D582}{mbffrakW}{Mathematical bold fraktur capital w}
+\entry{1D583}{mbffrakX}{Mathematical bold fraktur capital x}
+\entry{1D584}{mbffrakY}{Mathematical bold fraktur capital y}
+\entry{1D585}{mbffrakZ}{Mathematical bold fraktur capital z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold fraktur, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D586}{mbffraka}{Mathematical bold fraktur small a}
+\entry{1D587}{mbffrakb}{Mathematical bold fraktur small b}
+\entry{1D588}{mbffrakc}{Mathematical bold fraktur small c}
+\entry{1D589}{mbffrakd}{Mathematical bold fraktur small d}
+\entry{1D58A}{mbffrake}{Mathematical bold fraktur small e}
+\entry{1D58B}{mbffrakf}{Mathematical bold fraktur small f}
+\entry{1D58C}{mbffrakg}{Mathematical bold fraktur small g}
+\entry{1D58D}{mbffrakh}{Mathematical bold fraktur small h}
+\entry{1D58E}{mbffraki}{Mathematical bold fraktur small i}
+\entry{1D58F}{mbffrakj}{Mathematical bold fraktur small j}
+\entry{1D590}{mbffrakk}{Mathematical bold fraktur small k}
+\entry{1D591}{mbffrakl}{Mathematical bold fraktur small l}
+\entry{1D592}{mbffrakm}{Mathematical bold fraktur small m}
+\entry{1D593}{mbffrakn}{Mathematical bold fraktur small n}
+\entry{1D594}{mbffrako}{Mathematical bold fraktur small o}
+\entry{1D595}{mbffrakp}{Mathematical bold fraktur small p}
+\entry{1D596}{mbffrakq}{Mathematical bold fraktur small q}
+\entry{1D597}{mbffrakr}{Mathematical bold fraktur small r}
+\entry{1D598}{mbffraks}{Mathematical bold fraktur small s}
+\entry{1D599}{mbffrakt}{Mathematical bold fraktur small t}
+\entry{1D59A}{mbffraku}{Mathematical bold fraktur small u}
+\entry{1D59B}{mbffrakv}{Mathematical bold fraktur small v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold fraktur, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D59C}{mbffrakw}{Mathematical bold fraktur small w}
+\entry{1D59D}{mbffrakx}{Mathematical bold fraktur small x}
+\entry{1D59E}{mbffraky}{Mathematical bold fraktur small y}
+\entry{1D59F}{mbffrakz}{Mathematical bold fraktur small z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold sans serif, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D5D4}{mbfsansA}{Mathematical sans-serif bold capital a}
+\entry{1D5D5}{mbfsansB}{Mathematical sans-serif bold capital b}
+\entry{1D5D6}{mbfsansC}{Mathematical sans-serif bold capital c}
+\entry{1D5D7}{mbfsansD}{Mathematical sans-serif bold capital d}
+\entry{1D5D8}{mbfsansE}{Mathematical sans-serif bold capital e}
+\entry{1D5D9}{mbfsansF}{Mathematical sans-serif bold capital f}
+\entry{1D5DA}{mbfsansG}{Mathematical sans-serif bold capital g}
+\entry{1D5DB}{mbfsansH}{Mathematical sans-serif bold capital h}
+\entry{1D5DC}{mbfsansI}{Mathematical sans-serif bold capital i}
+\entry{1D5DD}{mbfsansJ}{Mathematical sans-serif bold capital j}
+\entry{1D5DE}{mbfsansK}{Mathematical sans-serif bold capital k}
+\entry{1D5DF}{mbfsansL}{Mathematical sans-serif bold capital l}
+\entry{1D5E0}{mbfsansM}{Mathematical sans-serif bold capital m}
+\entry{1D5E1}{mbfsansN}{Mathematical sans-serif bold capital n}
+\entry{1D5E2}{mbfsansO}{Mathematical sans-serif bold capital o}
+\entry{1D5E3}{mbfsansP}{Mathematical sans-serif bold capital p}
+\entry{1D5E4}{mbfsansQ}{Mathematical sans-serif bold capital q}
+\entry{1D5E5}{mbfsansR}{Mathematical sans-serif bold capital r}
+\entry{1D5E6}{mbfsansS}{Mathematical sans-serif bold capital s}
+\entry{1D5E7}{mbfsansT}{Mathematical sans-serif bold capital t}
+\entry{1D5E8}{mbfsansU}{Mathematical sans-serif bold capital u}
+\entry{1D5E9}{mbfsansV}{Mathematical sans-serif bold capital v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold sans serif, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D5EA}{mbfsansW}{Mathematical sans-serif bold capital w}
+\entry{1D5EB}{mbfsansX}{Mathematical sans-serif bold capital x}
+\entry{1D5EC}{mbfsansY}{Mathematical sans-serif bold capital y}
+\entry{1D5ED}{mbfsansZ}{Mathematical sans-serif bold capital z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold sans serif, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D5EE}{mbfsansa}{Mathematical sans-serif bold small a}
+\entry{1D5EF}{mbfsansb}{Mathematical sans-serif bold small b}
+\entry{1D5F0}{mbfsansc}{Mathematical sans-serif bold small c}
+\entry{1D5F1}{mbfsansd}{Mathematical sans-serif bold small d}
+\entry{1D5F2}{mbfsanse}{Mathematical sans-serif bold small e}
+\entry{1D5F3}{mbfsansf}{Mathematical sans-serif bold small f}
+\entry{1D5F4}{mbfsansg}{Mathematical sans-serif bold small g}
+\entry{1D5F5}{mbfsansh}{Mathematical sans-serif bold small h}
+\entry{1D5F6}{mbfsansi}{Mathematical sans-serif bold small i}
+\entry{1D5F7}{mbfsansj}{Mathematical sans-serif bold small j}
+\entry{1D5F8}{mbfsansk}{Mathematical sans-serif bold small k}
+\entry{1D5F9}{mbfsansl}{Mathematical sans-serif bold small l}
+\entry{1D5FA}{mbfsansm}{Mathematical sans-serif bold small m}
+\entry{1D5FB}{mbfsansn}{Mathematical sans-serif bold small n}
+\entry{1D5FC}{mbfsanso}{Mathematical sans-serif bold small o}
+\entry{1D5FD}{mbfsansp}{Mathematical sans-serif bold small p}
+\entry{1D5FE}{mbfsansq}{Mathematical sans-serif bold small q}
+\entry{1D5FF}{mbfsansr}{Mathematical sans-serif bold small r}
+\entry{1D600}{mbfsanss}{Mathematical sans-serif bold small s}
+\entry{1D601}{mbfsanst}{Mathematical sans-serif bold small t}
+\entry{1D602}{mbfsansu}{Mathematical sans-serif bold small u}
+\entry{1D603}{mbfsansv}{Mathematical sans-serif bold small v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold sans serif, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D604}{mbfsansw}{Mathematical sans-serif bold small w}
+\entry{1D605}{mbfsansx}{Mathematical sans-serif bold small x}
+\entry{1D606}{mbfsansy}{Mathematical sans-serif bold small y}
+\entry{1D607}{mbfsansz}{Mathematical sans-serif bold small z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold italic sans serif, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D63C}{mbfitsansA}{Mathematical sans-serif bold italic capital a}
+\entry{1D63D}{mbfitsansB}{Mathematical sans-serif bold italic capital b}
+\entry{1D63E}{mbfitsansC}{Mathematical sans-serif bold italic capital c}
+\entry{1D63F}{mbfitsansD}{Mathematical sans-serif bold italic capital d}
+\entry{1D640}{mbfitsansE}{Mathematical sans-serif bold italic capital e}
+\entry{1D641}{mbfitsansF}{Mathematical sans-serif bold italic capital f}
+\entry{1D642}{mbfitsansG}{Mathematical sans-serif bold italic capital g}
+\entry{1D643}{mbfitsansH}{Mathematical sans-serif bold italic capital h}
+\entry{1D644}{mbfitsansI}{Mathematical sans-serif bold italic capital i}
+\entry{1D645}{mbfitsansJ}{Mathematical sans-serif bold italic capital j}
+\entry{1D646}{mbfitsansK}{Mathematical sans-serif bold italic capital k}
+\entry{1D647}{mbfitsansL}{Mathematical sans-serif bold italic capital l}
+\entry{1D648}{mbfitsansM}{Mathematical sans-serif bold italic capital m}
+\entry{1D649}{mbfitsansN}{Mathematical sans-serif bold italic capital n}
+\entry{1D64A}{mbfitsansO}{Mathematical sans-serif bold italic capital o}
+\entry{1D64B}{mbfitsansP}{Mathematical sans-serif bold italic capital p}
+\entry{1D64C}{mbfitsansQ}{Mathematical sans-serif bold italic capital q}
+\entry{1D64D}{mbfitsansR}{Mathematical sans-serif bold italic capital r}
+\entry{1D64E}{mbfitsansS}{Mathematical sans-serif bold italic capital s}
+\entry{1D64F}{mbfitsansT}{Mathematical sans-serif bold italic capital t}
+\entry{1D650}{mbfitsansU}{Mathematical sans-serif bold italic capital u}
+\entry{1D651}{mbfitsansV}{Mathematical sans-serif bold italic capital v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold italic sans serif, Latin, uppercase}}\par\blank[small]\labels
+\entry{1D652}{mbfitsansW}{Mathematical sans-serif bold italic capital w}
+\entry{1D653}{mbfitsansX}{Mathematical sans-serif bold italic capital x}
+\entry{1D654}{mbfitsansY}{Mathematical sans-serif bold italic capital y}
+\entry{1D655}{mbfitsansZ}{Mathematical sans-serif bold italic capital z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold italic sans serif, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D656}{mbfitsansa}{Mathematical sans-serif bold italic small a}
+\entry{1D657}{mbfitsansb}{Mathematical sans-serif bold italic small b}
+\entry{1D658}{mbfitsansc}{Mathematical sans-serif bold italic small c}
+\entry{1D659}{mbfitsansd}{Mathematical sans-serif bold italic small d}
+\entry{1D65A}{mbfitsanse}{Mathematical sans-serif bold italic small e}
+\entry{1D65B}{mbfitsansf}{Mathematical sans-serif bold italic small f}
+\entry{1D65C}{mbfitsansg}{Mathematical sans-serif bold italic small g}
+\entry{1D65D}{mbfitsansh}{Mathematical sans-serif bold italic small h}
+\entry{1D65E}{mbfitsansi}{Mathematical sans-serif bold italic small i}
+\entry{1D65F}{mbfitsansj}{Mathematical sans-serif bold italic small j}
+\entry{1D660}{mbfitsansk}{Mathematical sans-serif bold italic small k}
+\entry{1D661}{mbfitsansl}{Mathematical sans-serif bold italic small l}
+\entry{1D662}{mbfitsansm}{Mathematical sans-serif bold italic small m}
+\entry{1D663}{mbfitsansn}{Mathematical sans-serif bold italic small n}
+\entry{1D664}{mbfitsanso}{Mathematical sans-serif bold italic small o}
+\entry{1D665}{mbfitsansp}{Mathematical sans-serif bold italic small p}
+\entry{1D666}{mbfitsansq}{Mathematical sans-serif bold italic small q}
+\entry{1D667}{mbfitsansr}{Mathematical sans-serif bold italic small r}
+\entry{1D668}{mbfitsanss}{Mathematical sans-serif bold italic small s}
+\entry{1D669}{mbfitsanst}{Mathematical sans-serif bold italic small t}
+\entry{1D66A}{mbfitsansu}{Mathematical sans-serif bold italic small u}
+\entry{1D66B}{mbfitsansv}{Mathematical sans-serif bold italic small v}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold italic sans serif, Latin, lowercase}}\par\blank[small]\labels
+\entry{1D66C}{mbfitsansw}{Mathematical sans-serif bold italic small w}
+\entry{1D66D}{mbfitsansx}{Mathematical sans-serif bold italic small x}
+\entry{1D66E}{mbfitsansy}{Mathematical sans-serif bold italic small y}
+\entry{1D66F}{mbfitsansz}{Mathematical sans-serif bold italic small z}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold sans serif, Greek, uppercase}}\par\blank[small]\labels
+\entry{1D756}{mbfsansAlpha}{Mathematical sans-serif bold capital alpha}
+\entry{1D757}{mbfsansBeta}{Mathematical sans-serif bold capital beta}
+\entry{1D758}{mbfsansGamma}{Mathematical sans-serif bold capital gamma}
+\entry{1D759}{mbfsansDelta}{Mathematical sans-serif bold capital delta}
+\entry{1D75A}{mbfsansEpsilon}{Mathematical sans-serif bold capital epsilon}
+\entry{1D75B}{mbfsansZeta}{Mathematical sans-serif bold capital zeta}
+\entry{1D75C}{mbfsansEta}{Mathematical sans-serif bold capital eta}
+\entry{1D75D}{mbfsansTheta}{Mathematical sans-serif bold capital theta}
+\entry{1D75E}{mbfsansIota}{Mathematical sans-serif bold capital iota}
+\entry{1D75F}{mbfsansKappa}{Mathematical sans-serif bold capital kappa}
+\entry{1D760}{mbfsansLambda}{Mathematical sans-serif bold capital lamda}
+\entry{1D761}{mbfsansMu}{Mathematical sans-serif bold capital mu}
+\entry{1D762}{mbfsansNu}{Mathematical sans-serif bold capital nu}
+\entry{1D763}{mbfsansXi}{Mathematical sans-serif bold capital xi}
+\entry{1D764}{mbfsansOmicron}{Mathematical sans-serif bold capital omicron}
+\entry{1D765}{mbfsansPi}{Mathematical sans-serif bold capital pi}
+\entry{1D766}{mbfsansRho}{Mathematical sans-serif bold capital rho}
+\entry{1D767}{mbfsansvarTheta}{Mathematical sans-serif bold capital theta symbol}
+\entry{1D768}{mbfsansSigma}{Mathematical sans-serif bold capital sigma}
+\entry{1D769}{mbfsansTau}{Mathematical sans-serif bold capital tau}
+\entry{1D76A}{mbfsansUpsilon}{Mathematical sans-serif bold capital upsilon}
+\entry{1D76B}{mbfsansPhi}{Mathematical sans-serif bold capital phi}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold sans serif, Greek, uppercase}}\par\blank[small]\labels
+\entry{1D76C}{mbfsansChi}{Mathematical sans-serif bold capital chi}
+\entry{1D76D}{mbfsansPsi}{Mathematical sans-serif bold capital psi}
+\entry{1D76E}{mbfsansOmega}{Mathematical sans-serif bold capital omega}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold sans serif, Greek, lowercase}}\par\blank[small]\labels
+\entry{1D770}{mbfsansalpha}{Mathematical sans-serif bold small alpha}
+\entry{1D771}{mbfsansbeta}{Mathematical sans-serif bold small beta}
+\entry{1D772}{mbfsansgamma}{Mathematical sans-serif bold small gamma}
+\entry{1D773}{mbfsansdelta}{Mathematical sans-serif bold small delta}
+\entry{1D774}{mbfsansvarepsilon}{Mathematical sans-serif bold small epsilon}
+\entry{1D775}{mbfsanszeta}{Mathematical sans-serif bold small zeta}
+\entry{1D776}{mbfsanseta}{Mathematical sans-serif bold small eta}
+\entry{1D777}{mbfsanstheta}{Mathematical sans-serif bold small theta}
+\entry{1D778}{mbfsansiota}{Mathematical sans-serif bold small iota}
+\entry{1D779}{mbfsanskappa}{Mathematical sans-serif bold small kappa}
+\entry{1D77A}{mbfsanslambda}{Mathematical sans-serif bold small lamda}
+\entry{1D77B}{mbfsansmu}{Mathematical sans-serif bold small mu}
+\entry{1D77C}{mbfsansnu}{Mathematical sans-serif bold small nu}
+\entry{1D77D}{mbfsansxi}{Mathematical sans-serif bold small xi}
+\entry{1D77E}{mbfsansomicron}{Mathematical sans-serif bold small omicron}
+\entry{1D77F}{mbfsanspi}{Mathematical sans-serif bold small pi}
+\entry{1D780}{mbfsansrho}{Mathematical sans-serif bold small rho}
+\entry{1D781}{mbfsansvarsigma}{Mathematical sans-serif bold small final sigma}
+\entry{1D782}{mbfsanssigma}{Mathematical sans-serif bold small sigma}
+\entry{1D783}{mbfsanstau}{Mathematical sans-serif bold small tau}
+\entry{1D784}{mbfsansupsilon}{Mathematical sans-serif bold small upsilon}
+\entry{1D785}{mbfsansvarphi}{Mathematical sans-serif bold small phi}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold sans serif, Greek, lowercase}}\par\blank[small]\labels
+\entry{1D786}{mbfsanschi}{Mathematical sans-serif bold small chi}
+\entry{1D787}{mbfsanspsi}{Mathematical sans-serif bold small psi}
+\entry{1D788}{mbfsansomega}{Mathematical sans-serif bold small omega}
+\entry{1D789}{mbfsanspartial}{Mathematical sans-serif bold partial differential}
+\entry{1D78A}{mbfsansepsilon}{Mathematical sans-serif bold epsilon symbol}
+\entry{1D78B}{mbfsansvartheta}{Mathematical sans-serif bold theta symbol}
+\entry{1D78C}{mbfsansvarkappa}{Mathematical sans-serif bold kappa symbol}
+\entry{1D78D}{mbfsansphi}{Mathematical sans-serif bold phi symbol}
+\entry{1D78E}{mbfsansvarrho}{Mathematical sans-serif bold rho symbol}
+\entry{1D78F}{mbfsansvarpi}{Mathematical sans-serif bold pi symbol}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold italic sans serif, Greek, uppercase}}\par\blank[small]\labels
+\entry{1D790}{mbfitsansAlpha}{Mathematical sans-serif bold italic capital alpha}
+\entry{1D791}{mbfitsansBeta}{Mathematical sans-serif bold italic capital beta}
+\entry{1D792}{mbfitsansGamma}{Mathematical sans-serif bold italic capital gamma}
+\entry{1D793}{mbfitsansDelta}{Mathematical sans-serif bold italic capital delta}
+\entry{1D794}{mbfitsansEpsilon}{Mathematical sans-serif bold italic capital epsilon}
+\entry{1D795}{mbfitsansZeta}{Mathematical sans-serif bold italic capital zeta}
+\entry{1D796}{mbfitsansEta}{Mathematical sans-serif bold italic capital eta}
+\entry{1D797}{mbfitsansTheta}{Mathematical sans-serif bold italic capital theta}
+\entry{1D798}{mbfitsansIota}{Mathematical sans-serif bold italic capital iota}
+\entry{1D799}{mbfitsansKappa}{Mathematical sans-serif bold italic capital kappa}
+\entry{1D79A}{mbfitsansLambda}{Mathematical sans-serif bold italic capital lamda}
+\entry{1D79B}{mbfitsansMu}{Mathematical sans-serif bold italic capital mu}
+\entry{1D79C}{mbfitsansNu}{Mathematical sans-serif bold italic capital nu}
+\entry{1D79D}{mbfitsansXi}{Mathematical sans-serif bold italic capital xi}
+\entry{1D79E}{mbfitsansOmicron}{Mathematical sans-serif bold italic capital omicron}
+\entry{1D79F}{mbfitsansPi}{Mathematical sans-serif bold italic capital pi}
+\entry{1D7A0}{mbfitsansRho}{Mathematical sans-serif bold italic capital rho}
+\entry{1D7A1}{mbfitsansvarTheta}{Mathematical sans-serif bold italic capital theta symbol}
+\entry{1D7A2}{mbfitsansSigma}{Mathematical sans-serif bold italic capital sigma}
+\entry{1D7A3}{mbfitsansTau}{Mathematical sans-serif bold italic capital tau}
+\entry{1D7A4}{mbfitsansUpsilon}{Mathematical sans-serif bold italic capital upsilon}
+\entry{1D7A5}{mbfitsansPhi}{Mathematical sans-serif bold italic capital phi}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold italic sans serif, Greek, uppercase}}\par\blank[small]\labels
+\entry{1D7A6}{mbfitsansChi}{Mathematical sans-serif bold italic capital chi}
+\entry{1D7A7}{mbfitsansPsi}{Mathematical sans-serif bold italic capital psi}
+\entry{1D7A8}{mbfitsansOmega}{Mathematical sans-serif bold italic capital omega}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold italic sans serif, Greek, lowercase}}\par\blank[small]\labels
+\entry{1D7AA}{mbfitsansalpha}{Mathematical sans-serif bold italic small alpha}
+\entry{1D7AB}{mbfitsansbeta}{Mathematical sans-serif bold italic small beta}
+\entry{1D7AC}{mbfitsansgamma}{Mathematical sans-serif bold italic small gamma}
+\entry{1D7AD}{mbfitsansdelta}{Mathematical sans-serif bold italic small delta}
+\entry{1D7AE}{mbfitsansvarepsilon}{Mathematical sans-serif bold italic small epsilon}
+\entry{1D7AF}{mbfitsanszeta}{Mathematical sans-serif bold italic small zeta}
+\entry{1D7B0}{mbfitsanseta}{Mathematical sans-serif bold italic small eta}
+\entry{1D7B1}{mbfitsanstheta}{Mathematical sans-serif bold italic small theta}
+\entry{1D7B2}{mbfitsansiota}{Mathematical sans-serif bold italic small iota}
+\entry{1D7B3}{mbfitsanskappa}{Mathematical sans-serif bold italic small kappa}
+\entry{1D7B4}{mbfitsanslambda}{Mathematical sans-serif bold italic small lamda}
+\entry{1D7B5}{mbfitsansmu}{Mathematical sans-serif bold italic small mu}
+\entry{1D7B6}{mbfitsansnu}{Mathematical sans-serif bold italic small nu}
+\entry{1D7B7}{mbfitsansxi}{Mathematical sans-serif bold italic small xi}
+\entry{1D7B8}{mbfitsansomicron}{Mathematical sans-serif bold italic small omicron}
+\entry{1D7B9}{mbfitsanspi}{Mathematical sans-serif bold italic small pi}
+\entry{1D7BA}{mbfitsansrho}{Mathematical sans-serif bold italic small rho}
+\entry{1D7BB}{mbfitsansvarsigma}{Mathematical sans-serif bold italic small final sigma}
+\entry{1D7BC}{mbfitsanssigma}{Mathematical sans-serif bold italic small sigma}
+\entry{1D7BD}{mbfitsanstau}{Mathematical sans-serif bold italic small tau}
+\entry{1D7BE}{mbfitsansupsilon}{Mathematical sans-serif bold italic small upsilon}
+\entry{1D7BF}{mbfitsansvarphi}{Mathematical sans-serif bold italic small phi}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Bold / Bold italic sans serif, Greek, lowercase}}\par\blank[small]\labels
+\entry{1D7C0}{mbfitsanschi}{Mathematical sans-serif bold italic small chi}
+\entry{1D7C1}{mbfitsanspsi}{Mathematical sans-serif bold italic small psi}
+\entry{1D7C2}{mbfitsansomega}{Mathematical sans-serif bold italic small omega}
+\entry{1D7C3}{mbfitsanspartial}{Mathematical sans-serif bold italic partial differential}
+\entry{1D7C4}{mbfitsansepsilon}{Mathematical sans-serif bold italic epsilon symbol}
+\entry{1D7C5}{mbfitsansvartheta}{Mathematical sans-serif bold italic theta symbol}
+\entry{1D7C6}{mbfitsansvarkappa}{Mathematical sans-serif bold italic kappa symbol}
+\entry{1D7C7}{mbfitsansphi}{Mathematical sans-serif bold italic phi symbol}
+\entry{1D7C8}{mbfitsansvarrho}{Mathematical sans-serif bold italic rho symbol}
+\entry{1D7C9}{mbfitsansvarpi}{Mathematical sans-serif bold italic pi symbol}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Miscellaneous}}\par\blank[small]\labels
+\entry{00F0}{matheth}{Latin small letter eth}
+\entry{2010}{mathhyphen}{Hyphen}
+\entry{2102}{BbbC}{Double-struck capital c}
+\entry{210A}{mscrg}{Script small g}
+\entry{210B}{mscrH}{Script capital h}
+\entry{210C}{mfrakH}{Black-letter capital h}
+\entry{210D}{BbbH}{Double-struck capital h}
+\entry{210F}{hslash}{Planck constant over two pi}
+\entry{2110}{mscrI}{Script capital i}
+\entry{2111}{Im}{Black-letter capital i}
+\entry{2112}{mscrL}{Script capital l}
+\entry{2113}{ell}{Script small l}
+\entry{2115}{BbbN}{Double-struck capital n}
+\entry{2118}{wp}{Script capital p}
+\entry{2119}{BbbP}{Double-struck capital p}
+\entry{211A}{BbbQ}{Double-struck capital q}
+\entry{211B}{mscrR}{Script capital r}
+\entry{211C}{Re}{Black-letter capital r}
+\entry{211D}{BbbR}{Double-struck capital r}
+\entry{2124}{BbbZ}{Double-struck capital z}
+\entry{2128}{mfrakZ}{Black-letter capital z}
+\entry{2129}{turnediota}{Turned greek small letter iota}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Miscellaneous}}\par\blank[small]\labels
+\entry{212B}{Angstrom}{Angstrom sign}
+\entry{212C}{mscrB}{Script capital b}
+\entry{212D}{mfrakC}{Black-letter capital c}
+\entry{212F}{mscre}{Script small e}
+\entry{2130}{mscrE}{Script capital e}
+\entry{2131}{mscrF}{Script capital f}
+\entry{2133}{mscrM}{Script capital m}
+\entry{2134}{mscro}{Script small o}
+\entry{2135}{aleph}{Alef symbol}
+\entry{2136}{beth}{Bet symbol}
+\entry{2137}{gimel}{Gimel symbol}
+\entry{2138}{daleth}{Dalet symbol}
+\entry{213D}{Bbbgamma}{Double-struck small gamma}
+\entry{213E}{BbbGamma}{Double-struck capital gamma}
+\entry{213F}{BbbPi}{Double-struck capital pi}
+\entry{2202}{partial}{Partial differential}
+\entry{2207}{nabla}{Nabla}
+\entry{1D6A4}{imath}{Mathematical italic small dotless i}
+\entry{1D6A5}{jmath}{Mathematical italic small dotless j}
+\entry{1D6C1}{mbfnabla}{Mathematical bold nabla}
+\entry{1D6FB}{mitnabla}{Mathematical italic nabla}
+\entry{1D735}{mbfitnabla}{Mathematical bold italic nabla}
+\page
+\noindent{\ss\bfb\color[ink]{13. Alphabetical symbols}}\par
+{\ss\tfx\color[muted]{Miscellaneous}}\par\blank[small]\labels
+\entry{1D76F}{mbfsansnabla}{Mathematical sans-serif bold nabla}
+\entry{1D7A9}{mbfitsansnabla}{Mathematical sans-serif bold italic nabla}
+\entry{1D7CA}{mbfDigamma}{Mathematical bold capital digamma}
+\entry{1D7CB}{mbfdigamma}{Mathematical bold small digamma}
+\stoptext

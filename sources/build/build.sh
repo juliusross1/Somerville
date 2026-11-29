@@ -119,8 +119,8 @@ cd "$build_dir/../../test_documents/Somerville/context"
 #  --output-dir ~/Documents/fontoutputs \
 #  --overwrite
 
-#run_step context somerville-guide.tex
-#run_step open -a Skim somerville-guide.pdf
+#(cd somerville-guide && run_step context somerville-guide.tex)
+#run_step open -a Skim somerville-guide/somerville-guide.pdf
 
 run_step context "${context_options[@]}" somerville-letter-test.tex
 run_step open -a Skim somerville-letter-test.pdf
