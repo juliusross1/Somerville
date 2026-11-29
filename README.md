@@ -10,7 +10,7 @@ Somerville is an experimental variable mathematics font based on [Playfair](xxx.
 This is an experiment with a variable math font.  Variable math is not an opentype sepcification (but [hopefully may be one day](https://github.com/harfbuzz/boring-expansion-spec/issues/136)).
 
 The goal here was to explore.  In addition to this experimental font we have
-- Notes on how this font was made [Creation.md](Creation.md)
+- Notes on how this font was made [CREATION.md](CREATION.md)
 - Some AI-created Glyphs scripts that were used to make this font, and could be used in the future
 
 The idea behind the above is that many mathematical glyphs can be created automatically (or semiautomatically) from a small number of core component glyphs, which makes organizing and maintaining easier and could be used to assit creation of math companion fonts in the future.
