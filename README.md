@@ -34,6 +34,8 @@ There are some features in Somerville that are not present in most math fonts:
 
 [Unstable products of smooth curves (PDF)](test_documents/Somerville/context/unstableproductsofcurves/unstable_context.pdf)
 
+[G. H. Hardy, A Course of Pure Mathematics (PDF)](test_documents/Somerville/context/Hardy_PureMathematics/hardy_context.pdf)
+
 ## About the Name
 [Mary Somerville](https://en.wikipedia.org/wiki/Mary_Somerville) was a Scottish mathematician.
 
