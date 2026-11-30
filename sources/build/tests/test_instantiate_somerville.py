@@ -20,8 +20,8 @@ from sources.build import insertavar2tables
 
 
 ROOT = Path(__file__).resolve().parents[3]
-SCRIPT = ROOT / 'instantiate_somerville.py'
-sys.path.insert(0, str(ROOT))
+SCRIPT = ROOT / 'fonts/SomervilleMath/instantiate_somerville.py'
+sys.path.insert(0, str(SCRIPT.parent))
 import instantiate_somerville
 
 

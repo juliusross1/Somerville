@@ -113,7 +113,7 @@ fi
 
 cd "$build_dir/../../test_documents/Somerville/context"
 
-# ~/Documents/Somerville/sources/venv/bin/python ~/Documents/Somerville/instantiate_somerville.py \
+# ~/Documents/Somerville/sources/venv/bin/python ~/Documents/Somerville/fonts/SomervilleMath/instantiate_somerville.py \
 #  -i ~/Documents/fontoutputs/SomervilleMathVF.ttf \
 #  --instance somerville-regular \
 #  --output-dir ~/Documents/fontoutputs \
