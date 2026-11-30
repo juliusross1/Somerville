@@ -30,9 +30,9 @@ There are some features in Somerville that are not present in most math fonts:
 [Somerville Guide (PDF)](test_documents/Somerville/context/somerville-guide/somerville-guide.pdf)
 
 ## Sample Documents
-[Mechanism of the Heavens (PDF)](test_documents/Somerville/context/mechanism%20of%20the%20heavens/mechanism.pdf)
+[M. Somerville, Mechanism of the Heavens (PDF)](test_documents/Somerville/context/mechanism%20of%20the%20heavens/mechanism.pdf)
 
-[Unstable products of smooth curves (PDF)](test_documents/Somerville/context/unstableproductsofcurves/unstable_context.pdf)
+[J. Ross, Unstable products of smooth curves (PDF)](test_documents/Somerville/context/unstableproductsofcurves/unstable_context.pdf)
 
 [G. H. Hardy, A Course of Pure Mathematics (PDF)](test_documents/Somerville/context/Hardy_PureMathematics/hardy_context.pdf)
 
