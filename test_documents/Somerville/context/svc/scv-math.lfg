@@ -1,0 +1,22 @@
+-- Fill gaps in the proof font while preserving every glyph Somerville supplies.
+local ranges = {
+    { first = 0x0020, last = 0x00FF },   -- punctuation and elementary signs
+    { first = 0x0370, last = 0x03FF },   -- upright Greek
+    { first = 0x2000, last = 0x23FF },   -- punctuation, arrows, math operators
+    { first = 0x1D400, last = 0x1D7FF }, -- mathematical alphabets
+}
+local list = { }
+for i, range in ipairs(ranges) do
+    list[i] = { source = range }
+end
+return {
+    name = "scv-math",
+    mathematics = {
+        tweaks = {
+            aftercopying = {
+                { tweak = "replacealphabets", filename = "latinmodern-math.otf",
+                  keep = true, list = list },
+            },
+        },
+    },
+}

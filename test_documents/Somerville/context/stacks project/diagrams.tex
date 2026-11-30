@@ -1,0 +1,1327 @@
+% Somerville diagrams for the Stacks Project chapter on commutative algebra.
+% Adapted from upstream/algebra.tex under the license in upstream/COPYING.
+% Compile with XeLaTeX before rebuilding algebra_context.tex with ConTeXt.
+\documentclass[11pt]{article}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\IfFileExists{../../../../../fontoutputs/SomervilleMathRegular.ttf}
+  {\setmathfont{SomervilleMathRegular.ttf}[Path=../../../../../fontoutputs/,StylisticSet=17]}
+  {\setmathfont{SomervilleMathVF.ttf}[Path=../../../../fonts/SomervilleMath/,StylisticSet=17]
+   \setmathfont{latinmodern-math.otf}[range={"0303,"2216,"2218,"2223,"2229}]}
+\setmathfont{latinmodern-math.otf}[range={"1D52A,"1D52B,"1D52D,"1D52E,"1D6EC,"1D6FC,"1D6FD,"1D6FE,"1D6FF,"1D702,"1D705,"1D709,"1D70E,"1D711,"1D713,"1D719,"2227,"2245,"2297,"2A3F}]
+\setmainfont{PlayfairRomanVF.ttf}[Path=../../../../fonts/Playfair/]
+\usepackage{tikz-cd}
+\usetikzlibrary{arrows.meta}
+\usepackage[active,tightpage]{preview}
+%
+\def\lim{\mathop{\mathrm{lim}}\nolimits}
+\def\colim{\mathop{\mathrm{colim}}\nolimits}
+\def\Spec{\mathop{\mathrm{Spec}}}
+\def\Hom{\mathop{\mathrm{Hom}}\nolimits}
+\def\Ext{\mathop{\mathrm{Ext}}\nolimits}
+\def\SheafHom{\mathop{\mathcal{H}\!\mathit{om}}\nolimits}
+\def\SheafExt{\mathop{\mathcal{E}\!\mathit{xt}}\nolimits}
+\def\Sch{\mathit{Sch}}
+\def\Mor{\mathop{\mathrm{Mor}}\nolimits}
+\def\Ob{\mathop{\mathrm{Ob}}\nolimits}
+\def\Sh{\mathop{\mathit{Sh}}\nolimits}
+\def\NL{\mathop{N\!L}\nolimits}
+\def\CH{\mathop{\mathrm{CH}}\nolimits}
+\def\proetale{{pro\text{-}\acute{e}tale}}
+\def\etale{{\acute{e}tale}}
+\def\QCoh{\mathit{QCoh}}
+\def\Ker{\mathop{\mathrm{Ker}}}
+\def\Im{\mathop{\mathrm{Im}}}
+\def\Coker{\mathop{\mathrm{Coker}}}
+\def\Coim{\mathop{\mathrm{Coim}}}
+
+% Somerville Regular arrow outlines at opsz=12 and ARHD=150 (Larger).
+% The single and double heads use ss17. Shafts extend to the diagram nodes.
+\pgfdeclarearrow{name=SomervilleHead,setup code={
+  \pgfarrowssettipend{0pt}\pgfarrowssetlineend{-2.16452pt}\pgfarrowssetbackend{-2.68790pt}},
+drawing code={
+  \pgfpathmoveto{\pgfpoint{-2.18226pt}{0.00000pt}}
+  \pgfpathcurveto{\pgfpoint{-2.18226pt}{0.18333pt}}{\pgfpoint{-2.19556pt}{0.37554pt}}{\pgfpoint{-2.22218pt}{0.57661pt}}
+  \pgfpathcurveto{\pgfpoint{-2.24879pt}{0.77769pt}}{\pgfpoint{-2.29758pt}{1.00538pt}}{\pgfpoint{-2.36855pt}{1.25968pt}}
+  \pgfpathcurveto{\pgfpoint{-2.43952pt}{1.51398pt}}{\pgfpoint{-2.54597pt}{1.79489pt}}{\pgfpoint{-2.68790pt}{2.10242pt}}
+  \pgfpathlineto{\pgfpoint{-2.39516pt}{2.10242pt}}
+  \pgfpathcurveto{\pgfpoint{-2.14677pt}{1.52285pt}}{\pgfpoint{-1.82594pt}{1.05860pt}}{\pgfpoint{-1.43266pt}{0.70968pt}}
+  \pgfpathcurveto{\pgfpoint{-1.03938pt}{0.36075pt}}{\pgfpoint{-0.56183pt}{0.12419pt}}{\pgfpoint{0.00000pt}{0.00000pt}}
+  \pgfpathclose
+  \pgfpathmoveto{\pgfpoint{0.00000pt}{0.00000pt}}
+  \pgfpathcurveto{\pgfpoint{-0.57366pt}{-0.13602pt}}{\pgfpoint{-1.05565pt}{-0.37849pt}}{\pgfpoint{-1.44597pt}{-0.72742pt}}
+  \pgfpathcurveto{\pgfpoint{-1.83629pt}{-1.07634pt}}{\pgfpoint{-2.15565pt}{-1.53468pt}}{\pgfpoint{-2.40403pt}{-2.10242pt}}
+  \pgfpathlineto{\pgfpoint{-2.68790pt}{-2.10242pt}}
+  \pgfpathcurveto{\pgfpoint{-2.54597pt}{-1.79489pt}}{\pgfpoint{-2.43952pt}{-1.51398pt}}{\pgfpoint{-2.36855pt}{-1.25968pt}}
+  \pgfpathcurveto{\pgfpoint{-2.29758pt}{-1.00538pt}}{\pgfpoint{-2.24879pt}{-0.77769pt}}{\pgfpoint{-2.22218pt}{-0.57661pt}}
+  \pgfpathcurveto{\pgfpoint{-2.19556pt}{-0.37554pt}}{\pgfpoint{-2.18226pt}{-0.18333pt}}{\pgfpoint{-2.18226pt}{0.00000pt}}
+  \pgfpathclose\pgfusepathqfill}}
+\pgfdeclarearrow{name=SomervilleDouble,setup code={
+  \pgfarrowssettipend{0pt}\pgfarrowssetlineend{-2.20887pt}\pgfarrowssetbackend{-2.75000pt}},
+drawing code={
+  \pgfpathmoveto{\pgfpoint{-2.22661pt}{0.00000pt}}
+  \pgfpathcurveto{\pgfpoint{-2.22661pt}{0.19516pt}}{\pgfpoint{-2.23992pt}{0.40067pt}}{\pgfpoint{-2.26653pt}{0.61653pt}}
+  \pgfpathcurveto{\pgfpoint{-2.29315pt}{0.83239pt}}{\pgfpoint{-2.34341pt}{1.07487pt}}{\pgfpoint{-2.41734pt}{1.34395pt}}
+  \pgfpathcurveto{\pgfpoint{-2.49126pt}{1.61304pt}}{\pgfpoint{-2.60215pt}{1.91613pt}}{\pgfpoint{-2.75000pt}{2.25323pt}}
+  \pgfpathlineto{\pgfpoint{-2.46613pt}{2.25323pt}}
+  \pgfpathcurveto{\pgfpoint{-2.20000pt}{1.63226pt}}{\pgfpoint{-1.86290pt}{1.13253pt}}{\pgfpoint{-1.45484pt}{0.75403pt}}
+  \pgfpathcurveto{\pgfpoint{-1.04677pt}{0.37554pt}}{\pgfpoint{-0.56183pt}{0.12419pt}}{\pgfpoint{0.00000pt}{0.00000pt}}
+  \pgfpathclose
+  \pgfpathmoveto{\pgfpoint{0.00000pt}{0.00000pt}}
+  \pgfpathcurveto{\pgfpoint{-0.56183pt}{-0.12419pt}}{\pgfpoint{-1.04825pt}{-0.37554pt}}{\pgfpoint{-1.45927pt}{-0.75403pt}}
+  \pgfpathcurveto{\pgfpoint{-1.87030pt}{-1.13253pt}}{\pgfpoint{-2.20591pt}{-1.62930pt}}{\pgfpoint{-2.46613pt}{-2.24435pt}}
+  \pgfpathlineto{\pgfpoint{-2.75000pt}{-2.24435pt}}
+  \pgfpathcurveto{\pgfpoint{-2.60215pt}{-1.91317pt}}{\pgfpoint{-2.49126pt}{-1.61304pt}}{\pgfpoint{-2.41734pt}{-1.34395pt}}
+  \pgfpathcurveto{\pgfpoint{-2.34341pt}{-1.07487pt}}{\pgfpoint{-2.29315pt}{-0.83239pt}}{\pgfpoint{-2.26653pt}{-0.61653pt}}
+  \pgfpathcurveto{\pgfpoint{-2.23992pt}{-0.40067pt}}{\pgfpoint{-2.22661pt}{-0.19516pt}}{\pgfpoint{-2.22661pt}{0.00000pt}}
+  \pgfpathclose\pgfusepathqfill}}
+\pgfdeclarearrow{name=SomervilleBar,setup code={
+  \pgfarrowssettipend{0pt}\pgfarrowssetlineend{-0.73629pt}\pgfarrowssetbackend{-0.79839pt}},
+drawing code={
+  \pgfpathmoveto{\pgfpoint{-0.35484pt}{0.20403pt}}
+  \pgfpathlineto{\pgfpoint{-0.35484pt}{1.39274pt}}
+  \pgfpathcurveto{\pgfpoint{-0.35484pt}{1.07339pt}}{\pgfpoint{-0.36815pt}{0.82944pt}}{\pgfpoint{-0.39476pt}{0.66089pt}}
+  \pgfpathcurveto{\pgfpoint{-0.42137pt}{0.49234pt}}{\pgfpoint{-0.46425pt}{0.37406pt}}{\pgfpoint{-0.52339pt}{0.30605pt}}
+  \pgfpathcurveto{\pgfpoint{-0.58253pt}{0.23804pt}}{\pgfpoint{-0.67419pt}{0.20403pt}}{\pgfpoint{-0.79839pt}{0.20403pt}}
+  \pgfpathclose
+  \pgfpathmoveto{\pgfpoint{-0.79839pt}{-0.20403pt}}
+  \pgfpathcurveto{\pgfpoint{-0.67419pt}{-0.20403pt}}{\pgfpoint{-0.58253pt}{-0.23804pt}}{\pgfpoint{-0.52339pt}{-0.30605pt}}
+  \pgfpathcurveto{\pgfpoint{-0.46425pt}{-0.37406pt}}{\pgfpoint{-0.42137pt}{-0.49234pt}}{\pgfpoint{-0.39476pt}{-0.66089pt}}
+  \pgfpathcurveto{\pgfpoint{-0.36815pt}{-0.82944pt}}{\pgfpoint{-0.35484pt}{-1.07339pt}}{\pgfpoint{-0.35484pt}{-1.39274pt}}
+  \pgfpathlineto{\pgfpoint{-0.35484pt}{-0.20403pt}}
+  \pgfpathclose
+  \pgfpathmoveto{\pgfpoint{0.00000pt}{1.65887pt}}
+  \pgfpathlineto{\pgfpoint{-0.36371pt}{1.65887pt}}
+  \pgfpathlineto{\pgfpoint{-0.36371pt}{-1.65887pt}}
+  \pgfpathlineto{\pgfpoint{0.00000pt}{-1.65887pt}}
+  \pgfpathclose\pgfusepathqfill}}
+\newcommand{\SomervilleMapsto}[1]{\begin{pgfpicture}\pgfsetbaseline{0pt}%
+  \pgftransformscale{#1}\pgftransformyshift{2.35081pt}%
+  \pgfpathmoveto{\pgfpoint{3.29113pt}{0.20403pt}}
+  \pgfpathlineto{\pgfpoint{3.29113pt}{-0.20403pt}}
+  \pgfpathlineto{\pgfpoint{0.95806pt}{-0.20403pt}}
+  \pgfpathlineto{\pgfpoint{0.95806pt}{0.20403pt}}
+  \pgfpathclose
+  \pgfpathmoveto{\pgfpoint{0.95806pt}{0.20403pt}}
+  \pgfpathlineto{\pgfpoint{0.95806pt}{1.39274pt}}
+  \pgfpathcurveto{\pgfpoint{0.95806pt}{1.07339pt}}{\pgfpoint{0.97137pt}{0.82944pt}}{\pgfpoint{0.99798pt}{0.66089pt}}
+  \pgfpathcurveto{\pgfpoint{1.02460pt}{0.49234pt}}{\pgfpoint{1.06747pt}{0.37406pt}}{\pgfpoint{1.12661pt}{0.30605pt}}
+  \pgfpathcurveto{\pgfpoint{1.18575pt}{0.23804pt}}{\pgfpoint{1.27742pt}{0.20403pt}}{\pgfpoint{1.40161pt}{0.20403pt}}
+  \pgfpathclose
+  \pgfpathmoveto{\pgfpoint{1.40161pt}{-0.20403pt}}
+  \pgfpathcurveto{\pgfpoint{1.27742pt}{-0.20403pt}}{\pgfpoint{1.18575pt}{-0.23804pt}}{\pgfpoint{1.12661pt}{-0.30605pt}}
+  \pgfpathcurveto{\pgfpoint{1.06747pt}{-0.37406pt}}{\pgfpoint{1.02460pt}{-0.49234pt}}{\pgfpoint{0.99798pt}{-0.66089pt}}
+  \pgfpathcurveto{\pgfpoint{0.97137pt}{-0.82944pt}}{\pgfpoint{0.95806pt}{-1.07339pt}}{\pgfpoint{0.95806pt}{-1.39274pt}}
+  \pgfpathlineto{\pgfpoint{0.95806pt}{-0.20403pt}}
+  \pgfpathclose
+  \pgfpathmoveto{\pgfpoint{0.60323pt}{1.65887pt}}
+  \pgfpathlineto{\pgfpoint{0.96694pt}{1.65887pt}}
+  \pgfpathlineto{\pgfpoint{0.96694pt}{-1.65887pt}}
+  \pgfpathlineto{\pgfpoint{0.60323pt}{-1.65887pt}}
+  \pgfpathclose
+  \pgfpathmoveto{\pgfpoint{5.69516pt}{0.20403pt}}
+  \pgfpathlineto{\pgfpoint{5.69516pt}{-0.20403pt}}
+  \pgfpathlineto{\pgfpoint{3.29113pt}{-0.20403pt}}
+  \pgfpathlineto{\pgfpoint{3.29113pt}{0.20403pt}}
+  \pgfpathclose
+  \pgfpathmoveto{\pgfpoint{6.54677pt}{0.20403pt}}
+  \pgfpathlineto{\pgfpoint{6.54677pt}{-0.20403pt}}
+  \pgfpathlineto{\pgfpoint{5.69516pt}{-0.20403pt}}
+  \pgfpathlineto{\pgfpoint{5.69516pt}{0.20403pt}}
+  \pgfpathclose
+  \pgfpathmoveto{\pgfpoint{6.54677pt}{0.00000pt}}
+  \pgfpathcurveto{\pgfpoint{6.54677pt}{0.18333pt}}{\pgfpoint{6.53347pt}{0.37554pt}}{\pgfpoint{6.50685pt}{0.57661pt}}
+  \pgfpathcurveto{\pgfpoint{6.48024pt}{0.77769pt}}{\pgfpoint{6.43145pt}{1.00538pt}}{\pgfpoint{6.36048pt}{1.25968pt}}
+  \pgfpathcurveto{\pgfpoint{6.28952pt}{1.51398pt}}{\pgfpoint{6.18306pt}{1.79489pt}}{\pgfpoint{6.04113pt}{2.10242pt}}
+  \pgfpathlineto{\pgfpoint{6.32500pt}{2.10242pt}}
+  \pgfpathcurveto{\pgfpoint{6.57930pt}{1.52285pt}}{\pgfpoint{6.90309pt}{1.05860pt}}{\pgfpoint{7.29637pt}{0.70968pt}}
+  \pgfpathcurveto{\pgfpoint{7.68965pt}{0.36075pt}}{\pgfpoint{8.16720pt}{0.12419pt}}{\pgfpoint{8.72903pt}{0.00000pt}}
+  \pgfpathclose
+  \pgfpathmoveto{\pgfpoint{8.72016pt}{0.00000pt}}
+  \pgfpathcurveto{\pgfpoint{8.15242pt}{-0.13602pt}}{\pgfpoint{7.67191pt}{-0.37849pt}}{\pgfpoint{7.27863pt}{-0.72742pt}}
+  \pgfpathcurveto{\pgfpoint{6.88535pt}{-1.07634pt}}{\pgfpoint{6.56747pt}{-1.53468pt}}{\pgfpoint{6.32500pt}{-2.10242pt}}
+  \pgfpathlineto{\pgfpoint{6.04113pt}{-2.10242pt}}
+  \pgfpathcurveto{\pgfpoint{6.18306pt}{-1.79489pt}}{\pgfpoint{6.28952pt}{-1.51398pt}}{\pgfpoint{6.36048pt}{-1.25968pt}}
+  \pgfpathcurveto{\pgfpoint{6.43145pt}{-1.00538pt}}{\pgfpoint{6.48024pt}{-0.77769pt}}{\pgfpoint{6.50685pt}{-0.57661pt}}
+  \pgfpathcurveto{\pgfpoint{6.53347pt}{-0.37554pt}}{\pgfpoint{6.54677pt}{-0.18333pt}}{\pgfpoint{6.54677pt}{0.00000pt}}
+  \pgfpathclose\pgfusepathqfill\end{pgfpicture}}
+\renewcommand{\mapsto}{\mathrel{\mathchoice{\SomervilleMapsto{1}}{\SomervilleMapsto{1}}{\SomervilleMapsto{.7}}{\SomervilleMapsto{.5}}}}
+\tikzcdset{arrow style=tikz, every arrow/.append style={line width=.40806pt,-{SomervilleHead}},
+  row sep=2.4em,column sep=2.4em,
+  double map/.style={double=white,double distance=1.25968pt,line width=.30161pt,-{SomervilleDouble}},
+  double equivalence/.style={double map,{SomervilleDouble}-{SomervilleDouble}},
+  equality/.style={double map,-},
+  inclusion/.style={{Hooks[left,width=3pt,length=2pt]}-{SomervilleHead}},
+  mapsto/.style={{SomervilleBar}-{SomervilleHead}}}
+\begin{document}\begin{preview}\begin{tikzcd}
+& X \arrow[r] \arrow[d, "{\alpha}"] &
+Y \arrow[r] \arrow[d, "{\beta}"] &
+Z \arrow[r] \arrow[d, "{\gamma}"] &
+0 \\
+0 \arrow[r] & U \arrow[r] & V \arrow[r] & W
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+& R^{\oplus m} \arrow[r] \arrow[d, dotted] & R^{\oplus n} \arrow[r] \arrow[d] &
+M_3 \arrow[r] \arrow[d, "{\text{id}}"] & 0 \\
+0 \arrow[r] & M_1 \arrow[r] & M_2 \arrow[r] & M_3 \arrow[r] & 0
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+0 \arrow[r] & R^{\oplus n} \arrow[d] \arrow[r] & R^{\oplus n + m} \arrow[d] \arrow[r] &
+R^{\oplus m} \arrow[d] \arrow[r] & 0 \\
+0 \arrow[r] & M_1 \arrow[r] & M_2 \arrow[r] & M_3 \arrow[r] & 0
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+M_i \arrow[rr, "{\mu_{ij}}"] \arrow[dr, "{\phi_i}"] \arrow[ddr, "{\psi_i}"'] & &
+M_j\arrow[dl, "{\phi_j}"'] \arrow[ddl, "{\psi_j}"] \\
+& M \arrow[d, "{g}"]\\
+& Y
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+M_i \arrow[r] \arrow[d, "{\phi_i}"'] & \colim M_i \arrow[d, "{\colim \phi_i}"] \\
+N_i \arrow[r] & \colim N_i
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\bigoplus_{i\in I} M_i \arrow[r] \arrow[d, "{\bigoplus\phi_i}"'] & M \arrow[d, "{\phi}"] \\
+\bigoplus_{i\in I} N_i \arrow[r] & N
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+L_i \arrow[r, "{\varphi_i}"] &
+M_i \arrow[r, "{\psi_i}"] &
+N_i
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\colim_i L_i \arrow[r, "{\varphi}"] &
+\colim_i M_i \arrow[r, "{\psi}"] &
+\colim_i N_i
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\colim_i L_i \arrow[r, "{\varphi}"] &
+\colim_i M_i \arrow[r, "{\psi}"] &
+\colim_i N_i
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+A \arrow[rr, "{f}"] \arrow[dr] & & B \\
+& S^{-1}A \arrow[ur, "{g}"']
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\Hom_R(M', N) \arrow[d, "{- \circ a}"'] \arrow[r, "{b \circ -}"'] &
+\Hom_R(M', N') \arrow[d, "{- \circ a}"] \\
+\Hom_R(M, N) \arrow[r, "{b \circ -}"] &
+\Hom_R(M, N')
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+M \times N \arrow[rr, "{f}"] \arrow[dr, "{g}"'] & & P\\
+& T \arrow[ur, "{\tilde f}"']
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+M_i \otimes N \arrow[r, "{\mu_i \otimes 1}"'] \arrow[d, "{\mu_{ij} \otimes 1}"'] &
+M \otimes N \arrow[d, "{\text{id}}"] \\
+M_j \otimes N \arrow[r, "{\mu_j \otimes 1}"] &
+M \otimes N
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+M_i \times N \arrow[r, "{g_i}"] \arrow[d, "{\mu_i \times \text{id}}"] &
+M_i \otimes N\arrow[r, "{\text{id}}"'] \arrow[d, "{\lambda_i}"'] &
+M_i \otimes N \arrow[d, "{\mu_i \otimes \text{id}}"'] \arrow[rd, "{\lambda_i}"] \\
+M \times N \arrow[r, "{\widehat{\phi}}"] &
+P \arrow[r, "{\psi}"] & M \otimes N \arrow[r, "{\phi}"] & P
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R^{\oplus n} \arrow[d, "{A}"'] \arrow[r] & M \arrow[d, "{\varphi}"] \\
+R^{\oplus n} \arrow[r] & M
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R^{\oplus n} \arrow[d, "{A}"'] \arrow[r] & M \arrow[d, "{\varphi}"] \\
+I^{\oplus n} \arrow[r] & M
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+0 \arrow[r] & M' \arrow[r]\arrow[d, "{\varphi\mid_{M'}}"] & M\arrow[d, "{\varphi}"] \arrow[r] &
+M/M' \arrow[d, "{\varphi \bmod M'}"] \arrow[r] & 0 \\
+0 \arrow[r] & M' \arrow[r]                                  & M \arrow[r]
+           & M/M' \arrow[r]                                  & 0,
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\kappa(\mathfrak p) \otimes_R S =
+S_{\mathfrak p}/{\mathfrak p}S_{\mathfrak p}
+&
+S_{\mathfrak p} \arrow[l]
+&
+S \arrow[r] \arrow[l]
+&
+S/\mathfrak pS \arrow[r]
+&
+(R \setminus \mathfrak p)^{-1}S/\mathfrak pS
+\\
+\kappa(\mathfrak p) =
+R_{\mathfrak p}/{\mathfrak p}R_{\mathfrak p} \arrow[u]
+&
+R_{\mathfrak p} \arrow[u] \arrow[l]
+&
+R \arrow[u] \arrow[r] \arrow[l]
+&
+R/\mathfrak p \arrow[u] \arrow[r]
+&
+\kappa(\mathfrak p) \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\kappa(\mathfrak q) = S_{\mathfrak q}/{\mathfrak q}S_{\mathfrak q}
+&
+S_{\mathfrak q} \arrow[l]
+&
+S \arrow[r] \arrow[l]
+&
+S/\mathfrak q \arrow[r]
+&
+\kappa(\mathfrak q)
+\\
+\kappa(\mathfrak p) \otimes_R S =
+S_{\mathfrak p}/{\mathfrak p}S_{\mathfrak p} \arrow[u]
+&
+S_{\mathfrak p} \arrow[u] \arrow[l]
+&
+S \arrow[u] \arrow[r] \arrow[l]
+&
+S/\mathfrak pS \arrow[u] \arrow[r]
+&
+(R \setminus \mathfrak p)^{-1}S/\mathfrak pS \arrow[u]
+\\
+\kappa(\mathfrak p) =
+R_{\mathfrak p}/{\mathfrak p}R_{\mathfrak p} \arrow[u]
+&
+R_{\mathfrak p} \arrow[u] \arrow[l]
+&
+R \arrow[u] \arrow[r] \arrow[l]
+&
+R/\mathfrak p \arrow[u] \arrow[r]
+&
+\kappa(\mathfrak p) \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+(M_i)_{f_jf_k}
+\arrow[rd, "{\psi_{ij}}"']
+\arrow[rr, "{\psi_{ik}}"]
+& &
+(M_k)_{f_if_j} \\
+&
+(M_j)_{f_if_k} \arrow[ru, "{\psi_{jk}}"']
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\eta \arrow[r] \arrow[d, mapsto] & E \cap Y' \arrow[r] \arrow[d] &
+Y' = \Spec(S/\mathfrak q) \arrow[r] \arrow[d] &
+Y \arrow[d] \\
+\xi \arrow[r] & f(E) \cap X' \arrow[r] &
+X' = \Spec(R/\mathfrak p) \arrow[r] &
+X
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] & S/\mathfrak q \arrow[r] & \kappa(\mathfrak q) \\
+R \arrow[r] \arrow[u] & R/\mathfrak m \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+E \arrow[r] \arrow[d] & Y \arrow[d] \\
+f(E) \arrow[r] & X
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] & S/\mathfrak p S \\
+R \arrow[r] \arrow[u] & R/\mathfrak p \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\text{Constr}(Y) \arrow[r, "{E \mapsto E_0}"] \arrow[d, "{E \mapsto f(E)}"] &
+\text{Constr}(Y_0) \arrow[d, "{E \mapsto f(E)}"] \\
+\text{Constr}(X) \arrow[r, "{E \mapsto E_0}"] &
+\text{Constr}(X_0)
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+&
+L' \otimes_R M \arrow[r] \arrow[d] &
+L \otimes_R M \arrow[r] \arrow[d] &
+L'' \otimes_R M \arrow[r] \arrow[d] &
+0 \\
+0 \arrow[r] &
+M \arrow[r] &
+M^{\oplus n} \arrow[r] &
+M^{\oplus n - 1} \arrow[r] & 0
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\Spec((S \otimes_k R)_f) \arrow[rd] \arrow[rr] & &
+\Spec((S' \otimes_k R)_f) \arrow[ld] \\
+& \Spec(R) &
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\mathfrak q' \arrow[d, no head] \arrow[r, no head] & ? \arrow[r, no head] \arrow[d, no head] & S \arrow[d, no head] \\
+\mathfrak p' \arrow[r, no head] & \mathfrak p \arrow[r, no head] & R
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+K \arrow[r] & K' \\
+k \arrow[u] \arrow[r] & k' \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+K \arrow[r] & L \\
+k(x_1, \ldots, x_r) \arrow[u] \arrow[r] & k'(x_1^{1/p}, \ldots, x_r^{1/p}) \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+K \arrow[r] & L \\
+K_{sep}(\beta) \arrow[r] \arrow[u] & L_{sep} \arrow[u] \\
+K_{sep} \arrow[r] \arrow[u] & L_{sep} \arrow[u, equality] \\
+k(x_1, \ldots, x_r) \arrow[u] \arrow[r] & k'(x_1^{1/p}, \ldots, x_r^{1/p}) \arrow[u] \\
+k \arrow[r] \arrow[u] & k' \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+K \arrow[r] & K' \\
+k \arrow[u] \arrow[r] & k' \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+K \arrow[r] & K' \\
+k \arrow[u] \arrow[r] & k' \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\Spec(S') \arrow[r] \arrow[d] & \Spec(S) \arrow[d] \\
+\Spec(R') \arrow[r] & \Spec(R)
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+K_0(R) \arrow[rr] \arrow[d, "{\text{rank}_R}"'] & &
+K'_0(R) \arrow[d, "{\text{length}_R}"] \\
+\mathbf{Z} \arrow[rr, "{\text{length}_R(R)}"] & &
+\mathbf{Z}
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S[t, t^{-1}] \arrow[rr, "{s \mapsto t^{\deg(s)}s}"'] & & S[t, t^{-1}] \\
+R[t, t^{-1}] \arrow[u] \arrow[rr, "{r \mapsto t^{\deg(r)}r}"] & &  R[t, t^{-1}] \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+F_0 \arrow[r] \arrow[d] & M \arrow[d] \\
+N_0 \arrow[r] & N
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\text{Tor}_i^R(M_1, N_1) \arrow[r] \arrow[d] &
+\text{Tor}_i^R(M_1, N_2) \arrow[d] \\
+\text{Tor}_i^R(M_2, N_1) \arrow[r] &
+\text{Tor}_i^R(M_2, N_2) 
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\ldots \arrow[r, "{d}"] &
+A_{2, 0} \arrow[r, "{d}"] &
+A_{1, 0} \arrow[r, "{d}"] &
+A_{0, 0} \\
+\ldots \arrow[r, "{d}"] &
+A_{2, 1} \arrow[r, "{d}"] \arrow[u, "{\delta}"] &
+A_{1, 1} \arrow[r, "{d}"] \arrow[u, "{\delta}"] &
+A_{0, 1} \arrow[u, "{\delta}"] \\
+\ldots \arrow[r, "{d}"] &
+A_{2, 2} \arrow[r, "{d}"] \arrow[u, "{\delta}"] &
+A_{1, 2} \arrow[r, "{d}"] \arrow[u, "{\delta}"] &
+A_{0, 2} \arrow[u, "{\delta}"] \\
+&
+\ldots \arrow[u, "{\delta}"] &
+\ldots \arrow[u, "{\delta}"] &
+\ldots \arrow[u, "{\delta}"] 
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\ldots \arrow[r, "{d}"] &
+U(A)_2 \arrow[r, "{d}"] &
+U(A)_1 \arrow[r, "{d}"] &
+U(A)_0 &
+\\
+\ldots \arrow[r, "{d}"] &
+A_{2, 0} \arrow[r, "{d}"] \arrow[u] &
+A_{1, 0} \arrow[r, "{d}"] \arrow[u] &
+A_{0, 0} \arrow[r] \arrow[u] &
+R(A)_0 \\
+\ldots \arrow[r, "{d}"] &
+A_{2, 1} \arrow[r, "{d}"] \arrow[u, "{\delta}"] &
+A_{1, 1} \arrow[r, "{d}"] \arrow[u, "{\delta}"] &
+A_{0, 1} \arrow[r] \arrow[u, "{\delta}"] &
+R(A)_1 \arrow[u, "{\delta}"] \\
+\ldots \arrow[r, "{d}"] &
+A_{2, 2} \arrow[r, "{d}"] \arrow[u, "{\delta}"] &
+A_{1, 2} \arrow[r, "{d}"] \arrow[u, "{\delta}"] &
+A_{0, 2} \arrow[r] \arrow[u, "{\delta}"] &
+R(A)_2 \arrow[u, "{\delta}"] \\
+&
+\ldots \arrow[u, "{\delta}"] &
+\ldots \arrow[u, "{\delta}"] &
+\ldots \arrow[u, "{\delta}"] &
+\ldots \arrow[u, "{\delta}"] 
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+a_{2, 0} \arrow[r, mapsto] & d(a_{2, 0}) = \delta(a_{1, 1}) & \\
+& a_{1, 1} \arrow[u, mapsto] \arrow[r, mapsto] & d(a_{1, 1}) = \delta(a_{0, 2}) \\
+& & a_{0, 2} \arrow[u, mapsto] 
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+H_i(U(A)_\bullet) \arrow[d] &
+\mathbf{H}_i(A) \arrow[r] \arrow[l] \arrow[d] &
+H_i(R(A)_\bullet) \arrow[d] \\
+H_i(U(B)_\bullet) &
+\mathbf{H}_i(B) \arrow[r] \arrow[l] &
+H_i(R(B)_\bullet) 
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+(2) \arrow[r, double equivalence] & (3) \arrow[r, double map] & (1) \arrow[r, double map] &
+(7)  \arrow[r, double equivalence] \arrow[rd, double map] \arrow[d, double map] & (6) \\
+& & (5) \arrow[u, double map] & (4) \arrow[l, double map] & (8)
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R^{J'} \arrow[r] \arrow[d, inclusion] & F \arrow[d, "{g}"] \\
+R^{I} \arrow[r, "{f}"'] & M
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R^n \arrow[r] \arrow[d] &  R^m \arrow[d] \\
+M_1 \arrow[r, "{f_1}"]        &  M_2
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+M_1^{\oplus m} \arrow[r] \arrow[d] & M_1^{\oplus n} \arrow[r] \arrow[d] & M_1 \otimes_R Q
+\arrow[r] \arrow[d] & 0 \\
+M_2^{\oplus m} \arrow[r] & M_2^{\oplus n} \arrow[r] & M_2 \otimes_R Q \arrow[r] & 0
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+& R^n \arrow[r, "{g_1}"] \arrow[d, "{h_1}"] & R^m \arrow[r, "{g_2}"] \arrow[d, "{h_2}"] & P
+\arrow[r] \arrow[d, "{\varphi}"] & 0 \\
+0 \arrow[r] & M_1 \arrow[r, "{f_1}"] & M_2 \arrow[r, "{f_2}"] & M_3 \arrow[r] & 0 .
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R^m \arrow[r, "{g_2}"] \arrow[d, "{h'_2}"'] & P \arrow[d, "{\varphi}"] \arrow[dl, "{\varphi'}"'] \\
+M_2 \arrow[r, "{f_2}"] & M_3.
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+0  \arrow[r] & M_{1, i} \arrow[d] \arrow[r]  &  M_{2, i}  \arrow[r] \arrow[d] & M_{3, i} \arrow[d]
+\arrow[r] & 0 \\
+0  \arrow[r] & M_{1} \arrow[r]  &  M_{2}  \arrow[r] & M_{3} \arrow[r] & 0
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+0  \arrow[r] & \colim M_{1, i} \arrow[d, "{\cong}"] \arrow[r]  &  \colim M_{2, i}
+ \arrow[r]
+\arrow[d] & \colim M_{3, i} \arrow[d, "{\cong}"] \arrow[r] & 0 \\
+0  \arrow[r] & M_{1} \arrow[r]  &  M_{2}  \arrow[r] & M_{3} \arrow[r] & 0
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+M_1 \otimes_R N \arrow[r] \arrow[d] &
+M_2 \otimes_R N \arrow[r] \arrow[d] &
+M_3 \otimes_R N \arrow[d] \\
+M_1 \otimes_R N' \arrow[r] \arrow[d] &
+M_2 \otimes_R N' \arrow[r] \arrow[d] &
+M_3 \otimes_R N' \arrow[d] \\
+M_1 \otimes_R N'' \arrow[r] &
+M_2 \otimes_R N'' \arrow[r] &
+M_3 \otimes_R N''
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+M \otimes Q_1 \arrow[r] \arrow[d] &
+M \otimes Q_2 \arrow[r] \arrow[d] &
+\ldots \arrow[r] &
+M \otimes Q \arrow[d] \\
+M' \otimes Q_1 \arrow[r, inclusion] &
+M' \otimes Q_2 \arrow[r, inclusion] &
+\ldots \arrow[r, inclusion] &
+M' \otimes Q
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}[row sep=2mm,column sep=2mm]
+x_{11} & x_{12} \arrow[dl] & x_{13} \arrow[dl] & x_{14} \arrow[dl] & \ldots  \\
+x_{21} & x_{22} \arrow[dl] & x_{23} \arrow[dl] & \ldots  \\
+x_{31} & x_{32} \arrow[dl] & \ldots \\
+x_{41} & \ldots \\
+\ldots
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+0 \arrow[r] &
+K_i \arrow[r] &
+L_i \arrow[r] &
+M_i \arrow[r] &
+0 \\
+0 \arrow[r] &
+K_{i + 1} \arrow[r] \arrow[u] &
+L_{i + 1} \arrow[r] \arrow[u] &
+M_{i + 1} \arrow[r] \arrow[u] &
+0
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+M  \arrow[r, "{f}"'] \arrow[d, "{g}"'] & N \arrow[d, "{g'}"] \\
+M' \arrow[r, "{f'}"] & N'
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+&  M  & \\
+M_i \arrow[dr, "{g}"'] \arrow[ur, "{f_i}"] \arrow[rr, "{f_{ij}}"] &
+& M_j \arrow[ul, "{f_j}"'] \\
+  & Q  \arrow[ur, "{h'}"'] &
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+P \arrow[d, "{g'}"'] \arrow[r, "{f}"]           & M  \\
+M_i \arrow[ur, "{f_i}"] \arrow[r, "{f_{ij}}"'] & M_j \arrow[u, "{f_j}"']
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+F \otimes_R N \arrow[d] \arrow[r] & Q \otimes_R N \\
+P \otimes_R N \arrow[ru] \arrow[r] & M \otimes_R N
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R^n \otimes_R (\prod_{\alpha} Q_{\alpha})  \arrow[r, "{\cong}"] \arrow[d] &
+\prod_{\alpha} (R^n \otimes_R Q_{\alpha}) \arrow[d] \\
+M \otimes_R (\prod_{\alpha} Q_{\alpha})  \arrow[r] & \prod_{\alpha} ( M
+\otimes_R Q_{\alpha}).
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R^m \otimes_R (\prod_{\alpha} Q_{\alpha}) \arrow[r] \arrow[d, "{\cong}"] & R^n
+\otimes_R (\prod_{\alpha} Q_{\alpha}) \arrow[r] \arrow[d, "{\cong}"] & M \otimes_R
+(\prod_{\alpha} Q_{\alpha}) \arrow[r] \arrow[d] & 0 \\
+\prod_{\alpha} (R^m \otimes_R Q_{\alpha}) \arrow[r] & \prod_{\alpha} (R^n
+\otimes_R Q_{\alpha}) \arrow[r] & \prod_{\alpha} (M \otimes_R Q_{\alpha})
+\arrow[r] & 0.
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+& K \otimes_R R^A \arrow[r] \arrow[d, "{f_3}"'] & F \otimes_R R^A \arrow[r]
+\arrow[d, "{f_2}"', "{\cong}"] & M \otimes_R R^A \arrow[r] \arrow[d, "{f_1}"', "{\cong}"] & 0 \\
+0 \arrow[r] & K^A \arrow[r] & F^A \arrow[r] & M^A \arrow[r] & 0 .
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+& M_j \otimes Q \arrow[dr] & \\
+P \otimes Q \arrow[ur] \arrow[rr] & & M \otimes Q .
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+M \otimes_R (\prod_{\alpha} Q_{\alpha}) \arrow[r] & \prod_{\alpha} (M
+\otimes_R Q_{\alpha}) \\
+M_i \otimes_R (\prod_{\alpha} Q_{\alpha}) \arrow[r, "{\cong}"] \arrow[d] \arrow[u] &
+\prod_{\alpha} (M_i \otimes_R Q_{\alpha}) \arrow[d] \arrow[u] \\
+M_j \otimes_R (\prod_{\alpha} Q_{\alpha}) \arrow[r, "{\cong}"] & \prod_{\alpha}
+(M_j \otimes_R Q_{\alpha})
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+M \otimes_R (\prod_{\alpha} Q_{\alpha}) \arrow[r] &
+\prod_{\alpha} (M \otimes_R Q_{\alpha}) \\
+P \otimes_R (\prod_{\alpha} Q_{\alpha}) \arrow[r, "{\cong}"] \arrow[u] &
+\prod_{\alpha} (P \otimes_R Q_{\alpha}) \arrow[u] .
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+P' \otimes_R (\prod_{\alpha} Q_{\alpha}) \arrow[r, "{\cong}"] &
+\prod_{\alpha} (P' \otimes_R Q_{\alpha}) \\
+P \otimes_R (\prod_{\alpha} Q_{\alpha}) \arrow[r, "{\cong}"] \arrow[u] &
+\prod_{\alpha} (P \otimes_R Q_{\alpha}) \arrow[u] .
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+0 \arrow[r] & M_1 \otimes_R (\prod_{\alpha} Q_{\alpha}) \arrow[r] \arrow[d] & M_2
+\otimes_R (\prod_{\alpha} Q_{\alpha}) \arrow[r] \arrow[d] & M_3 \otimes_R
+(\prod_{\alpha} Q_{\alpha}) \arrow[r] \arrow[d] & 0 \\
+0 \arrow[r] & \prod_{\alpha}(M_1 \otimes Q_{\alpha}) \arrow[r] & \prod_{\alpha}(M_2
+\otimes Q_{\alpha}) \arrow[r] & \prod_{\alpha}(M_3 \otimes Q_{\alpha})\arrow[r] & 0
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+M_1 \otimes_R (\prod_{\alpha} Q_{\alpha}) \arrow[r] \arrow[d] & M_2
+\otimes_R (\prod_{\alpha} Q_{\alpha}) \arrow[r] \arrow[d] & M_3 \otimes_R
+(\prod_{\alpha} Q_{\alpha}) \arrow[r] \arrow[d] & 0 \\
+\prod_{\alpha}(M_1 \otimes Q_{\alpha}) \arrow[r] & \prod_{\alpha}(M_2
+\otimes Q_{\alpha}) \arrow[r] & \prod_{\alpha}(M_3 \otimes Q_{\alpha})\arrow[r] & 0
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+M \otimes_R \prod_\alpha Q_\alpha =
+M \otimes_S S \otimes_R \prod_\alpha Q_\alpha \arrow[d] \\
+M \otimes_S \prod_\alpha (S \otimes_R Q_\alpha) \arrow[d] \\
+\prod_\alpha (M \otimes_S S \otimes_R Q_\alpha) =
+\prod_\alpha (M \otimes_R Q_\alpha)
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+Q_j \otimes_R M_j \arrow[r] \arrow[d] & \Hom_R(M_i, R) \otimes_R M_j
+\arrow[d] \\
+Q_j \otimes_R M \arrow[r] & \Hom_R(M_i, R) \otimes_R M.
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+F' \otimes_R M \arrow[r] \arrow[d, "{\cong}"] & F \otimes_R M \arrow[d, "{\cong}"] \\
+(F')^A \arrow[r] & F^A
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+M \arrow[r, "{z_k}"'] & M_k \\
+M_j \arrow[ru, "{f_{jk}}"'] \arrow[u, "{f_j}"]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+M_i  \arrow[r] \arrow[d] & M_j \arrow[d] \\
+M \arrow[r] & N
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+M_i\otimes_R S  \arrow[r] \arrow[d] & M_j\otimes_R S \arrow[d] \\
+M\otimes_R S \arrow[r] & N\otimes_R S
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+M \arrow[r] \arrow[d] & N \arrow[d] \\
+M^\wedge \arrow[r] & N^\wedge
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+&
+K \otimes_R R^\wedge \arrow[r] \arrow[d] &
+R^{\oplus t} \otimes_R R^\wedge \arrow[r] \arrow[d] &
+M \otimes_R R^\wedge \arrow[r] \arrow[d] &
+0 \\
+0 \arrow[r] &
+K^\wedge \arrow[r] &
+(R^{\oplus t})^\wedge \arrow[r] &
+M^\wedge \arrow[r] & 0
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+(I\cap \mathfrak m^n) \otimes_R M \arrow[r] \arrow[d] &
+I \otimes_R M \oplus \mathfrak m^n \otimes_R M \arrow[r] \arrow[d] &
+(I + \mathfrak m^n) \otimes_R M \arrow[d] \\
+M \arrow[r] &
+M \oplus M \arrow[r] &
+M
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+F_2'/I'F_2' \arrow[r] \arrow[d] &
+F_1'/I'F_1' \arrow[r] \arrow[d] &
+F_0'/I'F_0' \arrow[d] \\
+F_2'/I'F_2' \oplus F_2''/I'F_2'' \arrow[r] &
+F_1'/I'F_1' \arrow[r] &
+F_0'/I'F_0'
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] & S' \\
+R \arrow[r] \arrow[u] & R' \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] & S' \\
+R \arrow[r] \arrow[u] & R' \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] & S' \\
+R \arrow[r] \arrow[u] & R' \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[rr] & & S' \\
+& R \arrow[lu] \arrow[ru]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+0 \arrow[r] &
+K \oplus P_2 \arrow[r, "{(c_1, \text{id})}"'] \arrow[d] &
+P_1 \oplus P_2 \arrow[r, "{(p_1, 0)}"'] \arrow[d] &
+M \arrow[r] \arrow[d, equality] &
+0 \\
+0 \arrow[r] &
+P_1 \oplus L \arrow[r, "{(\text{id}, c_2)}"] &
+P_1 \oplus P_2 \arrow[r, "{(0, p_2)}"] &
+M \arrow[r] &
+0
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+0 \arrow[r] &
+K \oplus P_2 \arrow[r, "{(c_1, \text{id})}"'] &
+P_1 \oplus P_2 \arrow[r, "{(p_1, 0)}"'] &
+M \arrow[r] &
+0 \\
+0 \arrow[r] &
+N \arrow[r] \arrow[d] \arrow[u] &
+P_1 \oplus P_2 \arrow[r, "{(p_1, p_2)}"']
+\arrow[d, "{S}"'] \arrow[u, "{T}"] &
+M \arrow[r] \arrow[d, equality] \arrow[u, equality] &
+0 \\
+0 \arrow[r] &
+P_1 \oplus L \arrow[r, "{(\text{id}, c_2)}"] &
+P_1 \oplus P_2 \arrow[r, "{(0, p_2)}"] &
+M \arrow[r] &
+0
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+K[x_1, \ldots, x_n]_{\mathfrak q_K'} \arrow[r] &
+(K \otimes_k S)_{\mathfrak q_K} \\
+k[x_1, \ldots, x_n]_{\mathfrak q'} \arrow[r] \arrow[u] &
+S_{\mathfrak q} \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] & S' & &
+\mathfrak q \arrow[r, no head] & \mathfrak q' \\
+R \arrow[u] \arrow[r] &  R' \arrow[u] & &
+\mathfrak p \arrow[r, no head] \arrow[u, no head] & \mathfrak p' \arrow[u, no head]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R[x] \arrow[r] & S \arrow[r] & S/\sqrt{J} & R/(R \cap \sqrt{J})[x] \arrow[l]
+\\
+& R \arrow[lu] \arrow[r] \arrow[u] & R/(R \cap \sqrt{J}) \arrow[u] \arrow[ru] &
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+B \arrow[r] &
+S'_\lambda \arrow[r] &
+S_\lambda \arrow[r] &
+S \\
+A \arrow[r] \arrow[u] &
+R'_\lambda \arrow[r] \arrow[u] &
+R_\lambda \arrow[r] \arrow[u] &
+R \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\varphi(A) \amalg \{x_i\} \arrow[r] &
+S'_\lambda \arrow[r] &
+S_\lambda \arrow[r] &
+S \\
+A \arrow[r] \arrow[u] &
+R'_\lambda \arrow[r] \arrow[u] &
+R_\lambda \arrow[r] \arrow[u] &
+R \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R_{\lambda'} \otimes_{R_\lambda}
+\text{Tor}_1^{R_\lambda}(M_\lambda, R_\lambda/I_\lambda)
+\arrow[d, "{\text{surjective by Lemma 10.99.12}}"] \\
+\text{Tor}_1^{R_\lambda}(M_\lambda, R_{\lambda'}/I_\lambda R_{\lambda'})
+\arrow[d, "{\text{surjective up to localization by
+Lemma 10.99.13}}"] \\
+\text{Tor}_1^{R_{\lambda'}}(M_{\lambda'}, R_{\lambda'}/I_\lambda R_{\lambda'})
+\arrow[d, "{\text{surjective by Lemma 10.99.12}}"] \\
+\text{Tor}_1^{R_{\lambda'}}(M_{\lambda'}, R_{\lambda'}/I_{\lambda'}).
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[rr] & & S' \\
+& R \arrow[lu] \arrow[ru]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S_{\mathfrak q} \arrow[r] &
+(S_K)_{\mathfrak q_K} \\
+k[x_1, \ldots, x_d]_{\mathfrak p} \arrow[r] \arrow[u] &
+K[x_1, \ldots, x_d]_{\mathfrak p_K} \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r, "{\varphi}"']
+&
+S'
+\\
+R \arrow[r, "{\psi}"] \arrow[u, "{\alpha}"]
+&
+R' \arrow[u, "{\beta}"']
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\Omega_{S/R} \arrow[r] &
+\Omega_{S'/R'}
+\\
+S \arrow[u, "{\text{d}}"] \arrow[r, "{\varphi}"]
+&
+S' \arrow[u, "{\text{d}}"']
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\bigoplus S'[(a', b')]
+\oplus
+\bigoplus S'[(f', g')]
+\oplus
+\bigoplus S'[r'] \arrow[r]
+&
+\bigoplus S' [a'] \\
+ \\
+\bigoplus S[(a, b)]
+\oplus
+\bigoplus S[(f, g)]
+\oplus
+\bigoplus S[r] \arrow[r]
+\arrow[uu, "{
+\begin{matrix}
+[(a, b)] \mapsto [(\varphi(a), \varphi(b))] \\
+{}[(f, g)] \mapsto [(\varphi(f), \varphi(g))] \\
+{}[r]\mapsto [\psi(r)]
+\end{matrix}
+}"] &
+\bigoplus S[a] \arrow[uu, "{[a] \mapsto [\varphi(a)]}"']
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] & S \arrow[r] & S' \\
+R \arrow[r] \arrow[u] & R'' \arrow[r] \arrow[u] & R' \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \otimes_R S \arrow[r] & S \\
+S \arrow[r] \arrow[u] & S \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+B \arrow[r] & B' \\
+A \arrow[r] \arrow[u] & A' \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\Omega_{B/A}^0 \arrow[d] \arrow[r, "{\text{d}_{B/A}}"'] &
+\Omega_{B/A}^1 \arrow[d, "{\pi}"'] \arrow[r, "{\text{d}_{B/A}}"'] &
+\Omega_{B/A}^2 \arrow[d, "{\wedge^2\pi}"'] \arrow[r, "{\text{d}_{B/A}}"'] &
+\ldots \\
+\Omega^0 \arrow[r, "{\text{d}}"] &
+\Omega^1 \arrow[r, "{\text{d}}"] &
+\Omega^2 \arrow[r, "{\text{d}}"] &
+\ldots
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+0 \arrow[r] &
+\Omega_{S/R} \otimes_S M' \arrow[r] \arrow[d] &
+P^1_{S/R}(M') \arrow[r] \arrow[d] &
+M' \arrow[r] \arrow[d] &
+0 \\
+0 \arrow[r] &
+\Omega_{S/R} \otimes_S F \arrow[r] \arrow[d] &
+P^1_{S/R}(F) \arrow[r] \arrow[d] &
+F \arrow[r] \arrow[d] &
+0 \\
+0 \arrow[r] &
+\Omega_{S/R} \otimes_S M \arrow[r] \arrow[d] &
+P^1_{S/R}(M) \arrow[r] \arrow[d] &
+M \arrow[r] \arrow[d] &
+0 \\
+& 0 & 0 & 0
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+B \arrow[r] & B' \\
+A \arrow[u] \arrow[r] & A' \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\ldots \arrow[r] &
+P^2_{B'/A'}(M') \arrow[r] &
+P^1_{B'/A'}(M') \arrow[r] &
+P^0_{B'/A'}(M') \\
+\ldots \arrow[r] &
+P^2_{B/A}(M) \arrow[r] \arrow[u] &
+P^1_{B/A}(M) \arrow[r] \arrow[u] &
+P^0_{B/A}(M) \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r, "{\phi}"'] & S' \\
+R \arrow[r] \arrow[u] & R' \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r, "{\phi}"'] & S' \arrow[r, "{\phi'}"'] & S'' \\
+R \arrow[r] \arrow[u] & R' \arrow[u] \arrow[r] & R'' \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+I/I^2 \arrow[r, "{\text{d}}"]
+\arrow[d, shift left=1ex, "{\varphi'_1}"] \arrow[d, shift right=1ex, "{\varphi_1}"']
+&
+\Omega_{P/R} \otimes_P S
+\arrow[d, shift left=1ex, "{\varphi'_0}"] \arrow[d, shift right=1ex, "{\varphi_0}"']
+\arrow[ld, "{h}"']
+\\
+I'/(I')^2 \arrow[r, "{\text{d}}"]
+&
+\Omega_{P'/R'} \otimes_{P'} S'
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r, "{\phi}"'] & S' \arrow[r, "{\phi'}"'] & S'' \\
+R \arrow[r] \arrow[u] & R' \arrow[u] \arrow[r] & R'' \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+0 \arrow[r] &
+\Omega_{A[x_s]/A} \otimes C \arrow[r] &
+\Omega_{A[x_s, y_t]/A} \otimes C \arrow[r] &
+\Omega_{B[y_t]/B} \otimes C \arrow[r] &
+0 \\
+&
+I/I^2 \otimes C \arrow[r] \arrow[u] &
+K/K^2 \arrow[r] \arrow[u] &
+J/J^2 \arrow[r] \arrow[u] &
+0
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+B \arrow[r, "{\phi}"'] & C \\
+A \arrow[r] \arrow[u] & B \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+0 \arrow[r] &
+\Omega_{P/A} \otimes B_g \arrow[r] &
+\Omega_{P[x]/A} \otimes B_g \arrow[r] &
+\Omega_{B[x]/B} \otimes B_g \arrow[r] &
+0 \\
+&
+(I/I^2)_g \arrow[r] \arrow[u] &
+J/J^2 \arrow[r] \arrow[u] &
+(gx - 1)/(gx - 1)^2 \arrow[r] \arrow[u] &
+0
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S'_{\mathfrak q} &  K[x_1, \ldots, x_n]_{\mathfrak q'} \arrow[l] \\
+S_{\mathfrak p}\arrow[u] &  k[x_1, \ldots, x_n]_{\mathfrak p'} \arrow[u] \arrow[l]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S'_{\mathfrak n} &  K[x_1, \ldots, x_n]_{\mathfrak n'} \arrow[l] \\
+S_{\mathfrak m}\arrow[u] &  k[x_1, \ldots, x_n]_{\mathfrak m'} \arrow[u] \arrow[l]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+B & S \arrow[l] \\
+A \arrow[u] & R \arrow[l] \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R' \otimes_R (I/I^2) \arrow[r] \arrow[d] &
+R' \otimes_R (\Omega_{R[x_1, \ldots, x_n]/R} \otimes_{R[x_1, \ldots, x_n]} S)
+\arrow[d] \\
+I'/(I')^2 \arrow[r] &
+\Omega_{R'[x_1, \ldots, x_n]/R'}
+\otimes_{R'[x_1, \ldots, x_n]} (R' \otimes_R S)
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+I \arrow[r] \arrow[d] & I/I^2 \arrow[rr] \arrow[d] & &
+I/\mathfrak m'I \arrow[d] \\
+\Omega_{k[x_1, \ldots, x_n]/k} \arrow[r] &
+\bigoplus S\text{d}x_i \arrow[rr, "{\text{d}x_i \mapsto x_i - a_i}"] & &
+\mathfrak m'/(\mathfrak m')^2
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] \arrow[rd, dashed] & A/I \\
+R \arrow[r] \arrow[u] & A \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] \arrow[rrd, dashed] & R' \otimes_R S \arrow[r] \arrow[rd, dashed] & A/I \\
+R  \arrow[u] \arrow[r] & R' \arrow[r] \arrow[u] & A \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] \arrow[rd, dashed] & P/J \\
+R \arrow[r] \arrow[u] &  P/J^2\arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] \arrow[rd, dashed] & A/I \\
+R \arrow[r] \arrow[u] & A \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] \arrow[rd, dashed] & A/I \\
+R \arrow[r] \arrow[u] & A \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S_0 \arrow[r] & S \arrow[r] \arrow[rd, dashed] & A/I \\
+R_0 \arrow[r] \arrow[u] & R \arrow[r] \arrow[u] & A \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S_0 \arrow[r] \arrow[rd, dashed] & A_0/I_0 \\
+R_0 \arrow[r] \arrow[u] & A_0 \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r, dotted] \arrow[rd, "{\sigma_{n - 1}}"'] & P/J^n \arrow[d] \\
+ & P/J^{n - 1}
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+k[x_1, \ldots, x_n] \arrow[r] & S' \arrow[r] & S \\
+\mathfrak m'' \arrow[u] \arrow[r] & \mathfrak m' \arrow[r] \arrow[u] &
+\mathfrak m \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S_K = K \otimes_k S \arrow[r] &
+K \otimes_k \kappa(\mathfrak q)
+\arrow[r, "{\text{id}_K \otimes \psi}"] &
+K.
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R \arrow[r] & \kappa \\
+& k(\overline{x}_1, \ldots, \overline{x}_r) \arrow[lu, "{\varphi}"] \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] \arrow[rd, dashed] & B \\
+R \arrow[r] \arrow[u] & B' \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] \arrow[rd] & B_N  \\
+R \arrow[r] \arrow[u] & B'_N \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+0 \arrow[r] &
+J \arrow[r] &
+B' \arrow[r] &
+B \arrow[r] & 0 \\
+0 \arrow[r] &
+I \arrow[r] \arrow[u] &
+A' \arrow[r] \arrow[u] &
+A \arrow[r] \arrow[u] & 0
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R[x] \arrow[r] & S' \arrow[r] & S \\
+R \arrow[u] \arrow[ru] \arrow[rru] & &
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] & R'\otimes_R S \arrow[r, equality] & A_1 \times B' \\
+R \arrow[r] \arrow[u] & R' \arrow[u] \arrow[ru]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] \arrow[rd, dashed] & A/I \\
+R \arrow[r] \arrow[u] & A \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] \arrow[rrd, dashed] & R' \otimes_R S \arrow[r] \arrow[rd, dashed] & A/I \\
+R  \arrow[u] \arrow[r] & R' \arrow[r] \arrow[u] & A \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r, "{a}"'] & A/I \\
+R \arrow[r, "{b}"] \arrow[u] & A \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r, "{1}"'] & S \\
+R \arrow[r] \arrow[u] & S' \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r, "{1}"'] & S \arrow[r, "{a}"'] & A/I \\
+R \arrow[r] \arrow[rr, bend right=30, "{b}"'] \arrow[u] & P \arrow[u] \arrow[r, "{\beta}"] & A \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+B \arrow[r] & S^{-1}B \arrow[r] & D/I \\
+A \arrow[r] \arrow[u] & S^{-1}A \arrow[r] \arrow[u] & D \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+B \arrow[r] & S^{-1}B \arrow[r] & D/I \\
+A \arrow[r] \arrow[u] & A \arrow[r] \arrow[u] & D \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] \arrow[rd, dashed] & A/I \\
+R \arrow[r] \arrow[u] & A \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] \arrow[rd, dashed] & S/J = R/I \\
+R \arrow[r] \arrow[u] & R/I^2 \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] \arrow[rd, dashed] & R/I^2 \\
+R \arrow[r] \arrow[u] & R/I^3 \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] \arrow[rd, dashed] & R/I^3 \\
+R \arrow[r] \arrow[u] & R/I^4 \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R[x] \arrow[r] & S' \arrow[r] & S \\
+R \arrow[u] \arrow[ru] \arrow[rru] & &
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+M \arrow[r, "{\pi}"] & P \arrow[r, "{i}"] & M
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+A_i \arrow[r] & A_{i'} \\
+A_j \arrow[u] \arrow[r, "{\varphi_{jj'}}"] & A_{j'} \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[r] & K \\
+R \arrow[u] \arrow[r] & S' \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\kappa \arrow[r] & \kappa \arrow[r] & \kappa^{sep} \\
+R \arrow[r] \arrow[u] & R^h \arrow[r] \arrow[u] & R^{sh} \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+A \arrow[r, "{f}"'] & S^h \\
+R \arrow[u] \arrow[r] & S \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R^h \arrow[r, "{f}"'] & S^h \\
+R \arrow[u] \arrow[r] & S \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\kappa(\mathfrak q) \arrow[r, "{\phi}"'] & \kappa^{sep} \\
+R/\mathfrak m_R \arrow[r, "{\varphi}"] \arrow[u] & S/\mathfrak m_S \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+A \arrow[r, "{f}"'] & S^{sh} \\
+R \arrow[u] \arrow[r, "{\varphi}"] & S \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\kappa_1^{sep} \arrow[r, "{\phi}"'] & \kappa_2^{sep} \\
+R/\mathfrak m_R \arrow[r, "{\varphi}"] \arrow[u] & S/\mathfrak m_S \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R^{sh} \arrow[r, "{f}"'] & S^{sh} \\
+R \arrow[u] \arrow[r] & S \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+\kappa_1^{sep} \arrow[r, "{\phi}"'] & \kappa_2^{sep} \\
+\kappa(\mathfrak p) \arrow[r, "{\varphi}"] \arrow[u] & \kappa(\mathfrak q) \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R_{\mathfrak p}^h \arrow[r] & S_{\mathfrak q}^h \\
+R_{\mathfrak p} \arrow[u] \arrow[r] & S_{\mathfrak q} \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R_{\mathfrak p}^{sh} \arrow[r] & S_{\mathfrak q}^{sh} \\
+R_{\mathfrak p} \arrow[u] \arrow[r] & S_{\mathfrak q} \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+B^{sh} \arrow[r] & (B \otimes_A C)^{sh} \\
+A^{sh} \arrow[u] \arrow[r] & C^{sh} \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R_1 \arrow[d, "{\psi}"'] \arrow[r, "{\phi_1}"'] & k_1 \arrow[r] & K \arrow[d, equality] \\
+R_2 \arrow[r, "{\phi_2}"] & k_2 \arrow[r] & K
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R/\mathfrak m^{n - 1} &
+R/\mathfrak m^n \arrow[l] \\
+\kappa \arrow[u, "{\varphi_{n - 1}}"] \arrow[ru, dotted] & \mathbf{Q} \arrow[l] \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R/\mathfrak m^{n - 1} &
+R/\mathfrak m^n \arrow[l] \\
+\Lambda/p^n\Lambda \arrow[u, "{\varphi_{n - 1}}"] \arrow[ru, dotted] &
+\mathbf{Z}/p^n\mathbf{Z} \arrow[l] \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+K \arrow[r] & K' \\
+k \arrow[u] \arrow[r] & k' \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+K \arrow[r] & K' \\
+k \arrow[u] \arrow[r] & k' \arrow[u]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+R \arrow[r] \arrow[d, equality] &
+A_0 \arrow[d] \arrow[r] &
+B_0 \arrow[d] \\
+R \arrow[r] & A \arrow[r] & B
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+A_0 \arrow[r] \arrow[d] & A \arrow[d] \\
+B_0 \arrow[r] & B
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S \arrow[rr] & & S' \\
+& R \arrow[lu] \arrow[ru]
+\end{tikzcd}\end{preview}
+
+\begin{preview}\begin{tikzcd}
+S_0 \arrow[r] & S \\
+R_0 \arrow[u] \arrow[r] & R \arrow[u]
+\end{tikzcd}\end{preview}\end{document}

@@ -36,6 +36,10 @@ There are some features in Somerville that are not present in most math fonts:
 
 [G. H. Hardy, A Course of Pure Mathematics (PDF)](test_documents/Somerville/context/Hardy_PureMathematics/hardy_context.pdf)
 
+[The Stacks Project, Commutative Algebra (PDF)](test_documents/Somerville/context/stacks%20project/algebra_context.pdf)
+
+[Jiří Lebl, Tasty Bits of Several Complex Variables (PDF)](test_documents/Somerville/context/svc/scv_context.pdf)
+
 ## About the Name
 [Mary Somerville](https://en.wikipedia.org/wiki/Mary_Somerville) was a Scottish mathematician.
 
