@@ -9,7 +9,7 @@ usage() {
     '  --fast, --fast-export  Resolve the shared contour, double, triple and quadruple integral helpers on the export copy.' \
     '  --flatten-integrals  Decompose the times, average-slash and finite-part integral helpers in the export copy.' \
     '  --radicals        Export letters, numerals, + − = and the complete radical family.' \
-    '  --operators       Export letters, numerals, + − = and all non-n-ary circled and squared operators.' \
+    '  --operators       Export letters, numerals, + − = ∞ → and all non-n-ary circled and squared operators.' \
     '  --bigoperators-only  Export letters, numerals, = + minus, round/square union/intersection' \
     '                   and their n-ary forms, n-ary union with plus and dot, summation, product, coproduct,' \
     '                   bigoplus, bigodot, bigotimes, bigtimes, single and double n-ary AND/OR, and large up/down tacks,' \
@@ -109,6 +109,11 @@ run_step "$build_dir/../venv/bin/python" "$build_dir/insertavar2tables.py" \
 if (( bigoperators_only || operators_only || radicals_only )); then
   run_step "$build_dir/../venv/bin/python" "$build_dir/fix_variable_font_bounds.py" \
     "$HOME/Documents/fontoutputs/SomervilleMathVF.ttf"
+fi
+
+if (( SOMERVILLE_FULL_EXPORT )); then
+  run_step cp "$HOME/Documents/fontoutputs/SomervilleMathVF.ttf" \
+    "$build_dir/../../fonts/SomervilleMath/SomervilleMathVF.ttf"
 fi
 
 cd "$build_dir/../../test_documents/Somerville/context"

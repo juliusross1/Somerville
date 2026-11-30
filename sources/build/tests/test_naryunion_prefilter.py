@@ -198,8 +198,9 @@ class NaryunionPrefilterTests(unittest.TestCase):
                   "plus", "minus", "equal", "plus.circled", "multiply.circled",
                   "operator.circled", "space", ".notdef", "zero", "zero.ssty1",
                   "parallel.circled", "squaredplus", "perpendicular.circled", "operator.circle"}
+        wanted.update({"infinity", "rightArrow", "rightArrow.ss17"})
         omitted = {"nAryCircledPlusOperator", "nArySquareUnionOperator",
-                   "union", "naryunion", "rightArrow", "unused-helper", "bigwedge"}
+                   "union", "naryunion", "unused-helper", "bigwedge"}
         helpers = {"_smart.plus", "_smart.minus", "_smart.tac"}
         for name in wanted | omitted | helpers:
             glyph = glyphsLib.GSGlyph(name)

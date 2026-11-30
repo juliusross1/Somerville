@@ -28,7 +28,7 @@ PROOF_SYMBOL_FAMILIES = {
 OPERATOR_PROOF = (
     set(ascii_letters)
     | {letter + "italic-math" for letter in ascii_letters if letter != "h"}
-    | {"planckconstant", "plus", "minus", "equal", ".notdef", "space"}
+    | {"planckconstant", "plus", "minus", "equal", "infinity", "rightArrow", "rightArrow.ss17", ".notdef", "space"}
 )
 
 
