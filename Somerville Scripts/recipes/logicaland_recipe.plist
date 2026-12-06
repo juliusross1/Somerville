@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>formatVersion</key>
+	<integer>1</integer>
+	<key>kind</key>
+	<string>recipe</string>
+	<key>name</key>
+	<string>logicaland</string>
+	<key>deferSpacingRefresh</key>
+	<true/>
+	<key>actions</key>
+	<array>
+		<dict>
+			<key>action</key>
+			<string>createGlyph</string>
+			<key>glyph</key>
+			<string>logicaland</string>
+			<key>export</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>buildLogicalConnective</string>
+			<key>glyph</key>
+			<string>logicaland</string>
+			<key>sourceGlyph</key>
+			<string>_smart_narylogicalor</string>
+			<key>unicode</key>
+			<string>2227</string>
+			<key>flip</key>
+			<true/>
+		</dict>
+	</array>
+</dict>
+</plist>

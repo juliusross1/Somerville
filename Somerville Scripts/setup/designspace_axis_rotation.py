@@ -1563,11 +1563,17 @@ def decompose_one_pass(layer):
 
 
 def decompose_layer_fully(layer):
+    def state():
+        # A component may expand to one nested component. Equal counts do not
+        # mean decomposition stalled: include the referenced glyph names.
+        return (tuple(str(component.componentName) for component in layer.components),
+                count_helper_hints(layer), shape_count(layer))
+
     previous_state = None
     for _ in range(12):
-        before = (count_components(layer), count_helper_hints(layer), shape_count(layer))
+        before = state()
         changed = decompose_one_pass(layer)
-        after = (count_components(layer), count_helper_hints(layer), shape_count(layer))
+        after = state()
         if not changed or after == before or after == previous_state:
             break
         previous_state = before
@@ -2246,13 +2252,25 @@ def report_outline_compatibility(glyph):
             ))
 
 
-def fill_queued_samples(font, destination_glyph, sampling_source_glyph, samples_by_layer_id):
+def fill_queued_samples(font, destination_glyph, sampling_source_glyph, samples_by_layer_id,
+                        source_master_sample_axis_overrides=None):
     copied = 0
     skipped = 0
     for layer in destination_glyph.layers:
         sample = samples_by_layer_id.get(layer_id(layer))
         if sample is None:
             continue
+        # Change sampling coordinates, never the source/destination master.
+        # Only direct samples from the explicitly named authored master change;
+        # other masters and explicit source-coordinate/alternate layers retain
+        # their existing sampling policy.
+        overrides = (source_master_sample_axis_overrides or {}).get(
+            str(sample.get("direct_source_layer_id")))
+        if overrides:
+            sample = dict(sample)
+            sample["coordinates"] = coordinates_with_axis_value_overrides(
+                sample["coordinates"], resolved_axis_value_overrides(font, overrides))
+            sample["direct_source_layer_id"] = None
         result = copy_sample_to_target(font, sampling_source_glyph, sample, layer)
         copied += 1
         axis_rule_note = ""
@@ -2292,6 +2310,7 @@ def rotate_glyph_designspace_from_source(
     map_source_axis_coordinates_to_target_axis=False,
     forced_destination_axis_values=None,
     preserved_source_axis_tags=(),
+    source_master_sample_axis_overrides=None,
 ):
     source_axis_id = axis_id_for_tag(font, source_axis_tag)
     target_axis_id = axis_id_for_tag(font, target_axis_tag)
@@ -2382,6 +2401,7 @@ def rotate_glyph_designspace_from_source(
         destination_glyph,
         sampling_source_glyph,
         samples_by_layer_id,
+        source_master_sample_axis_overrides,
     )
     report_outline_compatibility(destination_glyph)
 
@@ -2418,6 +2438,7 @@ def rotate_glyph_designspace(
     map_source_axis_coordinates_to_target_axis=False,
     forced_destination_axis_values=None,
     preserved_source_axis_tags=(),
+    source_master_sample_axis_overrides=None,
 ):
     sampling_source_glyph = None
     try:
@@ -2435,6 +2456,7 @@ def rotate_glyph_designspace(
             map_source_axis_coordinates_to_target_axis,
             forced_destination_axis_values,
             preserved_source_axis_tags,
+            source_master_sample_axis_overrides,
         )
     finally:
         if sampling_source_glyph is not None:

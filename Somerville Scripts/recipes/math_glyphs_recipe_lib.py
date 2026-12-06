@@ -2619,6 +2619,165 @@ def action_set_glyph_metadata(
     return len(changed)
 
 
+def action_mirror_source_glyph(font, verbose=False, glyph=None, sourceGlyph=None, sidebearingKey=None, **_kwargs):
+    target = font.glyphs[glyph]
+    if sidebearingKey:
+        target.leftMetricsKey = sidebearingKey
+        target.rightMetricsKey = sidebearingKey
+    for layer in target.layers:
+        source = font.glyphs[sourceGlyph].layers[layer.layerId]
+        component = GSComponent(sourceGlyph)
+        layer.shapes.append(component)
+        disable_component_alignment(component)
+        if not set_component_transform(component, (-1, 0, 0, 1, source.width, 0)):
+            raise RuntimeError("Could not mirror " + sourceGlyph)
+        layer.width = source.width
+
+
+def action_build_logical_connective(font, verbose=False, glyph=None, sourceGlyph=None,
+                                   unicode=None, flip=False, **_kwargs):
+    target = font.glyphs[glyph]
+    source = font.glyphs[sourceGlyph]
+    axis = smart_axis_for_name(source, "height")
+    key = axis_identifier(axis)
+    target.unicode = unicode
+    for layer in target.layers:
+        master = master_for_layer(font, layer)
+        regular = source.layers[master.id]
+        lows = [pole for pole in source.layers if pole.associatedMasterId == master.id
+                and dict(layer_attribute(pole, "coordinates") or {}).get(key) == -100]
+        if len(lows) != 1:
+            raise ValueError(f"{master.name}: expected one height=-100 layer in {sourceGlyph}")
+        low_height = lows[0].bounds.size.height
+        regular_height = regular.bounds.size.height
+        height = master.xHeight
+        if not low_height <= height < regular_height:
+            raise ValueError(f"{master.name}: x-height is outside the fitted range")
+        value = -100 * (regular_height - height) / (regular_height - low_height)
+        component = GSComponent(sourceGlyph)
+        layer.shapes.append(component)
+        disable_component_alignment(component)
+        component.smartComponentValues[key] = value
+        bounds = component.bounds
+        sign = -1 if flip else 1
+        offset = bounds.origin.y + bounds.size.height if flip else -bounds.origin.y
+        if not set_component_transform(component, (1, 0, 0, sign, 0, offset)):
+            raise ValueError(f"{master.name}: could not position {glyph}")
+        layer.width = regular.width
+        bounds = layer.bounds
+        if abs(bounds.origin.y) > 1 or abs(bounds.origin.y + bounds.size.height - height) > 1:
+            raise ValueError(f"{master.name}: {glyph} does not span baseline to x-height")
+
+
+def action_build_subset(font, verbose=False, glyph=None, sourceGlyph="union", unicode=None,
+                        mirror=False, double=False, doubleOffset=120, **_kwargs):
+    """Rotate union clockwise; centre ink on the math axis; mirror or duplicate as requested."""
+    target = glyph_for_name(font, glyph)
+    source = glyph_for_name(font, sourceGlyph)
+    if target is None or source is None:
+        raise ValueError("Missing subset target/source")
+    target.unicode = unicode
+    target.category = "Symbol"
+    target.subCategory = "Math"
+    for layer in target.layers:
+        if source.layers[layer.layerId] is None:
+            raise ValueError("Missing source layer " + str(layer.layerId))
+    for layer in target.layers:
+        axis = math_axis_for_layer(font, layer)
+        src = source.layers[layer.layerId]
+        component = GSComponent(sourceGlyph)
+        layer.shapes.append(component)
+        disable_component_alignment(component)
+        set_component_transform(component, (0, -1, 1, 0, 0, 0))
+        bounds = component.bounds
+        left = float(src.LSB)
+        right = float(src.RSB)
+        tx = left - bounds.origin.x
+        ty = axis - bounds.origin.y - bounds.size.height / 2
+        set_component_transform(component, (0, -1, 1, 0, tx, ty))
+        width = left + bounds.size.width + right
+        if double:
+            offset = float(doubleOffset)
+            other = GSComponent(sourceGlyph)
+            layer.shapes.append(other)
+            disable_component_alignment(other)
+            set_component_transform(other, (0, -1, 1, 0, tx + offset, ty))
+            width += offset
+        if mirror:
+            for comp in layer.components:
+                a, b, c, d, x, y = comp.transform
+                set_component_transform(comp, (-a, b, -c, d, width-x, y))
+        layer.width = width
+        # Native components can quantize the transform; correct against the
+        # final layer bounds after setting the advance and both components.
+        for attempt in range(3):
+            ink = layer.bounds
+            correction = axis - (ink.origin.y + ink.size.height / 2)
+            if abs(correction) <= .51:
+                break
+            for comp in layer.components:
+                x, y = comp.position
+                comp.position = NSMakePoint(x, y + correction)
+        ink = layer.bounds
+        error = ink.origin.y + ink.size.height / 2 - axis
+        if abs(error) > .51:
+            raise ValueError("%s/%s: axis=%s, center=%s, error=%s" %
+                             (glyph, layer.layerId, axis,
+                              ink.origin.y + ink.size.height / 2, error))
+
+
+def action_build_equivalence(font, verbose=False, glyph=None, **_kwargs):
+    target = font.glyphs[glyph]
+    target.unicode = "2261"
+    target.leftMetricsKey = "=equal"
+    target.rightMetricsKey = "=equal"
+    for layer in target.layers:
+        equal = font.glyphs["equal"].layers[layer.layerId]
+        bars = sorted(equal.components, key=lambda bar: bar.bounds.origin.y)
+        if len(bars) != 2 or any(bar.componentName != "_smart.minus" for bar in bars):
+            raise ValueError("Expected two _smart.minus components in equal")
+        bottom, top = bars
+        height = bottom.bounds.size.height
+        gap = top.bounds.origin.y - bottom.bounds.origin.y - height
+        axis = math_axis_for_layer(font, layer)
+        for index in (-1, 0, 1):
+            bar = bottom.copy()
+            bar.automaticAlignment = False
+            x, y = bottom.position
+            shift = axis - height / 2 - bottom.bounds.origin.y + index * (gap + height)
+            bar.position = NSMakePoint(x, y + shift)
+            layer.shapes.append(bar)
+        layer.LSB = equal.LSB
+        layer.RSB = equal.RSB
+
+
+def action_arrange_ellipsis(font, verbose=False, glyph=None, diagonal=False, unicode=None, **_kwargs):
+    target = font.glyphs[glyph]
+    target.unicode = unicode
+    target.leftMetricsKey = "=equal"
+    target.rightMetricsKey = "=equal"
+    for layer in target.layers:
+        source = font.glyphs["ellipsis"].layers[layer.layerId]
+        equal = font.glyphs["equal"].layers[layer.layerId]
+        dots = list(source.components)
+        if len(dots) != 3 or len(layer.shapes):
+            raise ValueError("Expected three source dots and an empty destination")
+        centers = [dot.bounds.origin.x + dot.bounds.size.width / 2 for dot in dots]
+        axis = equal.bounds.origin.y + equal.bounds.size.height / 2
+        factor = math.sqrt(0.5) if diagonal else 1
+        for dot, center in zip(dots, centers):
+            offset = (center - centers[1]) * factor
+            copy = dot.copy()
+            copy.automaticAlignment = False
+            x, y = dot.position
+            cy = dot.bounds.origin.y + dot.bounds.size.height / 2
+            copy.position = NSMakePoint(x - center + (offset if diagonal else 0),
+                                        y + axis - offset - cy)
+            layer.shapes.append(copy)
+        layer.LSB = equal.LSB
+        layer.RSB = equal.RSB
+
+
 def action_add_component(font, verbose=False, glyph=None, component=None, deferUpdates=False, **_kwargs):
     target_glyph = glyph_for_name(font, glyph)
     if target_glyph is None:
@@ -4867,6 +5026,11 @@ ACTION_REGISTRY = {
     "createSmartOverlay": action_create_smart_overlay,
     "copySmartGlyphWithComponentOffsets": action_copy_smart_glyph_with_component_offsets,
     "setGlyphMetadata": action_set_glyph_metadata,
+    "mirrorSourceGlyph": action_mirror_source_glyph,
+    "buildSubset": action_build_subset,
+    "buildLogicalConnective": action_build_logical_connective,
+    "buildEquivalence": action_build_equivalence,
+    "arrangeEllipsis": action_arrange_ellipsis,
     "addComponent": action_add_component,
     "addComponents": action_add_components,
     "setComponentAnchor": action_set_component_anchor,

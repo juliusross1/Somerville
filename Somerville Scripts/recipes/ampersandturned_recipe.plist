@@ -61,6 +61,23 @@
 			<key>type</key>
 			<string>call</string>
 			<key>function</key>
+			<string>flipComponentsAcrossYAxis</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>ampersandturned</string>
+				<key>components</key>
+				<array>
+					<string>ampersand</string>
+				</array>
+				<key>requireAll</key>
+				<true/>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
 			<string>setWidthFromComponent</string>
 			<key>arguments</key>
 			<dict>

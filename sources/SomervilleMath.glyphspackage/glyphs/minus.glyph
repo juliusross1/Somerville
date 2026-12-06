@@ -47,7 +47,7 @@ shapes = (
 {
 alignment = -1;
 piece = {
-Thickness = 21;
+Thickness = 25;
 width = 556.59998;
 };
 pos = (353,0);
@@ -226,39 +226,39 @@ width = 687;
 anchors = (
 {
 name = _bottom;
-pos = (343,366);
+pos = (416,366);
 },
 {
 name = _top;
-pos = (343,165);
+pos = (416,165);
 },
 {
 name = bottom;
-pos = (343,265);
+pos = (416,265);
 },
 {
 name = bottomleft;
-pos = (93,265);
+pos = (166,265);
 },
 {
 name = bottomright;
-pos = (594,265);
+pos = (667,265);
 },
 {
 name = center;
-pos = (343,265);
+pos = (416,265);
 },
 {
 name = top;
-pos = (343,266);
+pos = (416,266);
 },
 {
 name = topleft;
-pos = (93,266);
+pos = (166,266);
 },
 {
 name = topright;
-pos = (594,266);
+pos = (667,266);
 },
 );
 layerId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
@@ -269,11 +269,11 @@ piece = {
 Thickness = 55;
 width = 677.59998;
 };
-pos = (343,0);
+pos = (416,0);
 ref = _smart.minus;
 },
 );
-width = 687;
+width = 833;
 },
 {
 anchors = (
@@ -319,7 +319,7 @@ shapes = (
 {
 alignment = -1;
 piece = {
-Thickness = 21;
+Thickness = 25;
 width = 641.29999;
 };
 pos = (368,0);
@@ -390,44 +390,44 @@ width = 687;
 anchors = (
 {
 name = _bottom;
-pos = (343,405);
+pos = (383,405);
 },
 {
 name = _top;
-pos = (343,125);
+pos = (383,125);
 },
 {
 name = bottom;
-pos = (343,205);
+pos = (383,205);
 },
 {
 name = bottomleft;
-pos = (93,225);
+pos = (133,225);
 },
 {
 name = bottomright;
-pos = (594,225);
+pos = (634,225);
 },
 {
 name = center;
-pos = (343,265);
+pos = (383,265);
 },
 {
 name = top;
-pos = (343,325);
+pos = (383,325);
 },
 {
 name = topleft;
-pos = (93,305);
+pos = (133,305);
 },
 {
 name = topright;
-pos = (594,305);
+pos = (634,305);
 },
 );
 guides = (
 {
-pos = (290,265);
+pos = (330,265);
 },
 );
 layerId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
@@ -438,11 +438,11 @@ piece = {
 Thickness = 99;
 width = 677.59998;
 };
-pos = (342,0);
+pos = (382,0);
 ref = _smart.minus;
 },
 );
-width = 687;
+width = 766;
 },
 );
 unicode = 8722;

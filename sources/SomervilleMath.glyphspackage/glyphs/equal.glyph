@@ -51,7 +51,7 @@ shapes = (
 {
 alignment = -1;
 piece = {
-Thickness = 21;
+Thickness = 25;
 width = 556.59998;
 };
 pos = (353,95);
@@ -60,7 +60,7 @@ ref = _smart.minus;
 {
 alignment = -1;
 piece = {
-Thickness = 21;
+Thickness = 25;
 width = 556.59998;
 };
 pos = (353,-96);
@@ -271,43 +271,43 @@ width = 687;
 anchors = (
 {
 name = "#entry";
-pos = (63,0);
+pos = (136,0);
 },
 {
 name = "#exit";
-pos = (623,0);
+pos = (696,0);
 },
 {
 name = _center;
-pos = (344,265);
+pos = (417,265);
 },
 {
 name = bottom;
-pos = (344,134);
+pos = (417,134);
 },
 {
 name = bottomleft;
-pos = (5,134);
+pos = (78,134);
 },
 {
 name = bottomright;
-pos = (682,134);
+pos = (755,134);
 },
 {
 name = center;
-pos = (344,265);
+pos = (417,265);
 },
 {
 name = top;
-pos = (344,396);
+pos = (417,396);
 },
 {
 name = topleft;
-pos = (5,396);
+pos = (78,396);
 },
 {
 name = topright;
-pos = (682,396);
+pos = (755,396);
 },
 );
 layerId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
@@ -318,7 +318,7 @@ piece = {
 Thickness = 55;
 width = 677.59998;
 };
-pos = (343,103);
+pos = (416,103);
 ref = _smart.minus;
 },
 {
@@ -327,11 +327,11 @@ piece = {
 Thickness = 55;
 width = 677.59998;
 };
-pos = (343,-104);
+pos = (416,-104);
 ref = _smart.minus;
 },
 );
-width = 687;
+width = 833;
 },
 {
 anchors = (
@@ -381,7 +381,7 @@ shapes = (
 {
 alignment = -1;
 piece = {
-Thickness = 21;
+Thickness = 25;
 width = 641.29999;
 };
 pos = (368,108);
@@ -390,7 +390,7 @@ ref = _smart.minus;
 {
 alignment = -1;
 piece = {
-Thickness = 21;
+Thickness = 25;
 width = 641.29999;
 };
 pos = (368,-109);
@@ -469,43 +469,43 @@ width = 687;
 anchors = (
 {
 name = "#entry";
-pos = (129,0);
+pos = (169,0);
 },
 {
 name = "#exit";
-pos = (559,0);
+pos = (599,0);
 },
 {
 name = _center;
-pos = (343,265);
+pos = (383,265);
 },
 {
 name = bottom;
-pos = (343,112);
+pos = (383,112);
 },
 {
 name = bottomleft;
-pos = (4,112);
+pos = (44,112);
 },
 {
 name = bottomright;
-pos = (682,112);
+pos = (722,112);
 },
 {
 name = center;
-pos = (343,265);
+pos = (383,265);
 },
 {
 name = top;
-pos = (343,418);
+pos = (383,418);
 },
 {
 name = topleft;
-pos = (4,418);
+pos = (44,418);
 },
 {
 name = topright;
-pos = (682,418);
+pos = (722,418);
 },
 );
 layerId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
@@ -516,7 +516,7 @@ piece = {
 Thickness = 99;
 width = 677.59998;
 };
-pos = (342,103);
+pos = (382,103);
 ref = _smart.minus;
 },
 {
@@ -525,11 +525,11 @@ piece = {
 Thickness = 99;
 width = 677.59998;
 };
-pos = (342,-104);
+pos = (382,-104);
 ref = _smart.minus;
 },
 );
-width = 687;
+width = 766;
 },
 );
 metricLeft = minus;

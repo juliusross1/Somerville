@@ -6,209 +6,209 @@ layers = (
 anchors = (
 {
 name = "#entry";
-pos = (50,0);
+pos = (82,0);
 },
 {
 name = "#exit";
-pos = (222,0);
+pos = (254,0);
 },
 );
 layerId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
 shapes = (
 {
 alignment = -1;
-pos = (10,0);
-ref = period;
+pos = (82,0);
+ref = mathdot;
 },
 {
 alignment = -1;
-pos = (10,422);
-ref = period;
+pos = (82,422);
+ref = mathdot;
 },
 );
-width = 272;
+width = 320;
 },
 {
 anchors = (
 {
 name = "#entry";
-pos = (50,0);
+pos = (46,0);
 },
 {
 name = "#exit";
-pos = (286,0);
+pos = (282,0);
 },
 );
 layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
 shapes = (
 {
 alignment = -1;
-pos = (11,0);
-ref = period;
+pos = (87,-60);
+ref = mathdot;
 },
 {
 alignment = -1;
-pos = (11,372);
-ref = period;
+pos = (87,312);
+ref = mathdot;
 },
 );
-width = 336;
+width = 333;
 },
 {
 anchors = (
 {
 name = "#entry";
-pos = (80,0);
+pos = (66,0);
 },
 {
 name = "#exit";
-pos = (314,0);
+pos = (300,0);
 },
 );
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
 shapes = (
 {
 alignment = -1;
-pos = (13,0);
-ref = period;
+pos = (99,0);
+ref = mathdot;
 },
 {
 alignment = -1;
-pos = (13,372);
-ref = period;
+pos = (99,372);
+ref = mathdot;
 },
 );
-width = 394;
+width = 354;
 },
 {
 anchors = (
 {
 name = "#entry";
-pos = (50,0);
+pos = (63,0);
 },
 {
 name = "#exit";
-pos = (244,0);
+pos = (257,0);
 },
 );
 layerId = "F497C50F-30EB-4580-9148-0005B36D0333";
 shapes = (
 {
 alignment = -1;
-pos = (6,0);
-ref = period;
+pos = (49,0);
+ref = mathdot;
 },
 {
 alignment = -1;
-pos = (6,379);
-ref = period;
+pos = (49,379);
+ref = mathdot;
 },
 );
-width = 294;
+width = 302;
 },
 {
 anchors = (
 {
 name = "#entry";
-pos = (50,0);
+pos = (45,0);
 },
 {
 name = "#exit";
-pos = (316,0);
+pos = (311,0);
 },
 );
 layerId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
 shapes = (
 {
 alignment = -1;
-pos = (10,0);
-ref = period;
+pos = (75,0);
+ref = mathdot;
 },
 {
 alignment = -1;
-pos = (10,379);
-ref = period;
+pos = (75,379);
+ref = mathdot;
 },
 );
-width = 366;
+width = 354;
 },
 {
 anchors = (
 {
 name = "#entry";
-pos = (50,0);
+pos = (74,0);
 },
 {
 name = "#exit";
-pos = (274,0);
+pos = (298,0);
 },
 );
 layerId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
 shapes = (
 {
 alignment = -1;
-pos = (13,0);
-ref = period;
+pos = (97,0);
+ref = mathdot;
 },
 {
 alignment = -1;
-pos = (13,422);
-ref = period;
+pos = (97,422);
+ref = mathdot;
 },
 );
-width = 324;
+width = 351;
 },
 {
 anchors = (
 {
 name = "#entry";
-pos = (50,0);
+pos = (47,0);
 },
 {
 name = "#exit";
-pos = (266,0);
+pos = (263,0);
 },
 );
 layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
 shapes = (
 {
 alignment = -1;
-pos = (7,0);
-ref = period;
+pos = (54,0);
+ref = mathdot;
 },
 {
 alignment = -1;
-pos = (7,365);
-ref = period;
+pos = (54,365);
+ref = mathdot;
 },
 );
-width = 316;
+width = 312;
 },
 {
 anchors = (
 {
 name = "#entry";
-pos = (50,0);
+pos = (45,0);
 },
 {
 name = "#exit";
-pos = (338,0);
+pos = (333,0);
 },
 );
 layerId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
 shapes = (
 {
 alignment = -1;
-pos = (10,0);
-ref = period;
+pos = (75,0);
+ref = mathdot;
 },
 {
 alignment = -1;
-pos = (10,355);
-ref = period;
+pos = (75,355);
+ref = mathdot;
 },
 );
-width = 388;
+width = 354;
 },
 );
 metricLeft = "=period*1.15";

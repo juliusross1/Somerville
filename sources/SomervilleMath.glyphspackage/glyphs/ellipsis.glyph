@@ -34,26 +34,26 @@ layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
 shapes = (
 {
 alignment = -1;
-pos = (103,196);
+pos = (1,196);
 ref = period;
 scale = (0.97,0.97);
 },
 {
 alignment = -1;
 anchor = "^exit";
-pos = (519,196);
+pos = (417,196);
 ref = period;
 scale = (0.97,0.97);
 },
 {
 alignment = -1;
 anchor = "^exit";
-pos = (935,196);
+pos = (833,196);
 ref = period;
 scale = (0.97,0.97);
 },
 );
-width = 1343;
+width = 1138;
 },
 {
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
@@ -212,7 +212,7 @@ scale = (0.97,0.97);
 width = 1375;
 },
 );
-metricLeft = "=period*2.4";
-metricRight = "=period*2.4";
+metricLeft = "=equal";
+metricRight = "=equal";
 unicode = 8230;
 }
