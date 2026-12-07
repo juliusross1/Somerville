@@ -8,7 +8,7 @@
 	<string>recipe</string>
 	<key>name</key>
 	<string>lessequal</string>
-	<key>deferSpacingRefresh</key>
+	<key>refreshMetricsMastersOnly</key>
 	<true/>
 	<key>actions</key>
 	<array>
@@ -29,13 +29,48 @@
 			<key>type</key>
 			<string>call</string>
 			<key>function</key>
-			<string>addComponent</string>
+			<string>addComponents</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>lessequal</string>
+				<key>components</key>
+				<array>
+					<string>less</string>
+					<string>minus</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>setHorizontalScale</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>lessequal</string>
+				<key>scale</key>
+				<integer>95</integer>
+				<key>components</key>
+				<array>
+					<string>minus</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>setComponentAnchor</string>
 			<key>arguments</key>
 			<dict>
 				<key>glyph</key>
 				<string>lessequal</string>
 				<key>component</key>
-				<string>less</string>
+				<string>minus</string>
+				<key>anchor</key>
+				<string>minus.bottom</string>
 			</dict>
 		</dict>
 		<dict>
@@ -50,6 +85,7 @@
 				<key>components</key>
 				<array>
 					<string>less</string>
+					<string>minus</string>
 				</array>
 			</dict>
 		</dict>
@@ -63,51 +99,6 @@
 				<key>glyph</key>
 				<string>lessequal</string>
 				<key>mastersOnly</key>
-				<true/>
-			</dict>
-		</dict>
-		<dict>
-			<key>type</key>
-			<string>call</string>
-			<key>function</key>
-			<string>addComponent</string>
-			<key>arguments</key>
-			<dict>
-				<key>glyph</key>
-				<string>lessequal</string>
-				<key>component</key>
-				<string>minus</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>type</key>
-			<string>call</string>
-			<key>function</key>
-			<string>alignComponentPairsByAnchors</string>
-			<key>arguments</key>
-			<dict>
-				<key>glyph</key>
-				<string>lessequal</string>
-				<key>components</key>
-				<array>
-					<string>less</string>
-					<string>minus</string>
-				</array>
-				<key>pairs</key>
-				<array>
-					<dict>
-						<key>componentIndexes</key>
-						<array>
-							<integer>0</integer>
-							<integer>1</integer>
-						</array>
-						<key>baseAnchor</key>
-						<string>bottom</string>
-						<key>markAnchor</key>
-						<string>_bottom</string>
-					</dict>
-				</array>
-				<key>disableAlignment</key>
 				<true/>
 			</dict>
 		</dict>

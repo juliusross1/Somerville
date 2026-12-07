@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>formatVersion</key>
+	<integer>1</integer>
+	<key>kind</key>
+	<string>recipe</string>
+	<key>name</key>
+	<string>lessorgreater</string>
+	<key>deferSpacingRefresh</key>
+	<true/>
+	<key>actions</key>
+	<array>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>createGlyph</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>lessorgreater</string>
+				<key>export</key>
+				<true/>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>stackLessOrGreater</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>lessorgreater</string>
+				<key>gap</key>
+				<integer>50</integer>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

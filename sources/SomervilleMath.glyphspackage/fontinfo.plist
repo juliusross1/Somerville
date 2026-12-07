@@ -517,6 +517,17 @@ tag = ss07;
 },
 {
 automatic = 1;
+file = ss08.fea;
+labels = (
+{
+language = dflt;
+value = "Alternate Qitalic";
+},
+);
+tag = ss08;
+},
+{
+automatic = 1;
 file = ss12.fea;
 labels = (
 {
@@ -574,6 +585,10 @@ tag = ss17;
 automatic = 1;
 file = kern.fea;
 tag = kern;
+},
+{
+file = ss08.2.fea;
+tag = ss08;
 },
 );
 fontMaster = (
@@ -2341,7 +2356,6 @@ UpperLimitBaselineRiseMin = 220;
 UpperLimitGapMin = 120;
 };
 };
-visible = 1;
 },
 {
 axesValues = (

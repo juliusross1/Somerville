@@ -5007,7 +5007,166 @@ def action_create_smart_component_variants(font, verbose=False, glyph=None, valu
     return dict(created=created, refreshed=refreshed)
 
 
+def action_build_em_block(font, verbose=False, glyph=None, unicode=None, portion="full", **_kwargs):
+    """Fill an em cell from each master's descender, with exact half-cell variants."""
+    from GlyphsApp import GSPath, GSNode, LINE
+    fractions = {"full": (0, 0, 1, 1), "upper": (0, .5, 1, 1),
+                 "lower": (0, 0, 1, .5), "left": (0, 0, .5, 1),
+                 "right": (0, 0, .5, 1)}
+    x0, y0, x1, y1 = fractions[portion]
+    em = float(font.upm)
+    assert em > 0
+    glyph = GSGlyph(glyph).name
+    target = font.glyphs[glyph]
+    if target is None:
+        target = GSGlyph(glyph)
+        font.glyphs.append(target)
+    target.unicode = unicode
+    target.name = glyph
+    target.export = True
+    target.leftMetricsKey = None
+    target.rightMetricsKey = None
+    target.widthMetricsKey = None
+    for master in font.masters:
+        layer = target.layers[master.id]
+        bottom = float(master.descender)
+        layer.shapes = []
+        layer.hints = []
+        layer.leftMetricsKey = None
+        layer.rightMetricsKey = None
+        layer.widthMetricsKey = None
+        path = GSPath()
+        for x, y in ((x0, y0), (x0, y1), (x1, y1), (x1, y0)):
+            path.nodes.append(GSNode((x * em, bottom + y * em), type=LINE))
+        path.closed = True
+        layer.shapes.append(path)
+        layer.width = (x1-x0)*em
+        bounds = layer.bounds
+        assert abs(bounds.size.width - (x1-x0)*em) < .01
+        assert abs(bounds.size.height - (y1-y0)*em) < .01
+        assert abs(bounds.origin.x - x0*em) < .01
+        assert abs(bounds.origin.y - (bottom+y0*em)) < .01
+        log("%s / %s: bounds=%s, advance=%s" % (glyph, master.name, bounds, layer.width), verbose)
+
+
+def action_prepare_less_relation_anchors(font, verbose=False, relation=None, overlayGlyph=None, **_kwargs):
+    """Prepare only the attachment anchors needed by a less-based relation."""
+    less = font.glyphs["less"]
+    overlay_name = overlayGlyph or {"dot": "mathdot", "tilde": "tilde", "top": "minus"}[relation]
+    overlay = font.glyphs[overlay_name]
+    if less is None or overlay is None:
+        raise RuntimeError("Missing less or " + overlay_name)
+    prepared = []
+    for master in font.masters:
+        base = less.layers[master.id]
+        mark = overlay.layers[master.id]
+        if relation == "dot":
+            reference = base.anchors["_center"]
+            if reference is None:
+                raise RuntimeError("Missing less _center anchor: " + master.name)
+            x, y = anchor_xy(reference)
+            mark_xy = effective_layer_anchor_xy(font, mark, ["_center"])
+            if mark_xy is None:
+                b = mark.bounds
+                mark_xy = (b.origin.x+b.size.width/2, b.origin.y+b.size.height/2)
+            base_bounds = base.bounds
+            mark_bounds = mark.bounds
+            dot_x = round(mark_xy[0]) + round(
+                base_bounds.origin.x + base_bounds.size.width
+                - mark_bounds.origin.x - mark_bounds.size.width)
+            prepared.append((base, "dot", (dot_x, y)))
+            prepared.append((mark, "_dot", mark_xy))
+        else:
+            reference = base.anchors["minus.bottom"]
+            if reference is None:
+                raise RuntimeError("Missing less minus.bottom: " + master.name)
+            x, y = anchor_xy(reference)
+            if relation == "tilde":
+                prepared.append((base, "tilde.bottom", (x,y)))
+                b = mark.bounds
+                prepared.append((mark, "_tilde", (b.origin.x+b.size.width/2, b.origin.y+b.size.height/2)))
+            elif base.anchors["minus.top"] is None:
+                b = base.bounds
+                prepared.append((base, "minus.top", (x, 2*(b.origin.y+b.size.height/2)-y)))
+            if relation == "top" and mark.anchors["_minus"] is None:
+                raise RuntimeError("Missing minus _minus: " + master.name)
+    if relation == "tilde":
+        for layer in overlay.layers:
+            if layer.isMasterLayer or layer.anchors["_tilde"] is not None:
+                continue
+            if not layer.isSpecialLayer:
+                continue
+            b = layer.bounds
+            prepared.append((layer, "_tilde", (b.origin.x+b.size.width/2, b.origin.y+b.size.height/2)))
+    for layer, name, xy in prepared:
+        if not set_layer_anchor(layer, name, xy):
+            raise RuntimeError("Could not set " + name)
+    log("Prepared %i relation anchors for %s." % (len(prepared), relation), verbose)
+
+
+def action_stack_less_or_greater(font, verbose=False, glyph=None, gap=100, **_kwargs):
+    """Stack less above a mirrored less, with the combined ink centered on the math axis."""
+    source = font.glyphs["less"]
+    target = font.glyphs[glyph]
+    gap = float(gap)
+    if source is None or target is None or gap < 0:
+        raise RuntimeError("Missing glyph or invalid stack gap")
+    for layer in target.layers:
+        ref = source.layers[layer.layerId]
+        if ref is None:
+            ref = source.layers[layer.associatedMasterId]
+        b = ref.bounds
+        if b.size.width <= 0 or b.size.height <= 0:
+            raise RuntimeError("Empty less layer")
+        axis = math_axis_for_layer(font, layer)
+        cx = b.origin.x + b.size.width/2
+        upper = GSComponent("less")
+        lower = GSComponent("less")
+        layer.shapes = [upper, lower]
+        for item in (upper, lower):
+            disable_component_alignment(item)
+        if not set_component_transform(upper, (1,0,0,1,0,axis+gap/2-b.origin.y)):
+            raise RuntimeError("Could not place upper less")
+        if not set_component_transform(lower, (-1,0,0,1,2*cx,axis-gap/2-b.origin.y-b.size.height)):
+            raise RuntimeError("Could not place lower greater")
+        layer.width = ref.width
+        log("%s/%s: stacked about math axis %s with gap %s." % (glyph, layer.name, axis, gap), verbose)
+
+
+def action_stack_less_minus_greater(font, verbose=False, glyph=None, gap=50, **_kwargs):
+    target = font.glyphs[glyph]
+    less = font.glyphs["less"]
+    minus = font.glyphs["minus"]
+    if target is None or less is None or minus is None:
+        raise RuntimeError("Missing stack glyph dependency")
+    gap = float(gap)
+    for layer in target.layers:
+        ref = less.layers[layer.layerId] or less.layers[layer.associatedMasterId]
+        bar_ref = minus.layers[layer.layerId] or minus.layers[layer.associatedMasterId]
+        b, mb = ref.bounds, bar_ref.bounds
+        axis = math_axis_for_layer(font, layer)
+        cx = b.origin.x + b.size.width/2
+        upper, bar, lower = GSComponent("less"), GSComponent("minus"), GSComponent("less")
+        layer.shapes = [upper, bar, lower]
+        for item in (upper, bar, lower):
+            disable_component_alignment(item)
+        transforms = [
+            (upper, (1,0,0,1,0,axis+mb.size.height/2+gap-b.origin.y)),
+            (bar, (1,0,0,1,cx-mb.origin.x-mb.size.width/2,axis-mb.origin.y-mb.size.height/2)),
+            (lower, (-1,0,0,1,2*cx,axis-mb.size.height/2-gap-b.origin.y-b.size.height)),
+        ]
+        for component, transform in transforms:
+            if not set_component_transform(component, transform):
+                raise RuntimeError("Could not place stacked component")
+        layer.width = ref.width
+        log("%s/%s: centered minus on axis %s; gaps %s." % (glyph, layer.name, axis, gap), verbose)
+
+
 ACTION_REGISTRY = {
+    "stackLessMinusGreater": action_stack_less_minus_greater,
+    "stackLessOrGreater": action_stack_less_or_greater,
+    "prepareLessRelationAnchors": action_prepare_less_relation_anchors,
+    "buildEmBlock": action_build_em_block,
     "createGlyph": action_create_glyph,
     "copyGlyphWithComponentReplacements": action_copy_glyph_with_component_replacements,
     "expandIntegralWithBullet": action_expand_integral_with_bullet,
