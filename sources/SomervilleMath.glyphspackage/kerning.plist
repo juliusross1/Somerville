@@ -12126,10 +12126,7 @@ A = {
 Q = 0;
 Z = 5;
 ampersand = -16;
-asciicircum.lf = -132;
-asciitilde.lf = -98;
 asterisk = -119;
-equal.lf = -120;
 one = -6;
 quotedbl = -130;
 registered = -112;
@@ -12142,11 +12139,9 @@ D = {
 e = 12;
 };
 Delta = {
-comma.tf.ss14 = -114;
 hyphen = 13;
 hyphentwo = -63;
 parenright = -3;
-period.tf.ss14 = -116;
 quotesingle = -68;
 };
 E = {
@@ -12160,7 +12155,6 @@ K = 0;
 Z = 0;
 ampersand = -17;
 exclam = 0;
-exclam.case = 0;
 };
 I = {
 Z = 0;
@@ -12171,13 +12165,10 @@ y = 52;
 };
 K = {
 Z = -14;
-asciicircum.lf = -161;
 y = -88;
 };
 L = {
-asciicircum.lf = -212;
 asterisk = -138;
-periodcentered.tf.ss14 = -107;
 quotedbl = -182;
 trademark = -92;
 };
@@ -12188,21 +12179,17 @@ N = {
 Z = 0;
 comma = -31;
 periodcentered = -60;
-periodcentered.tf.ss14 = -159;
 };
 O = {
 A = 0;
 f = 5;
 };
 Omega = {
-comma.tf.ss14 = -136;
 fourthtonechinese = -89;
 hyphen = 33;
 hyphentwo = -64;
 parenright = -18;
-period.tf.ss14 = -140;
 periodcentered = -49;
-periodcentered.tf.ss14 = -138;
 };
 Q = {
 bracketleft = 172;
@@ -12232,7 +12219,6 @@ H = 17;
 at = -86;
 e = -74;
 endash = -44;
-equal.lf = -97;
 four = -86;
 greater = -97;
 less = -108;
@@ -12249,21 +12235,15 @@ periodcentered = -111;
 s = -57;
 };
 X = {
-asciicircum.lf = -137;
-equal.lf = -144;
 less = -82;
-less.lf = -119;
 };
 Y = {
 ampersand = -110;
-asciitilde.lf = -151;
 at = -99;
 endash = -82;
-equal.lf = -132;
 four = -127;
 greater = -122;
 less = -149;
-less.lf = -119;
 numbersign = -118;
 };
 Z = {
@@ -12278,7 +12258,6 @@ Z = 0;
 };
 "_LC-question-upper" = {
 period = -126;
-period.tf.ss14 = -229;
 };
 "_LC-yat-cy-upper" = {
 "_part.LC-softsign-cy-bowl" = -81;
@@ -12291,7 +12270,6 @@ period.tf.ss14 = -229;
 };
 "_SMCP-question-upper" = {
 period = -126;
-period.tf.ss14 = -209;
 };
 "_SMCP-softsign-cy-stem" = {
 "_part.SMCP-softsign-cy-bowl" = -123;
@@ -12325,7 +12303,6 @@ period.tf.ss14 = -209;
 };
 "_UC-question-upper" = {
 period = -126;
-period.tf.ss14 = -229;
 };
 _f_h.ligature = {
 question = -56;
@@ -12337,7 +12314,6 @@ question = -54;
 _f_l.ligature = {
 g = 0;
 periodcentered = -56;
-periodcentered.tf.ss14 = -153;
 z = 0;
 };
 _longs_h.ligature = {
@@ -12350,7 +12326,6 @@ question = -54;
 _longs_l.ligature = {
 g = 0;
 periodcentered = -56;
-periodcentered.tf.ss14 = -153;
 z = 0;
 };
 "_part.LC-baseline-lower-stem" = {
@@ -12370,36 +12345,21 @@ z = 0;
 "_smart.LC-lambda-instroke" = -154;
 };
 a = {
-asciitilde.lf = -63;
 asterisk = -59;
-equal.lf = -74;
 glottalstopmod = -112;
 ringhalfleft = -100;
 ringhalfright = -77;
 trademark = -107;
 u = 0;
 };
-asciicircum.lf = {
-parenright = -132;
-period = -126;
-};
-asciitilde.lf = {
-one = -88;
-parenright = -131;
-period = -126;
-three = -93;
-two = -96;
-};
 asterisk = {
 A = -115;
 a = -53;
 c = -49;
 comma = -132;
-comma.tf.ss14 = -246;
 d = -45;
 parenright = -59;
 period = -126;
-period.tf.ss14 = -246;
 s = -40;
 slash = -100;
 };
@@ -12418,27 +12378,6 @@ parenright = -133;
 c = {
 parenright = -86;
 };
-colon = {
-B = -35;
-D = -35;
-J = -54;
-M = -35;
-P = -36;
-U = -49;
-V = -79;
-W = -75;
-Y = -86;
-one = -48;
-parenleft = -69;
-parenright = -80;
-zero = -30;
-};
-colon.figures.lf = {
-one = -71;
-three = -31;
-two = -42;
-zero = -51;
-};
 comma = {
 emdash = -132;
 five = 0;
@@ -12456,27 +12395,7 @@ two = 0;
 zero = -11;
 zero.zero = -11;
 };
-comma.tf.ss14 = {
-eight = -128;
-emdash = -277;
-five = -112;
-four = -149;
-nine = -142;
-one = -132;
-quotedbl = -198;
-quotedblleft = -220;
-quotedblright = -220;
-quoteright = -132;
-quotesingle = -114;
-seven = -198;
-six = -154;
-three = -115;
-two = -115;
-zero = -165;
-zero.zero = -165;
-};
 d = {
-equal.lf = -68;
 exclam = 57;
 n = 0;
 };
@@ -12485,14 +12404,12 @@ A = -154;
 C = -43;
 c = -124;
 comma = -132;
-comma.tf.ss14 = -166;
 d = -117;
 endash = -166;
 four = -148;
 hyphen = -141;
 hyphentwo = -166;
 period = -126;
-period.tf.ss14 = -166;
 slash = -137;
 };
 divide = {
@@ -12511,33 +12428,21 @@ comma = -132;
 };
 e = {
 asterisk = -36;
-equal.lf = -52;
 exclam = -20;
-florin = -54;
-periodcentered.tf.ss14 = -132;
 trademark = -78;
 };
 eight = {
-colon.tf.ss14 = -131;
-comma.tf.ss14 = -131;
 degree = -31;
 eight = 41;
 emdash = -57;
-emdash.case = -120;
 endash = 5;
-endash.case = -120;
 five = 14;
 four = 12;
 hyphen = 60;
-hyphen.case = 31;
 hyphentwo = -41;
-hyphentwo.case = -62;
 nine = 0;
 one = 0;
 parenright = -5;
-percent.lf = 0;
-period.tf.ss14 = -135;
-semicolon.tf.ss14 = -127;
 seven = 0;
 six = 25;
 three = 0;
@@ -12558,9 +12463,6 @@ eight = -73;
 nine = -97;
 questiondown = -202;
 };
-endash.case = {
-eight = -145;
-};
 equal = {
 b = -102;
 equal = -93;
@@ -12574,25 +12476,13 @@ v = -81;
 w = -83;
 y = -81;
 };
-equal.lf = {
-mu = -121;
-one = -99;
-parenright = -136;
-three = -84;
-two = -94;
-};
 euro = {
 parenright = -23;
-period.tf.ss14 = -132;
 };
 exclam = {
 exclam = 6;
 parenright = 54;
-period.tf.ss14 = -126;
 quotedbl = 0;
-};
-exclam.case = {
-exclam.case = 5;
 };
 exclamdown = {
 V = -65;
@@ -12615,40 +12505,24 @@ two = 94;
 five = {
 degree = -42;
 eight = 24;
-hyphen.case = 49;
-percent.lf = -24;
-};
-florin = {
-e = -56;
-o = -54;
 };
 four = {
-colon.tf.ss14 = -155;
-comma.tf.ss14 = -147;
 degree = -54;
 eight = 9;
 emdash = -49;
-emdash.case = -150;
 endash = 0;
-endash.case = -150;
 five = 0;
 four = 31;
 hyphen = 85;
-hyphen.case = 51;
 hyphentwo = -25;
-hyphentwo.case = -75;
 one = 0;
 parenright = 0;
-percent.lf = -26;
-period.tf.ss14 = -155;
-semicolon.tf.ss14 = -147;
 seven = -13;
 three = 2;
 };
 g = {
 o = 13;
 periodcentered = -80;
-periodcentered.tf.ss14 = -171;
 };
 greater = {
 greater = -180;
@@ -12685,13 +12559,7 @@ nine = -73;
 pi.new = -26;
 ringhalfleft = -121;
 };
-hyphentwo.case = {
-Delta = -83;
-T = -79;
-Z = -128;
-};
 i = {
-equal.lf = -63;
 exclam = 0;
 parenright = 0;
 t = 0;
@@ -12712,29 +12580,17 @@ exclam = 14;
 hyphen = 0;
 l = 0;
 periodcentered = -56;
-periodcentered.tf.ss14 = -150;
 };
 m = {
 asterisk = -60;
 parenright = -68;
 periodcentered = -58;
-periodcentered.tf.ss14 = -153;
 ringhalfleft = -103;
 trademark = -109;
 };
 minus = {
 mu = -148;
 parenright = -185;
-};
-minus.lf = {
-eight = -139;
-five = -111;
-four = -120;
-one = -176;
-parenright = -220;
-seven = -250;
-three = -209;
-two = -259;
 };
 minusmod = {
 fourthtonechinese = -119;
@@ -12746,26 +12602,19 @@ period = -126;
 };
 mu = {
 comma = -9;
-comma.tf.ss14 = -137;
 hyphen = 65;
 hyphentwo = -45;
 mu = -60;
 parenright = -74;
 period = -11;
-period.tf.ss14 = -141;
 pi.new = -5;
 quoteright = -81;
 quotesingle = -78;
 };
-multiply.lf = {
-one = -63;
-};
 n = {
-asciitilde.lf = -63;
 asterisk = -60;
 at = 0;
 degree = -123;
-equal.lf = -74;
 exclam = -18;
 glottalstopmod = -115;
 n = 0;
@@ -12776,26 +12625,18 @@ trademark = -110;
 u = 0;
 };
 nine = {
-colon.figures.lf = -43;
-colon.tf.ss14 = -128;
 comma = -40;
-comma.tf.ss14 = -169;
 degree = -33;
 eight = 0;
 emdash = -69;
-endash.case = -70;
 five = 0;
 four = 0;
 hyphen = 46;
-hyphen.case = 51;
 hyphentwo = -47;
 nine = 6;
 one = 0;
 parenright = -7;
-percent.lf = 0;
 period = -43;
-period.tf.ss14 = -172;
-semicolon.tf.ss14 = -129;
 six = 0;
 slash = 0;
 three = 0;
@@ -12810,36 +12651,24 @@ one = -45;
 q = -49;
 };
 o = {
-asciicircum.lf = -54;
 asterisk = -45;
 exclam = -20;
-florin = -52;
 i = 0;
 trademark = -89;
 u = 0;
 };
 one = {
-colon.figures.lf = -60;
-colon.tf.ss14 = -124;
 comma = 0;
-comma.tf.ss14 = -124;
 degree = -36;
 eight = 0;
 emdash = -103;
-emdash.case = -116;
 endash = -9;
-endash.case = -116;
 five = 0;
 four = -16;
 hyphen = -3;
-hyphen.case = -4;
 hyphentwo = -74;
-hyphentwo.case = -75;
 one = 0;
 parenright = 0;
-percent.lf = 0;
-period.tf.ss14 = -124;
-semicolon.tf.ss14 = -124;
 seven = 0;
 six = 0;
 two = 0;
@@ -12854,16 +12683,12 @@ Omega = -24;
 Q = 19;
 Z = 0;
 approxequal = -126;
-approxequal.lf = -132;
-asciicircum.lf = -131;
-asciitilde.lf = -137;
 asterisk = -58;
 bullet = -133;
 divide = -177;
 eight = -10;
 ellipsis = -90;
 equal = -188;
-equal.lf = -136;
 euro = -63;
 g.ss05 = 0;
 greater = -124;
@@ -12882,7 +12707,6 @@ z = -60;
 parenright = {
 bracketright = -65;
 equal = -100;
-equal.lf = -89;
 parenleft = -58;
 question = -75;
 };
@@ -12892,13 +12716,11 @@ question = -75;
 percent = {
 asterisk = -99;
 comma = -13;
-comma.tf.ss14 = -140;
 emdash = -98;
 hyphen = 18;
 hyphentwo = -66;
 parenright = -92;
 period = -14;
-period.tf.ss14 = -144;
 question = -68;
 quotedbl = -98;
 quotedblleft = -88;
@@ -12907,45 +12729,14 @@ quoteleft = -90;
 quoteright = -113;
 quotesingle = -98;
 semicolon = -49;
-semicolon.tf.ss14 = -133;
-};
-percent.lf = {
-asterisk = -72;
-comma.tf.ss14 = -133;
-emdash = -94;
-hyphen = 31;
-hyphentwo = -58;
-hyphentwo.case = -98;
-parenright = -20;
-period.tf.ss14 = -136;
-semicolon.tf.ss14 = -129;
 };
 period = {
 Delta = 15;
 asterisk = -126;
 bracketright = -58;
-guillemetleft.case = -124;
-guilsinglleft.case = -124;
-hyphen.case = -98;
-hyphentwo.case = -126;
 nine = -21;
 parenleft = -72;
 question = -46;
-quotesingle = -114;
-};
-period.tf.ss14 = {
-Delta = -105;
-Z = -119;
-asterisk = -246;
-eight = -130;
-exclam = -126;
-guillemetleft.case = -229;
-hyphen.case = -186;
-nine = -145;
-pi.new = -149;
-question = -177;
-quoteleft = -132;
-quoteright = -132;
 quotesingle = -114;
 };
 periodcentered = {
@@ -12958,26 +12749,15 @@ parenright = -126;
 s = -49;
 };
 perthousand = {
-comma.tf.ss14 = -140;
 parenright = -96;
-period.tf.ss14 = -144;
-};
-perthousand.lf = {
-parenright = -84;
-period.tf.ss14 = -136;
-};
-peso = {
-one = -74;
 };
 pi.new = {
 comma = -19;
-comma.tf.ss14 = -153;
 hyphen = 38;
 hyphentwo = -60;
 mu = -69;
 parenright = -67;
 period = -28;
-period.tf.ss14 = -157;
 pi.new = 0;
 quotesingle = -19;
 slash = -28;
@@ -12987,27 +12767,18 @@ trademark = -70;
 };
 question = {
 comma = -97;
-comma.tf.ss14 = -223;
 emdash = -226;
 guillemetleft = -108;
 guilsinglleft = -108;
 hyphentwo = -167;
 parenright = 0;
 period = -96;
-period.tf.ss14 = -227;
 question = 2;
 questiondown = -102;
 quotedbl = 3;
 quotedblleft = 0;
 quotedblright = -2;
 quotesingle = 4;
-};
-question.case = {
-comma = -95;
-comma.tf.ss14 = -222;
-period = -95;
-period.tf.ss14 = -225;
-question.case = 2;
 };
 questiondown = {
 C = -45;
@@ -13053,14 +12824,8 @@ quotedblright = {
 ellipsis = -220;
 };
 quoteleft = {
-comma.tf.ss14 = -132;
 ellipsis = -132;
-period.tf.ss14 = -132;
 questiondown = -113;
-};
-quoteright = {
-comma.tf.ss14 = -132;
-period.tf.ss14 = -132;
 };
 quotesinglbase = {
 V = -132;
@@ -13068,10 +12833,8 @@ V = -132;
 quotesingle = {
 Delta = -76;
 comma = -114;
-comma.tf.ss14 = -114;
 emdash = -114;
 period = -114;
-period.tf.ss14 = -114;
 pi.new = -56;
 questiondown = -114;
 };
@@ -13086,7 +12849,6 @@ s = -155;
 };
 registered = {
 comma = -132;
-comma.tf.ss14 = -277;
 period = -126;
 };
 ringhalfleft = {
@@ -13107,9 +12869,7 @@ parenright = -74;
 };
 second = {
 comma = -132;
-comma.tf.ss14 = -241;
 period = -126;
-period.tf.ss14 = -241;
 };
 secondtonechinese = {
 Omega = -89;
@@ -13121,33 +12881,20 @@ hyphentwo = -138;
 parenright = -47;
 };
 seven = {
-colon.figures.lf = -59;
 degree = 15;
 eight = 0;
-hyphen.case = -16;
-hyphentwo.case = -99;
 };
 six = {
-colon = -46;
-colon.figures.lf = -44;
-colon.tf.ss14 = -145;
 comma = -15;
-comma.tf.ss14 = -145;
 degree = -28;
 eight = 19;
 emdash = -66;
-endash.case = -97;
 four = 0;
 hyphen = 49;
-hyphen.case = 33;
 hyphentwo = -45;
-hyphentwo.case = -54;
 one = 0;
 parenright = 0;
-percent.lf = 0;
 period = -20;
-period.tf.ss14 = -149;
-semicolon.tf.ss14 = -141;
 zero = 0;
 };
 slash = {
@@ -13157,31 +12904,20 @@ pi.new = -55;
 s = -55;
 };
 t = {
-asciitilde.lf = -89;
 endash = -48;
-equal.lf = -87;
 exclam = 0;
 t = -10;
 };
 three = {
-colon.tf.ss14 = -131;
-comma.tf.ss14 = -130;
 eight = 42;
 emdash = -66;
-emdash.case = -134;
-endash.case = -134;
 five = 14;
 four = 12;
 hyphen = 57;
-hyphen.case = 23;
 hyphentwo = -43;
-hyphentwo.case = -69;
-minus.lf = -128;
 nine = 0;
 one = 0;
 parenright = 0;
-period.tf.ss14 = -134;
-semicolon.tf.ss14 = -127;
 six = 23;
 three = 0;
 two = 0;
@@ -13189,20 +12925,14 @@ zero = 17;
 };
 trademark = {
 comma = -132;
-comma.tf.ss14 = -267;
 period = -126;
 };
 two = {
-colon.figures.lf = -40;
 degree = -30;
 eight = 27;
-hyphen.case = -7;
-hyphentwo.case = -89;
 nine = 0;
-percent.lf = 0;
 };
 u = {
-asciitilde.lf = -62;
 exclam = 0;
 m = 0;
 n = 0;
@@ -13224,12 +12954,8 @@ z = {
 parenright = -55;
 };
 zero = {
-colon.figures.lf = -47;
 degree = -38;
 eight = 4;
-hyphen.case = 51;
-hyphentwo.case = -44;
-percent.lf = 0;
 };
 };
 "2AEC198B-4747-4E5F-80A7-B5A71C2761F9" = {
@@ -25358,10 +25084,7 @@ A = {
 Q = 0;
 Z = 10;
 ampersand = -22;
-asciicircum.lf = -153;
-asciitilde.lf = -109;
 asterisk = -131;
-equal.lf = -114;
 one = 0;
 quotedbl = -81;
 registered = -114;
@@ -25374,11 +25097,9 @@ D = {
 e = 22;
 };
 Delta = {
-comma.tf.ss14 = -134;
 hyphen = 20;
 hyphentwo = -75;
 parenright = 0;
-period.tf.ss14 = -137;
 quotesingle = -38;
 };
 E = {
@@ -25392,7 +25113,6 @@ K = 0;
 Z = 0;
 ampersand = -9;
 exclam = 0;
-exclam.case = 0;
 };
 I = {
 Z = 0;
@@ -25403,13 +25123,10 @@ y = 61;
 };
 K = {
 Z = 0;
-asciicircum.lf = -152;
 y = 0;
 };
 L = {
-asciicircum.lf = -203;
 asterisk = -141;
-periodcentered.tf.ss14 = -134;
 quotedbl = -116;
 trademark = -108;
 };
@@ -25420,21 +25137,17 @@ N = {
 Z = 0;
 comma = -38;
 periodcentered = -67;
-periodcentered.tf.ss14 = -190;
 };
 O = {
 A = -13;
 f = 0;
 };
 Omega = {
-comma.tf.ss14 = -167;
 fourthtonechinese = -89;
 hyphen = 36;
 hyphentwo = -65;
 parenright = -17;
-period.tf.ss14 = -171;
 periodcentered = -53;
-periodcentered.tf.ss14 = -165;
 };
 Q = {
 bracketleft = 180;
@@ -25464,7 +25177,6 @@ H = 30;
 at = -99;
 e = -77;
 endash = -43;
-equal.lf = -112;
 four = -96;
 greater = -110;
 less = -125;
@@ -25481,21 +25193,15 @@ periodcentered = -123;
 s = -54;
 };
 X = {
-asciicircum.lf = -150;
-equal.lf = -149;
 less = -97;
-less.lf = -137;
 };
 Y = {
 ampersand = -126;
-asciitilde.lf = -178;
 at = -146;
 endash = -93;
-equal.lf = -151;
 four = -154;
 greater = -146;
 less = -173;
-less.lf = -138;
 numbersign = -148;
 };
 Z = {
@@ -25510,7 +25216,6 @@ Z = 0;
 };
 "_LC-question-upper" = {
 period = -149;
-period.tf.ss14 = -272;
 };
 "_LC-yat-cy-upper" = {
 "_part.LC-softsign-cy-bowl" = -79;
@@ -25523,7 +25228,6 @@ period.tf.ss14 = -272;
 };
 "_SMCP-question-upper" = {
 period = -149;
-period.tf.ss14 = -250;
 };
 "_SMCP-softsign-cy-stem" = {
 "_part.SMCP-softsign-cy-bowl" = -153;
@@ -25557,7 +25261,6 @@ period.tf.ss14 = -250;
 };
 "_UC-question-upper" = {
 period = -149;
-period.tf.ss14 = -269;
 };
 _f_h.ligature = {
 question = -58;
@@ -25569,7 +25272,6 @@ question = -42;
 _f_l.ligature = {
 g = 9;
 periodcentered = -58;
-periodcentered.tf.ss14 = -184;
 z = 0;
 };
 _longs_h.ligature = {
@@ -25582,7 +25284,6 @@ question = -42;
 _longs_l.ligature = {
 g = 9;
 periodcentered = -58;
-periodcentered.tf.ss14 = -184;
 z = 0;
 };
 "_part.LC-baseline-lower-stem" = {
@@ -25602,36 +25303,21 @@ z = 0;
 "_smart.LC-lambda-instroke" = -178;
 };
 a = {
-asciitilde.lf = -80;
 asterisk = -64;
-equal.lf = -81;
 glottalstopmod = -134;
 ringhalfleft = -118;
 ringhalfright = -93;
 trademark = -138;
 u = -35;
 };
-asciicircum.lf = {
-parenright = -167;
-period = -149;
-};
-asciitilde.lf = {
-one = -109;
-parenright = -167;
-period = -149;
-three = -94;
-two = -81;
-};
 asterisk = {
 A = -131;
 a = -60;
 c = -43;
 comma = -157;
-comma.tf.ss14 = -257;
 d = -42;
 parenright = -59;
 period = -149;
-period.tf.ss14 = -257;
 s = -35;
 slash = -120;
 };
@@ -25653,27 +25339,6 @@ parenright = -174;
 c = {
 parenright = -105;
 };
-colon = {
-B = -36;
-D = -36;
-J = -58;
-M = -36;
-P = -37;
-U = -69;
-V = -88;
-W = -82;
-Y = -117;
-one = -45;
-parenleft = -88;
-parenright = -106;
-zero = -26;
-};
-colon.figures.lf = {
-one = -81;
-three = -57;
-two = -63;
-zero = -75;
-};
 comma = {
 emdash = -111;
 five = 0;
@@ -25691,27 +25356,7 @@ two = 0;
 zero = -31;
 zero.zero = -31;
 };
-comma.tf.ss14 = {
-eight = -149;
-emdash = -270;
-five = -132;
-four = -154;
-nine = -181;
-one = -155;
-quotedbl = -227;
-quotedblleft = -259;
-quotedblright = -259;
-quoteright = -157;
-quotesingle = -133;
-seven = -240;
-six = -182;
-three = -132;
-two = -145;
-zero = -191;
-zero.zero = -191;
-};
 d = {
-equal.lf = -81;
 exclam = 0;
 n = 0;
 };
@@ -25720,14 +25365,12 @@ A = -180;
 C = -45;
 c = -133;
 comma = -157;
-comma.tf.ss14 = -196;
 d = -128;
 endash = -168;
 four = -157;
 hyphen = -109;
 hyphentwo = -196;
 period = -149;
-period.tf.ss14 = -196;
 slash = -174;
 };
 divide = {
@@ -25746,33 +25389,21 @@ comma = -157;
 };
 e = {
 asterisk = -41;
-equal.lf = -49;
 exclam = -26;
-florin = -57;
-periodcentered.tf.ss14 = -159;
 trademark = -96;
 };
 eight = {
-colon.tf.ss14 = -154;
-comma.tf.ss14 = -154;
 degree = -44;
 eight = 11;
 emdash = -43;
-emdash.case = -70;
 endash = 15;
-endash.case = -70;
 five = 9;
 four = 12;
 hyphen = 67;
-hyphen.case = 40;
 hyphentwo = -47;
-hyphentwo.case = -67;
 nine = 0;
 one = 0;
 parenright = 2;
-percent.lf = 0;
-period.tf.ss14 = -158;
-semicolon.tf.ss14 = -151;
 seven = 0;
 six = 0;
 three = 2;
@@ -25793,9 +25424,6 @@ eight = -52;
 nine = -82;
 questiondown = -208;
 };
-endash.case = {
-eight = -87;
-};
 equal = {
 b = -87;
 equal = -118;
@@ -25809,25 +25437,13 @@ v = -78;
 w = -86;
 y = -78;
 };
-equal.lf = {
-mu = -146;
-one = -131;
-parenright = -171;
-three = -63;
-two = -67;
-};
 euro = {
 parenright = -25;
-period.tf.ss14 = -154;
 };
 exclam = {
 exclam = 0;
 parenright = 39;
-period.tf.ss14 = -149;
 quotedbl = 79;
-};
-exclam.case = {
-exclam.case = 0;
 };
 exclamdown = {
 V = -54;
@@ -25850,40 +25466,24 @@ two = 97;
 five = {
 degree = -48;
 eight = 9;
-hyphen.case = 61;
-percent.lf = -28;
-};
-florin = {
-e = -55;
-o = -55;
 };
 four = {
-colon.tf.ss14 = -166;
-comma.tf.ss14 = -162;
 degree = -79;
 eight = 0;
 emdash = -37;
-emdash.case = -85;
 endash = 40;
-endash.case = -85;
 five = 0;
 four = 23;
 hyphen = 101;
-hyphen.case = 74;
 hyphentwo = -17;
-hyphentwo.case = -58;
 one = -10;
 parenright = -13;
-percent.lf = -48;
-period.tf.ss14 = -166;
-semicolon.tf.ss14 = -162;
 seven = -49;
 three = 0;
 };
 g = {
 o = 0;
 periodcentered = -81;
-periodcentered.tf.ss14 = -179;
 };
 greater = {
 greater = -168;
@@ -25920,13 +25520,7 @@ nine = -81;
 pi.new = -16;
 ringhalfleft = -145;
 };
-hyphentwo.case = {
-Delta = -103;
-T = -60;
-Z = -129;
-};
 i = {
-equal.lf = -76;
 exclam = 0;
 parenright = 0;
 t = 0;
@@ -25947,29 +25541,17 @@ exclam = 0;
 hyphen = 0;
 l = 0;
 periodcentered = -58;
-periodcentered.tf.ss14 = -176;
 };
 m = {
 asterisk = -62;
 parenright = -78;
 periodcentered = -64;
-periodcentered.tf.ss14 = -184;
 ringhalfleft = -115;
 trademark = -135;
 };
 minus = {
 mu = -154;
 parenright = -193;
-};
-minus.lf = {
-eight = -86;
-five = -70;
-four = -73;
-one = -134;
-parenright = -193;
-seven = -197;
-three = -145;
-two = -188;
 };
 minusmod = {
 fourthtonechinese = -135;
@@ -25981,26 +25563,19 @@ period = -149;
 };
 mu = {
 comma = 0;
-comma.tf.ss14 = -154;
 hyphen = 84;
 hyphentwo = -36;
 mu = -60;
 parenright = -79;
 period = 0;
-period.tf.ss14 = -158;
 pi.new = 0;
 quoteright = -52;
 quotesingle = -40;
 };
-multiply.lf = {
-one = -67;
-};
 n = {
-asciitilde.lf = -80;
 asterisk = -64;
 at = -3;
 degree = -135;
-equal.lf = -81;
 exclam = -19;
 glottalstopmod = -133;
 n = 0;
@@ -26011,26 +25586,18 @@ trademark = -137;
 u = 0;
 };
 nine = {
-colon.figures.lf = -69;
-colon.tf.ss14 = -147;
 comma = -39;
-comma.tf.ss14 = -198;
 degree = -35;
 eight = 0;
 emdash = -50;
-endash.case = -46;
 five = 0;
 four = 0;
 hyphen = 52;
-hyphen.case = 57;
 hyphentwo = -54;
 nine = 0;
 one = 0;
 parenright = 0;
-percent.lf = 0;
 period = -46;
-period.tf.ss14 = -204;
-semicolon.tf.ss14 = -147;
 six = 0;
 slash = -36;
 three = 0;
@@ -26045,36 +25612,24 @@ one = -47;
 q = -46;
 };
 o = {
-asciicircum.lf = -65;
 asterisk = -42;
 exclam = -16;
-florin = -56;
 i = -11;
 trademark = -103;
 u = 0;
 };
 one = {
-colon.figures.lf = -78;
-colon.tf.ss14 = -145;
 comma = 0;
-comma.tf.ss14 = -143;
 degree = -53;
 eight = 0;
 emdash = -92;
-emdash.case = -92;
 endash = -4;
-endash.case = -92;
 five = 0;
 four = -24;
 hyphen = -7;
-hyphen.case = -7;
 hyphentwo = -94;
-hyphentwo.case = -94;
 one = 0;
 parenright = 9;
-percent.lf = 0;
-period.tf.ss14 = -145;
-semicolon.tf.ss14 = -143;
 seven = -22;
 six = 0;
 two = 0;
@@ -26089,16 +25644,12 @@ Omega = -20;
 Q = 3;
 Z = -3;
 approxequal = -166;
-approxequal.lf = -165;
-asciicircum.lf = -169;
-asciitilde.lf = -177;
 asterisk = -59;
 bullet = -174;
 divide = -193;
 eight = 0;
 ellipsis = -110;
 equal = -190;
-equal.lf = -171;
 euro = -84;
 g.ss05 = 0;
 greater = -150;
@@ -26117,7 +25668,6 @@ z = -76;
 parenright = {
 bracketright = -96;
 equal = -111;
-equal.lf = -102;
 parenleft = -76;
 question = -89;
 };
@@ -26127,13 +25677,11 @@ question = -89;
 percent = {
 asterisk = -112;
 comma = -2;
-comma.tf.ss14 = -162;
 emdash = -73;
 hyphen = 30;
 hyphentwo = -70;
 parenright = -113;
 period = -3;
-period.tf.ss14 = -166;
 question = -85;
 quotedbl = -56;
 quotedblleft = -53;
@@ -26142,45 +25690,14 @@ quoteleft = -54;
 quoteright = -73;
 quotesingle = -56;
 semicolon = -61;
-semicolon.tf.ss14 = -161;
-};
-percent.lf = {
-asterisk = -72;
-comma.tf.ss14 = -156;
-emdash = -68;
-hyphen = 40;
-hyphentwo = -64;
-hyphentwo.case = -106;
-parenright = -21;
-period.tf.ss14 = -160;
-semicolon.tf.ss14 = -154;
 };
 period = {
 Delta = 0;
 asterisk = -149;
 bracketright = -59;
-guillemetleft.case = -80;
-guilsinglleft.case = -80;
-hyphen.case = -72;
-hyphentwo.case = -149;
 nine = -29;
 parenleft = -73;
 question = -61;
-quotesingle = -133;
-};
-period.tf.ss14 = {
-Delta = -134;
-Z = -155;
-asterisk = -257;
-eight = -155;
-exclam = -149;
-guillemetleft.case = -194;
-hyphen.case = -178;
-nine = -190;
-pi.new = -186;
-question = -220;
-quoteleft = -157;
-quoteright = -157;
 quotesingle = -133;
 };
 periodcentered = {
@@ -26193,26 +25710,15 @@ parenright = -149;
 s = -51;
 };
 perthousand = {
-comma.tf.ss14 = -162;
 parenright = -126;
-period.tf.ss14 = -166;
-};
-perthousand.lf = {
-parenright = -116;
-period.tf.ss14 = -160;
-};
-peso = {
-one = -72;
 };
 pi.new = {
 comma = -25;
-comma.tf.ss14 = -175;
 hyphen = 50;
 hyphentwo = -56;
 mu = -80;
 parenright = -86;
 period = -24;
-period.tf.ss14 = -179;
 pi.new = 0;
 quotesingle = 0;
 slash = -25;
@@ -26222,27 +25728,18 @@ trademark = -83;
 };
 question = {
 comma = -115;
-comma.tf.ss14 = -267;
 emdash = -193;
 guillemetleft = -42;
 guilsinglleft = -42;
 hyphentwo = -168;
 parenright = 0;
 period = -115;
-period.tf.ss14 = -271;
 question = 8;
 questiondown = -131;
 quotedbl = 63;
 quotedblleft = 60;
 quotedblright = 53;
 quotesingle = 66;
-};
-question.case = {
-comma = -117;
-comma.tf.ss14 = -269;
-period = -116;
-period.tf.ss14 = -269;
-question.case = 14;
 };
 questiondown = {
 C = -56;
@@ -26288,14 +25785,8 @@ quotedblright = {
 ellipsis = -259;
 };
 quoteleft = {
-comma.tf.ss14 = -157;
 ellipsis = -157;
-period.tf.ss14 = -157;
 questiondown = -96;
-};
-quoteright = {
-comma.tf.ss14 = -157;
-period.tf.ss14 = -157;
 };
 quotesinglbase = {
 V = -106;
@@ -26303,10 +25794,8 @@ V = -106;
 quotesingle = {
 Delta = -49;
 comma = -133;
-comma.tf.ss14 = -133;
 emdash = -119;
 period = -133;
-period.tf.ss14 = -133;
 pi.new = 0;
 questiondown = -102;
 };
@@ -26321,7 +25810,6 @@ s = -193;
 };
 registered = {
 comma = -150;
-comma.tf.ss14 = -297;
 period = -149;
 };
 ringhalfleft = {
@@ -26342,9 +25830,7 @@ parenright = -83;
 };
 second = {
 comma = -157;
-comma.tf.ss14 = -282;
 period = -149;
-period.tf.ss14 = -282;
 };
 secondtonechinese = {
 Omega = -89;
@@ -26356,33 +25842,20 @@ hyphentwo = -142;
 parenright = -60;
 };
 seven = {
-colon.figures.lf = -65;
 degree = 27;
 eight = 0;
-hyphen.case = -12;
-hyphentwo.case = -120;
 };
 six = {
-colon = -56;
-colon.figures.lf = -67;
-colon.tf.ss14 = -173;
 comma = -14;
-comma.tf.ss14 = -168;
 degree = -49;
 eight = 0;
 emdash = -48;
-endash.case = -61;
 four = 0;
 hyphen = 56;
-hyphen.case = 40;
 hyphentwo = -52;
-hyphentwo.case = -63;
 one = -25;
 parenright = 0;
-percent.lf = 0;
 period = -18;
-period.tf.ss14 = -173;
-semicolon.tf.ss14 = -166;
 zero = 0;
 };
 slash = {
@@ -26392,31 +25865,20 @@ pi.new = -56;
 s = -49;
 };
 t = {
-asciitilde.lf = -94;
 endash = -9;
-equal.lf = -44;
 exclam = 0;
 t = -12;
 };
 three = {
-colon.tf.ss14 = -154;
-comma.tf.ss14 = -154;
 eight = 10;
 emdash = -45;
-emdash.case = -74;
-endash.case = -74;
 five = 6;
 four = 8;
 hyphen = 66;
-hyphen.case = 37;
 hyphentwo = -48;
-hyphentwo.case = -70;
-minus.lf = -75;
 nine = 0;
 one = 0;
 parenright = 10;
-period.tf.ss14 = -159;
-semicolon.tf.ss14 = -152;
 six = 0;
 three = 2;
 two = 0;
@@ -26424,20 +25886,14 @@ zero = 0;
 };
 trademark = {
 comma = -128;
-comma.tf.ss14 = -282;
 period = -126;
 };
 two = {
-colon.figures.lf = -63;
 degree = -37;
 eight = 9;
-hyphen.case = 0;
-hyphentwo.case = -104;
 nine = 0;
-percent.lf = 0;
 };
 u = {
-asciitilde.lf = -80;
 exclam = -15;
 m = 0;
 n = 0;
@@ -26459,12 +25915,8 @@ z = {
 parenright = -62;
 };
 zero = {
-colon.figures.lf = -73;
 degree = -43;
 eight = 0;
-hyphen.case = 58;
-hyphentwo.case = -50;
-percent.lf = 0;
 };
 };
 "F497C50F-30EB-4580-9148-0005B36D0333" = {
@@ -38593,10 +38045,7 @@ A = {
 Q = -58;
 Z = 0;
 ampersand = -36;
-asciicircum.lf = -178;
-asciitilde.lf = -100;
 asterisk = -173;
-equal.lf = -310;
 one = 0;
 quotedbl = -196;
 registered = -173;
@@ -38609,11 +38058,9 @@ D = {
 e = 10;
 };
 Delta = {
-comma.tf.ss14 = -138;
 hyphen = 5;
 hyphentwo = -55;
 parenright = 15;
-period.tf.ss14 = -138;
 quotesingle = -58;
 };
 E = {
@@ -38627,7 +38074,6 @@ K = 0;
 Z = 105;
 ampersand = -11;
 exclam = 29;
-exclam.case = 27;
 };
 I = {
 Z = 105;
@@ -38638,13 +38084,10 @@ y = 66;
 };
 K = {
 Z = 54;
-asciicircum.lf = -149;
 y = -48;
 };
 L = {
-asciicircum.lf = -214;
 asterisk = -165;
-periodcentered.tf.ss14 = -139;
 quotedbl = -192;
 trademark = -116;
 };
@@ -38655,21 +38098,17 @@ N = {
 Z = 74;
 comma = -6;
 periodcentered = -41;
-periodcentered.tf.ss14 = -182;
 };
 O = {
 A = -27;
 f = 0;
 };
 Omega = {
-comma.tf.ss14 = -147;
 fourthtonechinese = -61;
 hyphen = 56;
 hyphentwo = -24;
 parenright = 0;
-period.tf.ss14 = -146;
 periodcentered = -4;
-periodcentered.tf.ss14 = -141;
 };
 Q = {
 bracketleft = 130;
@@ -38699,7 +38138,6 @@ H = 0;
 at = -89;
 e = -127;
 endash = -82;
-equal.lf = -300;
 four = -96;
 greater = -149;
 less = -174;
@@ -38716,21 +38154,15 @@ periodcentered = -141;
 s = -100;
 };
 X = {
-asciicircum.lf = -184;
-equal.lf = -302;
 less = -116;
-less.lf = -166;
 };
 Y = {
 ampersand = -79;
-asciitilde.lf = -148;
 at = -67;
 endash = -98;
-equal.lf = -277;
 four = -68;
 greater = -134;
 less = -162;
-less.lf = -153;
 numbersign = -101;
 };
 Z = {
@@ -38745,7 +38177,6 @@ Z = 22;
 };
 "_LC-question-upper" = {
 period = -141;
-period.tf.ss14 = -270;
 };
 "_LC-yat-cy-upper" = {
 "_part.LC-softsign-cy-bowl" = -182;
@@ -38758,7 +38189,6 @@ period.tf.ss14 = -270;
 };
 "_SMCP-question-upper" = {
 period = -141;
-period.tf.ss14 = -270;
 };
 "_SMCP-softsign-cy-stem" = {
 "_part.SMCP-softsign-cy-bowl" = -153;
@@ -38792,7 +38222,6 @@ period.tf.ss14 = -270;
 };
 "_UC-question-upper" = {
 period = -141;
-period.tf.ss14 = -271;
 };
 _f_h.ligature = {
 question = -31;
@@ -38804,7 +38233,6 @@ question = -27;
 _f_l.ligature = {
 g = 0;
 periodcentered = -32;
-periodcentered.tf.ss14 = -177;
 z = 0;
 };
 _longs_h.ligature = {
@@ -38817,7 +38245,6 @@ question = -27;
 _longs_l.ligature = {
 g = 0;
 periodcentered = -32;
-periodcentered.tf.ss14 = -177;
 z = 0;
 };
 "_part.LC-baseline-lower-stem" = {
@@ -38837,36 +38264,21 @@ z = 0;
 "_smart.LC-lambda-instroke" = -170;
 };
 a = {
-asciitilde.lf = -29;
 asterisk = -48;
-equal.lf = -99;
 glottalstopmod = -133;
 ringhalfleft = -132;
 ringhalfright = -116;
 trademark = -117;
 u = -23;
 };
-asciicircum.lf = {
-parenright = -176;
-period = -141;
-};
-asciitilde.lf = {
-one = -40;
-parenright = -146;
-period = -141;
-three = -76;
-two = -102;
-};
 asterisk = {
 A = -162;
 a = -38;
 c = -43;
 comma = -140;
-comma.tf.ss14 = -236;
 d = -40;
 parenright = -86;
 period = -141;
-period.tf.ss14 = -236;
 s = -28;
 slash = -132;
 };
@@ -38885,27 +38297,6 @@ parenright = -175;
 c = {
 parenright = -71;
 };
-colon = {
-B = 0;
-D = 0;
-J = -30;
-M = 0;
-P = 0;
-U = -30;
-V = -82;
-W = -79;
-Y = -82;
-one = 0;
-parenleft = -63;
-parenright = -117;
-zero = 0;
-};
-colon.figures.lf = {
-one = -32;
-three = 0;
-two = 0;
-zero = -23;
-};
 comma = {
 emdash = -140;
 five = 8;
@@ -38923,27 +38314,7 @@ two = 14;
 zero = -20;
 zero.zero = -20;
 };
-comma.tf.ss14 = {
-eight = -144;
-emdash = -307;
-five = -135;
-four = -158;
-nine = -177;
-one = -159;
-quotedbl = -243;
-quotedblleft = -259;
-quotedblright = -259;
-quoteright = -140;
-quotesingle = -131;
-seven = -226;
-six = -186;
-three = -137;
-two = -134;
-zero = -194;
-zero.zero = -194;
-};
 d = {
-equal.lf = -66;
 exclam = 99;
 n = 0;
 };
@@ -38952,14 +38323,12 @@ A = -153;
 C = -39;
 c = -153;
 comma = -140;
-comma.tf.ss14 = -153;
 d = -151;
 endash = -153;
 four = -153;
 hyphen = -153;
 hyphentwo = -153;
 period = -141;
-period.tf.ss14 = -153;
 slash = -148;
 };
 divide = {
@@ -38978,33 +38347,21 @@ comma = -140;
 };
 e = {
 asterisk = -30;
-equal.lf = -59;
 exclam = 0;
-florin = -71;
-periodcentered.tf.ss14 = -158;
 trademark = -91;
 };
 eight = {
-colon.tf.ss14 = -146;
-comma.tf.ss14 = -149;
 degree = -26;
 eight = 47;
 emdash = -54;
-emdash.case = -101;
 endash = 13;
-endash.case = -90;
 five = 33;
 four = 0;
 hyphen = 52;
-hyphen.case = 43;
 hyphentwo = -15;
-hyphentwo.case = -44;
 nine = 26;
 one = 23;
 parenright = 0;
-percent.lf = 0;
-period.tf.ss14 = -148;
-semicolon.tf.ss14 = -142;
 seven = 24;
 six = 24;
 three = 41;
@@ -39025,9 +38382,6 @@ eight = -84;
 nine = -147;
 questiondown = -259;
 };
-endash.case = {
-eight = -106;
-};
 equal = {
 b = -66;
 equal = -54;
@@ -39041,25 +38395,13 @@ v = -123;
 w = -132;
 y = -121;
 };
-equal.lf = {
-mu = -302;
-one = -92;
-parenright = -242;
-three = -287;
-two = -293;
-};
 euro = {
 parenright = -49;
-period.tf.ss14 = -162;
 };
 exclam = {
 exclam = 110;
 parenright = 68;
-period.tf.ss14 = -141;
 quotedbl = 2;
-};
-exclam.case = {
-exclam.case = 110;
 };
 exclamdown = {
 V = -52;
@@ -39082,40 +38424,24 @@ two = 147;
 five = {
 degree = -20;
 eight = 45;
-hyphen.case = 47;
-percent.lf = 0;
-};
-florin = {
-e = -107;
-o = -109;
 };
 four = {
-colon.tf.ss14 = -156;
-comma.tf.ss14 = -157;
 degree = -43;
 eight = 30;
 emdash = -55;
-emdash.case = -128;
 endash = 0;
-endash.case = -113;
 five = 11;
 four = 8;
 hyphen = 57;
-hyphen.case = 51;
 hyphentwo = -21;
-hyphentwo.case = -45;
 one = 77;
 parenright = 19;
-percent.lf = -17;
-period.tf.ss14 = -156;
-semicolon.tf.ss14 = -158;
 seven = 0;
 three = 7;
 };
 g = {
 o = 0;
 periodcentered = -63;
-periodcentered.tf.ss14 = -184;
 };
 greater = {
 greater = -231;
@@ -39152,13 +38478,7 @@ nine = -62;
 pi.new = -25;
 ringhalfleft = -132;
 };
-hyphentwo.case = {
-Delta = -81;
-T = -37;
-Z = -116;
-};
 i = {
-equal.lf = -64;
 exclam = 102;
 parenright = 73;
 t = 0;
@@ -39179,29 +38499,17 @@ exclam = 98;
 hyphen = 0;
 l = 0;
 periodcentered = -32;
-periodcentered.tf.ss14 = -166;
 };
 m = {
 asterisk = -42;
 parenright = -118;
 periodcentered = -32;
-periodcentered.tf.ss14 = -177;
 ringhalfleft = -132;
 trademark = -109;
 };
 minus = {
 mu = -217;
 parenright = -223;
-};
-minus.lf = {
-eight = -298;
-five = -96;
-four = -280;
-one = -148;
-parenright = -242;
-seven = -272;
-three = -287;
-two = -293;
 };
 minusmod = {
 fourthtonechinese = -123;
@@ -39213,26 +38521,19 @@ period = -141;
 };
 mu = {
 comma = 0;
-comma.tf.ss14 = -181;
 hyphen = 46;
 hyphentwo = -28;
 mu = -59;
 parenright = -70;
 period = 0;
-period.tf.ss14 = -180;
 pi.new = 0;
 quoteright = -91;
 quotesingle = -59;
 };
-multiply.lf = {
-one = -39;
-};
 n = {
-asciitilde.lf = -29;
 asterisk = -43;
 at = -2;
 degree = -153;
-equal.lf = -81;
 exclam = 0;
 glottalstopmod = -122;
 n = 0;
@@ -39243,26 +38544,18 @@ trademark = -110;
 u = 0;
 };
 nine = {
-colon.figures.lf = -24;
-colon.tf.ss14 = -149;
 comma = -33;
-comma.tf.ss14 = -201;
 degree = -34;
 eight = 33;
 emdash = -80;
-endash.case = -58;
 five = 12;
 four = 0;
 hyphen = 29;
-hyphen.case = 33;
 hyphentwo = -32;
 nine = 0;
 one = 0;
 parenright = 0;
-percent.lf = 0;
 period = -32;
-period.tf.ss14 = -201;
-semicolon.tf.ss14 = -149;
 six = 0;
 slash = -21;
 three = 20;
@@ -39277,36 +38570,24 @@ one = -8;
 q = -93;
 };
 o = {
-asciicircum.lf = -47;
 asterisk = -43;
 exclam = -24;
-florin = -97;
 i = -12;
 trademark = -104;
 u = 0;
 };
 one = {
-colon.figures.lf = -33;
-colon.tf.ss14 = -169;
 comma = 0;
-comma.tf.ss14 = -175;
 degree = -34;
 eight = 34;
 emdash = -141;
-emdash.case = -105;
 endash = -19;
-endash.case = -104;
 five = 12;
 four = -10;
 hyphen = -3;
-hyphen.case = 0;
 hyphentwo = -54;
-hyphentwo.case = -54;
 one = 0;
 parenright = 42;
-percent.lf = 0;
-period.tf.ss14 = -174;
-semicolon.tf.ss14 = -170;
 seven = 0;
 six = 0;
 two = 21;
@@ -39321,16 +38602,12 @@ Omega = 0;
 Q = 49;
 Z = 0;
 approxequal = -152;
-approxequal.lf = -156;
-asciicircum.lf = -173;
-asciitilde.lf = -154;
 asterisk = -84;
 bullet = -173;
 divide = -204;
 eight = 0;
 ellipsis = -117;
 equal = -182;
-equal.lf = -175;
 euro = -51;
 g.ss05 = 39;
 greater = -172;
@@ -39349,7 +38626,6 @@ z = -89;
 parenright = {
 bracketright = 0;
 equal = -104;
-equal.lf = -155;
 parenleft = -42;
 question = -42;
 };
@@ -39359,13 +38635,11 @@ question = -42;
 percent = {
 asterisk = -161;
 comma = 0;
-comma.tf.ss14 = -179;
 emdash = -151;
 hyphen = 0;
 hyphentwo = -70;
 parenright = -159;
 period = 0;
-period.tf.ss14 = -179;
 question = -100;
 quotedbl = -159;
 quotedblleft = -131;
@@ -39374,45 +38648,14 @@ quoteleft = -132;
 quoteright = -140;
 quotesingle = -131;
 semicolon = -32;
-semicolon.tf.ss14 = -179;
-};
-percent.lf = {
-asterisk = -119;
-comma.tf.ss14 = -168;
-emdash = -132;
-hyphen = 15;
-hyphentwo = -58;
-hyphentwo.case = -146;
-parenright = -43;
-period.tf.ss14 = -168;
-semicolon.tf.ss14 = -169;
 };
 period = {
 Delta = 10;
 asterisk = -141;
 bracketright = -14;
-guillemetleft.case = -141;
-guilsinglleft.case = -141;
-hyphen.case = -36;
-hyphentwo.case = -141;
 nine = 0;
 parenleft = -62;
 question = -48;
-quotesingle = -131;
-};
-period.tf.ss14 = {
-Delta = -137;
-Z = -145;
-asterisk = -236;
-eight = -139;
-exclam = -141;
-guillemetleft.case = -266;
-hyphen.case = -170;
-nine = -176;
-pi.new = -143;
-question = -209;
-quoteleft = -140;
-quoteright = -140;
 quotesingle = -131;
 };
 periodcentered = {
@@ -39425,26 +38668,15 @@ parenright = -141;
 s = -16;
 };
 perthousand = {
-comma.tf.ss14 = -179;
 parenright = -167;
-period.tf.ss14 = -179;
-};
-perthousand.lf = {
-parenright = -144;
-period.tf.ss14 = -168;
-};
-peso = {
-one = -26;
 };
 pi.new = {
 comma = -13;
-comma.tf.ss14 = -189;
 hyphen = 48;
 hyphentwo = -30;
 mu = -105;
 parenright = -109;
 period = -13;
-period.tf.ss14 = -189;
 pi.new = 0;
 quotesingle = -20;
 slash = -46;
@@ -39454,27 +38686,18 @@ trademark = -75;
 };
 question = {
 comma = -118;
-comma.tf.ss14 = -264;
 emdash = -270;
 guillemetleft = -184;
 guilsinglleft = -180;
 hyphentwo = -207;
 parenright = -20;
 period = -118;
-period.tf.ss14 = -263;
 question = 0;
 questiondown = -161;
 quotedbl = 7;
 quotedblleft = 0;
 quotedblright = 2;
 quotesingle = 7;
-};
-question.case = {
-comma = -129;
-comma.tf.ss14 = -271;
-period = -129;
-period.tf.ss14 = -271;
-question.case = -12;
 };
 questiondown = {
 C = -35;
@@ -39520,14 +38743,8 @@ quotedblright = {
 ellipsis = -259;
 };
 quoteleft = {
-comma.tf.ss14 = -140;
 ellipsis = -140;
-period.tf.ss14 = -140;
 questiondown = -140;
-};
-quoteright = {
-comma.tf.ss14 = -140;
-period.tf.ss14 = -140;
 };
 quotesinglbase = {
 V = -140;
@@ -39535,10 +38752,8 @@ V = -140;
 quotesingle = {
 Delta = -67;
 comma = -131;
-comma.tf.ss14 = -131;
 emdash = -131;
 period = -131;
-period.tf.ss14 = -131;
 pi.new = -89;
 questiondown = -131;
 };
@@ -39553,7 +38768,6 @@ s = -184;
 };
 registered = {
 comma = -140;
-comma.tf.ss14 = -307;
 period = -141;
 };
 ringhalfleft = {
@@ -39574,9 +38788,7 @@ parenright = -52;
 };
 second = {
 comma = -140;
-comma.tf.ss14 = -305;
 period = -141;
-period.tf.ss14 = -305;
 };
 secondtonechinese = {
 Omega = -69;
@@ -39588,33 +38800,20 @@ hyphentwo = -134;
 parenright = -67;
 };
 seven = {
-colon.figures.lf = -29;
 degree = 12;
 eight = 0;
-hyphen.case = 0;
-hyphentwo.case = -113;
 };
 six = {
-colon = -20;
-colon.figures.lf = -13;
-colon.tf.ss14 = -173;
 comma = 0;
-comma.tf.ss14 = -177;
 degree = -25;
 eight = 32;
 emdash = -74;
-endash.case = -90;
 four = 0;
 hyphen = 32;
-hyphen.case = 31;
 hyphentwo = -28;
-hyphentwo.case = -42;
 one = 0;
 parenright = 0;
-percent.lf = 0;
 period = 0;
-period.tf.ss14 = -176;
-semicolon.tf.ss14 = -168;
 zero = 11;
 };
 slash = {
@@ -39624,31 +38823,20 @@ pi.new = -106;
 s = -78;
 };
 t = {
-asciitilde.lf = -43;
 endash = -36;
-equal.lf = -102;
 exclam = 47;
 t = 22;
 };
 three = {
-colon.tf.ss14 = -148;
-comma.tf.ss14 = -152;
 eight = 49;
 emdash = -61;
-emdash.case = -112;
-endash.case = -106;
 five = 32;
 four = 0;
 hyphen = 51;
-hyphen.case = 41;
 hyphentwo = -23;
-hyphentwo.case = -49;
-minus.lf = -287;
 nine = 29;
 one = 20;
 parenright = 3;
-period.tf.ss14 = -152;
-semicolon.tf.ss14 = -145;
 six = 23;
 three = 39;
 two = 20;
@@ -39656,20 +38844,14 @@ zero = 24;
 };
 trademark = {
 comma = -140;
-comma.tf.ss14 = -307;
 period = -141;
 };
 two = {
-colon.figures.lf = 0;
 degree = -31;
 eight = 54;
-hyphen.case = 46;
-hyphentwo.case = -68;
 nine = 28;
-percent.lf = 0;
 };
 u = {
-asciitilde.lf = -29;
 exclam = 0;
 m = 0;
 n = 4;
@@ -39691,12 +38873,8 @@ z = {
 parenright = -90;
 };
 zero = {
-colon.figures.lf = -23;
 degree = -43;
 eight = 33;
-hyphen.case = 34;
-hyphentwo.case = -23;
-percent.lf = 0;
 };
 };
 "41FE8A15-28AA-4FFF-A503-D6748EB37864" = {
@@ -51825,10 +51003,7 @@ A = {
 Q = -36;
 Z = 32;
 ampersand = -21;
-asciicircum.lf = -178;
-asciitilde.lf = -74;
 asterisk = -156;
-equal.lf = -285;
 one = 11;
 quotedbl = -180;
 registered = -142;
@@ -51841,11 +51016,9 @@ D = {
 e = 20;
 };
 Delta = {
-comma.tf.ss14 = -138;
 hyphen = 33;
 hyphentwo = -72;
 parenright = -71;
-period.tf.ss14 = -137;
 quotesingle = -77;
 };
 E = {
@@ -51859,7 +51032,6 @@ K = 0;
 Z = 0;
 ampersand = -13;
 exclam = 0;
-exclam.case = 0;
 };
 I = {
 Z = 0;
@@ -51870,13 +51042,10 @@ y = -9;
 };
 K = {
 Z = 63;
-asciicircum.lf = -141;
 y = -58;
 };
 L = {
-asciicircum.lf = -164;
 asterisk = -158;
-periodcentered.tf.ss14 = -130;
 quotedbl = -190;
 trademark = -133;
 };
@@ -51887,21 +51056,17 @@ N = {
 Z = 0;
 comma = -14;
 periodcentered = -64;
-periodcentered.tf.ss14 = -197;
 };
 O = {
 A = -14;
 f = 8;
 };
 Omega = {
-comma.tf.ss14 = -156;
 fourthtonechinese = -69;
 hyphen = 79;
 hyphentwo = -44;
 parenright = -56;
-period.tf.ss14 = -154;
 periodcentered = -22;
-periodcentered.tf.ss14 = -144;
 };
 Q = {
 bracketleft = 80;
@@ -51931,7 +51096,6 @@ H = 45;
 at = -153;
 e = -96;
 endash = -65;
-equal.lf = -288;
 four = -143;
 greater = -152;
 less = -162;
@@ -51948,21 +51112,15 @@ periodcentered = -130;
 s = -71;
 };
 X = {
-asciicircum.lf = -191;
-equal.lf = -295;
 less = -108;
-less.lf = -156;
 };
 Y = {
 ampersand = -135;
-asciitilde.lf = -155;
 at = -162;
 endash = -109;
-equal.lf = -299;
 four = -136;
 greater = -171;
 less = -187;
-less.lf = -149;
 numbersign = -181;
 };
 Z = {
@@ -51977,7 +51135,6 @@ Z = 12;
 };
 "_LC-question-upper" = {
 period = -173;
-period.tf.ss14 = -314;
 };
 "_LC-yat-cy-upper" = {
 "_part.LC-softsign-cy-bowl" = -199;
@@ -51990,7 +51147,6 @@ period.tf.ss14 = -314;
 };
 "_SMCP-question-upper" = {
 period = -173;
-period.tf.ss14 = -308;
 };
 "_SMCP-softsign-cy-stem" = {
 "_part.SMCP-softsign-cy-bowl" = -185;
@@ -52024,7 +51180,6 @@ period.tf.ss14 = -308;
 };
 "_UC-question-upper" = {
 period = -173;
-period.tf.ss14 = -313;
 };
 _f_h.ligature = {
 question = -88;
@@ -52036,7 +51191,6 @@ question = -55;
 _f_l.ligature = {
 g = -5;
 periodcentered = -60;
-periodcentered.tf.ss14 = -194;
 z = 0;
 };
 _longs_h.ligature = {
@@ -52049,7 +51203,6 @@ question = -55;
 _longs_l.ligature = {
 g = -5;
 periodcentered = -60;
-periodcentered.tf.ss14 = -194;
 z = 0;
 };
 "_part.LC-baseline-lower-stem" = {
@@ -52069,36 +51222,21 @@ z = 0;
 "_smart.LC-lambda-instroke" = -183;
 };
 a = {
-asciitilde.lf = -48;
 asterisk = -71;
-equal.lf = -137;
 glottalstopmod = -140;
 ringhalfleft = -161;
 ringhalfright = -155;
 trademark = -160;
 u = -33;
 };
-asciicircum.lf = {
-parenright = -183;
-period = -173;
-};
-asciitilde.lf = {
-one = -57;
-parenright = -137;
-period = -173;
-three = -34;
-two = -24;
-};
 asterisk = {
 A = -146;
 a = -54;
 c = -49;
 comma = -169;
-comma.tf.ss14 = -246;
 d = -46;
 parenright = -85;
 period = -173;
-period.tf.ss14 = -246;
 s = -31;
 slash = -141;
 };
@@ -52117,27 +51255,6 @@ parenright = -179;
 c = {
 parenright = -132;
 };
-colon = {
-B = -25;
-D = -25;
-J = -42;
-M = -25;
-P = -24;
-U = -46;
-V = -90;
-W = -83;
-Y = -91;
-one = -21;
-parenleft = -79;
-parenright = -139;
-zero = -15;
-};
-colon.figures.lf = {
-one = -48;
-three = 0;
-two = -11;
-zero = -28;
-};
 comma = {
 emdash = -169;
 five = 3;
@@ -52155,27 +51272,7 @@ two = 22;
 zero = -14;
 zero.zero = -14;
 };
-comma.tf.ss14 = {
-eight = -145;
-emdash = -357;
-five = -129;
-four = -174;
-nine = -191;
-one = -177;
-quotedbl = -283;
-quotedblleft = -296;
-quotedblright = -296;
-quoteright = -169;
-quotesingle = -164;
-seven = -248;
-six = -194;
-three = -130;
-two = -138;
-zero = -203;
-zero.zero = -203;
-};
 d = {
-equal.lf = -123;
 exclam = 0;
 n = 0;
 };
@@ -52184,14 +51281,12 @@ A = -148;
 C = -38;
 c = -148;
 comma = -148;
-comma.tf.ss14 = -148;
 d = -148;
 endash = -148;
 four = -148;
 hyphen = -112;
 hyphentwo = -148;
 period = -148;
-period.tf.ss14 = -148;
 slash = -148;
 };
 divide = {
@@ -52210,33 +51305,21 @@ comma = -169;
 };
 e = {
 asterisk = -40;
-equal.lf = -67;
 exclam = 0;
-florin = -74;
-periodcentered.tf.ss14 = -168;
 trademark = -110;
 };
 eight = {
-colon.tf.ss14 = -143;
-comma.tf.ss14 = -158;
 degree = -25;
 eight = 19;
 emdash = -96;
-emdash.case = -104;
 endash = 22;
-endash.case = -104;
 five = 22;
 four = 21;
 hyphen = 91;
-hyphen.case = 74;
 hyphentwo = -31;
-hyphentwo.case = -55;
 nine = 0;
 one = 0;
 parenright = -67;
-percent.lf = -16;
-period.tf.ss14 = -158;
-semicolon.tf.ss14 = -143;
 seven = 0;
 six = 0;
 three = 25;
@@ -52257,9 +51340,6 @@ eight = -138;
 nine = -194;
 questiondown = -281;
 };
-endash.case = {
-eight = -160;
-};
 equal = {
 b = -109;
 equal = -69;
@@ -52273,25 +51353,13 @@ v = -146;
 w = -156;
 y = -140;
 };
-equal.lf = {
-mu = -310;
-one = -161;
-parenright = -287;
-three = -313;
-two = -312;
-};
 euro = {
 parenright = -83;
-period.tf.ss14 = -179;
 };
 exclam = {
 exclam = 26;
 parenright = -29;
-period.tf.ss14 = -171;
 quotedbl = 0;
-};
-exclam.case = {
-exclam.case = 34;
 };
 exclamdown = {
 V = -76;
@@ -52314,40 +51382,24 @@ two = 123;
 five = {
 degree = 0;
 eight = 21;
-hyphen.case = 82;
-percent.lf = -25;
-};
-florin = {
-e = -97;
-o = -97;
 };
 four = {
-colon.tf.ss14 = -155;
-comma.tf.ss14 = -159;
 degree = -29;
 eight = 5;
 emdash = -78;
-emdash.case = -135;
 endash = 0;
-endash.case = -135;
 five = 9;
 four = 36;
 hyphen = 100;
-hyphen.case = 88;
 hyphentwo = -18;
-hyphentwo.case = -55;
 one = -2;
 parenright = -56;
-percent.lf = -30;
-period.tf.ss14 = -159;
-semicolon.tf.ss14 = -155;
 seven = 0;
 three = 15;
 };
 g = {
 o = -5;
 periodcentered = -67;
-periodcentered.tf.ss14 = -204;
 };
 greater = {
 greater = -205;
@@ -52384,13 +51436,7 @@ nine = -72;
 pi.new = -41;
 ringhalfleft = -161;
 };
-hyphentwo.case = {
-Delta = -90;
-T = -40;
-Z = -114;
-};
 i = {
-equal.lf = -111;
 exclam = 0;
 parenright = -46;
 t = 0;
@@ -52411,29 +51457,17 @@ exclam = 0;
 hyphen = 0;
 l = 0;
 periodcentered = -60;
-periodcentered.tf.ss14 = -194;
 };
 m = {
 asterisk = -67;
 parenright = -143;
 periodcentered = -70;
-periodcentered.tf.ss14 = -194;
 ringhalfleft = -161;
 trademark = -156;
 };
 minus = {
 mu = -236;
 parenright = -240;
-};
-minus.lf = {
-eight = -313;
-five = -103;
-four = -313;
-one = -190;
-parenright = -287;
-seven = -313;
-three = -313;
-two = -313;
 };
 minusmod = {
 fourthtonechinese = -143;
@@ -52445,26 +51479,19 @@ period = -173;
 };
 mu = {
 comma = -4;
-comma.tf.ss14 = -190;
 hyphen = 66;
 hyphentwo = -44;
 mu = -108;
 parenright = -153;
 period = -4;
-period.tf.ss14 = -189;
 pi.new = 0;
 quoteright = -86;
 quotesingle = -77;
 };
-multiply.lf = {
-one = -41;
-};
 n = {
-asciitilde.lf = -48;
 asterisk = -67;
 at = -16;
 degree = -148;
-equal.lf = -135;
 exclam = -20;
 glottalstopmod = -132;
 n = 0;
@@ -52475,26 +51502,18 @@ trademark = -156;
 u = 0;
 };
 nine = {
-colon.figures.lf = -25;
-colon.tf.ss14 = -145;
 comma = -24;
-comma.tf.ss14 = -218;
 degree = -31;
 eight = 0;
 emdash = -115;
-endash.case = -66;
 five = 0;
 four = 0;
 hyphen = 64;
-hyphen.case = 67;
 hyphentwo = -55;
 nine = 0;
 one = 0;
 parenright = -74;
-percent.lf = -4;
 period = -23;
-period.tf.ss14 = -218;
-semicolon.tf.ss14 = -144;
 six = 0;
 slash = -45;
 three = 0;
@@ -52509,36 +51528,24 @@ one = -72;
 q = -98;
 };
 o = {
-asciicircum.lf = -55;
 asterisk = -49;
 exclam = -21;
-florin = -89;
 i = 2;
 trademark = -131;
 u = 0;
 };
 one = {
-colon.figures.lf = -46;
-colon.tf.ss14 = -174;
 comma = 0;
-comma.tf.ss14 = -190;
 degree = -22;
 eight = 0;
 emdash = -163;
-emdash.case = -125;
 endash = 0;
-endash.case = -125;
 five = 0;
 four = 0;
 hyphen = 7;
-hyphen.case = 7;
 hyphentwo = -77;
-hyphentwo.case = -77;
 one = 0;
 parenright = -57;
-percent.lf = -20;
-period.tf.ss14 = -190;
-semicolon.tf.ss14 = -174;
 seven = -4;
 six = 0;
 two = 0;
@@ -52553,16 +51560,12 @@ Omega = -38;
 Q = -36;
 Z = -39;
 approxequal = -158;
-approxequal.lf = -138;
-asciicircum.lf = -183;
-asciitilde.lf = -147;
 asterisk = -85;
 bullet = -179;
 divide = -236;
 eight = -57;
 ellipsis = -134;
 equal = -229;
-equal.lf = -211;
 euro = -152;
 g.ss05 = -59;
 greater = -188;
@@ -52581,7 +51584,6 @@ z = -110;
 parenright = {
 bracketright = -68;
 equal = -154;
-equal.lf = -199;
 parenleft = -117;
 question = -149;
 };
@@ -52591,13 +51593,11 @@ question = -149;
 percent = {
 asterisk = -146;
 comma = -6;
-comma.tf.ss14 = -191;
 emdash = -193;
 hyphen = 10;
 hyphentwo = -78;
 parenright = -164;
 period = -6;
-period.tf.ss14 = -190;
 question = -111;
 quotedbl = -134;
 quotedblleft = -102;
@@ -52606,45 +51606,14 @@ quoteleft = -103;
 quoteright = -155;
 quotesingle = -134;
 semicolon = -60;
-semicolon.tf.ss14 = -186;
-};
-percent.lf = {
-asterisk = -84;
-comma.tf.ss14 = -169;
-emdash = -173;
-hyphen = 46;
-hyphentwo = -66;
-hyphentwo.case = -134;
-parenright = -77;
-period.tf.ss14 = -172;
-semicolon.tf.ss14 = -166;
 };
 period = {
 Delta = 0;
 asterisk = -173;
 bracketright = -32;
-guillemetleft.case = -152;
-guilsinglleft.case = -152;
-hyphen.case = -28;
-hyphentwo.case = -173;
 nine = 0;
 parenleft = -81;
 question = -69;
-quotesingle = -164;
-};
-period.tf.ss14 = {
-Delta = -136;
-Z = -151;
-asterisk = -246;
-eight = -146;
-exclam = -170;
-guillemetleft.case = -256;
-hyphen.case = -180;
-nine = -193;
-pi.new = -146;
-question = -234;
-quoteleft = -169;
-quoteright = -169;
 quotesingle = -164;
 };
 periodcentered = {
@@ -52657,26 +51626,15 @@ parenright = -173;
 s = -49;
 };
 perthousand = {
-comma.tf.ss14 = -191;
 parenright = -164;
-period.tf.ss14 = -190;
-};
-perthousand.lf = {
-parenright = -136;
-period.tf.ss14 = -172;
-};
-peso = {
-one = -48;
 };
 pi.new = {
 comma = -28;
-comma.tf.ss14 = -204;
 hyphen = 66;
 hyphentwo = -47;
 mu = -109;
 parenright = -126;
 period = -28;
-period.tf.ss14 = -202;
 pi.new = 0;
 quotesingle = -13;
 slash = -36;
@@ -52686,27 +51644,18 @@ trademark = -120;
 };
 question = {
 comma = -134;
-comma.tf.ss14 = -284;
 emdash = -303;
 guillemetleft = -150;
 guilsinglleft = -150;
 hyphentwo = -220;
 parenright = -37;
 period = -134;
-period.tf.ss14 = -284;
 question = -11;
 questiondown = -162;
 quotedbl = 4;
 quotedblleft = 14;
 quotedblright = 6;
 quotesingle = 4;
-};
-question.case = {
-comma = -149;
-comma.tf.ss14 = -298;
-period = -149;
-period.tf.ss14 = -298;
-question.case = -10;
 };
 questiondown = {
 C = -49;
@@ -52752,14 +51701,8 @@ quotedblright = {
 ellipsis = -296;
 };
 quoteleft = {
-comma.tf.ss14 = -169;
 ellipsis = -169;
-period.tf.ss14 = -169;
 questiondown = -139;
-};
-quoteright = {
-comma.tf.ss14 = -169;
-period.tf.ss14 = -169;
 };
 quotesinglbase = {
 V = -169;
@@ -52767,10 +51710,8 @@ V = -169;
 quotesingle = {
 Delta = -94;
 comma = -164;
-comma.tf.ss14 = -164;
 emdash = -164;
 period = -164;
-period.tf.ss14 = -164;
 pi.new = -91;
 questiondown = -164;
 };
@@ -52785,7 +51726,6 @@ s = -220;
 };
 registered = {
 comma = -169;
-comma.tf.ss14 = -323;
 period = -173;
 };
 ringhalfleft = {
@@ -52806,9 +51746,7 @@ parenright = -121;
 };
 second = {
 comma = -169;
-comma.tf.ss14 = -341;
 period = -173;
-period.tf.ss14 = -341;
 };
 secondtonechinese = {
 Omega = -78;
@@ -52820,33 +51758,20 @@ hyphentwo = -143;
 parenright = -85;
 };
 seven = {
-colon.figures.lf = -35;
 degree = 29;
 eight = -2;
-hyphen.case = -8;
-hyphentwo.case = -103;
 };
 six = {
-colon = -28;
-colon.figures.lf = -21;
-colon.tf.ss14 = -173;
 comma = 0;
-comma.tf.ss14 = -189;
 degree = -24;
 eight = 0;
 emdash = -113;
-endash.case = -101;
 four = 0;
 hyphen = 67;
-hyphen.case = 57;
 hyphentwo = -52;
-hyphentwo.case = -60;
 one = 0;
 parenright = -70;
-percent.lf = -20;
 period = 0;
-period.tf.ss14 = -189;
-semicolon.tf.ss14 = -173;
 zero = 0;
 };
 slash = {
@@ -52856,31 +51781,20 @@ pi.new = -100;
 s = -76;
 };
 t = {
-asciitilde.lf = -68;
 endash = -17;
-equal.lf = -190;
 exclam = 0;
 t = -3;
 };
 three = {
-colon.tf.ss14 = -142;
-comma.tf.ss14 = -156;
 eight = 20;
 emdash = -105;
-emdash.case = -125;
-endash.case = -125;
 five = 21;
 four = 23;
 hyphen = 90;
-hyphen.case = 69;
 hyphentwo = -35;
-hyphentwo.case = -60;
-minus.lf = -307;
 nine = 0;
 one = 0;
 parenright = -64;
-period.tf.ss14 = -156;
-semicolon.tf.ss14 = -142;
 six = 0;
 three = 26;
 two = 0;
@@ -52888,20 +51802,14 @@ zero = 0;
 };
 trademark = {
 comma = -169;
-comma.tf.ss14 = -329;
 period = -173;
 };
 two = {
-colon.figures.lf = 0;
 degree = -26;
 eight = 21;
-hyphen.case = 81;
-hyphentwo.case = -61;
 nine = 0;
-percent.lf = 0;
 };
 u = {
-asciitilde.lf = -47;
 exclam = -16;
 m = 0;
 n = 0;
@@ -52923,12 +51831,8 @@ z = {
 parenright = -118;
 };
 zero = {
-colon.figures.lf = -28;
 degree = -42;
 eight = 0;
-hyphen.case = 67;
-hyphentwo.case = -46;
-percent.lf = -12;
 };
 };
 "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7" = {
@@ -65057,10 +63961,7 @@ A = {
 Q = -68;
 Z = 0;
 ampersand = -20;
-asciicircum.lf = -186;
-asciitilde.lf = -156;
 asterisk = -163;
-equal.lf = -123;
 one = -31;
 quotedbl = -104;
 registered = -132;
@@ -65073,11 +63974,9 @@ D = {
 e = 5;
 };
 Delta = {
-comma.tf.ss14 = -116;
 hyphen = 0;
 hyphentwo = -92;
 parenright = -30;
-period.tf.ss14 = -128;
 quotesingle = 0;
 };
 E = {
@@ -65091,7 +63990,6 @@ K = 0;
 Z = 5;
 ampersand = -40;
 exclam = -14;
-exclam.case = -16;
 };
 I = {
 Z = 5;
@@ -65102,13 +64000,10 @@ y = -64;
 };
 K = {
 Z = 32;
-asciicircum.lf = -122;
 y = -94;
 };
 L = {
-asciicircum.lf = -241;
 asterisk = -186;
-periodcentered.tf.ss14 = -164;
 quotedbl = -71;
 trademark = -148;
 };
@@ -65119,21 +64014,17 @@ N = {
 Z = 0;
 comma = -66;
 periodcentered = -127;
-periodcentered.tf.ss14 = -247;
 };
 O = {
 A = -61;
 f = 0;
 };
 Omega = {
-comma.tf.ss14 = -154;
 fourthtonechinese = -129;
 hyphen = 0;
 hyphentwo = -106;
 parenright = -83;
-period.tf.ss14 = -164;
 periodcentered = -68;
-periodcentered.tf.ss14 = -188;
 };
 Q = {
 bracketleft = 91;
@@ -65163,7 +64054,6 @@ H = -13;
 at = -120;
 e = -110;
 endash = -51;
-equal.lf = -100;
 four = -63;
 greater = -109;
 less = -183;
@@ -65180,21 +64070,15 @@ periodcentered = -135;
 s = -98;
 };
 X = {
-asciicircum.lf = -123;
-equal.lf = -143;
 less = -149;
-less.lf = -174;
 };
 Y = {
 ampersand = -120;
-asciitilde.lf = -189;
 at = -101;
 endash = -77;
-equal.lf = -143;
 four = -104;
 greater = -127;
 less = -224;
-less.lf = -177;
 numbersign = -104;
 };
 Z = {
@@ -65209,7 +64093,6 @@ Z = 33;
 };
 "_LC-question-upper" = {
 period = -157;
-period.tf.ss14 = -229;
 };
 "_LC-yat-cy-upper" = {
 "_part.LC-softsign-cy-bowl" = -220;
@@ -65222,7 +64105,6 @@ period.tf.ss14 = -229;
 };
 "_SMCP-question-upper" = {
 period = -157;
-period.tf.ss14 = -213;
 };
 "_SMCP-softsign-cy-stem" = {
 "_part.SMCP-softsign-cy-bowl" = -270;
@@ -65256,7 +64138,6 @@ period.tf.ss14 = -213;
 };
 "_UC-question-upper" = {
 period = -157;
-period.tf.ss14 = -229;
 };
 _f_h.ligature = {
 question = -30;
@@ -65268,7 +64149,6 @@ question = -39;
 _f_l.ligature = {
 g = -2;
 periodcentered = -97;
-periodcentered.tf.ss14 = -222;
 z = -10;
 };
 _longs_h.ligature = {
@@ -65281,7 +64161,6 @@ question = -39;
 _longs_l.ligature = {
 g = -2;
 periodcentered = -97;
-periodcentered.tf.ss14 = -222;
 z = -10;
 };
 "_part.LC-baseline-lower-stem" = {
@@ -65301,36 +64180,21 @@ z = -10;
 "_smart.LC-lambda-instroke" = -184;
 };
 a = {
-asciitilde.lf = -116;
 asterisk = -117;
-equal.lf = -93;
 glottalstopmod = -196;
 ringhalfleft = -151;
 ringhalfright = -151;
 trademark = -157;
 u = -72;
 };
-asciicircum.lf = {
-parenright = -124;
-period = -157;
-};
-asciitilde.lf = {
-one = -125;
-parenright = -160;
-period = -157;
-three = -89;
-two = -154;
-};
 asterisk = {
 A = -148;
 a = -60;
 c = -56;
 comma = -163;
-comma.tf.ss14 = -246;
 d = -56;
 parenright = -39;
 period = -157;
-period.tf.ss14 = -246;
 s = -51;
 slash = -107;
 };
@@ -65349,27 +64213,6 @@ parenright = -145;
 c = {
 parenright = -88;
 };
-colon = {
-B = -60;
-D = -60;
-J = -96;
-M = -60;
-P = -62;
-U = -112;
-V = -123;
-W = -120;
-Y = -122;
-one = -51;
-parenleft = -37;
-parenright = -101;
-zero = 0;
-};
-colon.figures.lf = {
-one = -56;
-three = -27;
-two = -39;
-zero = -31;
-};
 comma = {
 emdash = -163;
 five = 40;
@@ -65387,27 +64230,7 @@ two = 0;
 zero = -21;
 zero.zero = -21;
 };
-comma.tf.ss14 = {
-eight = -135;
-emdash = -303;
-five = -115;
-four = -183;
-nine = -157;
-one = -160;
-quotedbl = -178;
-quotedblleft = -290;
-quotedblright = -290;
-quoteright = -163;
-quotesingle = -94;
-seven = -219;
-six = -164;
-three = -115;
-two = -135;
-zero = -175;
-zero.zero = -175;
-};
 d = {
-equal.lf = -88;
 exclam = 0;
 n = 0;
 };
@@ -65416,14 +64239,12 @@ A = -161;
 C = -19;
 c = -147;
 comma = -163;
-comma.tf.ss14 = -166;
 d = -139;
 endash = -166;
 four = -90;
 hyphen = -166;
 hyphentwo = -166;
 period = -157;
-period.tf.ss14 = -166;
 slash = -112;
 };
 divide = {
@@ -65442,33 +64263,21 @@ comma = -163;
 };
 e = {
 asterisk = -62;
-equal.lf = -49;
 exclam = -17;
-florin = -98;
-periodcentered.tf.ss14 = -154;
 trademark = -110;
 };
 eight = {
-colon.tf.ss14 = -137;
-comma.tf.ss14 = -139;
 degree = 0;
 eight = 24;
 emdash = -61;
-emdash.case = -93;
 endash = 13;
-endash.case = -93;
 five = 25;
 four = 22;
 hyphen = 0;
-hyphen.case = 0;
 hyphentwo = -80;
-hyphentwo.case = -106;
 nine = 0;
 one = 0;
 parenright = -45;
-percent.lf = -6;
-period.tf.ss14 = -145;
-semicolon.tf.ss14 = -129;
 seven = 0;
 six = 18;
 three = 24;
@@ -65489,9 +64298,6 @@ eight = -61;
 nine = -92;
 questiondown = -169;
 };
-endash.case = {
-eight = -89;
-};
 equal = {
 b = -87;
 equal = -26;
@@ -65505,25 +64311,13 @@ v = -67;
 w = -65;
 y = -67;
 };
-equal.lf = {
-mu = -79;
-one = -92;
-parenright = -127;
-three = -71;
-two = -87;
-};
 euro = {
 parenright = 11;
-period.tf.ss14 = -117;
 };
 exclam = {
 exclam = 4;
 parenright = 0;
-period.tf.ss14 = -139;
 quotedbl = 43;
-};
-exclam.case = {
-exclam.case = 0;
 };
 exclamdown = {
 V = -100;
@@ -65546,40 +64340,24 @@ two = 38;
 five = {
 degree = -19;
 eight = 37;
-hyphen.case = 16;
-percent.lf = -38;
-};
-florin = {
-e = -105;
-o = -105;
 };
 four = {
-colon.tf.ss14 = -136;
-comma.tf.ss14 = -132;
 degree = -22;
 eight = 30;
 emdash = -57;
-emdash.case = -90;
 endash = 33;
-endash.case = -90;
 five = 30;
 four = 22;
 hyphen = 0;
-hyphen.case = 0;
 hyphentwo = -65;
-hyphentwo.case = -113;
 one = 0;
 parenright = -43;
-percent.lf = -50;
-period.tf.ss14 = -144;
-semicolon.tf.ss14 = -124;
 seven = 0;
 three = 27;
 };
 g = {
 o = -15;
 periodcentered = -78;
-periodcentered.tf.ss14 = -206;
 };
 greater = {
 greater = -108;
@@ -65616,13 +64394,7 @@ nine = -110;
 pi.new = -60;
 ringhalfleft = -151;
 };
-hyphentwo.case = {
-Delta = -112;
-T = -165;
-Z = -181;
-};
 i = {
-equal.lf = -81;
 exclam = 0;
 parenright = -34;
 t = 0;
@@ -65643,29 +64415,17 @@ exclam = 0;
 hyphen = 0;
 l = 0;
 periodcentered = -97;
-periodcentered.tf.ss14 = -221;
 };
 m = {
 asterisk = -116;
 parenright = -96;
 periodcentered = -97;
-periodcentered.tf.ss14 = -222;
 ringhalfleft = -151;
 trademark = -157;
 };
 minus = {
 mu = -124;
 parenright = -188;
-};
-minus.lf = {
-eight = -88;
-five = -55;
-four = -45;
-one = -136;
-parenright = -184;
-seven = -156;
-three = -124;
-two = -191;
 };
 minusmod = {
 fourthtonechinese = -129;
@@ -65677,26 +64437,19 @@ period = -155;
 };
 mu = {
 comma = 23;
-comma.tf.ss14 = -117;
 hyphen = 0;
 hyphentwo = -74;
 mu = -8;
 parenright = -71;
 period = 25;
-period.tf.ss14 = -123;
 pi.new = 20;
 quoteright = -56;
 quotesingle = -27;
 };
-multiply.lf = {
-one = -21;
-};
 n = {
-asciitilde.lf = -116;
 asterisk = -117;
 at = 0;
 degree = -166;
-equal.lf = -93;
 exclam = -17;
 glottalstopmod = -196;
 n = 0;
@@ -65707,26 +64460,18 @@ trademark = -157;
 u = -20;
 };
 nine = {
-colon.figures.lf = -28;
-colon.tf.ss14 = -133;
 comma = -34;
-comma.tf.ss14 = -179;
 degree = 0;
 eight = 14;
 emdash = -61;
-endash.case = -57;
 five = 30;
 four = 24;
 hyphen = 0;
-hyphen.case = 0;
 hyphentwo = -85;
 nine = 18;
 one = 0;
 parenright = -13;
-percent.lf = -14;
 period = -36;
-period.tf.ss14 = -192;
-semicolon.tf.ss14 = -126;
 six = 0;
 slash = -21;
 three = 7;
@@ -65741,36 +64486,24 @@ one = 0;
 q = -12;
 };
 o = {
-asciicircum.lf = -91;
 asterisk = -57;
 exclam = -8;
-florin = -98;
 i = 0;
 trademark = -109;
 u = 0;
 };
 one = {
-colon.figures.lf = -75;
-colon.tf.ss14 = -138;
 comma = 0;
-comma.tf.ss14 = -137;
 degree = -23;
 eight = 0;
 emdash = -98;
-emdash.case = -97;
 endash = 0;
-endash.case = -97;
 five = 19;
 four = -3;
 hyphen = 0;
-hyphen.case = -36;
 hyphentwo = -130;
-hyphentwo.case = -137;
 one = 0;
 parenright = -45;
-percent.lf = -53;
-period.tf.ss14 = -146;
-semicolon.tf.ss14 = -127;
 seven = 0;
 six = 0;
 two = 0;
@@ -65785,16 +64518,12 @@ Omega = -59;
 Q = -6;
 Z = 0;
 approxequal = -141;
-approxequal.lf = -133;
-asciicircum.lf = -136;
-asciitilde.lf = -160;
 asterisk = -40;
 bullet = -140;
 divide = -184;
 eight = -16;
 ellipsis = -101;
 equal = -134;
-equal.lf = -127;
 euro = -27;
 g.ss05 = -7;
 greater = -107;
@@ -65813,7 +64542,6 @@ z = -87;
 parenright = {
 bracketright = -5;
 equal = -49;
-equal.lf = -60;
 parenleft = -49;
 question = -59;
 };
@@ -65823,13 +64551,11 @@ question = -59;
 percent = {
 asterisk = -168;
 comma = 0;
-comma.tf.ss14 = -138;
 emdash = -94;
 hyphen = 0;
 hyphentwo = -104;
 parenright = -112;
 period = 0;
-period.tf.ss14 = -147;
 question = -50;
 quotedbl = -126;
 quotedblleft = -131;
@@ -65838,45 +64564,14 @@ quoteleft = -130;
 quoteright = -163;
 quotesingle = -94;
 semicolon = -52;
-semicolon.tf.ss14 = -138;
-};
-percent.lf = {
-asterisk = -139;
-comma.tf.ss14 = -138;
-emdash = -94;
-hyphen = 0;
-hyphentwo = -104;
-hyphentwo.case = -221;
-parenright = -78;
-period.tf.ss14 = -147;
-semicolon.tf.ss14 = -138;
 };
 period = {
 Delta = 14;
 asterisk = -157;
 bracketright = -15;
-guillemetleft.case = -102;
-guilsinglleft.case = -102;
-hyphen.case = -101;
-hyphentwo.case = -157;
 nine = -17;
 parenleft = -37;
 question = -14;
-quotesingle = -94;
-};
-period.tf.ss14 = {
-Delta = -122;
-Z = -126;
-asterisk = -246;
-eight = -141;
-exclam = -138;
-guillemetleft.case = -217;
-hyphen.case = -249;
-nine = -162;
-pi.new = -143;
-question = -160;
-quoteleft = -163;
-quoteright = -163;
 quotesingle = -94;
 };
 periodcentered = {
@@ -65889,26 +64584,15 @@ parenright = -149;
 s = -56;
 };
 perthousand = {
-comma.tf.ss14 = -138;
 parenright = -112;
-period.tf.ss14 = -147;
-};
-perthousand.lf = {
-parenright = -112;
-period.tf.ss14 = -147;
-};
-peso = {
-one = -69;
 };
 pi.new = {
 comma = 3;
-comma.tf.ss14 = -130;
 hyphen = 0;
 hyphentwo = -90;
 mu = -26;
 parenright = -58;
 period = 2;
-period.tf.ss14 = -138;
 pi.new = 27;
 quotesingle = 33;
 slash = 0;
@@ -65918,27 +64602,18 @@ trademark = -134;
 };
 question = {
 comma = -66;
-comma.tf.ss14 = -225;
 emdash = -156;
 guillemetleft = -53;
 guilsinglleft = -53;
 hyphentwo = -172;
 parenright = 20;
 period = -65;
-period.tf.ss14 = -229;
 question = 34;
 questiondown = -80;
 quotedbl = 95;
 quotedblleft = 76;
 quotedblright = 52;
 quotesingle = 95;
-};
-question.case = {
-comma = -63;
-comma.tf.ss14 = -223;
-period = -62;
-period.tf.ss14 = -229;
-question.case = 35;
 };
 questiondown = {
 C = -26;
@@ -65984,14 +64659,8 @@ quotedblright = {
 ellipsis = -290;
 };
 quoteleft = {
-comma.tf.ss14 = -163;
 ellipsis = -163;
-period.tf.ss14 = -163;
 questiondown = -74;
-};
-quoteright = {
-comma.tf.ss14 = -163;
-period.tf.ss14 = -163;
 };
 quotesinglbase = {
 V = -162;
@@ -65999,10 +64668,8 @@ V = -162;
 quotesingle = {
 Delta = 0;
 comma = -94;
-comma.tf.ss14 = -94;
 emdash = -94;
 period = -94;
-period.tf.ss14 = -94;
 pi.new = 0;
 questiondown = -60;
 };
@@ -66017,7 +64684,6 @@ s = -119;
 };
 registered = {
 comma = -163;
-comma.tf.ss14 = -303;
 period = -157;
 };
 ringhalfleft = {
@@ -66038,9 +64704,7 @@ parenright = -101;
 };
 second = {
 comma = -163;
-comma.tf.ss14 = -265;
 period = -157;
-period.tf.ss14 = -265;
 };
 secondtonechinese = {
 Omega = -129;
@@ -66052,33 +64716,20 @@ hyphentwo = -160;
 parenright = -18;
 };
 seven = {
-colon.figures.lf = -54;
 degree = 9;
 eight = 0;
-hyphen.case = -26;
-hyphentwo.case = -141;
 };
 six = {
-colon = -23;
-colon.figures.lf = -42;
-colon.tf.ss14 = -153;
 comma = -12;
-comma.tf.ss14 = -149;
 degree = 0;
 eight = 20;
 emdash = -60;
-endash.case = -70;
 four = 24;
 hyphen = 0;
-hyphen.case = 0;
 hyphentwo = -84;
-hyphentwo.case = -94;
 one = 0;
 parenright = -37;
-percent.lf = -29;
 period = -13;
-period.tf.ss14 = -157;
-semicolon.tf.ss14 = -143;
 zero = 15;
 };
 slash = {
@@ -66088,31 +64739,20 @@ pi.new = -37;
 s = -62;
 };
 t = {
-asciitilde.lf = -149;
 endash = 0;
-equal.lf = -94;
 exclam = -21;
 t = -30;
 };
 three = {
-colon.tf.ss14 = -132;
-comma.tf.ss14 = -139;
 eight = 35;
 emdash = -61;
-emdash.case = -85;
-endash.case = -85;
 five = 32;
 four = 31;
 hyphen = 0;
-hyphen.case = 0;
 hyphentwo = -81;
-hyphentwo.case = -106;
-minus.lf = -85;
 nine = 12;
 one = 0;
 parenright = -24;
-period.tf.ss14 = -144;
-semicolon.tf.ss14 = -123;
 six = 27;
 three = 34;
 two = 26;
@@ -66120,20 +64760,14 @@ zero = 22;
 };
 trademark = {
 comma = -163;
-comma.tf.ss14 = -303;
 period = -157;
 };
 two = {
-colon.figures.lf = -28;
 degree = 0;
 eight = 36;
-hyphen.case = 0;
-hyphentwo.case = -111;
 nine = 23;
-percent.lf = 0;
 };
 u = {
-asciitilde.lf = -116;
 exclam = 0;
 m = 0;
 n = 0;
@@ -66155,12 +64789,8 @@ z = {
 parenright = -88;
 };
 zero = {
-colon.figures.lf = -30;
 degree = 0;
 eight = 17;
-hyphen.case = 0;
-hyphentwo.case = -85;
-percent.lf = -20;
 };
 };
 "2895B92B-45F5-4972-B85C-1A160E6E6488" = {
@@ -78289,10 +76919,7 @@ A = {
 Q = -65;
 Z = 0;
 ampersand = -11;
-asciicircum.lf = -202;
-asciitilde.lf = -184;
 asterisk = -156;
-equal.lf = -118;
 one = -30;
 quotedbl = -143;
 registered = -110;
@@ -78305,11 +76932,9 @@ D = {
 e = -21;
 };
 Delta = {
-comma.tf.ss14 = -111;
 hyphen = -62;
 hyphentwo = -75;
 parenright = -32;
-period.tf.ss14 = -127;
 quotesingle = -32;
 };
 E = {
@@ -78323,7 +76948,6 @@ K = 0;
 Z = 0;
 ampersand = -32;
 exclam = -2;
-exclam.case = -2;
 };
 I = {
 Z = 0;
@@ -78334,13 +76958,10 @@ y = -48;
 };
 K = {
 Z = 30;
-asciicircum.lf = -138;
 y = -57;
 };
 L = {
-asciicircum.lf = -223;
 asterisk = -161;
-periodcentered.tf.ss14 = -143;
 quotedbl = -116;
 trademark = -152;
 };
@@ -78351,21 +76972,17 @@ N = {
 Z = -4;
 comma = -95;
 periodcentered = -133;
-periodcentered.tf.ss14 = -242;
 };
 O = {
 A = -48;
 f = 0;
 };
 Omega = {
-comma.tf.ss14 = -156;
 fourthtonechinese = -118;
 hyphen = -73;
 hyphentwo = -78;
 parenright = -40;
-period.tf.ss14 = -167;
 periodcentered = -43;
-periodcentered.tf.ss14 = -172;
 };
 Q = {
 bracketleft = 99;
@@ -78395,7 +77012,6 @@ H = -24;
 at = -88;
 e = -93;
 endash = -138;
-equal.lf = -100;
 four = -75;
 greater = -68;
 less = -159;
@@ -78412,21 +77028,15 @@ periodcentered = -118;
 s = -54;
 };
 X = {
-asciicircum.lf = -125;
-equal.lf = -114;
 less = -108;
-less.lf = -138;
 };
 Y = {
 ampersand = -78;
-asciitilde.lf = -192;
 at = -101;
 endash = -166;
-equal.lf = -110;
 four = -82;
 greater = -63;
 less = -180;
-less.lf = -133;
 numbersign = -92;
 };
 Z = {
@@ -78441,7 +77051,6 @@ Z = 0;
 };
 "_LC-question-upper" = {
 period = -184;
-period.tf.ss14 = -285;
 };
 "_LC-yat-cy-upper" = {
 "_part.LC-softsign-cy-bowl" = -201;
@@ -78454,7 +77063,6 @@ period.tf.ss14 = -285;
 };
 "_SMCP-question-upper" = {
 period = -184;
-period.tf.ss14 = -260;
 };
 "_SMCP-softsign-cy-stem" = {
 "_part.SMCP-softsign-cy-bowl" = -275;
@@ -78488,7 +77096,6 @@ period.tf.ss14 = -260;
 };
 "_UC-question-upper" = {
 period = -184;
-period.tf.ss14 = -283;
 };
 _f_h.ligature = {
 question = -32;
@@ -78500,7 +77107,6 @@ question = 0;
 _f_l.ligature = {
 g = 0;
 periodcentered = -89;
-periodcentered.tf.ss14 = -219;
 z = -22;
 };
 _longs_h.ligature = {
@@ -78513,7 +77119,6 @@ question = 0;
 _longs_l.ligature = {
 g = 0;
 periodcentered = -89;
-periodcentered.tf.ss14 = -219;
 z = -22;
 };
 "_part.LC-baseline-lower-stem" = {
@@ -78533,36 +77138,21 @@ z = -22;
 "_smart.LC-lambda-instroke" = -212;
 };
 a = {
-asciitilde.lf = -143;
 asterisk = -110;
-equal.lf = -69;
 glottalstopmod = -194;
 ringhalfleft = -187;
 ringhalfright = -187;
 trademark = -167;
 u = -12;
 };
-asciicircum.lf = {
-parenright = -134;
-period = -184;
-};
-asciitilde.lf = {
-one = -164;
-parenright = -200;
-period = -184;
-three = -109;
-two = -127;
-};
 asterisk = {
 A = -146;
 a = -44;
 c = -44;
 comma = -192;
-comma.tf.ss14 = -257;
 d = -44;
 parenright = -6;
 period = -184;
-period.tf.ss14 = -257;
 s = -39;
 slash = -108;
 };
@@ -78581,27 +77171,6 @@ parenright = -162;
 c = {
 parenright = -80;
 };
-colon = {
-B = -40;
-D = -40;
-J = -40;
-M = -40;
-P = -37;
-U = -86;
-V = -94;
-W = -49;
-Y = -92;
-one = -37;
-parenleft = -55;
-parenright = -79;
-zero = -9;
-};
-colon.figures.lf = {
-one = -57;
-three = -21;
-two = -35;
-zero = -41;
-};
 comma = {
 emdash = -99;
 five = 56;
@@ -78619,27 +77188,7 @@ two = 9;
 zero = -10;
 zero.zero = -10;
 };
-comma.tf.ss14 = {
-eight = -147;
-emdash = -259;
-five = -122;
-four = -176;
-nine = -166;
-one = -150;
-quotedbl = -213;
-quotedblleft = -336;
-quotedblright = -336;
-quoteright = -192;
-quotesingle = -119;
-seven = -227;
-six = -160;
-three = -124;
-two = -141;
-zero = -168;
-zero.zero = -168;
-};
 d = {
-equal.lf = -66;
 exclam = -3;
 n = 0;
 };
@@ -78648,14 +77197,12 @@ A = -170;
 C = -12;
 c = -136;
 comma = -192;
-comma.tf.ss14 = -202;
 d = -129;
 endash = -202;
 four = -85;
 hyphen = -202;
 hyphentwo = -202;
 period = -184;
-period.tf.ss14 = -202;
 slash = -138;
 };
 divide = {
@@ -78674,33 +77221,21 @@ comma = -192;
 };
 e = {
 asterisk = -46;
-equal.lf = -12;
 exclam = -31;
-florin = -75;
-periodcentered.tf.ss14 = -170;
 trademark = -99;
 };
 eight = {
-colon.tf.ss14 = -139;
-comma.tf.ss14 = -151;
 degree = -4;
 eight = 0;
 emdash = -10;
-emdash.case = -65;
 endash = 0;
-endash.case = -65;
 five = 11;
 four = 17;
 hyphen = -48;
-hyphen.case = -77;
 hyphentwo = -61;
-hyphentwo.case = -87;
 nine = 0;
 one = -15;
 parenright = -30;
-percent.lf = -41;
-period.tf.ss14 = -161;
-semicolon.tf.ss14 = -129;
 seven = -10;
 six = 0;
 three = 10;
@@ -78721,9 +77256,6 @@ eight = -11;
 nine = -47;
 questiondown = -168;
 };
-endash.case = {
-eight = -55;
-};
 equal = {
 b = -70;
 equal = 8;
@@ -78737,25 +77269,13 @@ v = -42;
 w = -38;
 y = -42;
 };
-equal.lf = {
-mu = -61;
-one = -75;
-parenright = -134;
-three = -45;
-two = -46;
-};
 euro = {
 parenright = 21;
-period.tf.ss14 = -131;
 };
 exclam = {
 exclam = 0;
 parenright = 0;
-period.tf.ss14 = -162;
 quotedbl = 0;
-};
-exclam.case = {
-exclam.case = 0;
 };
 exclamdown = {
 V = -80;
@@ -78778,40 +77298,24 @@ two = 55;
 five = {
 degree = 0;
 eight = 14;
-hyphen.case = -37;
-percent.lf = -31;
-};
-florin = {
-e = -84;
-o = -83;
 };
 four = {
-colon.tf.ss14 = -122;
-comma.tf.ss14 = -126;
 degree = -36;
 eight = 10;
 emdash = -33;
-emdash.case = -57;
 endash = 0;
-endash.case = -57;
 five = 35;
 four = 25;
 hyphen = 0;
-hyphen.case = -55;
 hyphentwo = -48;
-hyphentwo.case = -96;
 one = 0;
 parenright = -46;
-percent.lf = -64;
-period.tf.ss14 = -138;
-semicolon.tf.ss14 = -110;
 seven = -40;
 three = 29;
 };
 g = {
 o = -20;
 periodcentered = -77;
-periodcentered.tf.ss14 = -192;
 };
 greater = {
 greater = -42;
@@ -78848,13 +77352,7 @@ nine = -81;
 pi.new = -38;
 ringhalfleft = -187;
 };
-hyphentwo.case = {
-Delta = -98;
-T = -88;
-Z = -139;
-};
 i = {
-equal.lf = -50;
 exclam = 0;
 parenright = -20;
 t = 0;
@@ -78875,29 +77373,17 @@ exclam = -3;
 hyphen = 0;
 l = 0;
 periodcentered = -89;
-periodcentered.tf.ss14 = -219;
 };
 m = {
 asterisk = -114;
 parenright = -95;
 periodcentered = -88;
-periodcentered.tf.ss14 = -218;
 ringhalfleft = -187;
 trademark = -174;
 };
 minus = {
 mu = -92;
 parenright = -191;
-};
-minus.lf = {
-eight = -63;
-five = 0;
-four = -24;
-one = -141;
-parenright = -178;
-seven = -136;
-three = -85;
-two = -113;
 };
 minusmod = {
 fourthtonechinese = -146;
@@ -78909,26 +77395,19 @@ period = -184;
 };
 mu = {
 comma = 42;
-comma.tf.ss14 = -125;
 hyphen = -13;
 hyphentwo = -75;
 mu = -38;
 parenright = -56;
 period = 32;
-period.tf.ss14 = -138;
 pi.new = 0;
 quoteright = -83;
 quotesingle = -57;
 };
-multiply.lf = {
-one = 0;
-};
 n = {
-asciitilde.lf = -150;
 asterisk = -115;
 at = -5;
 degree = -185;
-equal.lf = -71;
 exclam = -20;
 glottalstopmod = -197;
 n = 0;
@@ -78939,26 +77418,18 @@ trademark = -175;
 u = -40;
 };
 nine = {
-colon.figures.lf = -38;
-colon.tf.ss14 = -126;
 comma = -38;
-comma.tf.ss14 = -177;
 degree = 2;
 eight = 0;
 emdash = 0;
-endash.case = 0;
 five = 0;
 four = 31;
 hyphen = -38;
-hyphen.case = -33;
 hyphentwo = -59;
 nine = 0;
 one = 0;
 parenright = -16;
-percent.lf = -17;
 period = -38;
-period.tf.ss14 = -187;
-semicolon.tf.ss14 = -112;
 six = 0;
 slash = -33;
 three = -4;
@@ -78973,36 +77444,24 @@ one = 0;
 q = -38;
 };
 o = {
-asciicircum.lf = -79;
 asterisk = -44;
 exclam = -20;
-florin = -61;
 i = -19;
 trademark = -98;
 u = 0;
 };
 one = {
-colon.figures.lf = -61;
-colon.tf.ss14 = -125;
 comma = 28;
-comma.tf.ss14 = -121;
 degree = -35;
 eight = 0;
 emdash = -86;
-emdash.case = -88;
 endash = -63;
-endash.case = -88;
 five = 0;
 four = 0;
 hyphen = -108;
-hyphen.case = -110;
 hyphentwo = -126;
-hyphentwo.case = -131;
 one = 0;
 parenright = -27;
-percent.lf = -60;
-period.tf.ss14 = -129;
-semicolon.tf.ss14 = -113;
 seven = -47;
 six = 0;
 two = 12;
@@ -79017,16 +77476,12 @@ Omega = -32;
 Q = -11;
 Z = 6;
 approxequal = -145;
-approxequal.lf = -135;
-asciicircum.lf = -147;
-asciitilde.lf = -203;
 asterisk = -7;
 bullet = -161;
 divide = -163;
 eight = -13;
 ellipsis = -97;
 equal = -156;
-equal.lf = -134;
 euro = -54;
 g.ss05 = -15;
 greater = -82;
@@ -79045,7 +77500,6 @@ z = -93;
 parenright = {
 bracketright = -93;
 equal = -38;
-equal.lf = -38;
 parenleft = -85;
 question = -45;
 };
@@ -79056,13 +77510,11 @@ question = -45;
 percent = {
 asterisk = -156;
 comma = -11;
-comma.tf.ss14 = -163;
 emdash = -74;
 hyphen = -83;
 hyphentwo = -92;
 parenright = -101;
 period = -12;
-period.tf.ss14 = -172;
 question = -66;
 quotedbl = -134;
 quotedblleft = -147;
@@ -79071,45 +77523,14 @@ quoteleft = -147;
 quoteright = -175;
 quotesingle = -119;
 semicolon = -34;
-semicolon.tf.ss14 = -155;
-};
-percent.lf = {
-asterisk = -99;
-comma.tf.ss14 = -151;
-emdash = -69;
-hyphen = -81;
-hyphentwo = -87;
-hyphentwo.case = -170;
-parenright = -68;
-period.tf.ss14 = -163;
-semicolon.tf.ss14 = -140;
 };
 period = {
 Delta = 31;
 asterisk = -184;
 bracketright = -35;
-guillemetleft.case = -91;
-guilsinglleft.case = -95;
-hyphen.case = -184;
-hyphentwo.case = -184;
 nine = -21;
 parenleft = -69;
 question = -42;
-quotesingle = -119;
-};
-period.tf.ss14 = {
-Delta = -120;
-Z = -133;
-asterisk = -257;
-eight = -160;
-exclam = -162;
-guillemetleft.case = -233;
-hyphen.case = -287;
-nine = -179;
-pi.new = -180;
-question = -196;
-quoteleft = -192;
-quoteright = -192;
 quotesingle = -119;
 };
 periodcentered = {
@@ -79122,26 +77543,15 @@ parenright = -177;
 s = -39;
 };
 perthousand = {
-comma.tf.ss14 = -163;
 parenright = -108;
-period.tf.ss14 = -172;
-};
-perthousand.lf = {
-parenright = -96;
-period.tf.ss14 = -163;
-};
-peso = {
-one = -68;
 };
 pi.new = {
 comma = 10;
-comma.tf.ss14 = -151;
 hyphen = -66;
 hyphentwo = -79;
 mu = -49;
 parenright = -69;
 period = 0;
-period.tf.ss14 = -164;
 pi.new = 0;
 quotesingle = 15;
 slash = -8;
@@ -79151,27 +77561,18 @@ trademark = -132;
 };
 question = {
 comma = -90;
-comma.tf.ss14 = -242;
 emdash = -159;
 guillemetleft = -57;
 guilsinglleft = -56;
 hyphentwo = -181;
 parenright = 9;
 period = -100;
-period.tf.ss14 = -251;
 question = 66;
 questiondown = -76;
 quotedbl = 50;
 quotedblleft = 36;
 quotedblright = 17;
 quotesingle = 50;
-};
-question.case = {
-comma = -77;
-comma.tf.ss14 = -236;
-period = -96;
-period.tf.ss14 = -245;
-question.case = 69;
 };
 questiondown = {
 C = -47;
@@ -79217,14 +77618,8 @@ quotedblright = {
 ellipsis = -336;
 };
 quoteleft = {
-comma.tf.ss14 = -192;
 ellipsis = -192;
-period.tf.ss14 = -192;
 questiondown = -113;
-};
-quoteright = {
-comma.tf.ss14 = -192;
-period.tf.ss14 = -192;
 };
 quotesinglbase = {
 V = -187;
@@ -79232,10 +77627,8 @@ V = -187;
 quotesingle = {
 Delta = -39;
 comma = -119;
-comma.tf.ss14 = -119;
 emdash = -119;
 period = -119;
-period.tf.ss14 = -119;
 pi.new = 0;
 questiondown = -94;
 };
@@ -79250,7 +77643,6 @@ s = -146;
 };
 registered = {
 comma = -164;
-comma.tf.ss14 = -298;
 period = -163;
 };
 ringhalfleft = {
@@ -79271,9 +77663,7 @@ parenright = -95;
 };
 second = {
 comma = -192;
-comma.tf.ss14 = -312;
 period = -184;
-period.tf.ss14 = -312;
 };
 secondtonechinese = {
 Omega = -118;
@@ -79285,33 +77675,20 @@ hyphentwo = -126;
 parenright = -19;
 };
 seven = {
-colon.figures.lf = -38;
 degree = 88;
 eight = -9;
-hyphen.case = -104;
-hyphentwo.case = -133;
 };
 six = {
-colon = -22;
-colon.figures.lf = -40;
-colon.tf.ss14 = -139;
 comma = -2;
-comma.tf.ss14 = -155;
 degree = 0;
 eight = 0;
 emdash = -8;
-endash.case = -32;
 four = 38;
 hyphen = -43;
-hyphen.case = -56;
 hyphentwo = -57;
-hyphentwo.case = -69;
 one = -16;
 parenright = -17;
-percent.lf = -33;
 period = 0;
-period.tf.ss14 = -164;
-semicolon.tf.ss14 = -127;
 zero = 0;
 };
 slash = {
@@ -79321,31 +77698,20 @@ pi.new = -52;
 s = -76;
 };
 t = {
-asciitilde.lf = -140;
 endash = -74;
-equal.lf = -60;
 exclam = -20;
 t = -50;
 };
 three = {
-colon.tf.ss14 = -135;
-comma.tf.ss14 = -151;
 eight = 0;
 emdash = -10;
-emdash.case = -45;
-endash.case = -45;
 five = 11;
 four = 21;
 hyphen = -48;
-hyphen.case = -71;
 hyphentwo = -61;
-hyphentwo.case = -81;
-minus.lf = -59;
 nine = 0;
 one = -12;
 parenright = -18;
-period.tf.ss14 = -161;
-semicolon.tf.ss14 = -122;
 six = 0;
 three = 12;
 two = -7;
@@ -79353,20 +77719,14 @@ zero = 0;
 };
 trademark = {
 comma = -192;
-comma.tf.ss14 = -323;
 period = -184;
 };
 two = {
-colon.figures.lf = -21;
 degree = 3;
 eight = 21;
-hyphen.case = -71;
-hyphentwo.case = -90;
 nine = 0;
-percent.lf = -24;
 };
 u = {
-asciitilde.lf = -147;
 exclam = -12;
 m = 0;
 n = 0;
@@ -79388,12 +77748,8 @@ z = {
 parenright = -86;
 };
 zero = {
-colon.figures.lf = -41;
 degree = 0;
 eight = 0;
-hyphen.case = -33;
-hyphentwo.case = -57;
-percent.lf = -21;
 };
 };
 "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A" = {
@@ -91522,10 +89878,7 @@ A = {
 Q = -61;
 Z = 0;
 ampersand = -29;
-asciicircum.lf = -164;
-asciitilde.lf = -137;
 asterisk = -173;
-equal.lf = -131;
 one = -24;
 quotedbl = -150;
 registered = -163;
@@ -91538,11 +89891,9 @@ D = {
 e = 13;
 };
 Delta = {
-comma.tf.ss14 = -124;
 hyphen = 3;
 hyphentwo = -55;
 parenright = -61;
-period.tf.ss14 = -131;
 quotesingle = -35;
 };
 E = {
@@ -91556,7 +89907,6 @@ K = 0;
 Z = 9;
 ampersand = -25;
 exclam = 0;
-exclam.case = 0;
 };
 I = {
 Z = 9;
@@ -91567,13 +89917,10 @@ y = -64;
 };
 K = {
 Z = 21;
-asciicircum.lf = -109;
 y = -97;
 };
 L = {
-asciicircum.lf = -207;
 asterisk = -178;
-periodcentered.tf.ss14 = -153;
 quotedbl = -100;
 trademark = -119;
 };
@@ -91584,21 +89931,17 @@ N = {
 Z = 0;
 comma = -30;
 periodcentered = -75;
-periodcentered.tf.ss14 = -194;
 };
 O = {
 A = -57;
 f = 0;
 };
 Omega = {
-comma.tf.ss14 = -161;
 fourthtonechinese = -123;
 hyphen = 0;
 hyphentwo = -60;
 parenright = -57;
-period.tf.ss14 = -168;
 periodcentered = -58;
-periodcentered.tf.ss14 = -169;
 };
 Q = {
 bracketleft = 90;
@@ -91628,7 +89971,6 @@ H = -16;
 at = -121;
 e = -93;
 endash = -74;
-equal.lf = -121;
 four = -69;
 greater = -107;
 less = -188;
@@ -91645,21 +89987,15 @@ periodcentered = -132;
 s = -82;
 };
 X = {
-asciicircum.lf = -140;
-equal.lf = -150;
 less = -142;
-less.lf = -182;
 };
 Y = {
 ampersand = -121;
-asciitilde.lf = -176;
 at = -113;
 endash = -105;
-equal.lf = -151;
 four = -102;
 greater = -114;
 less = -209;
-less.lf = -188;
 numbersign = -108;
 };
 Z = {
@@ -91674,7 +90010,6 @@ Z = 21;
 };
 "_LC-question-upper" = {
 period = -151;
-period.tf.ss14 = -270;
 };
 "_LC-yat-cy-upper" = {
 "_part.LC-softsign-cy-bowl" = -215;
@@ -91687,7 +90022,6 @@ period.tf.ss14 = -270;
 };
 "_SMCP-question-upper" = {
 period = -151;
-period.tf.ss14 = -270;
 };
 "_SMCP-softsign-cy-stem" = {
 "_part.SMCP-softsign-cy-bowl" = -227;
@@ -91721,7 +90055,6 @@ period.tf.ss14 = -270;
 };
 "_UC-question-upper" = {
 period = -151;
-period.tf.ss14 = -271;
 };
 _f_h.ligature = {
 question = -70;
@@ -91733,7 +90066,6 @@ question = -63;
 _f_l.ligature = {
 g = -11;
 periodcentered = -72;
-periodcentered.tf.ss14 = -194;
 z = 0;
 };
 _longs_h.ligature = {
@@ -91746,7 +90078,6 @@ question = -63;
 _longs_l.ligature = {
 g = -11;
 periodcentered = -72;
-periodcentered.tf.ss14 = -194;
 z = 0;
 };
 "_part.LC-baseline-lower-stem" = {
@@ -91766,36 +90097,21 @@ z = 0;
 "_smart.LC-lambda-instroke" = -187;
 };
 a = {
-asciitilde.lf = -73;
 asterisk = -87;
-equal.lf = -70;
 glottalstopmod = -171;
 ringhalfleft = -128;
 ringhalfright = -128;
 trademark = -152;
 u = -43;
 };
-asciicircum.lf = {
-parenright = -118;
-period = -151;
-};
-asciitilde.lf = {
-one = -86;
-parenright = -142;
-period = -151;
-three = -103;
-two = -109;
-};
 asterisk = {
 A = -160;
 a = -44;
 c = -47;
 comma = -153;
-comma.tf.ss14 = -236;
 d = -43;
 parenright = -79;
 period = -151;
-period.tf.ss14 = -236;
 s = -46;
 slash = -144;
 };
@@ -91814,27 +90130,6 @@ parenright = -171;
 c = {
 parenright = -114;
 };
-colon = {
-B = -16;
-D = -16;
-J = -72;
-M = -16;
-P = -16;
-U = -70;
-V = -97;
-W = -96;
-Y = -99;
-one = -23;
-parenleft = -68;
-parenright = -113;
-zero = -16;
-};
-colon.figures.lf = {
-one = -59;
-three = -7;
-two = -16;
-zero = -35;
-};
 comma = {
 emdash = -153;
 five = 17;
@@ -91852,27 +90147,7 @@ two = 20;
 zero = -8;
 zero.zero = -8;
 };
-comma.tf.ss14 = {
-eight = -126;
-emdash = -311;
-five = -116;
-four = -189;
-nine = -164;
-one = -139;
-quotedbl = -252;
-quotedblleft = -290;
-quotedblright = -290;
-quoteright = -153;
-quotesingle = -131;
-seven = -211;
-six = -171;
-three = -118;
-two = -117;
-zero = -182;
-zero.zero = -182;
-};
 d = {
-equal.lf = -67;
 exclam = 0;
 n = 0;
 };
@@ -91881,14 +90156,12 @@ A = -184;
 C = -46;
 c = -177;
 comma = -153;
-comma.tf.ss14 = -184;
 d = -164;
 endash = -184;
 four = -109;
 hyphen = -184;
 hyphentwo = -184;
 period = -151;
-period.tf.ss14 = -184;
 slash = -175;
 };
 divide = {
@@ -91907,33 +90180,21 @@ comma = -153;
 };
 e = {
 asterisk = -40;
-equal.lf = -28;
 exclam = -4;
-florin = -62;
-periodcentered.tf.ss14 = -149;
 trademark = -85;
 };
 eight = {
-colon.tf.ss14 = -126;
-comma.tf.ss14 = -131;
 degree = -30;
 eight = 24;
 emdash = -40;
-emdash.case = -78;
 endash = 39;
-endash.case = -78;
 five = 13;
 four = 10;
 hyphen = 43;
-hyphen.case = 27;
 hyphentwo = -30;
-hyphentwo.case = -51;
 nine = 0;
 one = 0;
 parenright = -30;
-percent.lf = -40;
-period.tf.ss14 = -139;
-semicolon.tf.ss14 = -119;
 seven = -6;
 six = 9;
 three = 19;
@@ -91954,9 +90215,6 @@ eight = -55;
 nine = -90;
 questiondown = -210;
 };
-endash.case = {
-eight = -83;
-};
 equal = {
 b = -77;
 equal = -49;
@@ -91970,25 +90228,13 @@ v = -128;
 w = -113;
 y = -128;
 };
-equal.lf = {
-mu = -126;
-one = -77;
-parenright = -139;
-three = -84;
-two = -92;
-};
 euro = {
 parenright = -61;
-period.tf.ss14 = -172;
 };
 exclam = {
 exclam = 21;
 parenright = -18;
-period.tf.ss14 = -151;
 quotedbl = 2;
-};
-exclam.case = {
-exclam.case = 21;
 };
 exclamdown = {
 V = -93;
@@ -92012,41 +90258,24 @@ two = 75;
 five = {
 degree = -26;
 eight = 16;
-hyphen.case = 39;
-percent.lf = -62;
-};
-florin = {
-angstrom = -93;
-e = -71;
-o = -71;
 };
 four = {
-colon.tf.ss14 = -124;
-comma.tf.ss14 = -126;
 degree = -47;
 eight = 19;
 emdash = -42;
-emdash.case = -60;
 endash = 47;
-endash.case = -60;
 five = 0;
 four = 0;
 hyphen = 48;
-hyphen.case = 36;
 hyphentwo = -25;
-hyphentwo.case = -34;
 one = 0;
 parenright = -45;
-percent.lf = -66;
-period.tf.ss14 = -133;
-semicolon.tf.ss14 = -115;
 seven = -27;
 three = 13;
 };
 g = {
 o = -6;
 periodcentered = -69;
-periodcentered.tf.ss14 = -189;
 };
 greater = {
 greater = -169;
@@ -92083,13 +90312,7 @@ nine = -69;
 pi.new = -33;
 ringhalfleft = -128;
 };
-hyphentwo.case = {
-Delta = -82;
-T = -80;
-Z = -118;
-};
 i = {
-equal.lf = -67;
 exclam = 0;
 parenright = -44;
 t = 0;
@@ -92110,29 +90333,17 @@ exclam = 0;
 hyphen = 0;
 l = 0;
 periodcentered = -72;
-periodcentered.tf.ss14 = -194;
 };
 m = {
 asterisk = -85;
 parenright = -95;
 periodcentered = -73;
-periodcentered.tf.ss14 = -194;
 ringhalfleft = -128;
 trademark = -148;
 };
 minus = {
 mu = -181;
 parenright = -188;
-};
-minus.lf = {
-eight = -91;
-five = -72;
-four = -56;
-one = -94;
-parenright = -176;
-seven = -146;
-three = -138;
-two = -181;
 };
 minusmod = {
 fourthtonechinese = -132;
@@ -92144,26 +90355,19 @@ period = -151;
 };
 mu = {
 comma = -17;
-comma.tf.ss14 = -176;
 hyphen = 10;
 hyphentwo = -45;
 mu = -125;
 parenright = -137;
 period = -17;
-period.tf.ss14 = -181;
 pi.new = -6;
 quoteright = -74;
 quotesingle = -42;
 };
-multiply.lf = {
-one = -40;
-};
 n = {
-asciitilde.lf = -72;
 asterisk = -84;
 at = -13;
 degree = -182;
-equal.lf = -69;
 exclam = -15;
 glottalstopmod = -165;
 n = 0;
@@ -92174,26 +90378,18 @@ trademark = -147;
 u = -38;
 };
 nine = {
-colon.figures.lf = -30;
-colon.tf.ss14 = -129;
 comma = -29;
-comma.tf.ss14 = -189;
 degree = -41;
 eight = 0;
 emdash = -45;
-endash.case = -42;
 five = -7;
 four = 3;
 hyphen = 32;
-hyphen.case = 42;
 hyphentwo = -40;
 nine = 0;
 one = 0;
 parenright = -56;
-percent.lf = -39;
 period = -31;
-period.tf.ss14 = -194;
-semicolon.tf.ss14 = -120;
 six = 0;
 slash = -59;
 three = -6;
@@ -92208,36 +90404,24 @@ one = -36;
 q = -36;
 };
 o = {
-asciicircum.lf = -37;
 asterisk = -48;
 exclam = -15;
-florin = -65;
 i = 0;
 trademark = -87;
 u = 0;
 };
 one = {
-colon.figures.lf = -59;
-colon.tf.ss14 = -123;
 comma = 0;
-comma.tf.ss14 = -127;
 degree = -40;
 eight = 0;
 emdash = -73;
-emdash.case = -73;
 endash = -11;
-endash.case = -73;
 five = 0;
 four = -9;
 hyphen = 0;
-hyphen.case = 0;
 hyphentwo = -74;
-hyphentwo.case = -74;
 one = 0;
 parenright = -48;
-percent.lf = -58;
-period.tf.ss14 = -134;
-semicolon.tf.ss14 = -113;
 seven = -20;
 six = 0;
 two = 0;
@@ -92252,16 +90436,12 @@ Omega = -41;
 Q = -9;
 Z = -28;
 approxequal = -172;
-approxequal.lf = -141;
-asciicircum.lf = -115;
-asciitilde.lf = -148;
 asterisk = -80;
 bullet = -171;
 divide = -188;
 eight = -14;
 ellipsis = -116;
 equal = -167;
-equal.lf = -139;
 euro = -106;
 g.ss05 = -33;
 greater = -134;
@@ -92280,7 +90460,6 @@ z = -83;
 parenright = {
 bracketright = -17;
 equal = -77;
-equal.lf = -70;
 parenleft = -94;
 question = -133;
 };
@@ -92290,13 +90469,11 @@ question = -133;
 percent = {
 asterisk = -196;
 comma = -18;
-comma.tf.ss14 = -179;
 emdash = -97;
 hyphen = 0;
 hyphentwo = -92;
 parenright = -151;
 period = -20;
-period.tf.ss14 = -184;
 question = -119;
 quotedbl = -172;
 quotedblleft = -144;
@@ -92305,45 +90482,14 @@ quoteleft = -144;
 quoteright = -153;
 quotesingle = -131;
 semicolon = -58;
-semicolon.tf.ss14 = -179;
-};
-percent.lf = {
-asterisk = -144;
-comma.tf.ss14 = -153;
-emdash = -97;
-hyphen = 0;
-hyphentwo = -92;
-hyphentwo.case = -169;
-parenright = -101;
-period.tf.ss14 = -161;
-semicolon.tf.ss14 = -154;
 };
 period = {
 Delta = 0;
 asterisk = -151;
 bracketright = -11;
-guillemetleft.case = -150;
-guilsinglleft.case = -150;
-hyphen.case = -132;
-hyphentwo.case = -151;
 nine = -9;
 parenleft = -51;
 question = -48;
-quotesingle = -131;
-};
-period.tf.ss14 = {
-Delta = -131;
-Z = -120;
-asterisk = -236;
-eight = -129;
-exclam = -151;
-guillemetleft.case = -260;
-hyphen.case = -234;
-nine = -167;
-pi.new = -153;
-question = -217;
-quoteleft = -153;
-quoteright = -153;
 quotesingle = -131;
 };
 periodcentered = {
@@ -92356,26 +90502,15 @@ parenright = -151;
 s = -45;
 };
 perthousand = {
-comma.tf.ss14 = -179;
 parenright = -151;
-period.tf.ss14 = -184;
-};
-perthousand.lf = {
-parenright = -117;
-period.tf.ss14 = -161;
-};
-peso = {
-one = -69;
 };
 pi.new = {
 comma = -24;
-comma.tf.ss14 = -185;
 hyphen = 14;
 hyphentwo = -35;
 mu = -106;
 parenright = -100;
 period = -25;
-period.tf.ss14 = -190;
 pi.new = 0;
 quotesingle = -13;
 slash = -47;
@@ -92385,27 +90520,18 @@ trademark = -125;
 };
 question = {
 comma = -96;
-comma.tf.ss14 = -255;
 emdash = -211;
 guillemetleft = -137;
 guilsinglleft = -137;
 hyphentwo = -196;
 parenright = -31;
 period = -95;
-period.tf.ss14 = -262;
 question = -32;
 questiondown = -144;
 quotedbl = 12;
 quotedblleft = 22;
 quotedblright = 0;
 quotesingle = 12;
-};
-question.case = {
-comma = -113;
-comma.tf.ss14 = -270;
-period = -112;
-period.tf.ss14 = -271;
-question.case = -33;
 };
 questiondown = {
 C = -53;
@@ -92425,9 +90551,6 @@ d = -65;
 e = -69;
 q = -59;
 question = -169;
-};
-questiondown.case = {
-question.case = -43;
 };
 quotedbl = {
 A = -134;
@@ -92455,14 +90578,8 @@ quotedblright = {
 ellipsis = -290;
 };
 quoteleft = {
-comma.tf.ss14 = -153;
 ellipsis = -153;
-period.tf.ss14 = -153;
 questiondown = -105;
-};
-quoteright = {
-comma.tf.ss14 = -153;
-period.tf.ss14 = -153;
 };
 quotesinglbase = {
 V = -153;
@@ -92470,10 +90587,8 @@ V = -153;
 quotesingle = {
 Delta = -61;
 comma = -131;
-comma.tf.ss14 = -131;
 emdash = -131;
 period = -131;
-period.tf.ss14 = -131;
 pi.new = -82;
 questiondown = -129;
 };
@@ -92488,7 +90603,6 @@ s = -171;
 };
 registered = {
 comma = -153;
-comma.tf.ss14 = -311;
 period = -151;
 };
 ringhalfleft = {
@@ -92509,9 +90623,7 @@ parenright = -115;
 };
 second = {
 comma = -153;
-comma.tf.ss14 = -311;
 period = -151;
-period.tf.ss14 = -311;
 };
 secondtonechinese = {
 Omega = -134;
@@ -92523,33 +90635,20 @@ hyphentwo = -134;
 parenright = -51;
 };
 seven = {
-colon.figures.lf = -63;
 degree = 0;
 eight = -26;
-hyphen.case = -37;
-hyphentwo.case = -134;
 };
 six = {
-colon = -24;
-colon.figures.lf = -24;
-colon.tf.ss14 = -150;
 comma = 0;
-comma.tf.ss14 = -158;
 degree = -33;
 eight = 9;
 emdash = -43;
-endash.case = -66;
 four = 6;
 hyphen = 29;
-hyphen.case = 16;
 hyphentwo = -39;
-hyphentwo.case = -44;
 one = 0;
 parenright = -42;
-percent.lf = -49;
 period = -4;
-period.tf.ss14 = -165;
-semicolon.tf.ss14 = -143;
 zero = 0;
 };
 slash = {
@@ -92559,31 +90658,20 @@ pi.new = -101;
 s = -83;
 };
 t = {
-asciitilde.lf = -88;
 endash = -34;
-equal.lf = -48;
 exclam = 0;
 t = -48;
 };
 three = {
-colon.tf.ss14 = -124;
-comma.tf.ss14 = -132;
 eight = 31;
 emdash = -44;
-emdash.case = -83;
-endash.case = -83;
 five = 15;
 four = 0;
 hyphen = 43;
-hyphen.case = 24;
 hyphentwo = -31;
-hyphentwo.case = -58;
-minus.lf = -87;
 nine = 0;
 one = 0;
 parenright = -28;
-period.tf.ss14 = -140;
-semicolon.tf.ss14 = -116;
 six = 10;
 three = 27;
 two = 7;
@@ -92591,20 +90679,14 @@ zero = 5;
 };
 trademark = {
 comma = -153;
-comma.tf.ss14 = -311;
 period = -151;
 };
 two = {
-colon.figures.lf = -13;
 degree = -38;
 eight = 15;
-hyphen.case = 14;
-hyphentwo.case = -84;
 nine = 0;
-percent.lf = -41;
 };
 u = {
-asciitilde.lf = -71;
 exclam = -12;
 m = 0;
 n = 0;
@@ -92626,12 +90708,8 @@ z = {
 parenright = -82;
 };
 zero = {
-colon.figures.lf = -34;
 degree = -49;
 eight = 0;
-hyphen.case = 43;
-hyphentwo.case = -39;
-percent.lf = -46;
 };
 };
 "58AEE805-6805-4A0B-A273-5ABBCB55D365" = {
@@ -104760,10 +102838,7 @@ A = {
 Q = -69;
 Z = 0;
 ampersand = -36;
-asciicircum.lf = -217;
-asciitilde.lf = -190;
 asterisk = -210;
-equal.lf = -147;
 one = -54;
 quotedbl = -207;
 registered = -189;
@@ -104776,11 +102851,9 @@ D = {
 e = 10;
 };
 Delta = {
-comma.tf.ss14 = -173;
 hyphen = 0;
 hyphentwo = -74;
 parenright = -102;
-period.tf.ss14 = -181;
 quotesingle = -73;
 };
 E = {
@@ -104794,7 +102867,6 @@ K = 0;
 Z = 0;
 ampersand = -26;
 exclam = 0;
-exclam.case = 0;
 };
 I = {
 Z = 0;
@@ -104805,13 +102877,10 @@ y = -74;
 };
 K = {
 Z = 13;
-asciicircum.lf = -132;
 y = -108;
 };
 L = {
-asciicircum.lf = -270;
 asterisk = -206;
-periodcentered.tf.ss14 = -190;
 quotedbl = -176;
 trademark = -194;
 };
@@ -104822,21 +102891,17 @@ N = {
 Z = 0;
 comma = -55;
 periodcentered = -107;
-periodcentered.tf.ss14 = -252;
 };
 O = {
 A = -65;
 f = 14;
 };
 Omega = {
-comma.tf.ss14 = -183;
 fourthtonechinese = -123;
 hyphen = 0;
 hyphentwo = -52;
 parenright = -76;
-period.tf.ss14 = -192;
 periodcentered = -45;
-periodcentered.tf.ss14 = -195;
 };
 Q = {
 bracketleft = 144;
@@ -104866,7 +102931,6 @@ H = -33;
 at = -165;
 e = -139;
 endash = -118;
-equal.lf = -126;
 four = -116;
 greater = -136;
 less = -216;
@@ -104883,21 +102947,15 @@ periodcentered = -173;
 s = -112;
 };
 X = {
-asciicircum.lf = -137;
-equal.lf = -123;
 less = -118;
-less.lf = -166;
 };
 Y = {
 ampersand = -158;
-asciitilde.lf = -211;
 at = -162;
 endash = -136;
-equal.lf = -154;
 four = -133;
 greater = -135;
 less = -237;
-less.lf = -196;
 numbersign = -146;
 };
 Z = {
@@ -104912,7 +102970,6 @@ Z = 7;
 };
 "_LC-question-upper" = {
 period = -184;
-period.tf.ss14 = -329;
 };
 "_LC-yat-cy-upper" = {
 "_part.LC-softsign-cy-bowl" = -251;
@@ -104925,7 +102982,6 @@ period.tf.ss14 = -329;
 };
 "_SMCP-question-upper" = {
 period = -184;
-period.tf.ss14 = -320;
 };
 "_SMCP-softsign-cy-stem" = {
 "_part.SMCP-softsign-cy-bowl" = -280;
@@ -104959,7 +103015,6 @@ period.tf.ss14 = -320;
 };
 "_UC-question-upper" = {
 period = -184;
-period.tf.ss14 = -329;
 };
 _f_h.ligature = {
 question = -80;
@@ -104971,7 +103026,6 @@ question = -60;
 _f_l.ligature = {
 g = -6;
 periodcentered = -80;
-periodcentered.tf.ss14 = -230;
 z = 0;
 };
 _longs_h.ligature = {
@@ -104984,7 +103038,6 @@ question = -60;
 _longs_l.ligature = {
 g = -6;
 periodcentered = -80;
-periodcentered.tf.ss14 = -230;
 z = 0;
 };
 "_part.LC-baseline-lower-stem" = {
@@ -105004,36 +103057,21 @@ z = 0;
 "_smart.LC-lambda-instroke" = -225;
 };
 a = {
-asciitilde.lf = -98;
 asterisk = -92;
-equal.lf = -72;
 glottalstopmod = -195;
 ringhalfleft = -162;
 ringhalfright = -162;
 trademark = -184;
 u = -20;
 };
-asciicircum.lf = {
-parenright = -179;
-period = -184;
-};
-asciitilde.lf = {
-one = -128;
-parenright = -212;
-period = -184;
-three = -86;
-two = -122;
-};
 asterisk = {
 A = -200;
 a = -40;
 c = -56;
 comma = -188;
-comma.tf.ss14 = -246;
 d = -55;
 parenright = -89;
 period = -184;
-period.tf.ss14 = -246;
 s = -47;
 slash = -178;
 };
@@ -105052,27 +103090,6 @@ parenright = -193;
 c = {
 parenright = -145;
 };
-colon = {
-B = -33;
-D = -33;
-J = -69;
-M = -33;
-P = -27;
-U = -89;
-V = -118;
-W = -128;
-Y = -145;
-one = -45;
-parenleft = -27;
-parenright = -139;
-zero = -13;
-};
-colon.figures.lf = {
-one = -67;
-three = -11;
-two = -21;
-zero = -35;
-};
 comma = {
 emdash = -112;
 five = 25;
@@ -105090,27 +103107,7 @@ two = 18;
 zero = -26;
 zero.zero = -26;
 };
-comma.tf.ss14 = {
-eight = -175;
-emdash = -303;
-five = -161;
-four = -225;
-nine = -211;
-one = -204;
-quotedbl = -284;
-quotedblleft = -340;
-quotedblright = -340;
-quoteright = -188;
-quotesingle = -149;
-seven = -275;
-six = -215;
-three = -163;
-two = -166;
-zero = -223;
-zero.zero = -223;
-};
 d = {
-equal.lf = -70;
 exclam = -2;
 n = 0;
 };
@@ -105119,14 +103116,12 @@ A = -228;
 C = -56;
 c = -196;
 comma = -188;
-comma.tf.ss14 = -228;
 d = -193;
 endash = -171;
 four = -145;
 hyphen = -118;
 hyphentwo = -228;
 period = -184;
-period.tf.ss14 = -228;
 slash = -216;
 };
 divide = {
@@ -105145,33 +103140,21 @@ comma = -188;
 };
 e = {
 asterisk = -50;
-equal.lf = -29;
 exclam = -6;
-florin = -53;
-periodcentered.tf.ss14 = -185;
 trademark = -127;
 };
 eight = {
-colon.tf.ss14 = -176;
-comma.tf.ss14 = -181;
 degree = -53;
 eight = 16;
 emdash = -48;
-emdash.case = -79;
 endash = 15;
-endash.case = -79;
 five = 18;
 four = 0;
 hyphen = 37;
-hyphen.case = 0;
 hyphentwo = -41;
-hyphentwo.case = -54;
 nine = -12;
 one = -14;
 parenright = -66;
-percent.lf = -35;
-period.tf.ss14 = -190;
-semicolon.tf.ss14 = -167;
 seven = -10;
 six = 0;
 three = 11;
@@ -105192,9 +103175,6 @@ eight = -69;
 nine = -86;
 questiondown = -240;
 };
-endash.case = {
-eight = -79;
-};
 equal = {
 b = -71;
 equal = -28;
@@ -105208,25 +103188,13 @@ v = -109;
 w = -95;
 y = -105;
 };
-equal.lf = {
-mu = -142;
-one = -87;
-parenright = -170;
-three = -68;
-two = -75;
-};
 euro = {
 parenright = -56;
-period.tf.ss14 = -193;
 };
 exclam = {
 exclam = 4;
 parenright = -16;
-period.tf.ss14 = -184;
 quotedbl = 3;
-};
-exclam.case = {
-exclam.case = 4;
 };
 exclamdown = {
 V = -109;
@@ -105250,41 +103218,24 @@ two = 118;
 five = {
 degree = -40;
 eight = 15;
-hyphen.case = 12;
-percent.lf = -60;
-};
-florin = {
-angstrom = 0;
-e = -85;
-o = -85;
 };
 four = {
-colon.tf.ss14 = -171;
-comma.tf.ss14 = -180;
 degree = -70;
 eight = 17;
 emdash = -51;
-emdash.case = -73;
 endash = 33;
-endash.case = -73;
 five = 8;
 four = 8;
 hyphen = 48;
-hyphen.case = 19;
 hyphentwo = -33;
-hyphentwo.case = -41;
 one = -15;
 parenright = -71;
-percent.lf = -77;
-period.tf.ss14 = -188;
-semicolon.tf.ss14 = -165;
 seven = -43;
 three = 0;
 };
 g = {
 o = -4;
 periodcentered = -57;
-periodcentered.tf.ss14 = -217;
 };
 greater = {
 greater = -109;
@@ -105321,13 +103272,7 @@ nine = -76;
 pi.new = -39;
 ringhalfleft = -162;
 };
-hyphentwo.case = {
-Delta = -106;
-T = -92;
-Z = -134;
-};
 i = {
-equal.lf = -70;
 exclam = 0;
 parenright = -41;
 t = 0;
@@ -105348,29 +103293,17 @@ exclam = -2;
 hyphen = 0;
 l = 0;
 periodcentered = -80;
-periodcentered.tf.ss14 = -225;
 };
 m = {
 asterisk = -93;
 parenright = -143;
 periodcentered = -80;
-periodcentered.tf.ss14 = -230;
 ringhalfleft = -162;
 trademark = -184;
 };
 minus = {
 mu = -195;
 parenright = -226;
-};
-minus.lf = {
-eight = -90;
-five = -68;
-four = -56;
-one = -127;
-parenright = -214;
-seven = -185;
-three = -130;
-two = -190;
 };
 minusmod = {
 fourthtonechinese = -148;
@@ -105382,26 +103315,19 @@ period = -184;
 };
 mu = {
 comma = -4;
-comma.tf.ss14 = -206;
 hyphen = 19;
 hyphentwo = -53;
 mu = -118;
 parenright = -159;
 period = -9;
-period.tf.ss14 = -211;
 pi.new = -8;
 quoteright = -111;
 quotesingle = -81;
 };
-multiply.lf = {
-one = -27;
-};
 n = {
-asciitilde.lf = -98;
 asterisk = -92;
 at = -21;
 degree = -206;
-equal.lf = -72;
 exclam = -20;
 glottalstopmod = -195;
 n = 0;
@@ -105412,26 +103338,18 @@ trademark = -184;
 u = -46;
 };
 nine = {
-colon.figures.lf = -31;
-colon.tf.ss14 = -177;
 comma = -34;
-comma.tf.ss14 = -231;
 degree = -53;
 eight = -3;
 emdash = -53;
-endash.case = -51;
 five = 0;
 four = 0;
 hyphen = 31;
-hyphen.case = 33;
 hyphentwo = -51;
 nine = -2;
 one = -39;
 parenright = -89;
-percent.lf = -26;
 period = -46;
-period.tf.ss14 = -237;
-semicolon.tf.ss14 = -168;
 six = 0;
 slash = -70;
 three = -2;
@@ -105446,36 +103364,24 @@ one = -44;
 q = -48;
 };
 o = {
-asciicircum.lf = -68;
 asterisk = -55;
 exclam = -13;
-florin = -69;
 i = 0;
 trademark = -140;
 u = 0;
 };
 one = {
-colon.figures.lf = -44;
-colon.tf.ss14 = -179;
 comma = 0;
-comma.tf.ss14 = -180;
 degree = -53;
 eight = 0;
 emdash = -81;
-emdash.case = -81;
 endash = -23;
-endash.case = -81;
 five = 0;
 four = 0;
 hyphen = 0;
-hyphen.case = 0;
 hyphentwo = -90;
-hyphentwo.case = -90;
 one = 0;
 parenright = -55;
-percent.lf = -46;
-period.tf.ss14 = -187;
-semicolon.tf.ss14 = -170;
 seven = -22;
 six = -19;
 two = 0;
@@ -105490,16 +103396,12 @@ Omega = 0;
 Q = -7;
 Z = 0;
 approxequal = -130;
-approxequal.lf = -118;
-asciicircum.lf = -116;
-asciitilde.lf = -174;
 asterisk = -7;
 bullet = -135;
 divide = -138;
 eight = 0;
 ellipsis = -85;
 equal = -144;
-equal.lf = -129;
 euro = -90;
 g.ss05 = -12;
 greater = -83;
@@ -105518,7 +103420,6 @@ z = -54;
 parenright = {
 bracketright = -41;
 equal = -77;
-equal.lf = -76;
 parenleft = -66;
 question = -144;
 };
@@ -105528,13 +103429,11 @@ question = -144;
 percent = {
 asterisk = -201;
 comma = -9;
-comma.tf.ss14 = -204;
 emdash = -108;
 hyphen = 0;
 hyphentwo = -104;
 parenright = -179;
 period = -9;
-period.tf.ss14 = -211;
 question = -124;
 quotedbl = -195;
 quotedblleft = -175;
@@ -105543,45 +103442,14 @@ quoteleft = -168;
 quoteright = -188;
 quotesingle = -149;
 semicolon = -57;
-semicolon.tf.ss14 = -204;
-};
-percent.lf = {
-asterisk = -143;
-comma.tf.ss14 = -185;
-emdash = -107;
-hyphen = 0;
-hyphentwo = -91;
-hyphentwo.case = -202;
-parenright = -111;
-period.tf.ss14 = -195;
-semicolon.tf.ss14 = -186;
 };
 period = {
 Delta = 16;
 asterisk = -184;
 bracketright = 0;
-guillemetleft.case = -141;
-guilsinglleft.case = -141;
-hyphen.case = -58;
-hyphentwo.case = -184;
 nine = -18;
 parenleft = -61;
 question = -69;
-quotesingle = -149;
-};
-period.tf.ss14 = {
-Delta = -179;
-Z = -174;
-asterisk = -246;
-eight = -182;
-exclam = -184;
-guillemetleft.case = -298;
-hyphen.case = -211;
-nine = -215;
-pi.new = -198;
-question = -261;
-quoteleft = -188;
-quoteright = -188;
 quotesingle = -149;
 };
 periodcentered = {
@@ -105594,26 +103462,15 @@ parenright = -184;
 s = -50;
 };
 perthousand = {
-comma.tf.ss14 = -204;
 parenright = -179;
-period.tf.ss14 = -211;
-};
-perthousand.lf = {
-parenright = -153;
-period.tf.ss14 = -195;
-};
-peso = {
-one = -77;
 };
 pi.new = {
 comma = -20;
-comma.tf.ss14 = -217;
 hyphen = 40;
 hyphentwo = -42;
 mu = -114;
 parenright = -129;
 period = -21;
-period.tf.ss14 = -223;
 pi.new = 5;
 quotesingle = -24;
 slash = -51;
@@ -105623,27 +103480,18 @@ trademark = -147;
 };
 question = {
 comma = -127;
-comma.tf.ss14 = -311;
 emdash = -236;
 guillemetleft = -163;
 guilsinglleft = -163;
 hyphentwo = -217;
 parenright = -37;
 period = -127;
-period.tf.ss14 = -318;
 question = -28;
 questiondown = -174;
 quotedbl = 14;
 quotedblleft = 7;
 quotedblright = 0;
 quotesingle = 14;
-};
-question.case = {
-comma = -137;
-comma.tf.ss14 = -321;
-period = -137;
-period.tf.ss14 = -327;
-question.case = -28;
 };
 questiondown = {
 C = -57;
@@ -105663,9 +103511,6 @@ d = -84;
 e = -85;
 q = -80;
 question = 0;
-};
-questiondown.case = {
-question.case = 0;
 };
 quotedbl = {
 A = -195;
@@ -105693,14 +103538,8 @@ quotedblright = {
 ellipsis = -340;
 };
 quoteleft = {
-comma.tf.ss14 = -188;
 ellipsis = -188;
-period.tf.ss14 = -188;
 questiondown = -158;
-};
-quoteright = {
-comma.tf.ss14 = -188;
-period.tf.ss14 = -188;
 };
 quotesinglbase = {
 V = -188;
@@ -105708,10 +103547,8 @@ V = -188;
 quotesingle = {
 Delta = -101;
 comma = -149;
-comma.tf.ss14 = -149;
 emdash = -149;
 period = -149;
-period.tf.ss14 = -149;
 pi.new = -85;
 questiondown = -149;
 };
@@ -105726,7 +103563,6 @@ s = -199;
 };
 registered = {
 comma = -174;
-comma.tf.ss14 = -342;
 period = -173;
 };
 ringhalfleft = {
@@ -105747,9 +103583,7 @@ parenright = -129;
 };
 second = {
 comma = -188;
-comma.tf.ss14 = -367;
 period = -184;
-period.tf.ss14 = -367;
 };
 secondtonechinese = {
 Omega = -140;
@@ -105761,33 +103595,20 @@ hyphentwo = -128;
 parenright = -59;
 };
 seven = {
-colon.figures.lf = -57;
 degree = 0;
 eight = -24;
-hyphen.case = -47;
-hyphentwo.case = -160;
 };
 six = {
-colon = -22;
-colon.figures.lf = -29;
-colon.tf.ss14 = -187;
 comma = -5;
-comma.tf.ss14 = -200;
 degree = -48;
 eight = 0;
 emdash = -53;
-endash.case = -76;
 four = 0;
 hyphen = 27;
-hyphen.case = 0;
 hyphentwo = -50;
-hyphentwo.case = -57;
 one = -26;
 parenright = -67;
-percent.lf = -38;
 period = -4;
-period.tf.ss14 = -206;
-semicolon.tf.ss14 = -181;
 zero = -4;
 };
 slash = {
@@ -105797,31 +103618,20 @@ pi.new = -131;
 s = -105;
 };
 t = {
-asciitilde.lf = -114;
 endash = -20;
-equal.lf = -38;
 exclam = 0;
 t = -58;
 };
 three = {
-colon.tf.ss14 = -170;
-comma.tf.ss14 = -181;
 eight = 18;
 emdash = -56;
-emdash.case = -77;
-endash.case = -77;
 five = 17;
 four = 0;
 hyphen = 28;
-hyphen.case = 0;
 hyphentwo = -42;
-hyphentwo.case = -63;
-minus.lf = -90;
 nine = -5;
 one = -4;
 parenright = -45;
-period.tf.ss14 = -189;
-semicolon.tf.ss14 = -161;
 six = 0;
 three = 24;
 two = 9;
@@ -105829,20 +103639,14 @@ zero = 0;
 };
 trademark = {
 comma = -188;
-comma.tf.ss14 = -374;
 period = -184;
 };
 two = {
-colon.figures.lf = -14;
 degree = -48;
 eight = 25;
-hyphen.case = 0;
-hyphentwo.case = -82;
 nine = -5;
-percent.lf = -26;
 };
 u = {
-asciitilde.lf = -95;
 exclam = -12;
 m = 0;
 n = 7;
@@ -105864,12 +103668,8 @@ z = {
 parenright = -110;
 };
 zero = {
-colon.figures.lf = -33;
 degree = -59;
 eight = 0;
-hyphen.case = 34;
-hyphentwo.case = -49;
-percent.lf = -36;
 };
 };
 };

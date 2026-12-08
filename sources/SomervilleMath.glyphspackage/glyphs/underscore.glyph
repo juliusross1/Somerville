@@ -1,6 +1,5 @@
 {
-color = 5;
-export = 0;
+color = 8;
 glyphname = underscore;
 layers = (
 {
@@ -17,8 +16,13 @@ pos = (296,708);
 layerId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
 shapes = (
 {
-pos = (9,-404);
-ref = endash;
+alignment = -1;
+piece = {
+Thickness = 25;
+width = 453;
+};
+pos = (295.019,-390.976);
+ref = _smart.minus;
 },
 );
 width = 591;
@@ -37,8 +41,13 @@ pos = (308.5,708);
 layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
 shapes = (
 {
-pos = (9,-404);
-ref = endash;
+alignment = -1;
+piece = {
+Thickness = 65;
+width = 479;
+};
+pos = (308.02,-390.436);
+ref = _smart.minus;
 },
 );
 width = 617;
@@ -57,8 +66,13 @@ pos = (394.5,708);
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
 shapes = (
 {
-pos = (13,-404);
-ref = endash;
+alignment = -1;
+piece = {
+Thickness = 65;
+width = 605;
+};
+pos = (394.025,-390.436);
+ref = _smart.minus;
 },
 );
 width = 789;
@@ -77,9 +91,13 @@ pos = (312.5,708);
 layerId = "F497C50F-30EB-4580-9148-0005B36D0333";
 shapes = (
 {
-pos = (-1,-343);
-ref = endash;
-scale = (1,0.8);
+alignment = -1;
+piece = {
+Thickness = 55;
+width = 517;
+};
+pos = (312.022,-383.246);
+ref = _smart.minus;
 },
 );
 width = 625;
@@ -98,9 +116,13 @@ pos = (372,708);
 layerId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
 shapes = (
 {
-pos = (1,-343);
-ref = endash;
-scale = (1,0.8);
+alignment = -1;
+piece = {
+Thickness = 55;
+width = 602;
+};
+pos = (371.525,-383.246);
+ref = _smart.minus;
 },
 );
 width = 744;
@@ -119,8 +141,13 @@ pos = (365.5,708);
 layerId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
 shapes = (
 {
-pos = (10,-404);
-ref = endash;
+alignment = -1;
+piece = {
+Thickness = 25;
+width = 561;
+};
+pos = (365.023,-389.976);
+ref = _smart.minus;
 },
 );
 width = 731;
@@ -139,9 +166,13 @@ pos = (312.5,708);
 layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
 shapes = (
 {
-pos = (-1,-343);
-ref = endash;
-scale = (1,0.8);
+alignment = -1;
+piece = {
+Thickness = 99;
+width = 517;
+};
+pos = (311.543,-383.602);
+ref = _smart.minus;
 },
 );
 width = 625;
@@ -160,9 +191,13 @@ pos = (404,708);
 layerId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
 shapes = (
 {
-pos = (3,-343);
-ref = endash;
-scale = (1,0.8);
+alignment = -1;
+piece = {
+Thickness = 99;
+width = 652;
+};
+pos = (403.054,-383.602);
+ref = _smart.minus;
 },
 );
 width = 808;

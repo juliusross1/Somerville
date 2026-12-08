@@ -1,4 +1,5 @@
 {
+color = 3;
 glyphname = f;
 kernLeft = KO_f;
 kernRight = KO_f;
@@ -7,11 +8,11 @@ layers = (
 anchors = (
 {
 name = bottom;
-pos = (159,0);
+pos = (163,0);
 },
 {
 name = math.ta;
-pos = (294,978);
+pos = (298,978);
 },
 );
 layerId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
@@ -30,11 +31,11 @@ width = 331;
 anchors = (
 {
 name = bottom;
-pos = (232,0);
+pos = (236,0);
 },
 {
 name = math.ta;
-pos = (374,978);
+pos = (378,978);
 },
 );
 layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
@@ -53,11 +54,11 @@ width = 492;
 anchors = (
 {
 name = bottom;
-pos = (282,0);
+pos = (292,0);
 },
 {
 name = math.ta;
-pos = (403,978);
+pos = (413,978);
 },
 );
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
@@ -76,11 +77,11 @@ width = 594;
 anchors = (
 {
 name = bottom;
-pos = (176,0);
+pos = (180,0);
 },
 {
 name = math.ta;
-pos = (298,970);
+pos = (302,970);
 },
 );
 layerId = "F497C50F-30EB-4580-9148-0005B36D0333";
@@ -99,11 +100,11 @@ width = 336;
 anchors = (
 {
 name = bottom;
-pos = (200,0);
+pos = (205,0);
 },
 {
 name = math.ta;
-pos = (342,970);
+pos = (347,970);
 },
 );
 layerId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
@@ -122,11 +123,11 @@ width = 409;
 anchors = (
 {
 name = bottom;
-pos = (189,0);
+pos = (194,0);
 },
 {
 name = math.ta;
-pos = (331,978);
+pos = (336,978);
 },
 );
 layerId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
@@ -145,11 +146,11 @@ width = 390;
 anchors = (
 {
 name = bottom;
-pos = (200,0);
+pos = (203,0);
 },
 {
 name = math.ta;
-pos = (346,970);
+pos = (349,970);
 },
 );
 layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
@@ -158,27 +159,27 @@ shapes = (
 ref = "_LC-f-stem";
 },
 {
-pos = (-13,0);
+pos = (-14,0);
 ref = "_part.LC-f-bar";
 },
 );
-width = 426;
+width = 425;
 },
 {
 anchors = (
 {
 name = bottom;
-pos = (236,0);
+pos = (239,0);
 },
 {
 name = math.ta;
-pos = (386,970);
+pos = (389,970);
 },
 );
 guides = (
 {
 angle = 90;
-pos = (120,0);
+pos = (123,0);
 },
 );
 layerId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
@@ -187,11 +188,11 @@ shapes = (
 ref = "_LC-f-stem";
 },
 {
-pos = (-3,0);
+pos = (-5,0);
 ref = "_part.LC-f-bar";
 },
 );
-width = 497;
+width = 495;
 },
 );
 metricLeft = n;

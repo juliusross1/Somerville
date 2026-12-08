@@ -1,6 +1,5 @@
 {
-color = 4;
-export = 0;
+color = 8;
 glyphname = emdash;
 kernLeft = KO_emdash;
 kernRight = KO_emdash;
@@ -9,13 +8,13 @@ layers = (
 layerId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
 shapes = (
 {
-closed = 1;
-nodes = (
-(830,278,l),
-(830,279,l),
-(60,279,l),
-(60,278,l),
-);
+alignment = -1;
+piece = {
+Thickness = 25;
+width = 770;
+};
+pos = (444.532,13.024);
+ref = _smart.minus;
 },
 );
 width = 890;
@@ -24,13 +23,13 @@ width = 890;
 layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
 shapes = (
 {
-closed = 1;
-nodes = (
-(830,234,l),
-(830,324,l),
-(60,324,l),
-(60,234,l),
-);
+alignment = -1;
+piece = {
+Thickness = 65;
+width = 770;
+};
+pos = (444.532,13.564);
+ref = _smart.minus;
 },
 );
 width = 890;
@@ -39,13 +38,13 @@ width = 890;
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
 shapes = (
 {
-closed = 1;
-nodes = (
-(1062,234,l),
-(1062,324,l),
-(79,324,l),
-(79,234,l),
-);
+alignment = -1;
+piece = {
+Thickness = 65;
+width = 983;
+};
+pos = (570.041,13.564);
+ref = _smart.minus;
 },
 );
 width = 1141;
@@ -54,13 +53,13 @@ width = 1141;
 layerId = "F497C50F-30EB-4580-9148-0005B36D0333";
 shapes = (
 {
-closed = 1;
-nodes = (
-(843,281,l),
-(843,282,l),
-(55,282,l),
-(55,281,l),
-);
+alignment = -1;
+piece = {
+Thickness = 55;
+width = 788;
+};
+pos = (448.533,16.054);
+ref = _smart.minus;
 },
 );
 width = 898;
@@ -69,13 +68,13 @@ width = 898;
 layerId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
 shapes = (
 {
-closed = 1;
-nodes = (
-(1014,281,l),
-(1014,282,l),
-(70,282,l),
-(70,281,l),
-);
+alignment = -1;
+piece = {
+Thickness = 55;
+width = 944;
+};
+pos = (541.539,16.054);
+ref = _smart.minus;
 },
 );
 width = 1084;
@@ -84,13 +83,13 @@ width = 1084;
 layerId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
 shapes = (
 {
-closed = 1;
-nodes = (
-(995,279,l),
-(995,280,l),
-(75,280,l),
-(75,279,l),
-);
+alignment = -1;
+piece = {
+Thickness = 25;
+width = 920;
+};
+pos = (534.538,14.024);
+ref = _smart.minus;
 },
 );
 width = 1070;
@@ -99,13 +98,13 @@ width = 1070;
 layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
 shapes = (
 {
-closed = 1;
-nodes = (
-(843,236,l),
-(843,326,l),
-(55,326,l),
-(55,236,l),
-);
+alignment = -1;
+piece = {
+Thickness = 99;
+width = 788;
+};
+pos = (448.066,15.598);
+ref = _smart.minus;
 },
 );
 width = 898;
@@ -114,13 +113,13 @@ width = 898;
 layerId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
 shapes = (
 {
-closed = 1;
-nodes = (
-(1091,236,l),
-(1091,326,l),
-(75,326,l),
-(75,236,l),
-);
+alignment = -1;
+piece = {
+Thickness = 99;
+width = 1016;
+};
+pos = (582.085,15.598);
+ref = _smart.minus;
 },
 );
 width = 1166;
