@@ -5308,6 +5308,269 @@ def action_build_multiply_from_plus(font, verbose=False, glyph='multiply', sizeB
     return target
 
 
+def action_set_stacked_attachment_anchors(font, verbose=False, glyph=None,
+                                         sourceGlyph=None, onlyIfMissing=False,
+                                         entry=True, exit=True, overwrite=False, **_kwargs):
+    """Override inherited row anchors with a stable pair on the math axis."""
+    target = font.glyphs[glyph]
+    if sourceGlyph and (target is None or not boolean_value(onlyIfMissing)):
+        source = font.glyphs[sourceGlyph]
+        if source is None:
+            raise RuntimeError('Missing stacked helper source: ' + sourceGlyph)
+        if target is not None and not glyph_is_empty(target) and not overwrite:
+            raise RecipeStopped('Enable Overwrite glyphs to replace ' + glyph)
+        copied = source.copyWithOptions_(63)
+        if target is None:
+            copied.setName_(glyph)
+            copied.unicodes = []
+            copied.export = bool(source.export)
+            font.addGlyph_(copied)
+            target = copied
+        else:
+            target.setLayers_(NSMutableDictionary.dictionaryWithDictionary_(
+                {str(layer.layerId): layer.copy() for layer in copied.layers}))
+    if target is None:
+        raise RuntimeError('Missing stacked helper: ' + str(glyph))
+    for layer in target.layers:
+        axis = math_axis_for_layer(font, layer)
+        if boolean_value(entry):
+            if not set_layer_anchor(layer, '#entry', (0.,axis)):
+                raise RuntimeError('Could not set entry anchor: ' + glyph)
+        if boolean_value(exit):
+            if not set_layer_anchor(layer, '#exit', (float(layer.width),axis)):
+                raise RuntimeError('Could not set exit anchor: ' + glyph)
+        layer.setNeedUpdateShapes()
+    return target
+
+
+def action_normalize_double_tail_spacing(font, verbose=False, refreshParents=True, **_kwargs):
+    """Make the overlap advance and the outer joining anchors describe one layout."""
+    part = font.glyphs['DoubleArrowTail.part']
+    left = font.glyphs['DoubleArrowTail.lft']
+    right = font.glyphs['DoubleArrowTail.rgt']
+    tail = font.glyphs['_smart.ArrowTail']
+    if any(g is None for g in (part,left,right,tail)):
+        raise RuntimeError('The complete double-tail helper pair is required.')
+    plan = []
+    for layer in part.layers:
+        source = matching_layer(tail,layer)
+        entry = effective_layer_anchor_xy(font,source,['#entry'])
+        exit = anchor_xy(layer.anchors['#exit'])
+        if entry is None or exit is None:
+            raise RuntimeError('Missing overlap connection anchors: ' + str(layer.name))
+        advance = float(exit[0])-float(entry[0])
+        if advance <= 0:
+            raise RuntimeError('Non-positive double-tail overlap advance: ' + str(layer.name))
+        plan.append((layer,advance))
+    records = []
+    # First settle the innermost advance. Do not move its outline or anchors.
+    for layer,advance in plan:
+        previous = float(layer.width)
+        layer.setWidth_(advance)
+        layer.setNeedUpdateShapes()
+        records.append({'layer':str(layer.name),'oldAdvance':previous,'advance':advance})
+
+    # Then refresh the forward helper and anchor its actual shaft joining edge.
+    for layer in left.layers:
+        for component in layer.components:
+            component.baseGlyphsHasChanged()
+        layer.setNeedUpdateShapes()
+        layer.setNeedsAlignment()
+        layer.doAlignComponents()
+        shaft = next(c for c in layer.components if str(c.componentName)=='_smart.Arrow.mid')
+        edge = float(shaft.bounds.origin.x + shaft.bounds.size.width)
+        axis = math_axis_for_layer(font,layer)
+        if not set_layer_anchor(layer,'#entry',(0.,axis)) or not set_layer_anchor(layer,'#exit',(edge,axis)):
+            raise RuntimeError('Could not set double-tail joining anchors.')
+        layer.setWidth_(edge)
+        layer.setNeedUpdateShapes()
+
+    # Mirror the connection points with the same transform as the drawing.
+    for layer in right.layers:
+        components = list(layer.components)
+        if len(components)!=1 or str(components[0].componentName)!='DoubleArrowTail.lft':
+            raise RuntimeError('Unexpected mirrored double-tail construction.')
+        component = components[0]
+        component.baseGlyphsHasChanged()
+        layer.setNeedUpdateShapes()
+        layer.setNeedsAlignment()
+        layer.doAlignComponents()
+        source = matching_layer(left,layer)
+        entry = transformed_point(component,anchor_xy(source.anchors['#exit']))
+        exit = transformed_point(component,anchor_xy(source.anchors['#entry']))
+        if not set_layer_anchor(layer,'#entry',entry) or not set_layer_anchor(layer,'#exit',exit):
+            raise RuntimeError('Could not set mirrored double-tail joining anchors.')
+        layer.setWidth_(float(exit[0]))
+        layer.setNeedUpdateShapes()
+
+    # Finally recompute the complete symbols, after both helper layouts settle.
+    if boolean_value(refreshParents):
+        for name in ('leftDoubleArrowTail','rightDoubleArrowTail'):
+            glyph = font.glyphs[name]
+            if glyph is None:
+                continue
+            for layer in glyph.layers:
+                for component in layer.components:
+                    component.baseGlyphsHasChanged()
+                layer.setNeedUpdateShapes()
+                layer.setNeedsAlignment()
+                layer.doAlignComponents()
+                float(layer.width)
+    return records
+
+
+def action_build_double_tail_arrow(font, verbose=False, glyph=None, overwrite=False,
+                                   rebuildHelpers=False, **_kwargs):
+    """Build U+291B/C from the current single-tail design and paired tail helpers."""
+    names = {'leftDoubleArrowTail': ('leftArrowTail', 'DoubleArrowTail.rgt'),
+             'rightDoubleArrowTail': ('rightArrowTail', 'DoubleArrowTail.lft')}
+    if glyph is not None and glyph not in names:
+        raise RuntimeError('Unsupported double arrow-tail: ' + str(glyph))
+    existing = font.glyphs[glyph] if glyph else None
+    if existing is not None and not glyph_is_empty(existing) and not overwrite:
+        raise RecipeStopped('Enable Overwrite glyphs to replace ' + glyph)
+    for name in ('ArrowEnd.lft', 'leftTailArrow.rgt', '_smart.ArrowTail'):
+        if font.glyphs[name] is None:
+            raise RuntimeError('Missing tail dependency: ' + name)
+
+    def transform(component, matrix):
+        component.setTransformStructFast_grid_(matrix, (0., 0., 0, 0, 1, 1, 0, 1))
+
+    # Give the first fork a short advance, so native automatic alignment can
+    # overlap the two forks without disabled positioning or extra smart nesting.
+    part = font.glyphs['DoubleArrowTail.part']
+    if part is None or boolean_value(rebuildHelpers):
+        source_part = font.glyphs['_smart.ArrowTail']
+        flattened = {str(layer.layerId): layer.copyDecomposedLayer()
+                     for layer in source_part.layers}
+        if part is None:
+            part = source_part.copyWithOptions_(63)
+            part.setName_('DoubleArrowTail.part')
+            part.unicodes = []
+            part.export = False
+            font.addGlyph_(part)
+        part.setLayers_(NSMutableDictionary.dictionaryWithDictionary_(flattened))
+        for key in ('leftMetricsKey','rightMetricsKey','widthMetricsKey'):
+            setattr(part,key,None)
+        for layer in part.layers:
+            for key in ('leftMetricsKey','rightMetricsKey','widthMetricsKey'):
+                setattr(layer,key,None)
+            layer.setWidth_(round(float(layer.bounds.size.width)*.6))
+
+    def install_helper(name, source_name, mirrored=False):
+        helper = font.glyphs[name]
+        if helper is not None and not boolean_value(rebuildHelpers):
+            return helper
+        source = font.glyphs[source_name]
+        copied = source.copyWithOptions_(63)
+        copied.setName_(name)
+        copied.unicodes = []
+        copied.export = False
+        offsets = {}
+        for layer in copied.layers:
+            reference = font.glyphs['ArrowEnd.lft'].layers[str(layer.layerId)]
+            tail = next(c for c in reference.components if str(c.componentName) == '_smart.ArrowTail')
+            offsets[str(layer.layerId)] = round(float(tail.bounds.size.width) * .6)
+        if helper is None:
+            helper = copied
+            font.addGlyph_(helper)
+        else:
+            helper.setLayers_(NSMutableDictionary.dictionaryWithDictionary_(
+                {str(layer.layerId): layer.copy() for layer in copied.layers}))
+        for layer in helper.layers:
+            delta = offsets[str(layer.layerId)]
+            old_width = float(layer.width)
+            components = list(layer.components)
+            if mirrored:
+                assert len(components) == 1
+                component = components[0]
+                matrix = tuple(float(v) for v in component.transform)
+                component.setComponentName_('DoubleArrowTail.lft')
+                component.setAlignment_(-1)
+                a,b,c,d,x,y = matrix
+                transform(component, (a,b,c,d,x+delta,y))
+            else:
+                tail = next(c for c in components if str(c.componentName) == '_smart.ArrowTail')
+                second = tail.copy()
+                matrix = tuple(float(v) for v in tail.transform)
+                for component in components:
+                    current = tuple(float(v) for v in component.transform)
+                    component.setAlignment_(-1)
+                    a,b,c,d,x,y = current
+                    transform(component, (a,b,c,d,x+(delta if component != tail else 0),y))
+                second.setAlignment_(-1)
+                a,b,c,d,x,y = matrix
+                transform(second, (a,b,c,d,x+delta,y))
+                tail.setComponentName_('DoubleArrowTail.part')
+                layer.setShapes_([tail, second] + [c for c in components if c != tail])
+            layer.setWidth_(old_width+delta)
+            for anchor in layer.anchors:
+                if str(anchor.name) == '#exit':
+                    anchor.position = NSMakePoint(float(anchor.position.x)+delta, float(anchor.position.y))
+            layer.setNeedUpdateShapes()
+            if not mirrored:
+                for component in layer.components:
+                    component.setAlignment_(1)
+                layer.setNeedsAlignment()
+                layer.doAlignComponents()
+        return helper
+
+    install_helper('DoubleArrowTail.lft', 'ArrowEnd.lft')
+    install_helper('DoubleArrowTail.rgt', 'leftTailArrow.rgt', mirrored=True)
+    action_normalize_double_tail_spacing(font,verbose=verbose)
+    if glyph is None:
+        return ['DoubleArrowTail.lft', 'DoubleArrowTail.rgt']
+    source_name, helper_name = names[glyph]
+    source = font.glyphs[source_name]
+    if source is None:
+        raise RuntimeError('Missing single arrow-tail: ' + source_name)
+    old_widths = {str(layer.layerId): float(layer.width) for layer in existing.layers} if existing else {}
+    if existing is None:
+        existing = source.copyWithOptions_(63)
+        existing.setName_(glyph)
+        existing.unicodes = ['291B' if glyph == 'leftDoubleArrowTail' else '291C']
+        font.addGlyph_(existing)
+    copied_layers = [layer.copy() for layer in source.layers]
+    existing.setLayers_(NSMutableDictionary.dictionaryWithDictionary_(
+        {str(layer.layerId): layer for layer in copied_layers}))
+    for layer in existing.layers:
+        components = list(layer.components)
+        assert len(components) == 3, (glyph, layer.name)
+        tail_index = 2 if glyph == 'leftDoubleArrowTail' else 0
+        components[tail_index].setComponentName_(helper_name)
+        desired = old_widths.get(str(layer.layerId), float(layer.width))
+        ends = [font.glyphs[str(c.componentName)].layers[str(layer.layerId)] for c in (components[0],components[-1])]
+        shaft_width = desired-sum(float(end.width) for end in ends)
+        shaft = components[1]
+        base = font.glyphs[str(shaft.componentName)].layers[str(layer.layerId)]
+        if shaft_width <= 0 or float(base.width) <= 0:
+            raise RuntimeError('Insufficient shaft space: %s / %s' % (glyph,layer.name))
+        a,b,c,d,x,y = (float(v) for v in shaft.transform)
+        transform(shaft, (shaft_width/float(base.width),b,c,d,x,y))
+        for component in components:
+            component.setAlignment_(1)
+        layer.setNeedsAlignment()
+        layer.doAlignComponents()
+        # Automatic alignment also accounts for end bearings and entry anchors.
+        # Correct the shaft from the native measured result, not summed advances.
+        for _attempt in range(3):
+            error = desired-float(layer.width)
+            if abs(error) <= 1.1:
+                break
+            a,b,c,d,x,y = (float(v) for v in shaft.transform)
+            transform(shaft,(a+error/float(base.width),b,c,d,x,y))
+            layer.setNeedsAlignment()
+            layer.doAlignComponents()
+        if abs(float(layer.width)-desired) > 1.1:
+            raise RuntimeError('Double-tail advance changed: %s / %s' % (glyph,layer.name))
+    entries = ([['Arrowend.lft',0,30,30],['Arrow.ext',1,450,450],[helper_name,0,30,0]]
+               if glyph == 'leftDoubleArrowTail' else
+               [[helper_name,0,0,30],['Arrow.ext',1,450,450],['Arrowend.rgt',0,450,450]])
+    action_set_math_plugin_assembly(font, glyph=glyph, direction='h', entries=entries)
+    action_normalize_double_tail_spacing(font,verbose=verbose)
+    return existing
+
+
 def action_restore_horizontal_arrow_defaults(font, verbose=False, glyph=None, overwrite=False,
                                              snapshot='horizontal_arrow_defaults.json', **_kwargs):
     """Restore the reviewed horizontal design; dependencies retain later edits."""
@@ -5386,6 +5649,9 @@ def action_restore_horizontal_arrow_defaults(font, verbose=False, glyph=None, ov
 
 
 ACTION_REGISTRY = {
+    "normalizeDoubleTailSpacing": action_normalize_double_tail_spacing,
+    "setStackedAttachmentAnchors": action_set_stacked_attachment_anchors,
+    "buildDoubleTailArrow": action_build_double_tail_arrow,
     "restoreHorizontalArrowDefaults": action_restore_horizontal_arrow_defaults,
     "buildMultiplyFromPlus": action_build_multiply_from_plus,
     "copyAlignedSidebearings": action_copy_aligned_sidebearings,
@@ -5466,7 +5732,7 @@ def run_action(font, action, verbose=False, overwrite_glyphs=False):
     if function is None:
         raise RuntimeError("Unknown recipe function: %s" % function_name)
     arguments = dict(action.get("arguments", {}))
-    if function_name in ("createGlyph", "createSmartOverlay", "createSmartComponentVariants", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements", "restoreHorizontalArrowDefaults"):
+    if function_name in ("createGlyph", "createSmartOverlay", "createSmartComponentVariants", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements", "restoreHorizontalArrowDefaults", "buildDoubleTailArrow", "setStackedAttachmentAnchors"):
         arguments["overwrite"] = bool(overwrite_glyphs)
     return function(font, verbose=verbose, **arguments)
 
@@ -5477,7 +5743,7 @@ def glyph_names_touched_by_action(action):
 
     function_name = action.get("function")
     arguments = dict(action.get("arguments", {}))
-    if function_name in ("createGlyph", "createSmartOverlay", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements", "restoreHorizontalArrowDefaults"):
+    if function_name in ("createGlyph", "createSmartOverlay", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements", "restoreHorizontalArrowDefaults", "buildDoubleTailArrow", "setStackedAttachmentAnchors"):
         glyph_name = arguments.get("glyph")
         return [glyph_name] if glyph_name else []
 

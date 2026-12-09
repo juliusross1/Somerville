@@ -22,6 +22,28 @@
 			<key>arguments</key>
 			<dict/>
 		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>buildDoubleTailArrow</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>leftDoubleArrowTail</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>buildDoubleTailArrow</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>rightDoubleArrowTail</string>
+			</dict>
+		</dict>
 	</array>
 </dict>
 </plist>

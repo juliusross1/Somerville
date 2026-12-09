@@ -37,7 +37,7 @@ class HorizontalArrowDefaultsTests(unittest.TestCase):
         for name in ARCHIVE["horizontal"] + ARCHIVE["helpers"]:
             recipe = plistlib.loads((RECIPES / (name + "_recipe.plist")).read_bytes())
             action = recipe["actions"][0]
-            self.assertEqual(action["function"], "restoreHorizontalArrowDefaults")
+            self.assertEqual(action["function"], "buildDoubleTailArrow" if name in ("leftDoubleArrowTail", "rightDoubleArrowTail") else "restoreHorizontalArrowDefaults")
             self.assertEqual(action["arguments"]["glyph"], name)
 
     def test_deleted_names_are_absent_from_source_and_features(self):
