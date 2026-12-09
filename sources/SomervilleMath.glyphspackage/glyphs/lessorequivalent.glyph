@@ -1,4 +1,5 @@
 {
+color = 0;
 glyphname = lessorequivalent;
 layers = (
 {
@@ -10,8 +11,9 @@ ref = less;
 },
 {
 anchor = sim.bottom;
-pos = (5,-365);
+pos = (5,-211);
 ref = sim;
+scale = (1,0.4);
 },
 );
 width = 660;
@@ -25,8 +27,9 @@ ref = less;
 },
 {
 anchor = sim.bottom;
-pos = (50,-365);
+pos = (50,-211);
 ref = sim;
+scale = (1,0.4);
 },
 );
 width = 794;
@@ -40,8 +43,9 @@ ref = less;
 },
 {
 anchor = sim.bottom;
-pos = (-51,-265);
+pos = (-13,-163);
 ref = sim;
+scale = (0.9,0.35);
 },
 );
 width = 660;
@@ -55,8 +59,9 @@ ref = less;
 },
 {
 anchor = sim.bottom;
-pos = (-6,-365);
+pos = (34,-173);
 ref = sim;
+scale = (0.9,0.35);
 },
 );
 width = 794;
