@@ -24,6 +24,10 @@ name = minus.top;
 pos = (330,630);
 },
 {
+name = not;
+pos = (402,266);
+},
+{
 name = sim.bottom;
 pos = (330,-100);
 },
@@ -71,8 +75,12 @@ name = minus.top;
 pos = (330,630);
 },
 {
+name = not;
+pos = (347,276);
+},
+{
 name = sim.bottom;
-pos = (330,-100);
+pos = (330,-90);
 },
 {
 name = tilde.bottom;
@@ -85,11 +93,11 @@ shapes = (
 closed = 1;
 nodes = (
 (605,88,l),
-(205,265,l),
+(212,265,l),
 (605,442,l),
-(582,495,l),
+(577,500,l),
 (55,265,l),
-(582,35,l),
+(577,30,l),
 );
 },
 );
@@ -118,12 +126,16 @@ name = minus.top;
 pos = (397,632);
 },
 {
+name = not;
+pos = (389,266);
+},
+{
 name = sim.bottom;
-pos = (397,-100);
+pos = (397,-80);
 },
 {
 name = tilde.bottom;
-pos = (397,-100);
+pos = (397,-90);
 },
 );
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
@@ -131,12 +143,12 @@ shapes = (
 {
 closed = 1;
 nodes = (
-(717,80,l),
-(235,266,l),
+(717,79,l),
+(254,266,l),
 (717,452,l),
-(699,508,l),
+(693,514,l),
 (77,266,l),
-(699,24,l),
+(693,18,l),
 );
 },
 );
@@ -163,6 +175,10 @@ pos = (330,0);
 {
 name = minus.top;
 pos = (330,530);
+},
+{
+name = not;
+pos = (402,266);
 },
 {
 name = sim.bottom;
@@ -212,6 +228,10 @@ name = minus.top;
 pos = (397,630);
 },
 {
+name = not;
+pos = (402,266);
+},
+{
 name = sim.bottom;
 pos = (397,-100);
 },
@@ -257,6 +277,10 @@ pos = (397,-100);
 {
 name = minus.top;
 pos = (397,630);
+},
+{
+name = not;
+pos = (514,266);
 },
 {
 name = sim.bottom;
@@ -306,6 +330,10 @@ name = minus.top;
 pos = (330,630);
 },
 {
+name = not;
+pos = (377,276);
+},
+{
 name = sim.bottom;
 pos = (330,-100);
 },
@@ -351,6 +379,10 @@ pos = (397,-100);
 {
 name = minus.top;
 pos = (397,630);
+},
+{
+name = not;
+pos = (465,286);
 },
 {
 name = sim.bottom;

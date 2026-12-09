@@ -1911,7 +1911,7 @@ def expanded_actions_from_recipe(recipe_file):
     return recipe, recipe, parameters, actions, recipe_path_value, recipe_path_value
 
 
-def action_create_glyph(font, verbose=False, glyph=None, export=True, overwrite=False, color=None, layerSource=None, **_kwargs):
+def action_create_glyph(font, verbose=False, glyph=None, export=True, overwrite=False, color=None, layerSource=None, unicode=None, **_kwargs):
     # Alternates can inherit a complete master/intermediate-layer setup before
     # addComponents builds their outlines. Prepare copies before editing a target.
     source = glyph_for_name(font, layerSource) if layerSource else None
@@ -1933,6 +1933,8 @@ def action_create_glyph(font, verbose=False, glyph=None, export=True, overwrite=
             for key in source.userData.keys():
                 target.userData[key] = source.userData[key]
         target.export = bool(export)
+        if unicode is not None:
+            target.unicode = str(unicode)
         set_glyph_color(target, color)
         return target
 
@@ -5049,7 +5051,7 @@ def action_build_em_block(font, verbose=False, glyph=None, unicode=None, portion
         log("%s / %s: bounds=%s, advance=%s" % (glyph, master.name, bounds, layer.width), verbose)
 
 
-def action_prepare_less_relation_anchors(font, verbose=False, relation=None, overlayGlyph=None, **_kwargs):
+def action_prepare_less_relation_anchors(font, verbose=False, relation=None, overlayGlyph=None, anchorStem="tilde", **_kwargs):
     """Prepare only the attachment anchors needed by a less-based relation."""
     less = font.glyphs["less"]
     overlay_name = overlayGlyph or {"dot": "mathdot", "tilde": "tilde", "top": "minus"}[relation]
@@ -5082,9 +5084,9 @@ def action_prepare_less_relation_anchors(font, verbose=False, relation=None, ove
                 raise RuntimeError("Missing less minus.bottom: " + master.name)
             x, y = anchor_xy(reference)
             if relation == "tilde":
-                prepared.append((base, "tilde.bottom", (x,y)))
+                prepared.append((base, anchorStem+".bottom", (x,y)))
                 b = mark.bounds
-                prepared.append((mark, "_tilde", (b.origin.x+b.size.width/2, b.origin.y+b.size.height/2)))
+                prepared.append((mark, "_"+anchorStem, (b.origin.x+b.size.width/2, b.origin.y+b.size.height/2)))
             elif base.anchors["minus.top"] is None:
                 b = base.bounds
                 prepared.append((base, "minus.top", (x, 2*(b.origin.y+b.size.height/2)-y)))
@@ -5092,24 +5094,24 @@ def action_prepare_less_relation_anchors(font, verbose=False, relation=None, ove
                 raise RuntimeError("Missing minus _minus: " + master.name)
     if relation == "tilde":
         for layer in overlay.layers:
-            if layer.isMasterLayer or layer.anchors["_tilde"] is not None:
+            if layer.isMasterLayer or layer.anchors["_"+anchorStem] is not None:
                 continue
             if not layer.isSpecialLayer:
                 continue
             b = layer.bounds
-            prepared.append((layer, "_tilde", (b.origin.x+b.size.width/2, b.origin.y+b.size.height/2)))
+            prepared.append((layer, "_"+anchorStem, (b.origin.x+b.size.width/2, b.origin.y+b.size.height/2)))
     for layer, name, xy in prepared:
         if not set_layer_anchor(layer, name, xy):
             raise RuntimeError("Could not set " + name)
     log("Prepared %i relation anchors for %s." % (len(prepared), relation), verbose)
 
 
-def action_stack_less_or_greater(font, verbose=False, glyph=None, gap=100, **_kwargs):
+def action_stack_less_or_greater(font, verbose=False, glyph=None, gap=100, reverse=False, **_kwargs):
     """Stack less above a mirrored less, with the combined ink centered on the math axis."""
     source = font.glyphs["less"]
     target = font.glyphs[glyph]
     gap = float(gap)
-    if source is None or target is None or gap < 0:
+    if source is None or target is None or not math.isfinite(gap):
         raise RuntimeError("Missing glyph or invalid stack gap")
     for layer in target.layers:
         ref = source.layers[layer.layerId]
@@ -5125,9 +5127,10 @@ def action_stack_less_or_greater(font, verbose=False, glyph=None, gap=100, **_kw
         layer.shapes = [upper, lower]
         for item in (upper, lower):
             disable_component_alignment(item)
-        if not set_component_transform(upper, (1,0,0,1,0,axis+gap/2-b.origin.y)):
+        upper_scale, lower_scale = (-1, 1) if reverse else (1, -1)
+        if not set_component_transform(upper, (upper_scale,0,0,1,2*cx if reverse else 0,axis+gap/2-b.origin.y)):
             raise RuntimeError("Could not place upper less")
-        if not set_component_transform(lower, (-1,0,0,1,2*cx,axis-gap/2-b.origin.y-b.size.height)):
+        if not set_component_transform(lower, (lower_scale,0,0,1,0 if reverse else 2*cx,axis-gap/2-b.origin.y-b.size.height)):
             raise RuntimeError("Could not place lower greater")
         layer.width = ref.width
         log("%s/%s: stacked about math axis %s with gap %s." % (glyph, layer.name, axis, gap), verbose)
@@ -5162,7 +5165,154 @@ def action_stack_less_minus_greater(font, verbose=False, glyph=None, gap=50, **_
         log("%s/%s: centered minus on axis %s; gaps %s." % (glyph, layer.name, axis, gap), verbose)
 
 
+def action_stack_sim(font, verbose=False, glyph=None, gap=50, **_kwargs):
+    source = font.glyphs["sim"]
+    target = font.glyphs[glyph]
+    if source is None or target is None:
+        raise RuntimeError("Missing sim or target")
+    gap = float(gap)
+    for layer in target.layers:
+        ref = source.layers[layer.layerId] or source.layers[layer.associatedMasterId]
+        b = ref.bounds
+        axis = math_axis_for_layer(font, layer)
+        upper, lower = GSComponent("sim"), GSComponent("sim")
+        layer.shapes = [upper, lower]
+        for component, dy in ((upper, axis+gap/2-b.origin.y),
+                              (lower, axis-gap/2-b.origin.y-b.size.height)):
+            disable_component_alignment(component)
+            if not set_component_transform(component, (1,0,0,1,0,dy)):
+                raise RuntimeError("Could not place sim")
+        layer.width = ref.width
+        log("%s/%s: stacked sim at axis %s with gap %s." % (glyph, layer.name, axis, gap), verbose)
+
+
+def action_prepare_greater_equivalent(font, verbose=False, **_kwargs):
+    less, greater, sim = (font.glyphs[n] for n in ("less", "greater", "sim"))
+    for master in font.masters:
+        source, target, mark = (g.layers[master.id] for g in (less, greater, sim))
+        a = source.anchors["sim.bottom"]
+        if a is None:
+            raise RuntimeError("Missing less.sim.bottom")
+        sb, tb = source.bounds, target.bounds
+        x = tb.origin.x+tb.size.width/2 - (a.position.x-sb.origin.x-sb.size.width/2)
+        y = tb.origin.y+tb.size.height/2 + (a.position.y-sb.origin.y-sb.size.height/2)
+        if not set_layer_anchor(target, "sim.bottom", (x,y)):
+            raise RuntimeError("Could not set greater.sim.bottom")
+        if mark.anchors["_sim"] is None:
+            b = mark.bounds
+            set_layer_anchor(mark, "_sim", (b.origin.x+b.size.width/2,b.origin.y+b.size.height/2))
+
+
+def action_copy_aligned_sidebearings(font, verbose=False, glyph=None, sourceGlyph=None, **_kwargs):
+    target, source = font.glyphs[glyph], font.glyphs[sourceGlyph]
+    target.leftMetricsKey = None
+    target.rightMetricsKey = None
+    for layer in target.layers:
+        ref = matching_layer(source, layer)
+        if ref is None:
+            raise RuntimeError("Missing spacing reference layer")
+        layer.leftMetricsKey = None
+        layer.rightMetricsKey = None
+        layer.doAlignComponents()
+        left = float(ref.LSB) - float(layer.LSB)
+        right = float(ref.RSB) - float(layer.RSB)
+        layer.leftMetricsKey = "=%+g" % left
+        layer.rightMetricsKey = "=%+g" % right
+        layer.syncMetrics()
+        layer.updateMetrics()
+        if abs(layer.LSB-ref.LSB)>1 or abs(layer.RSB-ref.RSB)>1:
+            raise RuntimeError("Could not copy aligned spacing")
+
+
+def action_build_multiply_from_plus(font, verbose=False, glyph='multiply', sizeBlend=1., sizeScale=1., **_kwargs):
+    """Fit a square smart cross at 45 degrees to plus's vertical ink bounds."""
+    sizeScale = float(sizeScale)
+    if not 0 < sizeScale <= 1:
+        raise ValueError('sizeScale must be positive and at most one')
+    sizeBlend = float(sizeBlend)
+    if not 0 <= sizeBlend <= 1:
+        raise ValueError('sizeBlend must be between zero and one')
+    source = glyph_for_name(font, 'plus')
+    if source is None:
+        raise RuntimeError('Missing plus')
+    plan = []
+    for layer in source.layers:
+        components = [c for c in layer_components(layer) if component_name(c) == '_smart.plus']
+        if len(components) != 1:
+            raise RuntimeError('Expected one _smart.plus in plus/' + str(layer.name))
+        c = components[0]
+        thickness = component_axis_value(font, c, 'Hthickness')
+        if thickness is None or any(smart_axis_id_for_component(font,c,name) is None
+                                    for name in ('Width','Height','Hthickness','Vthickness')):
+            raise RuntimeError('Missing plus smart axes')
+        low, high, center_y = bounds_y_values(layer)
+        _, _, center_x = bounds_x_values(layer)
+        if low is None or high <= low:
+            raise RuntimeError('Empty plus bounds')
+        plan.append((layer_id(layer), thickness, low, high, center_x, layer.width, component_axis_value(font,c,'Width'), component_axis_value(font,c,'Height')))
+    target = action_create_glyph(font, glyph=glyph, overwrite=True, layerSource='plus', unicode='00D7')
+    action_add_components(font, glyph=glyph, components=['_smart.plus'])
+    for lid, thickness, low, high, center_x, width, source_width, source_height in plan:
+        layer = target.layers[lid]
+        c = list(layer_components(layer))[0]
+        disable_component_alignment(c)
+        for name in ('Hthickness','Vthickness'):
+            if not set_component_smart_value(c,smart_axis_id_for_component(font,c,name),thickness):
+                raise RuntimeError('Failed thickness setting')
+        if not set_component_rotation(c,45):
+            raise RuntimeError('Failed rotation')
+        for name, value in [('Width',source_width),('Height',source_height)]:
+            if not set_component_smart_value(c,smart_axis_id_for_component(font,c,name),value):
+                raise RuntimeError('Failed reference size setting')
+        ref_bottom, ref_top, _ = bounds_y_values(c)
+        original_height = ref_top-ref_bottom
+        desired_height = (original_height*(1-sizeBlend)+(high-low)*sizeBlend)*sizeScale
+        middle = (low+high)/2.
+        low, high = middle-desired_height/2., middle+desired_height/2.
+        def measure(size):
+            for name in ('Width','Height'):
+                if not set_component_smart_value(c,smart_axis_id_for_component(font,c,name),size):
+                    raise RuntimeError('Failed size setting')
+            bottom, top, _ = bounds_y_values(c)
+            return top-bottom
+        wanted = high-low
+        left, right = max(1., thickness), max(1000., wanted*3.)
+        if measure(left) > wanted or measure(right) < wanted:
+            raise RuntimeError('Cannot bracket square smart size for ' + str(layer.name))
+        best = None
+        for _ in range(36):
+            size = (left+right)/2.
+            height = measure(size)
+            candidate = (abs(height-wanted), size)
+            if best is None or candidate < best:
+                best = candidate
+            if height < wanted:
+                left = size
+            else:
+                right = size
+        measure(best[1])
+        for _ in range(3):
+            bottom, top, _ = bounds_y_values(c)
+            _, _, cx = bounds_x_values(c)
+            a,b,cc,d,tx,ty = transform_values(c)
+            if not set_component_transform(c,(a,b,cc,d,tx+center_x-cx,ty+(low+high-bottom-top)/2.)):
+                raise RuntimeError('Failed placement')
+        layer.width = width
+        bottom, top, _ = bounds_y_values(layer)
+        if max(abs(bottom-low),abs(top-high)) > 1.:
+            raise RuntimeError('Vertical bounds fit failed: %s %s' % ((bottom,top),(low,high)))
+        if component_axis_value(font,c,'Width') != component_axis_value(font,c,'Height'):
+            raise RuntimeError('Square smart values differ')
+        log('%s/%s: Width=Height=%s; thickness=%s; bounds=%s, plus=%s' %
+            (glyph,layer.name,best[1],thickness,(bottom,top),(low,high)),verbose)
+    return target
+
+
 ACTION_REGISTRY = {
+    "buildMultiplyFromPlus": action_build_multiply_from_plus,
+    "copyAlignedSidebearings": action_copy_aligned_sidebearings,
+    "prepareGreaterEquivalent": action_prepare_greater_equivalent,
+    "stackSim": action_stack_sim,
     "stackLessMinusGreater": action_stack_less_minus_greater,
     "stackLessOrGreater": action_stack_less_or_greater,
     "prepareLessRelationAnchors": action_prepare_less_relation_anchors,

@@ -24,7 +24,9 @@
 				<key>relation</key>
 				<string>tilde</string>
 				<key>overlayGlyph</key>
-				<string>_smart.tildecomb</string>
+				<string>sim</string>
+				<key>anchorStem</key>
+				<string>sim</string>
 			</dict>
 		</dict>
 		<dict>
@@ -52,7 +54,7 @@
 				<key>components</key>
 				<array>
 					<string>less</string>
-					<string>_smart.tildecomb</string>
+					<string>sim</string>
 				</array>
 			</dict>
 		</dict>
@@ -66,9 +68,9 @@
 				<key>glyph</key>
 				<string>lessorequivalent</string>
 				<key>component</key>
-				<string>_smart.tildecomb</string>
+				<string>sim</string>
 				<key>anchor</key>
-				<string>tilde.bottom</string>
+				<string>sim.bottom</string>
 			</dict>
 		</dict>
 		<dict>
@@ -83,7 +85,7 @@
 				<key>components</key>
 				<array>
 					<string>less</string>
-					<string>_smart.tildecomb</string>
+					<string>sim</string>
 				</array>
 			</dict>
 		</dict>
