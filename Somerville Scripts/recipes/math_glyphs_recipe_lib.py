@@ -5308,7 +5308,85 @@ def action_build_multiply_from_plus(font, verbose=False, glyph='multiply', sizeB
     return target
 
 
+def action_restore_horizontal_arrow_defaults(font, verbose=False, glyph=None, overwrite=False,
+                                             snapshot='horizontal_arrow_defaults.json', **_kwargs):
+    """Restore the reviewed horizontal design; dependencies retain later edits."""
+    import json
+    snapshot_path = os.path.join(os.path.dirname(__file__), snapshot)
+    with open(snapshot_path, encoding='utf-8') as stream:
+        archive = json.load(stream)
+    if set(str(m.id) for m in font.masters) != set(archive['masters']):
+        raise RuntimeError('Horizontal arrow snapshot belongs to a different master set.')
+    records = archive['glyphs']
+    names = [glyph] if glyph else archive['horizontal'] + archive['helpers']
+    if any(name not in records for name in names):
+        raise RuntimeError('Missing horizontal arrow snapshot.')
+    if not overwrite:
+        for name in names:
+            if font.glyphs[name] is not None and not glyph_is_empty(font.glyphs[name]):
+                raise RecipeStopped('Glyph %s already exists. Enable Overwrite glyphs to replace it.' % name)
+    needed = set(names)
+    pending = list(names)
+    while pending:
+        name = pending.pop()
+        for layer in records[name]['layers']:
+            for shape in layer.get('shapes', []):
+                dependency = shape.get('ref')
+                if dependency in records and dependency not in needed and font.glyphs[dependency] is None:
+                    needed.add(dependency)
+                    pending.append(dependency)
+    # Load through the font reader, which resolves intermediate-layer axis
+    # coordinates. Parsing standalone glyph dictionaries bypasses that context.
+    from GlyphsApp import GSFont
+    source_path = os.path.join(os.path.dirname(__file__), 'horizontal_arrow_defaults.glyphspackage')
+    source_font = GSFont(source_path)
+    parsed = {}
+    for name in sorted(needed):
+        source = source_font.glyphs[name]
+        if source is None:
+            raise RuntimeError('Missing native horizontal arrow source: ' + name)
+        parsed[name] = source.copyWithOptions_(63)
+    # Smart-axis IDs are local to a loaded font. The native file stores axis
+    # names, but its reader resolves those names to the donor's in-memory IDs.
+    # Translate explicit settings before attaching copied layers to this font.
+    for native in parsed.values():
+        for layer in native.layers:
+            for component in layer.components:
+                settings = component.pieceSettings()
+                if not settings:
+                    continue
+                base_name = str(component.componentName)
+                source_base = source_font.glyphs[base_name]
+                target_base = font.glyphs[base_name] or parsed.get(base_name)
+                if source_base is None or target_base is None:
+                    raise RuntimeError('Missing smart component source: ' + base_name)
+                target_axes = {str(axis.name): str(axis.id) for axis in target_base.axes}
+                axis_ids = {str(axis.id): target_axes[str(axis.name)]
+                            for axis in source_base.axes if str(axis.name) in target_axes}
+                component.setPieceSettings_({axis_ids.get(str(key), str(key)): val
+                                             for key, val in settings.items()})
+    for name, native in parsed.items():
+        existing = font.glyphs[name]
+        if existing is None:
+            font.addGlyph_(native)
+        else:
+            from Foundation import NSMutableDictionary
+            layers = NSMutableDictionary.dictionary()
+            for layer in native.layers:
+                layers[str(layer.layerId)] = layer.copy()
+            existing.setLayers_(layers)
+            for key in ('leftMetricsKey','rightMetricsKey','widthMetricsKey'):
+                setattr(existing, key, getattr(native,key,None))
+            for key in list(existing.userData.keys()):
+                del existing.userData[key]
+            for key in native.userData.keys():
+                existing.userData[key] = native.userData[key]
+        log('Restored horizontal arrow default: ' + name, verbose)
+    return sorted(parsed)
+
+
 ACTION_REGISTRY = {
+    "restoreHorizontalArrowDefaults": action_restore_horizontal_arrow_defaults,
     "buildMultiplyFromPlus": action_build_multiply_from_plus,
     "copyAlignedSidebearings": action_copy_aligned_sidebearings,
     "prepareGreaterEquivalent": action_prepare_greater_equivalent,
@@ -5388,7 +5466,7 @@ def run_action(font, action, verbose=False, overwrite_glyphs=False):
     if function is None:
         raise RuntimeError("Unknown recipe function: %s" % function_name)
     arguments = dict(action.get("arguments", {}))
-    if function_name in ("createGlyph", "createSmartOverlay", "createSmartComponentVariants", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements"):
+    if function_name in ("createGlyph", "createSmartOverlay", "createSmartComponentVariants", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements", "restoreHorizontalArrowDefaults"):
         arguments["overwrite"] = bool(overwrite_glyphs)
     return function(font, verbose=verbose, **arguments)
 
@@ -5399,7 +5477,7 @@ def glyph_names_touched_by_action(action):
 
     function_name = action.get("function")
     arguments = dict(action.get("arguments", {}))
-    if function_name in ("createGlyph", "createSmartOverlay", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements"):
+    if function_name in ("createGlyph", "createSmartOverlay", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements", "restoreHorizontalArrowDefaults"):
         glyph_name = arguments.get("glyph")
         return [glyph_name] if glyph_name else []
 

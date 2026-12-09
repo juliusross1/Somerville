@@ -130,13 +130,6 @@
 \definetypeface[somerville-regular-ss16][rm][serif][somerville-regular-text][default]
 \definetypeface[somerville-regular-ss16][mm][math][somerville-regular-ss16][default]
 
-\definefontfeature[somerville-ss17][ss17=yes]
-\starttypescript[math][somerville-regular-ss17]
-  \definefontsynonym[MathRoman][file:SomervilleMathVF.ttf]
-    [features={math\mathsizesuffix,mathextra,somerville-regular-math-axes,somerville-ss17}]
-\stoptypescript
-\definetypeface[somerville-regular-ss17][rm][serif][somerville-regular-text][default]
-\definetypeface[somerville-regular-ss17][mm][math][somerville-regular-ss17][default]
 
 \setupSomerville
   {instance=regular,Width=107}
@@ -765,7 +758,7 @@ f' = u'' = g'''= u''''
 \stopformula
 \stopbuffer
 
-\ShowSample[dockedhorizontalarrows][title={ss17 = yes},font={somerville-regular-ss17,12pt}]
+\ShowSample[dockedhorizontalarrows][title={Default docked arrows},font={somerville-regular,12pt}]
 
 \section{Extended Arrows}
 
@@ -927,7 +920,7 @@ The simplest usage in {\CONTEXT} is with
 \noindent Omit the width/weight suffix for regular width/weight. To use the OpenType features in \at{page}[tab:somerville-math-features] set them in \type{mathextra}:
 
 \starttyping
-\definefontfeature[mathextra][ss16=yes,ss17=yes]
+\definefontfeature[mathextra][ss16=yes]
 \input type-imp-somerville.mkxl
 \setupbodyfont[somerville]
 \stoptyping
@@ -985,7 +978,7 @@ The simplest usage in {\CONTEXT} is with
 
 % \noindent It is also possible to start from a name instance and override individual axes, and set features:
 % \starttyping
-% \definefontfeature[myfeatures][ss17=yes]
+% \definefontfeature[myfeatures][ss16=yes]
 % \setupSomerville
 %   {instance=micro-semicondensed,Arrow Head=200,mathfeatures=myfeatures}
 %   {somerville-micro-semicondensed-largearrowheads}
@@ -1101,7 +1094,6 @@ and \emph{some italic text}.  Here is some mathematics in Somerville:
 \NC \type{ss13} \NC Alternate X \NR
 \NC \type{ss15} \NC Serif Symbols \NR
 \NC \type{ss16} \NC White Rim Alternates \NR
-\NC \type{ss17} \NC Docked Arrows \NR
 \NC \type{ssty} \NC Mathematical script and scriptscript forms \NR
 \NC \type{zero} \NC Slashed zero \NR
 \HL
