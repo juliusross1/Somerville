@@ -5857,7 +5857,132 @@ def action_build_three_bucket_horizontal_arrows(font, verbose=False, glyph=None,
                         report_path=reportPath, verbose=verbose)
 
 
+def action_build_mirrored_horizontal_parts(font, verbose=False, overwrite=False, **kwargs):
+    import importlib.util
+    path = os.path.join(os.path.dirname(__file__), '..', 'arrows', 'mirrored_horizontal_parts.py')
+    spec = importlib.util.spec_from_file_location('mirrored_horizontal_parts_recipe', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.build(font, overwrite=overwrite, verbose=verbose, **kwargs)
+
+
+def action_build_rotated_vertical_arrows(font, verbose=False, overwrite=False, **kwargs):
+    import importlib.util
+    path = os.path.join(os.path.dirname(__file__), '..', 'arrows', 'rotated_vertical_arrows.py')
+    spec = importlib.util.spec_from_file_location('rotated_vertical_recipes', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.build(font, overwrite=overwrite, verbose=verbose, **kwargs)
+
+
+def action_arrange_comparison_over_equal(font, verbose=False, **kwargs):
+    import importlib.util
+    path = os.path.join(os.path.dirname(__file__), 'comparison_over_equal.py')
+    spec = importlib.util.spec_from_file_location('comparison_over_equal_recipe', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.run(font, helpers=globals(), verbose=verbose, **kwargs)
+
+
+def action_build_circle_on_right_arrow(font, verbose=False, overwrite=False, **kwargs):
+    import importlib.util
+    path=os.path.join(os.path.dirname(__file__),'..','arrows','circle_on_right_arrow.py')
+    spec=importlib.util.spec_from_file_location('circle_on_arrow_recipe',path)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module.build(font,helpers=globals(),overwrite=overwrite,verbose=verbose,**kwargs)
+
+
+def action_build_mirrored_tip_arrow(font, verbose=False, overwrite=False, **kwargs):
+    import importlib.util
+    path=os.path.join(os.path.dirname(__file__),'..','arrows','mirrored_tip_arrows.py')
+    spec=importlib.util.spec_from_file_location('mirrored_tip_recipe',path)
+    module=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.build(font,verbose=verbose,overwrite=overwrite,**kwargs)
+
+
+def action_build_diagonal_arrow_family(font, verbose=False, overwrite=False, **kwargs):
+    import importlib.util
+    path = os.path.join(os.path.dirname(__file__), '..', 'arrows', 'diagonal_arrow_family.py')
+    spec = importlib.util.spec_from_file_location('diagonal_arrow_family_recipe', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.build(font, overwrite=overwrite, verbose=verbose, **kwargs)
+
+
+def action_build_rotated_northeast_arrow(font, verbose=False, overwrite=False, **kwargs):
+    import importlib.util
+    path = os.path.join(os.path.dirname(__file__), '..', 'arrows', 'rotated_northeast_arrow.py')
+    spec = importlib.util.spec_from_file_location('rotated_northeast_recipe', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    result = module.build(font, overwrite=overwrite, verbose=verbose, **kwargs)
+    module.verify(font)
+    return result
+
+
+def action_build_rotated_up_arrow(font, verbose=False, overwrite=False, **kwargs):
+    import importlib.util
+    path=os.path.join(os.path.dirname(__file__),"..","arrows","rotated_uparrow.py")
+    spec=importlib.util.spec_from_file_location("rotated_uparrow_recipe",path)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module.build(font,overwrite=overwrite,verbose=verbose,**kwargs)
+
+
+def action_arrange_double_colon_equal(font, verbose=False, **kwargs):
+    import importlib.util
+    path=os.path.join(os.path.dirname(__file__),"double_colon_equal.py")
+    spec=importlib.util.spec_from_file_location("double_colon_equal_recipe_runtime",path)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module.run(font,helpers=globals(),verbose=verbose,**kwargs)
+
+
+def _equivalence_dot_module():
+    import importlib.util
+    path=os.path.join(os.path.dirname(os.path.dirname(__file__)),"math","equivalence_dot_recipes.py")
+    spec=importlib.util.spec_from_file_location("equivalence_dot_recipes",path)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module
+
+
+def action_prepare_equivalence_dot_anchors(font,verbose=False,**kwargs):
+    return _equivalence_dot_module().prepare_anchors(font,globals(),verbose=verbose,**kwargs)
+
+
+def action_build_equivalence_four_dot_mark(font,verbose=False,**kwargs):
+    return _equivalence_dot_module().build_four_dot_mark(font,globals(),verbose=verbose,**kwargs)
+
+
+def action_build_auto_colon_equals(font, verbose=False, **kwargs):
+    import importlib.util
+    path=os.path.join(os.path.dirname(__file__),"auto_colon_equals.py")
+    spec=importlib.util.spec_from_file_location("auto_colon_equals_recipe",path)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module.run(font,helpers=globals(),verbose=verbose,**kwargs)
+
+
+def action_arrange_stacked_double_line_relation(font,verbose=False,**kwargs):
+    import importlib.util
+    path=os.path.join(os.path.dirname(__file__),"stacked_double_line_relations.py")
+    spec=importlib.util.spec_from_file_location("stacked_double_line_relations_recipe",path)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module.run(font,helpers=globals(),verbose=verbose,**kwargs)
+
+
 ACTION_REGISTRY = {
+    "arrangeComparisonOverEqual": action_arrange_comparison_over_equal,
+    "buildRotatedVerticalArrows": action_build_rotated_vertical_arrows,
+    "buildMirroredHorizontalParts": action_build_mirrored_horizontal_parts,
+    "arrangeStackedDoubleLineRelation": action_arrange_stacked_double_line_relation,
+    "buildAutoColonEquals": action_build_auto_colon_equals,
+    "prepareEquivalenceDotAnchors": action_prepare_equivalence_dot_anchors,
+    "buildEquivalenceFourDotMark": action_build_equivalence_four_dot_mark,
+    "buildRotatedUpArrow": action_build_rotated_up_arrow,
+    "buildRotatedNorthEastArrow": action_build_rotated_northeast_arrow,
+    "buildDiagonalArrowFamily": action_build_diagonal_arrow_family,
+    "buildMirroredTipArrow": action_build_mirrored_tip_arrow,
+    "buildCircleOnRightArrow": action_build_circle_on_right_arrow,
+    "arrangeDoubleColonEqual": action_arrange_double_colon_equal,
     "stackThreeRightArrows": action_stack_three_right_arrows,
     "buildUptack": action_build_uptack,
     "arrangeColonEquals": action_arrange_colonequals,
@@ -5950,7 +6075,9 @@ def run_action(font, action, verbose=False, overwrite_glyphs=False):
     if function is None:
         raise RuntimeError("Unknown recipe function: %s" % function_name)
     arguments = dict(action.get("arguments", {}))
-    if function_name in ("createGlyph", "createSmartOverlay", "createSmartComponentVariants", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements", "restoreHorizontalArrowDefaults", "buildDoubleTailArrow", "setStackedAttachmentAnchors", "buildThreeBucketHorizontalArrows"):
+    if function_name in ("buildDiagonalArrowFamily", "buildMirroredTipArrow", "buildCircleOnRightArrow"):
+        arguments["overwrite"] = bool(overwrite_glyphs)
+    if function_name in ("createGlyph", "createSmartOverlay", "createSmartComponentVariants", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements", "restoreHorizontalArrowDefaults", "buildDoubleTailArrow", "setStackedAttachmentAnchors", "buildThreeBucketHorizontalArrows", "buildRotatedUpArrow", "buildRotatedNorthEastArrow", "buildMirroredHorizontalParts", "buildRotatedVerticalArrows", "buildEquivalenceFourDotMark"):
         arguments["overwrite"] = bool(overwrite_glyphs)
     return function(font, verbose=verbose, **arguments)
 
@@ -5961,9 +6088,33 @@ def glyph_names_touched_by_action(action):
 
     function_name = action.get("function")
     arguments = dict(action.get("arguments", {}))
+    if function_name == "buildMirroredTipArrow":
+        return [arguments['glyph']]
+    if function_name == "buildCircleOnRightArrow":
+        return ['rightArrow','rightArrowWithSmallCircle']
+    if function_name == "buildAutoColonEquals":
+        return [arguments.get("glyph","colonequals"),"_colonEqual.ratio","_colonEqual.equal"]
+    if function_name == "buildRotatedVerticalArrows":
+        import json
+        with open(os.path.join(os.path.dirname(__file__), "..", "arrows", "rotated_vertical_inventory.json")) as stream:
+            rows = json.load(stream)
+        return [n for r in rows if not arguments.get("glyph") or arguments["glyph"] == r["glyph"] for n in (r["glyph"], "_vertical."+r["glyph"]+".mid", "_vertical."+r["glyph"]+".leftEnd", "_vertical."+r["glyph"]+".rightEnd")]
+    if function_name == "buildMirroredHorizontalParts":
+        return ["leftTwoHeadedArrowFromBar", "leftTwoHeadedArrowFromBar.lft.horizontal", "leftTwoHeadedArrowFromBar.rgt.horizontal"]
+    if function_name == "buildRotatedUpArrow":
+        return ["upArrow","_upArrow.tail","_upArrow.mid","_upArrow.head"]
+    if function_name == "buildRotatedNorthEastArrow":
+        return ["northEastArrow", "_northEastArrow.tail", "_northEastArrow.mid", "_northEastArrow.head"]
+    if function_name == "buildDiagonalArrowFamily":
+        import importlib.util
+        path = os.path.join(os.path.dirname(__file__), '..', 'arrows', 'diagonal_arrow_family.py')
+        spec = importlib.util.spec_from_file_location('diagonal_family_inventory', path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return [n for n, _ in module.ROWS if n != 'northEastArrow'] + list(module.NEW_HELPERS)
     if function_name == "buildThreeBucketHorizontalArrows":
         return [arguments["glyph"]] if arguments.get("glyph") else list(arguments.get("glyphs", []))
-    if function_name in ("createGlyph", "createSmartOverlay", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements", "restoreHorizontalArrowDefaults", "buildDoubleTailArrow", "setStackedAttachmentAnchors"):
+    if function_name in ("createGlyph", "createSmartOverlay", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements", "restoreHorizontalArrowDefaults", "buildDoubleTailArrow", "setStackedAttachmentAnchors", "buildEquivalenceFourDotMark"):
         glyph_name = arguments.get("glyph")
         return [glyph_name] if glyph_name else []
 

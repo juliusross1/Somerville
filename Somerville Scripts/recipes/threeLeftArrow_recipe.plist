@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>formatVersion</key><integer>1</integer>
+  <key>kind</key><string>recipe</string>
+  <key>name</key><string>threeLeftArrow</string>
+  <key>deferSpacingRefresh</key><true/>
+  <key>description</key><string>U+2B31: leftward counterpart of threeRightArrow. Copy every layer and replace the three rightArrow components with leftArrow, preserving transforms, stack spacing, automatic alignment, and inherited Arrow Length/Head variation. No extra helpers.</string>
+  <key>actions</key><array><dict>
+    <key>type</key><string>call</string>
+    <key>function</key><string>copyGlyphWithComponentReplacements</string>
+    <key>arguments</key><dict>
+      <key>glyph</key><string>threeLeftArrow</string>
+      <key>sourceGlyph</key><string>threeRightArrow</string>
+      <key>unicode</key><string>2B31</string>
+      <key>componentReplacements</key><dict><key>rightArrow</key><string>leftArrow</string></dict>
+    </dict>
+  </dict></array>
+</dict></plist>

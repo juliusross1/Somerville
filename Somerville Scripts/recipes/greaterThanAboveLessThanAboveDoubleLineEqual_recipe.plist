@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>formatVersion</key>
+	<integer>1</integer>
+	<key>kind</key>
+	<string>recipe</string>
+	<key>name</key>
+	<string>greaterThanAboveLessThanAboveDoubleLineEqual</string>
+	<key>deferSpacingRefresh</key>
+	<true/>
+	<key>description</key>
+	<string>U+2A92: greater above less above two minus bars, in explicit top-to-bottom order; comparison spacing from lessorgreater, pair-bar spacing half equal, centered on the math axis.</string>
+	<key>actions</key>
+	<array>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>createGlyph</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>greaterThanAboveLessThanAboveDoubleLineEqual</string>
+				<key>unicode</key>
+				<string>2A92</string>
+				<key>export</key>
+				<true/>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>arrangeStackedDoubleLineRelation</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>greaterThanAboveLessThanAboveDoubleLineEqual</string>
+				<key>gap</key>
+				<integer>50</integer>
+				<key>comparisonGapSourceGlyph</key>
+				<string>lessorgreater</string>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

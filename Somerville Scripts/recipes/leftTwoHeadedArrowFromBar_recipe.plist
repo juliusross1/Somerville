@@ -8,70 +8,20 @@
 	<string>recipe</string>
 	<key>name</key>
 	<string>leftTwoHeadedArrowFromBar</string>
-	<key>refreshMetricsMastersOnly</key>
-	<true/>
 	<key>actions</key>
 	<array>
 		<dict>
 			<key>type</key>
 			<string>call</string>
 			<key>function</key>
-			<string>createGlyph</string>
+			<string>buildMirroredHorizontalParts</string>
 			<key>arguments</key>
-			<dict>
-				<key>glyph</key>
-				<string>leftTwoHeadedArrowFromBar</string>
-				<key>export</key>
-				<true/>
-			</dict>
-		</dict>
-		<dict>
-			<key>type</key>
-			<string>call</string>
-			<key>function</key>
-			<string>addComponent</string>
-			<key>arguments</key>
-			<dict>
-				<key>glyph</key>
-				<string>leftTwoHeadedArrowFromBar</string>
-				<key>component</key>
-				<string>rightTwoHeadedArrowFromBar</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>type</key>
-			<string>call</string>
-			<key>function</key>
-			<string>flipComponentsAcrossYAxis</string>
-			<key>arguments</key>
-			<dict>
-				<key>glyph</key>
-				<string>leftTwoHeadedArrowFromBar</string>
-				<key>components</key>
-				<array>
-					<string>rightTwoHeadedArrowFromBar</string>
-				</array>
-				<key>requireAll</key>
-				<true/>
-			</dict>
-		</dict>
-		<dict>
-			<key>type</key>
-			<string>call</string>
-			<key>function</key>
-			<string>enableComponentAlignment</string>
-			<key>arguments</key>
-			<dict>
-				<key>glyph</key>
-				<string>leftTwoHeadedArrowFromBar</string>
-				<key>components</key>
-				<array>
-					<string>rightTwoHeadedArrowFromBar</string>
-				</array>
-			</dict>
+			<dict/>
 		</dict>
 	</array>
 	<key>description</key>
-	<string>U+2B36: horizontal mirror of rightTwoHeadedArrowFromBar (U+2905), with automatic alignment enabled.</string>
+	<string>U+2B36: reflected path ends with the shared SL shaft, all three components automatically aligned with positive transforms. Two non-exporting end helpers carry Arrow Head; the shared middle carries Arrow Length.</string>
+	<key>deferSpacingRefresh</key>
+	<true/>
 </dict>
 </plist>

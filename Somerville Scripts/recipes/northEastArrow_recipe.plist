@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>formatVersion</key><integer>1</integer>
+  <key>kind</key><string>recipe</string>
+  <key>name</key><string>northEastArrow</string>
+  <key>deferSpacingRefresh</key><true/>
+  <key>description</key>
+  <string>U+2197 from rightArrow's normalized horizontal parts. Rotate 47.9 degrees at SemiCondensed and 37.5 at SemiExpanded. Solve shaft length for 90% of the corresponding upArrow's ink height at both widths, at each ARLN/ARHD control. Build non-exporting tail/middle/head helpers; center ink at y=265 with symmetric equal-based sidebearings. No save or export.</string>
+  <key>actions</key>
+  <array><dict>
+    <key>type</key><string>call</string>
+    <key>function</key><string>buildRotatedNorthEastArrow</string>
+    <key>arguments</key><dict><key>matchUpArrowHeightSemiExpanded</key><true/><key>semiExpandedHeightRatio</key><real>0.9</real><key>matchUpArrowHeightSemiCondensed</key><true/><key>semiCondensedHeightRatio</key><real>0.9</real></dict>
+  </dict></array>
+</dict>
+</plist>
