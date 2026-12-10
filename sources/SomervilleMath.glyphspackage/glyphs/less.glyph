@@ -5,6 +5,14 @@ layers = (
 {
 anchors = (
 {
+name = "#entry";
+pos = (0,265);
+},
+{
+name = "#exit";
+pos = (290,265);
+},
+{
 name = _center;
 pos = (402,266);
 },
@@ -55,6 +63,14 @@ width = 660;
 },
 {
 anchors = (
+{
+name = "#entry";
+pos = (0,265);
+},
+{
+name = "#exit";
+pos = (330,265);
+},
 {
 name = _center;
 pos = (367,266);
@@ -107,6 +123,14 @@ width = 660;
 {
 anchors = (
 {
+name = "#entry";
+pos = (0,266);
+},
+{
+name = "#exit";
+pos = (380,266);
+},
+{
 name = _center;
 pos = (389,266);
 },
@@ -157,6 +181,14 @@ width = 794;
 },
 {
 anchors = (
+{
+name = "#entry";
+pos = (0,265);
+},
+{
+name = "#exit";
+pos = (290,265);
+},
 {
 name = _center;
 pos = (402,266);
@@ -209,6 +241,14 @@ width = 660;
 {
 anchors = (
 {
+name = "#entry";
+pos = (0,265);
+},
+{
+name = "#exit";
+pos = (340,265);
+},
+{
 name = _center;
 pos = (402,266);
 },
@@ -218,7 +258,7 @@ pos = (402,266);
 },
 {
 name = dot;
-pos = (627,266);
+pos = (290,266);
 },
 {
 name = minus.bottom;
@@ -259,6 +299,14 @@ width = 794;
 },
 {
 anchors = (
+{
+name = "#entry";
+pos = (0,265);
+},
+{
+name = "#exit";
+pos = (290,265);
+},
 {
 name = _center;
 pos = (514,266);
@@ -311,6 +359,14 @@ width = 794;
 {
 anchors = (
 {
+name = "#entry";
+pos = (0,265);
+},
+{
+name = "#exit";
+pos = (350,265);
+},
+{
 name = _center;
 pos = (367,266);
 },
@@ -362,6 +418,14 @@ width = 660;
 {
 anchors = (
 {
+name = "#entry";
+pos = (0,265);
+},
+{
+name = "#exit";
+pos = (410,265);
+},
+{
 name = _center;
 pos = (425,266);
 },
@@ -383,7 +447,7 @@ pos = (397,630);
 },
 {
 name = not;
-pos = (465,286);
+pos = (465,265);
 },
 {
 name = sim.bottom;

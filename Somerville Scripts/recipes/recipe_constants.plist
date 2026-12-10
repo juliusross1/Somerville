@@ -34,6 +34,9 @@
     <integer>30</integer>
     <key>VerticalArrowMiddleConnector</key>
     <integer>450</integer>
+    <!-- Tiny outline overlap at normalized horizontal component joins. -->
+    <key>HorizontalArrowJoinOverlap</key>
+    <integer>1</integer>
     <key>GeneratedColor</key>
     <string>orange</string>
   </dict>
@@ -45,6 +48,12 @@
       <string>*SemiCondensed*</string>
       <key>constants</key>
       <dict>
+        <key>HorizontalArrowLength100</key>
+        <integer>1000</integer>
+        <key>HorizontalArrowLength130</key>
+        <integer>1240</integer>
+        <key>HorizontalArrowLength150</key>
+        <integer>1400</integer>
         <key>StandardArrowLength</key>
         <integer>1600</integer>
         <key>LongArrowLength</key>
@@ -60,6 +69,12 @@
       <string>*SemiExpanded*</string>
       <key>constants</key>
       <dict>
+        <key>HorizontalArrowLength100</key>
+        <integer>1200</integer>
+        <key>HorizontalArrowLength130</key>
+        <integer>1550</integer>
+        <key>HorizontalArrowLength150</key>
+        <integer>1700</integer>
         <key>StandardArrowLength</key>
         <integer>1900</integer>
         <key>LongArrowLength</key>

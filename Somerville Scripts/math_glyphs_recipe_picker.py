@@ -168,6 +168,11 @@ def created_glyph_names(file_name, actions=None):
             glyph_name = arguments.get("glyph")
             if glyph_name:
                 names.append(glyph_name)
+        elif function_name == "buildThreeBucketHorizontalArrows":
+            if arguments.get("glyph"):
+                names.append(arguments["glyph"])
+            else:
+                names.extend(arguments.get("glyphs", []))
         elif function_name == "createSmartComponentVariants":
             names.extend(variant_export_names(arguments))
     return unique_names(names)

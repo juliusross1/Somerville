@@ -2003,7 +2003,7 @@ def replace_smart_glyph_axes_and_layers(existing, copied):
 
 def action_copy_glyph_with_component_replacements(
     font, verbose=False, glyph=None, sourceGlyph=None, componentReplacements=None,
-    glyphReplacements=None, overwrite=False, onlyIfMissing=False, **_kwargs
+    glyphReplacements=None, overwrite=False, onlyIfMissing=False, unicode=None, **_kwargs
 ):
     """Copy a glyph's complete layer structure, replacing named dependencies only.
 
@@ -2134,6 +2134,8 @@ def action_copy_glyph_with_component_replacements(
         result = existing
     if production_name:
         result.productionName = replace_string(production_name)
+    if unicode is not None:
+        result.unicode = str(unicode)
     log("%s: copied all %i layers from %s; replaced %i component references."
         % (glyph, len(result.layers), sourceGlyph, changed), verbose)
     return result
@@ -2818,6 +2820,7 @@ def action_set_component_anchor(
     glyph=None,
     component=None,
     anchor=None,
+    componentIndices=None,
     **_kwargs
 ):
     target_glyph = glyph_for_name(font, glyph)
@@ -2832,8 +2835,9 @@ def action_set_component_anchor(
     missing = 0
     for layer in target_glyph.layers:
         matching_components = [
-            item for item in layer_components(layer)
+            item for index, item in enumerate(layer_components(layer))
             if component_name(item) == component
+            and (componentIndices is None or index in componentIndices)
         ]
         if not matching_components:
             missing += 1
@@ -5136,7 +5140,7 @@ def action_stack_less_or_greater(font, verbose=False, glyph=None, gap=100, rever
         log("%s/%s: stacked about math axis %s with gap %s." % (glyph, layer.name, axis, gap), verbose)
 
 
-def action_stack_less_minus_greater(font, verbose=False, glyph=None, gap=50, **_kwargs):
+def action_stack_less_minus_greater(font, verbose=False, glyph=None, gap=50, doubleBars=False, **_kwargs):
     target = font.glyphs[glyph]
     less = font.glyphs["less"]
     minus = font.glyphs["minus"]
@@ -5161,8 +5165,199 @@ def action_stack_less_minus_greater(font, verbose=False, glyph=None, gap=50, **_
         for component, transform in transforms:
             if not set_component_transform(component, transform):
                 raise RuntimeError("Could not place stacked component")
+        if doubleBars:
+            eq = font.glyphs["equal"].layers[layer.associatedMasterId]
+            clear_gap = max(0., (float(eq.bounds.size.height)-2*float(mb.size.height))/2.)
+            offset = (float(mb.size.height)+clear_gap)/2.
+            second = GSComponent("minus")
+            layer.addShape_(second)
+            disable_component_alignment(second)
+            for comp, dy in ((bar,offset),(second,-offset)):
+                set_component_transform(comp,(1,0,0,1,cx-mb.origin.x-mb.size.width/2,axis+dy-mb.origin.y-mb.size.height/2))
+            half = float(mb.size.height)+clear_gap/2.
+            set_component_transform(upper,(1,0,0,1,0,axis+half+gap-b.origin.y))
+            set_component_transform(lower,(-1,0,0,1,2*cx,axis-half-gap-b.origin.y-b.size.height))
         layer.width = ref.width
         log("%s/%s: centered minus on axis %s; gaps %s." % (glyph, layer.name, axis, gap), verbose)
+
+
+def action_stack_three_right_arrows(font, verbose=False, glyph=None, gap=50, **_kwargs):
+    from GlyphsApp import GSInstance
+    target, source = font.glyphs[glyph], font.glyphs["rightArrow"]
+    if target is None or source is None:
+        raise RuntimeError("Missing triple-arrow dependency")
+    axes=list(font.axes)
+    prepared=[]
+    for master in font.masters:
+        for length, head in ((200,100),(200,200)):
+            instance=GSInstance(); instance.setFont_(font)
+            for axis in axes:
+                value=float(master.axisValueValueForId_(str(axis.id)))
+                if str(axis.axisTag)=="ARHD": value=head
+                elif str(axis.axisTag)=="ARLN": value=length
+                instance.setAxisInternalValueValue_forId_(value,str(axis.id))
+            proxy=instance.interpolatedFontProxy
+            ref=proxy.glyphForName_("rightArrow").layers[0]
+            ref.setNeedsAlignment(); ref.doAlignComponents()
+            step=float(ref.bounds.size.height)+float(gap)
+            layer=target.layers[str(master.id)].copy()
+            layer.setCoordinates_({}); layer.associatedMasterId=str(master.id)
+            layer.layerId=str(master.id) if (length,head)==(200,100) else str(uuid.uuid4()).upper()
+            if (length,head)!=(200,100):
+                for axis in axes:
+                    value=float(master.axisValueValueForId_(str(axis.id)))
+                    if str(axis.axisTag)=="ARHD": value=head
+                    elif str(axis.axisTag)=="ARLN": value=length
+                    layer.setCoordinate_forAxisId_(value,str(axis.id))
+            components=[GSComponent("rightArrow") for _ in range(3)]
+            layer.setShapes_(components)
+            for component,dy in zip(components,(0,step,-step)):
+                disable_component_alignment(component)
+                set_component_transform(component,(1,0,0,1,0,dy))
+            # Explicit base alignment preserves inherited Arrow Length in special layers.
+            components[0].setAlignment_(1)
+            layer.width=ref.width
+            prepared.append(layer)
+            log("%s/%s head %s: vertical pitch %s, clear gap %s" % (glyph,master.name,head,step,gap),verbose)
+    target.setLayers_(NSMutableDictionary.dictionaryWithDictionary_({str(l.layerId):l for l in prepared}))
+    for layer in target.layers:
+        layer.setNeedsAlignment();layer.doAlignComponents()
+
+
+def action_build_uptack(font, verbose=False, glyph="uptack", **_kwargs):
+    target=font.glyphs[glyph]
+    if target is None or font.glyphs["_smart.tac"] is None:raise RuntimeError("Missing tack dependency")
+    for layer in target.layers:
+        minus=font.glyphs["minus"].layers[layer.associatedMasterId]
+        plus=font.glyphs["plus"].layers[layer.associatedMasterId]
+        component=GSComponent("_smart.tac");layer.setShapes_([component]);disable_component_alignment(component)
+        values={"Height":float(minus.bounds.size.width)*.8,"Width":float(plus.bounds.size.height)*.8,"Vthickness":float(minus.bounds.size.height),"Hthickness":float(minus.bounds.size.height)}
+        for name,value in values.items():
+            if not set_component_smart_value(component,smart_axis_id_for_component(font,component,name),value):raise RuntimeError("Could not set tack axis")
+        set_component_transform(component,(0,1,-1,0,0,0))
+        b=component.bounds;axis=math_axis_for_layer(font,layer)
+        dx=float(minus.width)/2-b.origin.x-b.size.width/2;dy=axis-b.origin.y-b.size.height/2
+        set_component_transform(component,(0,1,-1,0,dx,dy));layer.width=minus.width
+        log("%s/%s: %s"%(glyph,layer.name,values),verbose)
+
+
+def action_arrange_colonequals(font, verbose=False, glyph="colonequals", gap=80, **_kwargs):
+    target,colon,equal=font.glyphs[glyph],font.glyphs["ratio"],font.glyphs["equal"]
+    if any(g is None for g in (target,colon,equal)):raise RuntimeError("Missing colon-equals dependency")
+    for layer in target.layers:
+        cl=colon.layers[layer.associatedMasterId];eq=equal.layers[layer.associatedMasterId]
+        cb,eb=cl.bounds,eq.bounds; axis=math_axis_for_layer(font,layer)
+        components=[GSComponent("ratio"),GSComponent("equal")];layer.setShapes_(components)
+        left=float(eb.origin.x)
+        for component,b,x in ((components[0],cb,left),(components[1],eb,left+cb.size.width+float(gap))):
+            disable_component_alignment(component)
+            if not set_component_transform(component,(1,0,0,1,x-b.origin.x,axis-b.origin.y-b.size.height/2)):
+                raise RuntimeError("Could not position colon-equals component")
+        layer.width=float(eq.width)+float(cb.size.width)+float(gap)
+        log("%s/%s: ratio + equal, ink gap %s, axis %s"%(glyph,layer.name,gap,axis),verbose)
+
+
+def action_arrange_proportion(font, verbose=False, glyph="proportion", **_kwargs):
+    target,dot,minus=font.glyphs[glyph],font.glyphs["mathdot"],font.glyphs["minus"]
+    if any(g is None for g in (target,dot,minus)):raise RuntimeError("Missing proportion dependency")
+    for layer in target.layers:
+        ref=dot.layers[layer.associatedMasterId];b=ref.bounds
+        width=float(minus.layers[layer.associatedMasterId].width);span=width*.5
+        axis=math_axis_for_layer(font,layer)
+        centers=[(width/2+x*span/2,axis+y*span/2) for x,y in ((-1,1),(1,1),(-1,-1),(1,-1))]
+        components=[GSComponent("mathdot") for _ in centers];layer.setShapes_(components)
+        for component,(x,y) in zip(components,centers):
+            disable_component_alignment(component)
+            if not set_component_transform(component,(1,0,0,1,x-b.origin.x-b.size.width/2,y-b.origin.y-b.size.height/2)):
+                raise RuntimeError("Could not position proportion dot")
+        layer.width=width
+        log("%s/%s: four mathdots, square center spacing %s, math axis %s"%(glyph,layer.name,span,axis),verbose)
+
+
+def action_arrange_therefore(font, verbose=False, glyph="therefore", **_kwargs):
+    target,dot,minus=font.glyphs[glyph],font.glyphs["mathdot"],font.glyphs["minus"]
+    if any(g is None for g in (target,dot,minus)):raise RuntimeError("Missing triangle-dot dependency")
+    for layer in target.layers:
+        ref=dot.layers[layer.associatedMasterId]; b=ref.bounds
+        width=float(minus.layers[layer.associatedMasterId].width)
+        span=width*.5; height=span*math.sqrt(3)/2
+        axis=math_axis_for_layer(font,layer)
+        centers=((width/2,axis+height/2),(width/2-span/2,axis-height/2),(width/2+span/2,axis-height/2))
+        components=[GSComponent("mathdot") for _ in centers];layer.setShapes_(components)
+        for component,(x,y) in zip(components,centers):
+            disable_component_alignment(component)
+            if not set_component_transform(component,(1,0,0,1,x-b.origin.x-b.size.width/2,y-b.origin.y-b.size.height/2)):
+                raise RuntimeError("Could not position mathdot")
+        layer.width=width
+        log("%s/%s: equilateral dot centers, span %s, axis %s"%(glyph,layer.name,span,axis),verbose)
+
+
+def action_prepare_multiply_dot_anchor(font, verbose=False, **_kwargs):
+    multiply,dot=font.glyphs["multiply"],font.glyphs["mathdot"]
+    if multiply is None or dot is None:raise RuntimeError("Missing multiply or mathdot")
+    for layer in multiply.layers:
+        b=layer.bounds
+        if not set_layer_anchor(layer,"center.top",(b.origin.x+b.size.width/2,b.origin.y+b.size.height+50)):
+            raise RuntimeError("Could not add multiply.center.top")
+    for layer in dot.layers:
+        if layer.anchors["_center"] is None:
+            b=layer.bounds
+            if not set_layer_anchor(layer,"_center",(b.origin.x+b.size.width/2,b.origin.y+b.size.height/2)):
+                raise RuntimeError("Could not add mathdot._center")
+
+
+def action_build_vector_cross_product(font, verbose=False, glyph="vectorOrCrossProduct", factor=1.1, **_kwargs):
+    source=font.glyphs["multiply"]
+    if source is None: raise RuntimeError("Missing multiply")
+    plan=[]
+    for layer in source.layers:
+        if len(layer.components)!=1: raise RuntimeError("Expected one smart multiply component")
+        component=layer.components[0]
+        axes=glyph_smart_axes(component_glyph(font,component))
+        values={smart_axis_name(a):component_axis_value(font,component,smart_axis_name(a)) for a in axes}
+        if set(n.lower() for n in values)!={"size","thickness"}:
+            raise RuntimeError("Unexpected multiply smart axes: %s" % values)
+        if any(v is None for v in values.values()):raise RuntimeError("Missing smart value")
+        plan.append((str(layer.layerId),values))
+    target=action_copy_glyph_with_component_replacements(font,glyph=glyph,sourceGlyph="multiply",unicode="2A2F",overwrite=True)
+    target.export=True
+    for lid,values in plan:
+        layer=target.layers[lid]; ref=source.layers[lid]; old=ref.bounds
+        component=layer.components[0]; disable_component_alignment(component)
+        for name,value in values.items():
+            axis_id=smart_axis_id_for_component(font,component,name)
+            if not set_component_smart_value(component,axis_id,float(value)*float(factor)):
+                raise RuntimeError("Could not set smart axis")
+        layer.setNeedUpdateShapes()
+        bounds=layer.bounds
+        dx=old.origin.x-bounds.origin.x
+        dy=old.origin.y+old.size.height/2-bounds.origin.y-bounds.size.height/2
+        transform=list(component.transform);transform[4]+=dx;transform[5]+=dy
+        if not set_component_transform(component,tuple(transform)):raise RuntimeError("Could not center component")
+        layer.width=float(ref.width)+float(bounds.size.width-old.size.width)
+        log("%s/%s: %s -> %s"%(glyph,layer.name,values,{n:v*float(factor) for n,v in values.items()}),verbose)
+    return target
+
+
+def action_stack_four_minus(font, verbose=False, glyph=None, **_kwargs):
+    target=font.glyphs[glyph]
+    if target is None or font.glyphs["minus"] is None or font.glyphs["equal"] is None:
+        raise RuntimeError("Missing four-bar dependency")
+    for layer in target.layers:
+        ref=font.glyphs["minus"].layers[layer.associatedMasterId]
+        eq=font.glyphs["equal"].layers[layer.associatedMasterId]
+        b=ref.bounds
+        clear_gap=max(0.,float(eq.bounds.size.height)-2*float(b.size.height))
+        step=float(b.size.height)+clear_gap
+        axis=math_axis_for_layer(font,layer)
+        bars=[GSComponent("minus") for _ in range(4)]
+        layer.setShapes_(bars)
+        for component,offset in zip(bars,(-1.5,-.5,.5,1.5)):
+            disable_component_alignment(component)
+            if not set_component_transform(component,(1,0,0,1,0,axis+offset*step-b.origin.y-b.size.height/2)):
+                raise RuntimeError("Could not place four-bar component")
+        layer.width=ref.width
+        log("%s/%s: four bars, clear gap %s, axis %s"%(glyph,layer.name,clear_gap,axis),verbose)
 
 
 def action_stack_sim(font, verbose=False, glyph=None, gap=50, **_kwargs):
@@ -5648,7 +5843,30 @@ def action_restore_horizontal_arrow_defaults(font, verbose=False, glyph=None, ov
     return sorted(parsed)
 
 
+def action_build_three_bucket_horizontal_arrows(font, verbose=False, glyph=None,
+                                               glyphs=None, rebuildHelpers=False,
+                                               overwrite=False, reportPath=None, **_kwargs):
+    """Build the horizontal-only trial without editing shared vertical/long donors."""
+    import importlib.util
+    path = os.path.join(os.path.dirname(__file__), "..", "arrows", "horizontal_three_buckets.py")
+    spec = importlib.util.spec_from_file_location("somerville_horizontal_three_buckets", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.build(font, glyph=glyph, glyphs=glyphs,
+                        rebuild_helpers=boolean_value(rebuildHelpers), overwrite=overwrite,
+                        report_path=reportPath, verbose=verbose)
+
+
 ACTION_REGISTRY = {
+    "stackThreeRightArrows": action_stack_three_right_arrows,
+    "buildUptack": action_build_uptack,
+    "arrangeColonEquals": action_arrange_colonequals,
+    "arrangeProportion": action_arrange_proportion,
+    "arrangeTherefore": action_arrange_therefore,
+    "prepareMultiplyDotAnchor": action_prepare_multiply_dot_anchor,
+    "buildVectorCrossProduct": action_build_vector_cross_product,
+    "stackFourMinus": action_stack_four_minus,
+    "buildThreeBucketHorizontalArrows": action_build_three_bucket_horizontal_arrows,
     "normalizeDoubleTailSpacing": action_normalize_double_tail_spacing,
     "setStackedAttachmentAnchors": action_set_stacked_attachment_anchors,
     "buildDoubleTailArrow": action_build_double_tail_arrow,
@@ -5732,7 +5950,7 @@ def run_action(font, action, verbose=False, overwrite_glyphs=False):
     if function is None:
         raise RuntimeError("Unknown recipe function: %s" % function_name)
     arguments = dict(action.get("arguments", {}))
-    if function_name in ("createGlyph", "createSmartOverlay", "createSmartComponentVariants", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements", "restoreHorizontalArrowDefaults", "buildDoubleTailArrow", "setStackedAttachmentAnchors"):
+    if function_name in ("createGlyph", "createSmartOverlay", "createSmartComponentVariants", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements", "restoreHorizontalArrowDefaults", "buildDoubleTailArrow", "setStackedAttachmentAnchors", "buildThreeBucketHorizontalArrows"):
         arguments["overwrite"] = bool(overwrite_glyphs)
     return function(font, verbose=verbose, **arguments)
 
@@ -5743,6 +5961,8 @@ def glyph_names_touched_by_action(action):
 
     function_name = action.get("function")
     arguments = dict(action.get("arguments", {}))
+    if function_name == "buildThreeBucketHorizontalArrows":
+        return [arguments["glyph"]] if arguments.get("glyph") else list(arguments.get("glyphs", []))
     if function_name in ("createGlyph", "createSmartOverlay", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements", "restoreHorizontalArrowDefaults", "buildDoubleTailArrow", "setStackedAttachmentAnchors"):
         glyph_name = arguments.get("glyph")
         return [glyph_name] if glyph_name else []

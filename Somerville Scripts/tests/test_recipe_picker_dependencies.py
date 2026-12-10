@@ -12,6 +12,20 @@ PICKER = Path(__file__).resolve().parents[1] / "math_glyphs_recipe_picker.py"
 
 
 class PickerDependencyTests(unittest.TestCase):
+    def test_three_bucket_outputs_include_complete_bulk_and_single_scopes(self):
+        tree=ast.parse(PICKER.read_text())
+        functions={"unique_names","created_glyph_names"}
+        module=ast.Module(body=[node for node in tree.body
+                               if isinstance(node,ast.FunctionDef) and node.name in functions],
+                          type_ignores=[])
+        namespace={}
+        exec(compile(module,str(PICKER),"exec"),namespace)
+        created=namespace["created_glyph_names"]
+        for args,expected in ((dict(glyph="rightArrow"),["rightArrow"]),
+                              (dict(glyphs=["leftArrow","rightArrow"]),["leftArrow","rightArrow"])):
+            actions=[dict(type="call",function="buildThreeBucketHorizontalArrows",arguments=args)]
+            self.assertEqual(created("unused",actions),expected)
+
     def test_summary_only_looks_up_recipe_outputs(self):
         actions = [
             dict(type="call", function="createGlyph", arguments=dict(glyph="result")),

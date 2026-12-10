@@ -9,7 +9,7 @@
 	<key>name</key>
 	<string>leftHarpoonWithBarbUpAboveRightHarpoonWithBarbUp</string>
 	<key>description</key>
-	<string>Restore reviewed horizontal-arrow defaults with preserved spacing and MATH assemblies.</string>
+	<string>Build with normalized Short/Long horizontal ends and the shared SS length curve; no Floor variants.</string>
 	<key>deferSpacingRefresh</key>
 	<true/>
 	<key>actions</key>
@@ -18,7 +18,7 @@
 			<key>type</key>
 			<string>call</string>
 			<key>function</key>
-			<string>restoreHorizontalArrowDefaults</string>
+			<string>buildThreeBucketHorizontalArrows</string>
 			<key>arguments</key>
 			<dict>
 				<key>glyph</key>

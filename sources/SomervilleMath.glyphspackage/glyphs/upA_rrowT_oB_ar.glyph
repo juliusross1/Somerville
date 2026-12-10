@@ -1,5 +1,6 @@
 {
 color = 1;
+export = 0;
 glyphname = upArrowToBar;
 layers = (
 {
@@ -136,7 +137,7 @@ pos = (1,19);
 ref = upArrowToBar.top;
 },
 {
-pos = (-3,-609);
+pos = (-3,-179);
 ref = upArrow.bot;
 },
 );
@@ -164,7 +165,7 @@ upArrowToBar.top,
 );
 };
 };
-width = 601;
+width = 448;
 },
 {
 layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
@@ -177,7 +178,7 @@ pos = (0,515);
 ref = upArrowToBar.top;
 },
 {
-pos = (97,-68);
+pos = (97,282);
 ref = upArrow.bot;
 },
 );
@@ -205,7 +206,7 @@ upArrowToBar.top,
 );
 };
 };
-width = 600;
+width = 471;
 },
 {
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";

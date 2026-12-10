@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>formatVersion</key>
+	<integer>1</integer>
+	<key>kind</key>
+	<string>recipe</string>
+	<key>name</key>
+	<string>therefore</string>
+	<key>deferSpacingRefresh</key>
+	<true/>
+	<key>description</key>
+	<string>U+2234: three mathdot components at equilateral-triangle vertices, centered on math axis; width matches minus.</string>
+	<key>actions</key>
+	<array>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>createGlyph</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>therefore</string>
+				<key>export</key>
+				<true/>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>arrangeTherefore</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>therefore</string>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

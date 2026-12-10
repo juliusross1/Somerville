@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>formatVersion</key>
+	<integer>1</integer>
+	<key>kind</key>
+	<string>recipe</string>
+	<key>name</key>
+	<string>colonequals</string>
+	<key>deferSpacingRefresh</key>
+	<true/>
+	<key>description</key>
+	<string>U+2254: ratio followed by equal with an 80-unit clear ink gap; both centered vertically on the math axis, outer sidebearings from equal.</string>
+	<key>actions</key>
+	<array>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>createGlyph</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>colonequals</string>
+				<key>export</key>
+				<true/>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>arrangeColonEquals</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>colonequals</string>
+				<key>gap</key>
+				<integer>80</integer>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

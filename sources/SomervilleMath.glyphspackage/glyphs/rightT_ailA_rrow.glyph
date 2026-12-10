@@ -7,17 +7,17 @@ layerId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
 shapes = (
 {
 alignment = 1;
-ref = ArrowEnd.lft;
-},
-{
-pos = (517,0);
-ref = Arrow.mid.ShortLong;
-scale = (1.3865,1);
+ref = ArrowEnd.lft.horizontal;
 },
 {
 alignment = 1;
-pos = (1030,0);
-ref = rightArrow.rgt;
+pos = (680,0);
+ref = Arrow.mid.ShortLong.horizontal;
+},
+{
+alignment = 1;
+pos = (1450,0);
+ref = rightArrow.rgt.horizontal;
 },
 );
 userData = {
@@ -36,7 +36,7 @@ Arrow.ext,
 450,
 ),
 (
-rightArrow.rgt,
+rightArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -44,24 +44,24 @@ rightArrow.rgt,
 );
 };
 };
-width = 1480;
+width = 1900;
 },
 {
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
 shapes = (
 {
 alignment = 1;
-ref = ArrowEnd.lft;
-},
-{
-pos = (538,0);
-ref = Arrow.mid.ShortLong;
-scale = (1.3297,1);
+ref = ArrowEnd.lft.horizontal;
 },
 {
 alignment = 1;
-pos = (1030,0);
-ref = rightArrow.rgt;
+pos = (680,0);
+ref = Arrow.mid.ShortLong.horizontal;
+},
+{
+alignment = 1;
+pos = (1450,0);
+ref = rightArrow.rgt.horizontal;
 },
 );
 userData = {
@@ -80,7 +80,7 @@ Arrow.ext,
 450,
 ),
 (
-rightArrow.rgt,
+rightArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -88,68 +88,24 @@ rightArrow.rgt,
 );
 };
 };
-width = 1480;
-},
-{
-layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
-shapes = (
-{
-alignment = 1;
-ref = ArrowEnd.lft;
-},
-{
-pos = (320,0);
-ref = Arrow.mid.ShortLong;
-scale = (1.5,1);
-},
-{
-alignment = 1;
-pos = (860,0);
-ref = rightArrow.rgt;
-},
-);
-userData = {
-com.nagwa.MATHPlugin.variants = {
-hAssembly = (
-(
-rightTailArrow.lft,
-0,
-0,
-30,
-),
-(
-Arrow.ext,
-1,
-450,
-450,
-),
-(
-rightArrow.rgt,
-0,
-30,
-0,
-),
-);
-};
-};
-width = 1200;
+width = 1900;
 },
 {
 layerId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
 shapes = (
 {
 alignment = 1;
-ref = ArrowEnd.lft;
-},
-{
-pos = (427,0);
-ref = Arrow.mid.ShortLong;
-scale = (1.4108,1);
+ref = ArrowEnd.lft.horizontal;
 },
 {
 alignment = 1;
-pos = (949,0);
-ref = rightArrow.rgt;
+pos = (680,0);
+ref = Arrow.mid.ShortLong.horizontal;
+},
+{
+alignment = 1;
+pos = (1450,0);
+ref = rightArrow.rgt.horizontal;
 },
 );
 userData = {
@@ -168,7 +124,7 @@ Arrow.ext,
 450,
 ),
 (
-rightArrow.rgt,
+rightArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -176,24 +132,68 @@ rightArrow.rgt,
 );
 };
 };
-width = 1399;
+width = 1900;
+},
+{
+layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
+shapes = (
+{
+alignment = 1;
+ref = ArrowEnd.lft.horizontal;
+},
+{
+alignment = 1;
+pos = (500,0);
+ref = Arrow.mid.ShortLong.horizontal;
+},
+{
+alignment = 1;
+pos = (1260,0);
+ref = rightArrow.rgt.horizontal;
+},
+);
+userData = {
+com.nagwa.MATHPlugin.variants = {
+hAssembly = (
+(
+rightTailArrow.lft,
+0,
+0,
+30,
+),
+(
+Arrow.ext,
+1,
+450,
+450,
+),
+(
+rightArrow.rgt.horizontal,
+0,
+30,
+0,
+),
+);
+};
+};
+width = 1600;
 },
 {
 layerId = "F497C50F-30EB-4580-9148-0005B36D0333";
 shapes = (
 {
 alignment = 1;
-ref = ArrowEnd.lft;
-},
-{
-pos = (419,0);
-ref = Arrow.mid.ShortLong;
-scale = (1.3139,1);
+ref = ArrowEnd.lft.horizontal;
 },
 {
 alignment = 1;
-pos = (892,0);
-ref = rightArrow.rgt;
+pos = (500,0);
+ref = Arrow.mid.ShortLong.horizontal;
+},
+{
+alignment = 1;
+pos = (1260,0);
+ref = rightArrow.rgt.horizontal;
 },
 );
 userData = {
@@ -212,7 +212,7 @@ Arrow.ext,
 450,
 ),
 (
-rightArrow.rgt,
+rightArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -220,24 +220,24 @@ rightArrow.rgt,
 );
 };
 };
-width = 1232;
+width = 1600;
 },
 {
 layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
 shapes = (
 {
 alignment = 1;
-ref = ArrowEnd.lft;
-},
-{
-pos = (368,0);
-ref = Arrow.mid.ShortLong;
-scale = (1.3944,1);
+ref = ArrowEnd.lft.horizontal;
 },
 {
 alignment = 1;
-pos = (870,0);
-ref = rightArrow.rgt;
+pos = (500,0);
+ref = Arrow.mid.ShortLong.horizontal;
+},
+{
+alignment = 1;
+pos = (1260,0);
+ref = rightArrow.rgt.horizontal;
 },
 );
 userData = {
@@ -256,7 +256,7 @@ Arrow.ext,
 450,
 ),
 (
-rightArrow.rgt,
+rightArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -264,24 +264,24 @@ rightArrow.rgt,
 );
 };
 };
-width = 1210;
+width = 1600;
 },
 {
 layerId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
 shapes = (
 {
 alignment = 1;
-ref = ArrowEnd.lft;
-},
-{
-pos = (394,0);
-ref = Arrow.mid.ShortLong;
-scale = (1.2944,1);
+ref = ArrowEnd.lft.horizontal;
 },
 {
 alignment = 1;
-pos = (860,0);
-ref = rightArrow.rgt;
+pos = (500,0);
+ref = Arrow.mid.ShortLong.horizontal;
+},
+{
+alignment = 1;
+pos = (1260,0);
+ref = rightArrow.rgt.horizontal;
 },
 );
 userData = {
@@ -300,7 +300,7 @@ Arrow.ext,
 450,
 ),
 (
-rightArrow.rgt,
+rightArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -308,24 +308,24 @@ rightArrow.rgt,
 );
 };
 };
-width = 1200;
+width = 1600;
 },
 {
 layerId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
 shapes = (
 {
 alignment = 1;
-ref = ArrowEnd.lft;
-},
-{
-pos = (430,0);
-ref = Arrow.mid.ShortLong;
-scale = (1.4027,1);
+ref = ArrowEnd.lft.horizontal;
 },
 {
 alignment = 1;
-pos = (949,0);
-ref = rightArrow.rgt;
+pos = (680,0);
+ref = Arrow.mid.ShortLong.horizontal;
+},
+{
+alignment = 1;
+pos = (1450,0);
+ref = rightArrow.rgt.horizontal;
 },
 );
 userData = {
@@ -344,7 +344,7 @@ Arrow.ext,
 450,
 ),
 (
-rightArrow.rgt,
+rightArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -352,8 +352,11 @@ rightArrow.rgt,
 );
 };
 };
-width = 1399;
+width = 1900;
 },
 );
 unicode = 8611;
+userData = {
+Somerville.horizontalThreeBuckets = SL;
+};
 }

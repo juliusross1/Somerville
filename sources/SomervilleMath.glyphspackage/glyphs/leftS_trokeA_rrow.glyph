@@ -7,29 +7,30 @@ layerId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
 shapes = (
 {
 alignment = 1;
-ref = leftArrow.lft;
+ref = leftArrow.lft.horizontal;
 },
 {
 alignment = 1;
 pos = (450,0);
-ref = Arrow.mid.ShortShort.FloorB;
-scale = (1.085,1);
+ref = Arrow.mid.ShortShort.horizontal;
 },
 {
+alignment = 1;
 anchor = stroke_head_tail;
-pos = (801,0);
+pos = (974,0);
 ref = _ArrowStroke;
 },
 {
-pos = (1101,0);
-ref = leftArrow.rgt;
+alignment = 1;
+pos = (1450,0);
+ref = leftArrow.rgt.horizontal;
 },
 );
 userData = {
 com.nagwa.MATHPlugin.variants = {
 hAssembly = (
 (
-leftArrow.lft,
+leftArrow.lft.horizontal,
 0,
 0,
 30,
@@ -53,7 +54,7 @@ Arrow.ext,
 450,
 ),
 (
-leftArrow.rgt,
+leftArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -61,36 +62,37 @@ leftArrow.rgt,
 );
 };
 };
-width = 1551;
+width = 1900;
 },
 {
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
 shapes = (
 {
 alignment = 1;
-ref = leftArrow.lft;
+ref = leftArrow.lft.horizontal;
 },
 {
 alignment = 1;
 pos = (450,0);
-ref = Arrow.mid.ShortShort.FloorB;
-scale = (1.0433,1);
+ref = Arrow.mid.ShortShort.horizontal;
 },
 {
+alignment = 1;
 anchor = stroke_head_tail;
-pos = (792,0);
+pos = (980,0);
 ref = _ArrowStroke;
 },
 {
-pos = (1076,0);
-ref = leftArrow.rgt;
+alignment = 1;
+pos = (1450,0);
+ref = leftArrow.rgt.horizontal;
 },
 );
 userData = {
 com.nagwa.MATHPlugin.variants = {
 hAssembly = (
 (
-leftArrow.lft,
+leftArrow.lft.horizontal,
 0,
 0,
 30,
@@ -114,7 +116,7 @@ Arrow.ext,
 450,
 ),
 (
-leftArrow.rgt,
+leftArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -122,97 +124,37 @@ leftArrow.rgt,
 );
 };
 };
-width = 1526;
-},
-{
-layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
-shapes = (
-{
-alignment = 1;
-ref = leftArrow.lft;
-},
-{
-alignment = 1;
-pos = (340,0);
-ref = Arrow.mid.ShortShort.FloorB;
-scale = (1.0635,1);
-},
-{
-anchor = stroke_head_tail;
-pos = (629,-6);
-ref = _ArrowStroke;
-},
-{
-pos = (893,0);
-ref = leftArrow.rgt;
-},
-);
-userData = {
-com.nagwa.MATHPlugin.variants = {
-hAssembly = (
-(
-leftArrow.lft,
-0,
-0,
-30,
-),
-(
-Arrow.ext,
-1,
-450,
-450,
-),
-(
-ArrowStroke.ext,
-0,
-450,
-450,
-),
-(
-Arrow.ext,
-1,
-450,
-450,
-),
-(
-leftArrow.rgt,
-0,
-30,
-0,
-),
-);
-};
-};
-width = 1233;
+width = 1900;
 },
 {
 layerId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
 shapes = (
 {
 alignment = 1;
-ref = leftArrow.lft;
+ref = leftArrow.lft.horizontal;
 },
 {
 alignment = 1;
 pos = (450,0);
-ref = Arrow.mid.ShortShort.FloorB;
-scale = (0.9083,1);
+ref = Arrow.mid.ShortShort.horizontal;
 },
 {
+alignment = 1;
 anchor = stroke_head_tail;
-pos = (782,0);
+pos = (1020,0);
 ref = _ArrowStroke;
 },
 {
-pos = (995,0);
-ref = leftArrow.rgt;
+alignment = 1;
+pos = (1450,0);
+ref = leftArrow.rgt.horizontal;
 },
 );
 userData = {
 com.nagwa.MATHPlugin.variants = {
 hAssembly = (
 (
-leftArrow.lft,
+leftArrow.lft.horizontal,
 0,
 0,
 30,
@@ -236,7 +178,7 @@ Arrow.ext,
 450,
 ),
 (
-leftArrow.rgt,
+leftArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -244,36 +186,99 @@ leftArrow.rgt,
 );
 };
 };
-width = 1445;
+width = 1900;
+},
+{
+layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
+shapes = (
+{
+alignment = 1;
+ref = leftArrow.lft.horizontal;
+},
+{
+alignment = 1;
+pos = (340,0);
+ref = Arrow.mid.ShortShort.horizontal;
+},
+{
+alignment = 1;
+anchor = stroke_head_tail;
+pos = (821,-6);
+ref = _ArrowStroke;
+},
+{
+alignment = 1;
+pos = (1260,0);
+ref = leftArrow.rgt.horizontal;
+},
+);
+userData = {
+com.nagwa.MATHPlugin.variants = {
+hAssembly = (
+(
+leftArrow.lft.horizontal,
+0,
+0,
+30,
+),
+(
+Arrow.ext,
+1,
+450,
+450,
+),
+(
+ArrowStroke.ext,
+0,
+450,
+450,
+),
+(
+Arrow.ext,
+1,
+450,
+450,
+),
+(
+leftArrow.rgt.horizontal,
+0,
+30,
+0,
+),
+);
+};
+};
+width = 1600;
 },
 {
 layerId = "F497C50F-30EB-4580-9148-0005B36D0333";
 shapes = (
 {
 alignment = 1;
-ref = leftArrow.lft;
+ref = leftArrow.lft.horizontal;
 },
 {
 alignment = 1;
 pos = (340,0);
-ref = Arrow.mid.ShortShort.FloorB;
-scale = (1.0192,1);
+ref = Arrow.mid.ShortShort.horizontal;
 },
 {
+alignment = 1;
 anchor = stroke_head_tail;
-pos = (671,0);
+pos = (869,0);
 ref = _ArrowStroke;
 },
 {
-pos = (870,0);
-ref = leftArrow.rgt;
+alignment = 1;
+pos = (1260,0);
+ref = leftArrow.rgt.horizontal;
 },
 );
 userData = {
 com.nagwa.MATHPlugin.variants = {
 hAssembly = (
 (
-leftArrow.lft,
+leftArrow.lft.horizontal,
 0,
 0,
 30,
@@ -297,7 +302,7 @@ Arrow.ext,
 450,
 ),
 (
-leftArrow.rgt,
+leftArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -305,36 +310,37 @@ leftArrow.rgt,
 );
 };
 };
-width = 1210;
+width = 1600;
 },
 {
 layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
 shapes = (
 {
 alignment = 1;
-ref = leftArrow.lft;
+ref = leftArrow.lft.horizontal;
 },
 {
 alignment = 1;
 pos = (340,0);
-ref = Arrow.mid.ShortShort.FloorB;
-scale = (1.0673,1);
+ref = Arrow.mid.ShortShort.horizontal;
 },
 {
+alignment = 1;
 anchor = stroke_head_tail;
-pos = (647,0);
+pos = (829,0);
 ref = _ArrowStroke;
 },
 {
-pos = (895,0);
-ref = leftArrow.rgt;
+alignment = 1;
+pos = (1260,0);
+ref = leftArrow.rgt.horizontal;
 },
 );
 userData = {
 com.nagwa.MATHPlugin.variants = {
 hAssembly = (
 (
-leftArrow.lft,
+leftArrow.lft.horizontal,
 0,
 0,
 30,
@@ -358,7 +364,7 @@ Arrow.ext,
 450,
 ),
 (
-leftArrow.rgt,
+leftArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -366,36 +372,37 @@ leftArrow.rgt,
 );
 };
 };
-width = 1235;
+width = 1600;
 },
 {
 layerId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
 shapes = (
 {
 alignment = 1;
-ref = leftArrow.lft;
+ref = leftArrow.lft.horizontal;
 },
 {
 alignment = 1;
 pos = (340,0);
-ref = Arrow.mid.ShortShort.FloorB;
-scale = (0.9404,1);
+ref = Arrow.mid.ShortShort.horizontal;
 },
 {
+alignment = 1;
 anchor = stroke_head_tail;
-pos = (646,0);
+pos = (869,0);
 ref = _ArrowStroke;
 },
 {
-pos = (829,0);
-ref = leftArrow.rgt;
+alignment = 1;
+pos = (1260,0);
+ref = leftArrow.rgt.horizontal;
 },
 );
 userData = {
 com.nagwa.MATHPlugin.variants = {
 hAssembly = (
 (
-leftArrow.lft,
+leftArrow.lft.horizontal,
 0,
 0,
 30,
@@ -419,7 +426,7 @@ Arrow.ext,
 450,
 ),
 (
-leftArrow.rgt,
+leftArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -427,36 +434,37 @@ leftArrow.rgt,
 );
 };
 };
-width = 1169;
+width = 1600;
 },
 {
 layerId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
 shapes = (
 {
 alignment = 1;
-ref = leftArrow.lft;
+ref = leftArrow.lft.horizontal;
 },
 {
 alignment = 1;
 pos = (450,0);
-ref = Arrow.mid.ShortShort.FloorB;
-scale = (0.9083,1);
+ref = Arrow.mid.ShortShort.horizontal;
 },
 {
+alignment = 1;
 anchor = stroke_head_tail;
-pos = (782,0);
+pos = (1020,0);
 ref = _ArrowStroke;
 },
 {
-pos = (995,0);
-ref = leftArrow.rgt;
+alignment = 1;
+pos = (1450,0);
+ref = leftArrow.rgt.horizontal;
 },
 );
 userData = {
 com.nagwa.MATHPlugin.variants = {
 hAssembly = (
 (
-leftArrow.lft,
+leftArrow.lft.horizontal,
 0,
 0,
 30,
@@ -480,7 +488,7 @@ Arrow.ext,
 450,
 ),
 (
-leftArrow.rgt,
+leftArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -488,8 +496,11 @@ leftArrow.rgt,
 );
 };
 };
-width = 1445;
+width = 1900;
 },
 );
 unicode = 8602;
+userData = {
+Somerville.horizontalThreeBuckets = SS;
+};
 }

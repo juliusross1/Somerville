@@ -7,29 +7,30 @@ layerId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
 shapes = (
 {
 alignment = 1;
-ref = leftDoubleArrow.lft;
+ref = leftDoubleArrow.lft.horizontal;
 },
 {
+alignment = 1;
 pos = (450,0);
-ref = DoubleArrow.mid.ShortShort.Floor;
-scale = (1.02,1);
+ref = DoubleArrow.mid.ShortShort.horizontal;
 },
 {
+alignment = 1;
 anchor = stroke_DoubleStrokeHead_DoubleStrokeTail;
-pos = (799,0);
+pos = (1004,0);
 ref = _ArrowVerticalStroke;
 },
 {
 alignment = 1;
-pos = (962,0);
-ref = leftDoubleArrow.rgt;
+pos = (1450,0);
+ref = leftDoubleArrow.rgt.horizontal;
 },
 );
 userData = {
 com.nagwa.MATHPlugin.variants = {
 hAssembly = (
 (
-leftDoubleArrow.lft,
+leftDoubleArrow.lft.horizontal,
 0,
 0,
 30,
@@ -53,7 +54,7 @@ DoubleArrow.ext,
 450,
 ),
 (
-leftDoubleArrow.rgt,
+leftDoubleArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -61,36 +62,37 @@ leftDoubleArrow.rgt,
 );
 };
 };
-width = 1512;
+width = 1900;
 },
 {
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
 shapes = (
 {
 alignment = 1;
-ref = leftDoubleArrow.lft;
+ref = leftDoubleArrow.lft.horizontal;
 },
 {
+alignment = 1;
 pos = (450,0);
-ref = DoubleArrow.mid.ShortShort.Floor;
-scale = (0.9867,1);
+ref = DoubleArrow.mid.ShortShort.horizontal;
 },
 {
+alignment = 1;
 anchor = stroke_DoubleStrokeHead_DoubleStrokeTail;
-pos = (792,0);
+pos = (1010,0);
 ref = _ArrowVerticalStroke;
 },
 {
 alignment = 1;
-pos = (972,0);
-ref = leftDoubleArrow.rgt;
+pos = (1450,0);
+ref = leftDoubleArrow.rgt.horizontal;
 },
 );
 userData = {
 com.nagwa.MATHPlugin.variants = {
 hAssembly = (
 (
-leftDoubleArrow.lft,
+leftDoubleArrow.lft.horizontal,
 0,
 0,
 30,
@@ -114,7 +116,7 @@ DoubleArrow.ext,
 450,
 ),
 (
-leftDoubleArrow.rgt,
+leftDoubleArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -122,97 +124,37 @@ leftDoubleArrow.rgt,
 );
 };
 };
-width = 1492;
-},
-{
-layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
-shapes = (
-{
-alignment = 1;
-ref = leftDoubleArrow.lft;
-},
-{
-pos = (340,0);
-ref = DoubleArrow.mid.ShortShort.Floor;
-scale = (0.9904,1);
-},
-{
-anchor = stroke_DoubleStrokeHead_DoubleStrokeTail;
-pos = (601,0);
-ref = _ArrowVerticalStroke;
-},
-{
-alignment = 1;
-pos = (815,0);
-ref = leftDoubleArrow.rgt;
-},
-);
-userData = {
-com.nagwa.MATHPlugin.variants = {
-hAssembly = (
-(
-leftDoubleArrow.lft,
-0,
-0,
-30,
-),
-(
-DoubleArrow.ext,
-1,
-450,
-450,
-),
-(
-DoubleArrowVerticalStroke.ext,
-0,
-450,
-450,
-),
-(
-DoubleArrow.ext,
-1,
-450,
-450,
-),
-(
-leftDoubleArrow.rgt,
-0,
-30,
-0,
-),
-);
-};
-};
-width = 1195;
+width = 1900;
 },
 {
 layerId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
 shapes = (
 {
 alignment = 1;
-ref = leftDoubleArrow.lft;
+ref = leftDoubleArrow.lft.horizontal;
 },
 {
+alignment = 1;
 pos = (450,0);
-ref = DoubleArrow.mid.ShortShort.Floor;
-scale = (0.97,1);
+ref = DoubleArrow.mid.ShortShort.horizontal;
 },
 {
+alignment = 1;
 anchor = stroke_DoubleStrokeHead_DoubleStrokeTail;
-pos = (798,0);
+pos = (1050,0);
 ref = _ArrowVerticalStroke;
 },
 {
 alignment = 1;
-pos = (962,0);
-ref = leftDoubleArrow.rgt;
+pos = (1450,0);
+ref = leftDoubleArrow.rgt.horizontal;
 },
 );
 userData = {
 com.nagwa.MATHPlugin.variants = {
 hAssembly = (
 (
-leftDoubleArrow.lft,
+leftDoubleArrow.lft.horizontal,
 0,
 0,
 30,
@@ -236,7 +178,7 @@ DoubleArrow.ext,
 450,
 ),
 (
-leftDoubleArrow.rgt,
+leftDoubleArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -244,36 +186,99 @@ leftDoubleArrow.rgt,
 );
 };
 };
-width = 1482;
+width = 1900;
+},
+{
+layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
+shapes = (
+{
+alignment = 1;
+ref = leftDoubleArrow.lft.horizontal;
+},
+{
+alignment = 1;
+pos = (340,0);
+ref = DoubleArrow.mid.ShortShort.horizontal;
+},
+{
+alignment = 1;
+anchor = stroke_DoubleStrokeHead_DoubleStrokeTail;
+pos = (812,0);
+ref = _ArrowVerticalStroke;
+},
+{
+alignment = 1;
+pos = (1260,0);
+ref = leftDoubleArrow.rgt.horizontal;
+},
+);
+userData = {
+com.nagwa.MATHPlugin.variants = {
+hAssembly = (
+(
+leftDoubleArrow.lft.horizontal,
+0,
+0,
+30,
+),
+(
+DoubleArrow.ext,
+1,
+450,
+450,
+),
+(
+DoubleArrowVerticalStroke.ext,
+0,
+450,
+450,
+),
+(
+DoubleArrow.ext,
+1,
+450,
+450,
+),
+(
+leftDoubleArrow.rgt.horizontal,
+0,
+30,
+0,
+),
+);
+};
+};
+width = 1600;
 },
 {
 layerId = "F497C50F-30EB-4580-9148-0005B36D0333";
 shapes = (
 {
 alignment = 1;
-ref = leftDoubleArrow.lft;
+ref = leftDoubleArrow.lft.horizontal;
 },
 {
+alignment = 1;
 pos = (340,0);
-ref = DoubleArrow.mid.ShortShort.Floor;
-scale = (1.0096,1);
+ref = DoubleArrow.mid.ShortShort.horizontal;
 },
 {
+alignment = 1;
 anchor = stroke_DoubleStrokeHead_DoubleStrokeTail;
-pos = (653,0);
+pos = (892,0);
 ref = _ArrowVerticalStroke;
 },
 {
 alignment = 1;
-pos = (805,0);
-ref = leftDoubleArrow.rgt;
+pos = (1260,0);
+ref = leftDoubleArrow.rgt.horizontal;
 },
 );
 userData = {
 com.nagwa.MATHPlugin.variants = {
 hAssembly = (
 (
-leftDoubleArrow.lft,
+leftDoubleArrow.lft.horizontal,
 0,
 0,
 30,
@@ -297,7 +302,7 @@ DoubleArrow.ext,
 450,
 ),
 (
-leftDoubleArrow.rgt,
+leftDoubleArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -305,36 +310,37 @@ leftDoubleArrow.rgt,
 );
 };
 };
-width = 1205;
+width = 1600;
 },
 {
 layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
 shapes = (
 {
 alignment = 1;
-ref = leftDoubleArrow.lft;
+ref = leftDoubleArrow.lft.horizontal;
 },
 {
+alignment = 1;
 pos = (340,0);
-ref = DoubleArrow.mid.ShortShort.Floor;
-scale = (0.9904,1);
+ref = DoubleArrow.mid.ShortShort.horizontal;
 },
 {
+alignment = 1;
 anchor = stroke_DoubleStrokeHead_DoubleStrokeTail;
-pos = (607,0);
+pos = (818,0);
 ref = _ArrowVerticalStroke;
 },
 {
 alignment = 1;
-pos = (815,0);
-ref = leftDoubleArrow.rgt;
+pos = (1260,0);
+ref = leftDoubleArrow.rgt.horizontal;
 },
 );
 userData = {
 com.nagwa.MATHPlugin.variants = {
 hAssembly = (
 (
-leftDoubleArrow.lft,
+leftDoubleArrow.lft.horizontal,
 0,
 0,
 30,
@@ -358,7 +364,7 @@ DoubleArrow.ext,
 450,
 ),
 (
-leftDoubleArrow.rgt,
+leftDoubleArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -366,36 +372,37 @@ leftDoubleArrow.rgt,
 );
 };
 };
-width = 1195;
+width = 1600;
 },
 {
 layerId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
 shapes = (
 {
 alignment = 1;
-ref = leftDoubleArrow.lft;
+ref = leftDoubleArrow.lft.horizontal;
 },
 {
+alignment = 1;
 pos = (340,0);
-ref = DoubleArrow.mid.ShortShort.Floor;
-scale = (1.0096,1);
+ref = DoubleArrow.mid.ShortShort.horizontal;
 },
 {
+alignment = 1;
 anchor = stroke_DoubleStrokeHead_DoubleStrokeTail;
-pos = (653,0);
+pos = (892,0);
 ref = _ArrowVerticalStroke;
 },
 {
 alignment = 1;
-pos = (805,0);
-ref = leftDoubleArrow.rgt;
+pos = (1260,0);
+ref = leftDoubleArrow.rgt.horizontal;
 },
 );
 userData = {
 com.nagwa.MATHPlugin.variants = {
 hAssembly = (
 (
-leftDoubleArrow.lft,
+leftDoubleArrow.lft.horizontal,
 0,
 0,
 30,
@@ -419,7 +426,7 @@ DoubleArrow.ext,
 450,
 ),
 (
-leftDoubleArrow.rgt,
+leftDoubleArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -427,36 +434,37 @@ leftDoubleArrow.rgt,
 );
 };
 };
-width = 1205;
+width = 1600;
 },
 {
 layerId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
 shapes = (
 {
 alignment = 1;
-ref = leftDoubleArrow.lft;
+ref = leftDoubleArrow.lft.horizontal;
 },
 {
+alignment = 1;
 pos = (450,0);
-ref = DoubleArrow.mid.ShortShort.Floor;
-scale = (1.0367,1);
+ref = DoubleArrow.mid.ShortShort.horizontal;
 },
 {
+alignment = 1;
 anchor = stroke_DoubleStrokeHead_DoubleStrokeTail;
-pos = (822,0);
+pos = (1050,0);
 ref = _ArrowVerticalStroke;
 },
 {
 alignment = 1;
-pos = (962,0);
-ref = leftDoubleArrow.rgt;
+pos = (1450,0);
+ref = leftDoubleArrow.rgt.horizontal;
 },
 );
 userData = {
 com.nagwa.MATHPlugin.variants = {
 hAssembly = (
 (
-leftDoubleArrow.lft,
+leftDoubleArrow.lft.horizontal,
 0,
 0,
 30,
@@ -480,7 +488,7 @@ DoubleArrow.ext,
 450,
 ),
 (
-leftDoubleArrow.rgt,
+leftDoubleArrow.rgt.horizontal,
 0,
 30,
 0,
@@ -488,8 +496,11 @@ leftDoubleArrow.rgt,
 );
 };
 };
-width = 1522;
+width = 1900;
 },
 );
 unicode = 10498;
+userData = {
+Somerville.horizontalThreeBuckets = SS;
+};
 }
