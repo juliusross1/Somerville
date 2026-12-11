@@ -1,5 +1,4 @@
 {
-color = 1;
 export = 0;
 glyphname = DoubleArrowTail.rgt.horizontal;
 layers = (
@@ -1251,6 +1250,10 @@ nodes = (
 );
 width = 500;
 },
+);
+tags = (
+Arrow,
+generated,
 );
 userData = {
 Somerville.horizontalThreeBuckets = end;

@@ -1,5 +1,4 @@
 {
-color = 1;
 glyphname = leftArrowWithDottedStem.lft;
 layers = (
 {
@@ -50,23 +49,23 @@ width = 354;
 layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
 shapes = (
 {
-pos = (332,0);
+pos = (312,0);
 ref = ArrowHead;
 scale = (-1,1);
 },
 );
-width = 332;
+width = 312;
 },
 {
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
 shapes = (
 {
-pos = (426,0);
+pos = (406,0);
 ref = ArrowHead;
 scale = (-1,1);
 },
 );
-width = 426;
+width = 406;
 },
 {
 layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
@@ -90,5 +89,9 @@ scale = (-1,1);
 );
 width = 437;
 },
+);
+tags = (
+Arrow,
+generated,
 );
 }

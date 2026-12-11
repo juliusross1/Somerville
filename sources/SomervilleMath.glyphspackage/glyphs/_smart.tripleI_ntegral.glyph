@@ -7,7 +7,6 @@ name = height;
 name = slant;
 },
 );
-color = 1;
 export = 0;
 glyphname = _smart.tripleIntegral;
 layers = (
@@ -1491,5 +1490,9 @@ ref = _smart.integral;
 );
 width = 3995;
 },
+);
+tags = (
+Integral,
+generated,
 );
 }

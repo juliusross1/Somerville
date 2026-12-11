@@ -1,5 +1,4 @@
 {
-color = 1;
 export = 0;
 glyphname = Arrow.mid.ShortLong.horizontal;
 layers = (
@@ -1371,6 +1370,10 @@ ref = _smart.Arrow.mid;
 );
 width = 0;
 },
+);
+tags = (
+Arrow,
+generated,
 );
 userData = {
 Somerville.horizontalThreeBuckets = middle;

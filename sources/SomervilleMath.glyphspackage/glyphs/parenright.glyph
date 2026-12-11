@@ -1,5 +1,4 @@
 {
-color = 1;
 glyphname = parenright;
 kernLeft = KO_parenright;
 kernRight = KO_parenright;
@@ -95,6 +94,9 @@ width = 607;
 );
 metricLeft = "=|parenleft";
 metricRight = "=|parenleft";
+tags = (
+generated,
+);
 unicode = 41;
 userData = {
 KernOnName = parenright;

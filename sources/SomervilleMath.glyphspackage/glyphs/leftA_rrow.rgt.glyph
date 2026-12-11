@@ -1,6 +1,5 @@
 {
 category = Number;
-color = 1;
 glyphname = leftArrow.rgt;
 layers = (
 {
@@ -750,4 +749,8 @@ width = 450;
 );
 metricLeft = "=|rightArrow.lft";
 metricRight = "=|rightArrow.lft";
+tags = (
+Arrow,
+generated,
+);
 }

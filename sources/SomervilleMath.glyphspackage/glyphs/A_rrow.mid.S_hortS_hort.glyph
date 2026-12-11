@@ -1,5 +1,4 @@
 {
-color = 1;
 glyphname = Arrow.mid.ShortShort;
 layers = (
 {
@@ -332,6 +331,10 @@ width = 0;
 },
 );
 metricRight = "=0";
+tags = (
+Arrow,
+generated,
+);
 userData = {
 com.mayfairmath.arlnIntermediateComponentWidths = {
 A = 0;
