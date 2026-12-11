@@ -1,73 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
-  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>formatVersion</key>
-  <integer>1</integer>
-
-  <key>kind</key>
-  <string>macro</string>
-
-  <key>constants</key>
-  <string>recipe_constants.plist</string>
-
-  <key>name</key>
-  <string>imageorapproximatelyequal</string>
-
-  <key>template</key>
-  <string>component_sequence_template.plist</string>
-
-  <key>templateName</key>
-  <string>componentSequence</string>
-
-  <key>parameters</key>
-  <dict>
-    <key>exportGlyph</key>
-    <string>imageorapproximatelyequal</string>
-    <key>components</key>
-    <array>
-      <string>equal</string>
-      <string>mathdot</string>
-      <string>mathdot</string>
-    </array>
-    <key>disableAutomaticAlignmentComponents</key>
-    <array>
-      <string>mathdot</string>
-    </array>
-    <key>autoMatchingAnchors</key>
-    <false/>
-    <key>componentPairAlignments</key>
-    <array>
-      <dict>
-        <key>componentIndexes</key>
-        <array>
-          <integer>0</integer>
-          <integer>1</integer>
-        </array>
-        <key>baseAnchor</key>
-        <string>topright</string>
-        <key>markAnchor</key>
-        <string>_topright</string>
-      </dict>
-      <dict>
-        <key>componentIndexes</key>
-        <array>
-          <integer>0</integer>
-          <integer>2</integer>
-        </array>
-        <key>baseAnchor</key>
-        <string>bottomleft</string>
-        <key>markAnchor</key>
-        <string>_bottomleft</string>
-      </dict>
-    </array>
-    <key>setMetrics</key>
-    <true/>
-    <key>leftMetricsGlyph</key>
-    <string>equal</string>
-    <key>rightMetricsGlyph</key>
-    <string>equal</string>
-  </dict>
+	<key>formatVersion</key>
+	<integer>1</integer>
+	<key>kind</key>
+	<string>macro</string>
+	<key>constants</key>
+	<string>recipe_constants.plist</string>
+	<key>name</key>
+	<string>imageorapproximatelyequal</string>
+	<key>template</key>
+	<string>component_sequence_template.plist</string>
+	<key>templateName</key>
+	<string>componentSequence</string>
+	<key>parameters</key>
+	<dict>
+		<key>exportGlyph</key>
+		<string>imageorapproximatelyequal</string>
+		<key>components</key>
+		<array>
+			<string>equal</string>
+			<string>mathdot</string>
+			<string>mathdot</string>
+		</array>
+		<key>autoMatchingAnchors</key>
+		<false/>
+		<key>setMetrics</key>
+		<true/>
+		<key>leftMetricsGlyph</key>
+		<string>equal</string>
+		<key>rightMetricsGlyph</key>
+		<string>equal</string>
+		<key>disableAutomaticAlignment</key>
+		<false/>
+	</dict>
+	<key>description</key>
+	<string>Equal and two automatically aligned mathdots attached at center_topright and center_bottomleft.</string>
+	<key>postActions</key>
+	<array>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>prepareEqualCornerDotAnchors</string>
+			<key>arguments</key>
+			<dict/>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>finalizeEqualFourDots</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>imageorapproximatelyequal</string>
+				<key>anchorNames</key>
+				<array>
+					<string>center_topright</string>
+					<string>center_bottomleft</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
 </dict>
 </plist>

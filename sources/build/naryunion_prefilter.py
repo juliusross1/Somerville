@@ -32,6 +32,26 @@ OPERATOR_PROOF = (
 )
 
 
+BASIC_MATH_SYMBOLS = {
+    ".notdef", "space", "plus", "minus", "multiply", "divide", "slash", "dotmath",
+    "plusminus", "minusplus", "percent", "equal", "notequal", "less", "greater",
+    "lessequal", "greaterequal", "approxequal", "equivalence", "infinity",
+    "element", "suchthat", "union", "intersection", "logicalnot", "partialdiff",
+    "radical", "rightArrow", "ellipsis", "ellipsisvertical",
+    "downrightdiagonalellipsis", "parenleft", "parenright", "bracketleft",
+    "bracketright", "braceleft", "braceright", "bar",
+}
+
+
+FENCE_FAMILIES = {
+    "parenleft", "parenright", "bracketleft", "bracketright", "braceleft", "braceright",
+    "anglebracketleft-math", "anglebracketright-math",
+    "doubleanglebracketleft-math", "doubleanglebracketright-math",
+    "leftFloor", "rightFloor", "leftCeiling", "rightCeiling",
+    "bar", "dblverticalbar", "tripleVerticalBarDelimiter",
+}
+
+
 ENCLOSED_OPERATORS = {
     "asteriskoperator.circled", "bar.circled", "circleWithHorizontalBar",
     "dash.circled", "equals.circled", "fraction.circled", "greaterThan.circled",
@@ -87,10 +107,41 @@ def prune_substitutions(code, exporting):
     return "\n".join(kept)
 
 
-def subset_for_naryunion(font, exclude=False, letters=True, operators_only=False, radicals_only=False):
-    started = perf_counter()
-    glyphs = {glyph.name: glyph for glyph in font.glyphs}
-    if operators_only:
+def proof_subset_roots(glyphs, mode):
+    if mode == "symbols":
+        keep = {
+            name for name, glyph in glyphs.items()
+            if glyph.export and (glyph.category in {"Letter", "Number"}
+                                 or name in BASIC_MATH_SYMBOLS
+                                 or name.rsplit(".", 1)[0] in BASIC_MATH_SYMBOLS
+                                 and name.endswith((".ssty1", ".ssty2", ".lf")))
+        }
+        if "infinity" not in keep:
+            raise ValueError("infinity is missing or disabled for export.")
+    elif mode == "accents":
+        accent_families = {name for name, glyph in glyphs.items() if glyph.category == "Mark"}
+        accent_families.update({
+            "minute", "second", "tripleprime", "quadrupleprime", "primemod",
+            "primeReversed", "doubleprimeReversed", "tripleprimeReversed",
+        })
+        keep = {
+            name for name, glyph in glyphs.items()
+            if glyph.export and (
+                glyph.category in {"Letter", "Number", "Mark"}
+                or name.split(".", 1)[0] in accent_families
+                or name in {".notdef", "space"}
+            )
+        }
+    elif mode == "fences":
+        keep = {
+            name for name, glyph in glyphs.items()
+            if glyph.export and (
+                glyph.category in {"Letter", "Number"}
+                or name in {".notdef", "space", "plus", "minus", "equal"}
+                or (name.split(".", 1)[0] in FENCE_FAMILIES and name != "bar.circled")
+            )
+        }
+    elif mode == "operators-only":
         keep = set()
         for name, glyph in glyphs.items():
             if (name == "perpendicular.circled" and "perpendicular" not in glyphs
@@ -104,6 +155,8 @@ def subset_for_naryunion(font, exclude=False, letters=True, operators_only=False
                                  or glyph.category in {"Letter", "Number"}):
                 keep.add(name)
     else:
+        radicals_only = mode == "radicals"
+        letters = mode != "union-only"
         family = "radical" if radicals_only else "naryunion"
         families = {family}
         if radicals_only:
@@ -112,6 +165,10 @@ def subset_for_naryunion(font, exclude=False, letters=True, operators_only=False
             keep_signs = set()
         if letters and not radicals_only:
             families.update(PROOF_SYMBOL_FAMILIES)
+            # Integral operators (U+222B–2233, U+2A0B–2A1C) and their named variants.
+            families.update(g.name for g in glyphs.values() if g.unicode and
+                            (0x222B <= int(g.unicode, 16) <= 0x2233
+                             or 0x2A0B <= int(g.unicode, 16) <= 0x2A1C))
             # Retain the small square forms too if added to the source later.
             families.update(g.name for g in glyphs.values()
                             if g.unicode in {"2293", "2294"})
@@ -124,6 +181,22 @@ def subset_for_naryunion(font, exclude=False, letters=True, operators_only=False
         }
         if family not in keep:
             raise ValueError(f"{family} is missing or disabled for export.")
+
+    return keep
+
+
+def subset_for_naryunion(font, exclude=False, letters=True, operators_only=False, radicals_only=False,
+                         fences_only=False, accents_only=False, symbols_only=False, modes=None):
+    started = perf_counter()
+    if modes is None:
+        modes = [name for name, enabled in (
+            ("operators-only", operators_only), ("radicals", radicals_only), ("fences", fences_only),
+            ("accents", accents_only), ("symbols", symbols_only),
+        ) if enabled] or ["bigoperators" if letters else "union-only"]
+    glyphs = {glyph.name: glyph for glyph in font.glyphs}
+    keep = set()
+    for mode in modes:
+        keep.update(proof_subset_roots(glyphs, mode))
 
     # Walk only retained glyphs, never the thousands of discarded symbol layers.
     # Visit each glyph once, including nested/smart components and backup layers.
@@ -157,6 +230,10 @@ def subset_for_naryunion(font, exclude=False, letters=True, operators_only=False
         if feature.name == "kern" and feature.automatic:
             # Glyphs generates kerning from the exporting glyph set.
             continue
+        if "accents" in modes and feature.name == "ccmp":
+            # The contextual dotless-i/j lookup uses the retained letters and top accents.
+            active_features.append(feature.name)
+            continue
         code = prune_substitutions(feature.code, exporting)
         feature.automatic = False
         feature.code = code
@@ -186,7 +263,7 @@ def subset_for_naryunion(font, exclude=False, letters=True, operators_only=False
     print("%s prefilter: %d exporting glyphs; disabled %d; "
           "%d retained glyphs including component helpers; removed %d; "
           "%.3f seconds (not saved)."
-          % ("Operators" if operators_only else "Radicals" if radicals_only else "Naryunion",
+          % (" + ".join(modes),
              len(exporting), disabled, len(keep), removed, elapsed), flush=True)
     return {"exporting": exporting, "retained": keep, "removed": removed, "seconds": elapsed}
 
@@ -248,12 +325,9 @@ if __name__ == "__main__" or "__file__" not in globals():
 
     try:
         for font in Glyphs.fonts:
-            if os.environ.get("SOMERVILLE_OPERATORS_ONLY") == "1":
-                subset_for_operators(font, exclude=True)
-            elif os.environ.get("SOMERVILLE_FULL_EXPORT") != "1":
-                subset_for_naryunion(font, exclude=True,
-                                    letters=os.environ.get("SOMERVILLE_UNION_ONLY") != "1",
-                                    radicals_only=os.environ.get("SOMERVILLE_RADICALS_ONLY") == "1")
+            if os.environ.get("SOMERVILLE_FULL_EXPORT") != "1":
+                modes = os.environ.get("SOMERVILLE_PROOF_SUBSETS", "bigoperators").split(",")
+                subset_for_naryunion(font, exclude=True, modes=modes)
             resolve_double_vee_components(font)
             if os.environ.get("SOMERVILLE_FAST_EXPORT") == "1":
                 flatten_integral_helpers(font, fast=True)

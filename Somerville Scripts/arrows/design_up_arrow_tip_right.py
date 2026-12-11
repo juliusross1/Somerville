@@ -45,6 +45,11 @@ def run(font, repository):
             head_xmax = float(hb.origin.x+hb.size.width)
             head_ymax = float(hb.origin.y+hb.size.height)
             head_height = float(hb.size.height)
+            neck=donor.paths[0].bounds
+            neck_xmax=float(neck.origin.x+neck.size.width)
+            shortened_arm=arm-(arm-head_xmax+neck_xmax)/2
+            tip_x=stem_center+shortened_arm
+            width=tip_x+margin
             for length in model.KNOTS:
                 height = ne.up_arrow_height(scratch, master, length, head)
                 height = max(height, head_height)

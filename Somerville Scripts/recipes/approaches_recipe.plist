@@ -1,49 +1,86 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
-  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>formatVersion</key>
-  <integer>1</integer>
-
-  <key>kind</key>
-  <string>macro</string>
-
-  <key>constants</key>
-  <string>recipe_constants.plist</string>
-
-  <key>name</key>
-  <string>approaches</string>
-
-  <key>template</key>
-  <string>component_sequence_template.plist</string>
-
-  <key>templateName</key>
-  <string>componentSequence</string>
-
-  <key>parameters</key>
-  <dict>
-    <key>exportGlyph</key>
-    <string>approaches</string>
-    <key>components</key>
-    <array>
-      <string>equal</string>
-      <string>mathdot</string>
-    </array>
-    <key>disableAutomaticAlignmentComponents</key>
-    <array>
-      <string>mathdot</string>
-    </array>
-    <key>matchingAnchors</key>
-    <array>
-      <string>top</string>
-    </array>
-    <key>setMetrics</key>
-    <true/>
-    <key>leftMetricsGlyph</key>
-    <string>equal</string>
-    <key>rightMetricsGlyph</key>
-    <string>equal</string>
-  </dict>
+	<key>formatVersion</key>
+	<integer>1</integer>
+	<key>kind</key>
+	<string>macro</string>
+	<key>constants</key>
+	<string>recipe_constants.plist</string>
+	<key>name</key>
+	<string>approaches</string>
+	<key>template</key>
+	<string>component_sequence_template.plist</string>
+	<key>templateName</key>
+	<string>componentSequence</string>
+	<key>parameters</key>
+	<dict>
+		<key>exportGlyph</key>
+		<string>approaches</string>
+		<key>components</key>
+		<array>
+			<string>equal</string>
+			<string>mathdot</string>
+		</array>
+		<key>setMetrics</key>
+		<true/>
+		<key>leftMetricsGlyph</key>
+		<string>equal</string>
+		<key>rightMetricsGlyph</key>
+		<string>equal</string>
+		<key>autoMatchingAnchors</key>
+		<false/>
+		<key>disableAutomaticAlignment</key>
+		<false/>
+	</dict>
+	<key>description</key>
+	<string>Equal plus automatically aligned mathdot at center_bottomleft. Anchor x is 65 units inward from bottomleft; y is below bottomleft by the center.top-to-ink-top gap in each layer.</string>
+	<key>postActions</key>
+	<array>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>prepareApproachesAnchor</string>
+			<key>arguments</key>
+			<dict/>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>setComponentAnchor</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>approaches</string>
+				<key>component</key>
+				<string>mathdot</string>
+				<key>anchor</key>
+				<string>center_bottomleft</string>
+				<key>componentIndices</key>
+				<array>
+					<integer>1</integer>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>enableComponentAlignment</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>approaches</string>
+				<key>components</key>
+				<array>
+					<string>equal</string>
+					<string>mathdot</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
 </dict>
 </plist>

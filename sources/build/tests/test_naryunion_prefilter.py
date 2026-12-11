@@ -76,6 +76,37 @@ class NaryunionPrefilterTests(unittest.TestCase):
         self.assertEqual(bool(self.font.glyphs["_smart.naryunion"].export),
                          self.original_export["_smart.naryunion"])
 
+    def test_integral_families_retained(self):
+        families = {"integral", "dblIntegral", "tripleIntegral", "contourIntegral",
+                    "experimentalintegral", "quadrupleIntegral", "finitePartIntegral",
+                    "doubleStrokeIntegral", "averageSlashIntegral", "rectangularLineIntegral",
+                    "semicircularLineIntegral", "pointIntegral", "quaternionIntegral",
+                    "timesIntegral", "integralWithOverbar", "integralWithUnderbar"}
+        expected = {name for name, enabled in self.original_export.items()
+                    if enabled and name.split(".", 1)[0] in families}
+        self.assertIn("integral.s20", expected)
+        self.assertTrue(expected <= self.result["exporting"])
+
+    def test_fenced_bigoperators_union(self):
+        # Use original exports for each pass; the prefilter mutates its input.
+        font = Mock(glyphs=self.font.glyphs, features=[])
+
+        def select(modes):
+            for glyph in font.glyphs:
+                glyph.export = self.original_export[glyph.name]
+            with contextlib.redirect_stdout(io.StringIO()):
+                return subset_for_naryunion(font, modes=modes)
+
+        try:
+            fences = select(["fences"])
+            combined = select(["fences", "bigoperators"])
+            for key in ("exporting", "retained"):
+                self.assertEqual(combined[key], fences[key] | self.result[key])
+            self.assertTrue({"integral.s20", "summation", "parenleft"} <= combined["exporting"])
+        finally:
+            for glyph in font.glyphs:
+                glyph.export = glyph.name in self.result["exporting"]
+
     def test_big_operator_size_variants_retained(self):
         for family in (
             "naryunion.ssty1", "naryunion.ssty2", "summation.ssty1", "summation.ssty2",

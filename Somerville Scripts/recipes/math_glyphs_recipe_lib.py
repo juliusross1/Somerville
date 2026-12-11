@@ -5884,6 +5884,14 @@ def action_arrange_comparison_over_equal(font, verbose=False, **kwargs):
     return module.run(font, helpers=globals(), verbose=verbose, **kwargs)
 
 
+def action_build_equals_with_asterisk(font, verbose=False, overwrite=False, **kwargs):
+    import importlib.util
+    path=os.path.join(os.path.dirname(__file__),'..','math','equals_with_asterisk.py')
+    spec=importlib.util.spec_from_file_location('equals_asterisk_recipe',path)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module.build(font,verbose=verbose,overwrite=overwrite,**kwargs)
+
+
 def action_build_circle_on_right_arrow(font, verbose=False, overwrite=False, **kwargs):
     import importlib.util
     path=os.path.join(os.path.dirname(__file__),'..','arrows','circle_on_right_arrow.py')
@@ -5969,7 +5977,102 @@ def action_arrange_stacked_double_line_relation(font,verbose=False,**kwargs):
     return module.run(font,helpers=globals(),verbose=verbose,**kwargs)
 
 
+def action_prepare_approaches_anchor(font, verbose=False, **kwargs):
+    equal = font.glyphs['equal']
+    if equal is None:
+        raise RuntimeError('Missing equal')
+    plan = []
+    for layer in equal.layers:
+        if not (layer.isMasterLayer or layer.isSpecialLayer):
+            continue
+        top = layer.anchors['center.top']
+        if top is None:
+            raise RuntimeError('Missing equal reference anchor: ' + layer.name)
+        bounds = layer.bounds
+        gap = float(top.position.y - bounds.origin.y - bounds.size.height)
+        plan.append((layer, float(bounds.origin.x) + 65, float(bounds.origin.y) - gap))
+    for layer, x, y in plan:
+        if not set_layer_anchor(layer, 'center_bottomleft', (x, y)):
+            raise RuntimeError('Could not set center_bottomleft')
+    return equal
+
+
+def action_prepare_equal_corner_dot_anchors(font, verbose=False, **kwargs):
+    equal = font.glyphs['equal']
+    if equal is None:
+        raise RuntimeError('Missing equal')
+    plan = []
+    for layer in equal.layers:
+        if not (layer.isMasterLayer or layer.isSpecialLayer):
+            continue
+        anchor = layer.anchors['center_bottomleft']
+        if anchor is None:
+            raise RuntimeError('Missing center_bottomleft: ' + layer.name)
+        bounds = layer.bounds
+        x, y = float(anchor.position.x), float(anchor.position.y)
+        right = float(2*bounds.origin.x + bounds.size.width - x)
+        top = float(2*bounds.origin.y + bounds.size.height - y)
+        plan.append((layer, [('center_bottomright', (right, y)),
+                             ('center_topleft', (x, top)),
+                             ('center_topright', (right, top))]))
+    for layer, anchors in plan:
+        for name, position in anchors:
+            if not set_layer_anchor(layer, name, position):
+                raise RuntimeError('Could not set ' + name)
+    return equal
+
+
+def action_finalize_equal_four_dots(font, verbose=False, glyph='equalsSignWithTwoDotsAboveAndTwoDotsBelow', anchorNames=None, **kwargs):
+    target = font.glyphs[glyph]
+    names = anchorNames or ['center_topleft', 'center_topright', 'center_bottomleft', 'center_bottomright']
+    for layer in target.layers:
+        components = list(layer.components)
+        if len(components) != len(names) + 1:
+            raise RuntimeError('Unexpected number of mathdot components')
+        for component, anchor in zip(components[1:], names):
+            component.anchor = anchor
+        for component in components:
+            component.setAlignment_(1)
+        layer.setNeedsAlignment()
+        layer.doAlignComponents()
+    return target
+
+
+def action_prepare_equal_center_bottom(font, verbose=False, **kwargs):
+    equal = font.glyphs['equal']
+    if equal is None:
+        raise RuntimeError('Missing equal')
+    plan = []
+    for layer in equal.layers:
+        if not (layer.isMasterLayer or layer.isSpecialLayer):
+            continue
+        top = layer.anchors['center.top']
+        if top is None:
+            raise RuntimeError('Missing center.top: ' + layer.name)
+        bounds = layer.bounds
+        plan.append((layer, float(top.position.x),
+                     float(2*bounds.origin.y + bounds.size.height - top.position.y)))
+    for layer, x, y in plan:
+        if not set_layer_anchor(layer, 'center.bottom', (x, y)):
+            raise RuntimeError('Could not set center.bottom')
+    return equal
+
+
+def action_build_excess(font, verbose=False, **kwargs):
+    import importlib.util
+    path = os.path.join(os.path.dirname(__file__), 'excess.py')
+    spec = importlib.util.spec_from_file_location('excess_recipe', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.run(font, helpers=globals(), verbose=verbose, **kwargs)
+
+
 ACTION_REGISTRY = {
+    "prepareEqualCenterBottom": action_prepare_equal_center_bottom,
+    "prepareEqualCornerDotAnchors": action_prepare_equal_corner_dot_anchors,
+    "finalizeEqualFourDots": action_finalize_equal_four_dots,
+    "prepareApproachesAnchor": action_prepare_approaches_anchor,
+    "buildExcess": action_build_excess,
     "arrangeComparisonOverEqual": action_arrange_comparison_over_equal,
     "buildRotatedVerticalArrows": action_build_rotated_vertical_arrows,
     "buildMirroredHorizontalParts": action_build_mirrored_horizontal_parts,
@@ -5982,6 +6085,7 @@ ACTION_REGISTRY = {
     "buildDiagonalArrowFamily": action_build_diagonal_arrow_family,
     "buildMirroredTipArrow": action_build_mirrored_tip_arrow,
     "buildCircleOnRightArrow": action_build_circle_on_right_arrow,
+    "buildEqualsWithAsterisk": action_build_equals_with_asterisk,
     "arrangeDoubleColonEqual": action_arrange_double_colon_equal,
     "stackThreeRightArrows": action_stack_three_right_arrows,
     "buildUptack": action_build_uptack,
@@ -6075,7 +6179,7 @@ def run_action(font, action, verbose=False, overwrite_glyphs=False):
     if function is None:
         raise RuntimeError("Unknown recipe function: %s" % function_name)
     arguments = dict(action.get("arguments", {}))
-    if function_name in ("buildDiagonalArrowFamily", "buildMirroredTipArrow", "buildCircleOnRightArrow"):
+    if function_name in ("buildDiagonalArrowFamily", "buildMirroredTipArrow", "buildCircleOnRightArrow", "buildEqualsWithAsterisk"):
         arguments["overwrite"] = bool(overwrite_glyphs)
     if function_name in ("createGlyph", "createSmartOverlay", "createSmartComponentVariants", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements", "restoreHorizontalArrowDefaults", "buildDoubleTailArrow", "setStackedAttachmentAnchors", "buildThreeBucketHorizontalArrows", "buildRotatedUpArrow", "buildRotatedNorthEastArrow", "buildMirroredHorizontalParts", "buildRotatedVerticalArrows", "buildEquivalenceFourDotMark"):
         arguments["overwrite"] = bool(overwrite_glyphs)
@@ -6092,6 +6196,8 @@ def glyph_names_touched_by_action(action):
         return [arguments['glyph']]
     if function_name == "buildCircleOnRightArrow":
         return ['rightArrow','rightArrowWithSmallCircle']
+    if function_name == "buildEqualsWithAsterisk":
+        return [arguments.get('glyph','equalsWithAsterisk')]
     if function_name == "buildAutoColonEquals":
         return [arguments.get("glyph","colonequals"),"_colonEqual.ratio","_colonEqual.equal"]
     if function_name == "buildRotatedVerticalArrows":

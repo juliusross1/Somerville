@@ -65,6 +65,51 @@ def build(font, helpers, overwrite=False, verbose=False, **kwargs):
         layers.append(layer)
     b.install_layers(target,layers)
     scratch.addGlyph_(target)
+    # The exporter cannot encode live anchor reattachment from a master-only
+    # parent. Record the circle position at every length/head control and bake
+    # its two contours, while retaining rightArrow as a reusable component.
+    baked=[]
+    for master in masters:
+        for length in b.KNOTS:
+            for head in (100,200):
+                ins=GSInstance();ins.setFont_(scratch)
+                for axis in axes:
+                    value=float(master.axisValueValueForId_(str(axis.id)))
+                    if str(axis.axisTag)=='ARLN':value=length
+                    elif str(axis.axisTag)=='ARHD':value=head
+                    ins.setAxisInternalValueValue_forId_(value,str(axis.id))
+                proxy=ins.interpolatedFontProxy
+                resolved=proxy.glyphForName_(name).layers[0]
+                resolved.setNeedsAlignment();resolved.doAlignComponents()
+                parts=list(resolved.components)
+                if len(parts)==2:
+                    circle=parts[1]
+                    paths=[p.copy() for p in circle.componentLayer.copyDecomposedLayer().paths]
+                    for p in paths:p.applyTransform(circle.transform)
+                else:
+                    assert len(resolved.paths)==2
+                    paths=[p.copy() for p in resolved.paths]
+                # Auto-aligned component transform storage can retain the
+                # master placement even when its live bounds have moved.
+                reference=proxy.glyphForName_('rightArrow').layers[0]
+                expected=float(reference.anchors['center'].position.x)
+                boxes=[p.bounds for p in paths]
+                actual=(min(float(r.origin.x) for r in boxes)+max(float(r.origin.x+r.size.width) for r in boxes))/2
+                from AppKit import NSMakePoint
+                for p in paths:
+                    for n in p.nodes:
+                        x,y=b.point_xy(n)
+                        n.setPositionFast_(NSMakePoint(x+expected-actual,y))
+                layer=GSLayer()
+                b.identify_layer(layer,master,axes,length,head,master_layer=(length,head)==(200,100))
+                base=GSComponent('rightArrow');base.setAlignment_(1)
+                layer.setShapes_([base]+paths)
+                layer.setWidthFast_(float(resolved.width))
+                baked.append(layer)
+    assert len({str(b.path_signature(l)) for l in baked})==1
+    b.install_layers(target,baked)
+    scratch=load('diagonal_arrow_family').scratch_copy(scratch,{name,'rightArrow'})
+    target=scratch.glyphs[name];arrow=scratch.glyphs['rightArrow']
     # Native interpolation checks cover head, length and intermediate widths.
     checks=0;max_center_error=0
     for master,midwidth in [(m,False) for m in masters]+[(m,True) for m in masters]:
@@ -105,5 +150,5 @@ def build(font, helpers, overwrite=False, verbose=False, **kwargs):
         for gname in ('rightArrow',name):
             for layer in font.glyphs[gname].layers:layer.setNeedUpdateShapes()
     finally:font.enableUpdateInterface()
-    print(json.dumps(dict(glyph=name,rightArrowAnchorLayers=len(arrow.layers),nativeAxisChecks=checks,maximumCenterError=max_center_error,sizes=sizes)))
+    print(json.dumps(dict(glyph=name,rightArrowAnchorLayers=len(arrow.layers),bakedCircleLayers=len(baked),nativeAxisChecks=checks,maximumCenterError=max_center_error,sizes=sizes)))
     return name

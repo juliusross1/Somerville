@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>formatVersion</key>
+	<integer>1</integer>
+	<key>kind</key>
+	<string>recipe</string>
+	<key>name</key>
+	<string>equalsWithAsterisk</string>
+	<key>deferSpacingRefresh</key>
+	<true/>
+	<key>description</key>
+	<string>U+2A6E: equal plus asteriskmath scaled to 66% width and height, centered above with 50 units of clear ink gap.</string>
+	<key>actions</key>
+	<array>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>buildEqualsWithAsterisk</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>equalsWithAsterisk</string>
+				<key>gap</key>
+				<integer>50</integer>
+				<key>asteriskScale</key>
+				<real>0.66</real>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

@@ -11,7 +11,7 @@
 	<key>deferSpacingRefresh</key>
 	<true/>
 	<key>description</key>
-	<string>Native automatically aligned colon/equal chain, using nonexporting local wrappers so original ratio/equal anchors remain untouched. 80-unit clear gaps and equal outer sidebearings.</string>
+	<string>One automatically aligned _colonEqual.mathdots component(s) followed directly by equal using #entry/#exit anchors; 80-unit clear gaps and equal outer sidebearings.</string>
 	<key>actions</key>
 	<array>
 		<dict>
@@ -27,6 +27,8 @@
 				<integer>1</integer>
 				<key>gap</key>
 				<integer>80</integer>
+				<key>useMathdot</key>
+				<true/>
 			</dict>
 		</dict>
 	</array>
