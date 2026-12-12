@@ -26,6 +26,19 @@
 			<key>glyph</key>
 			<string>equivalence</string>
 		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>prepareNegationAnchor</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>equivalence</string>
+				<key>anchor</key>
+				<string>not</string>
+			</dict>
+		</dict>
 	</array>
 </dict>
 </plist>

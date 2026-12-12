@@ -42,6 +42,21 @@
 				<integer>50</integer>
 			</dict>
 		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>prepareNegationAnchor</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>greateroverequal</string>
+				<key>anchor</key>
+				<string>not.equal</string>
+				<key>component</key>
+				<string>equal</string>
+			</dict>
+		</dict>
 	</array>
 </dict>
 </plist>

@@ -1,5 +1,5 @@
 {
-export = 0;
+color = 1;
 glyphname = "Jbold-math.cv01";
 layers = (
 {
@@ -7,10 +7,6 @@ anchors = (
 {
 name = "#exit";
 pos = (220,0);
-},
-{
-name = "^entry";
-pos = (127,0);
 },
 {
 name = "^exit";
@@ -112,10 +108,6 @@ name = "#exit";
 pos = (243,0);
 },
 {
-name = "^entry";
-pos = (150,0);
-},
-{
 name = "^exit";
 pos = (243,250);
 },
@@ -213,10 +205,6 @@ anchors = (
 {
 name = "#exit";
 pos = (220,0);
-},
-{
-name = "^entry";
-pos = (127,0);
 },
 {
 name = "^exit";
@@ -318,10 +306,6 @@ name = "#exit";
 pos = (243,0);
 },
 {
-name = "^entry";
-pos = (150,0);
-},
-{
 name = "^exit";
 pos = (243,250);
 },
@@ -419,10 +403,6 @@ anchors = (
 {
 name = "#exit";
 pos = (291,0);
-},
-{
-name = "^entry";
-pos = (198,0);
 },
 {
 name = "^exit";
@@ -524,10 +504,6 @@ name = "#exit";
 pos = (322,0);
 },
 {
-name = "^entry";
-pos = (229,0);
-},
-{
 name = "^exit";
 pos = (322,250);
 },
@@ -625,10 +601,6 @@ anchors = (
 {
 name = "#exit";
 pos = (291,0);
-},
-{
-name = "^entry";
-pos = (198,0);
 },
 {
 name = "^exit";
@@ -730,10 +702,6 @@ name = "#exit";
 pos = (322,0);
 },
 {
-name = "^entry";
-pos = (229,0);
-},
-{
 name = "^exit";
 pos = (322,250);
 },
@@ -833,10 +801,6 @@ name = "#exit";
 pos = (317,0);
 },
 {
-name = "^entry";
-pos = (114,0);
-},
-{
 name = "^exit";
 pos = (317,250);
 },
@@ -878,12 +842,12 @@ coordinates = (
 1200,
 5,
 5,
-100,
+200,
 100,
 0,
 );
 };
-layerId = "34285C06-4701-48C0-A59B-FFC61B121E16";
+layerId = "C002B9BB-D00D-454E-B311-3995D237330D";
 name = "Needlepoint SemiCondensed Upright MGHT 900";
 shapes = (
 {
@@ -951,10 +915,6 @@ name = "#exit";
 pos = (341,0);
 },
 {
-name = "^entry";
-pos = (138,0);
-},
-{
 name = "^exit";
 pos = (341,250);
 },
@@ -996,12 +956,12 @@ coordinates = (
 1200,
 5,
 5,
-100,
+200,
 100,
 0,
 );
 };
-layerId = "0C5D2489-11B8-4E59-AB7B-B405FFB05375";
+layerId = "299DF8CB-695A-48C5-BED2-E5878E572AB3";
 name = "Needlepoint SemiExpanded Upright MGHT 900";
 shapes = (
 {
@@ -1069,10 +1029,6 @@ name = "#exit";
 pos = (317,0);
 },
 {
-name = "^entry";
-pos = (114,0);
-},
-{
 name = "^exit";
 pos = (317,250);
 },
@@ -1114,12 +1070,12 @@ coordinates = (
 1200,
 5,
 5,
-100,
+200,
 100,
 0,
 );
 };
-layerId = "7187A47C-2AF7-4DC1-B5F4-5A0945ED6231";
+layerId = "CBAF6C95-A17A-49E7-A080-06040873AAC1";
 name = "Needlepoint Black SemiCondensed Upright MGHT 900";
 shapes = (
 {
@@ -1187,10 +1143,6 @@ name = "#exit";
 pos = (341,0);
 },
 {
-name = "^entry";
-pos = (138,0);
-},
-{
 name = "^exit";
 pos = (341,250);
 },
@@ -1232,12 +1184,12 @@ coordinates = (
 1200,
 5,
 5,
-100,
+200,
 100,
 0,
 );
 };
-layerId = "032B16B6-56AF-467D-9AAF-7C8C4D88C02F";
+layerId = "0A69565C-23B4-4C3F-951D-5561A93404D7";
 name = "Needlepoint Black SemiExpanded Upright MGHT 900";
 shapes = (
 {
@@ -1305,10 +1257,6 @@ name = "#exit";
 pos = (353,0);
 },
 {
-name = "^entry";
-pos = (150,0);
-},
-{
 name = "^exit";
 pos = (353,250);
 },
@@ -1350,12 +1298,12 @@ coordinates = (
 5,
 5,
 5,
-100,
+200,
 100,
 0,
 );
 };
-layerId = "240F663D-7038-40C3-9D5F-14BB04A6FCF9";
+layerId = "175E6E51-6DD5-4C20-AE30-9F811C4823E4";
 name = "Agate SemiCondensed Upright MGHT 900";
 shapes = (
 {
@@ -1423,10 +1371,6 @@ name = "#exit";
 pos = (399,0);
 },
 {
-name = "^entry";
-pos = (196,0);
-},
-{
 name = "^exit";
 pos = (399,250);
 },
@@ -1468,12 +1412,12 @@ coordinates = (
 5,
 5,
 5,
-100,
+200,
 100,
 0,
 );
 };
-layerId = "954D81A1-B792-43F4-B8F1-7AA430C92659";
+layerId = "71563D9C-03BB-4472-9509-B12FAF103CB4";
 name = "Agate SemiExpanded Upright MGHT 900";
 shapes = (
 {
@@ -1541,10 +1485,6 @@ name = "#exit";
 pos = (353,0);
 },
 {
-name = "^entry";
-pos = (150,0);
-},
-{
 name = "^exit";
 pos = (353,250);
 },
@@ -1586,12 +1526,12 @@ coordinates = (
 5,
 5,
 5,
-100,
+200,
 100,
 0,
 );
 };
-layerId = "8B450643-EED1-41A9-A8F8-C3420671A90F";
+layerId = "DBE9389A-68BF-4994-AFF1-AA19D53CA10B";
 name = "Agate Black SemiCondensed Upright MGHT 900";
 shapes = (
 {
@@ -1659,10 +1599,6 @@ name = "#exit";
 pos = (399,0);
 },
 {
-name = "^entry";
-pos = (196,0);
-},
-{
 name = "^exit";
 pos = (399,250);
 },
@@ -1704,12 +1640,12 @@ coordinates = (
 5,
 5,
 5,
-100,
+200,
 100,
 0,
 );
 };
-layerId = "A1E92F44-E113-40EA-B852-B7F1BD9DD15C";
+layerId = "298DCB0C-F79F-4A03-9D4D-1CE76D511CBB";
 name = "Agate Black SemiExpanded Upright MGHT 900";
 shapes = (
 {
@@ -1770,5 +1706,8 @@ nodes = (
 );
 width = 587;
 },
+);
+tags = (
+Generated,
 );
 }

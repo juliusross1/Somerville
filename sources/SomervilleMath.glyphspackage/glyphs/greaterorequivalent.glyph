@@ -1,146 +1,137 @@
 {
-color = 0;
 glyphname = greaterorequivalent;
 layers = (
 {
 layerId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
-metricLeft = "=+0.0";
-metricRight = "=+0.0";
 shapes = (
 {
 alignment = 1;
 ref = greater;
 },
 {
+alignment = 1;
 anchor = sim.bottom;
-pos = (5,-370);
-ref = sim;
+pos = (69,-389);
+ref = sim.relation;
 },
 );
 width = 660;
 },
 {
 layerId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
-metricLeft = "=+0.0";
-metricRight = "=+0.0";
 shapes = (
 {
 alignment = 1;
 ref = greater;
 },
 {
+alignment = 1;
 anchor = sim.bottom;
-pos = (50,-370);
-ref = sim;
+pos = (101,-389);
+ref = sim.relation;
 },
 );
 width = 794;
 },
 {
 layerId = "F497C50F-30EB-4580-9148-0005B36D0333";
-metricLeft = "=+0.0";
-metricRight = "=+0.0";
 shapes = (
 {
 alignment = 1;
 ref = greater;
 },
 {
+alignment = 1;
 anchor = sim.bottom;
-pos = (-51,-335);
-ref = sim;
+pos = (34,-332);
+ref = sim.relation;
 },
 );
 width = 660;
 },
 {
 layerId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
-metricLeft = "=+40.0";
-metricRight = "=+40.0";
 shapes = (
 {
 alignment = 1;
-pos = (40,0);
 ref = greater;
 },
 {
+alignment = 1;
 anchor = sim.bottom;
-pos = (34,-345);
-ref = sim;
+pos = (101,-362);
+ref = sim.relation;
 },
 );
-width = 874;
+width = 794;
 },
 {
 layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
-metricLeft = "=+0.0";
-metricRight = "=+0.0";
 shapes = (
 {
 alignment = 1;
 ref = greater;
 },
 {
+alignment = 1;
 anchor = sim.bottom;
-pos = (13,-276);
-ref = sim;
-scale = (1,0.7);
+pos = (59,-386);
+ref = sim.relation;
 },
 );
 width = 660;
 },
 {
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
-metricLeft = "=+0.0";
-metricRight = "=+0.0";
 shapes = (
 {
 alignment = 1;
 ref = greater;
 },
 {
+alignment = 1;
 anchor = sim.bottom;
-pos = (58,-279);
-ref = sim;
-scale = (1,0.75);
+pos = (82,-375);
+ref = sim.relation;
 },
 );
 width = 794;
 },
 {
 layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
-metricLeft = "=+0.0";
-metricRight = "=+0.0";
 shapes = (
 {
 alignment = 1;
 ref = greater;
 },
 {
+alignment = 1;
 anchor = sim.bottom;
-pos = (13,-365);
-ref = sim;
+pos = (45,-383);
+ref = sim.relation;
 },
 );
 width = 660;
 },
 {
 layerId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
-metricLeft = "=+0.0";
-metricRight = "=+0.0";
 shapes = (
 {
 alignment = 1;
 ref = greater;
 },
 {
+alignment = 1;
 anchor = sim.bottom;
-pos = (58,-365);
-ref = sim;
+pos = (77,-395);
+ref = sim.relation;
 },
 );
 width = 794;
 },
+);
+tags = (
+Relations,
 );
 unicode = 8819;
 }

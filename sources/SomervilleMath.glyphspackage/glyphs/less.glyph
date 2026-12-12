@@ -26,7 +26,7 @@ pos = (526,266);
 },
 {
 name = minus.bottom;
-pos = (330,-100);
+pos = (330,-120);
 },
 {
 name = minus.top;
@@ -38,7 +38,7 @@ pos = (402,266);
 },
 {
 name = sim.bottom;
-pos = (330,-105);
+pos = (330,-125);
 },
 {
 name = tilde.bottom;
@@ -85,7 +85,7 @@ pos = (526,266);
 },
 {
 name = minus.bottom;
-pos = (330,-100);
+pos = (330,-120);
 },
 {
 name = minus.top;
@@ -93,11 +93,11 @@ pos = (330,630);
 },
 {
 name = not;
-pos = (347,276);
+pos = (367,276);
 },
 {
 name = sim.bottom;
-pos = (330,-90);
+pos = (330,-110);
 },
 {
 name = tilde.bottom;
@@ -144,7 +144,7 @@ pos = (639,266);
 },
 {
 name = minus.bottom;
-pos = (397,-100);
+pos = (397,-120);
 },
 {
 name = minus.top;
@@ -152,11 +152,11 @@ pos = (397,632);
 },
 {
 name = not;
-pos = (389,266);
+pos = (419,266);
 },
 {
 name = sim.bottom;
-pos = (397,-80);
+pos = (397,-100);
 },
 {
 name = tilde.bottom;
@@ -203,7 +203,7 @@ pos = (515,266);
 },
 {
 name = minus.bottom;
-pos = (330,0);
+pos = (330,-113);
 },
 {
 name = minus.top;
@@ -215,7 +215,7 @@ pos = (402,266);
 },
 {
 name = sim.bottom;
-pos = (330,-70);
+pos = (330,-90);
 },
 {
 name = tilde.bottom;
@@ -262,7 +262,7 @@ pos = (290,266);
 },
 {
 name = minus.bottom;
-pos = (397,-100);
+pos = (397,-120);
 },
 {
 name = minus.top;
@@ -274,7 +274,7 @@ pos = (402,266);
 },
 {
 name = sim.bottom;
-pos = (397,-80);
+pos = (397,-100);
 },
 {
 name = tilde.bottom;
@@ -321,7 +321,7 @@ pos = (638,266);
 },
 {
 name = minus.bottom;
-pos = (397,-100);
+pos = (397,-120);
 },
 {
 name = minus.top;
@@ -333,7 +333,7 @@ pos = (514,266);
 },
 {
 name = sim.bottom;
-pos = (397,-105);
+pos = (397,-125);
 },
 {
 name = tilde.bottom;
@@ -380,7 +380,7 @@ pos = (526,266);
 },
 {
 name = minus.bottom;
-pos = (330,-100);
+pos = (330,-120);
 },
 {
 name = minus.top;
@@ -388,11 +388,11 @@ pos = (330,630);
 },
 {
 name = not;
-pos = (377,276);
+pos = (397,276);
 },
 {
 name = sim.bottom;
-pos = (330,-100);
+pos = (330,-120);
 },
 {
 name = tilde.bottom;
@@ -439,7 +439,7 @@ pos = (638,266);
 },
 {
 name = minus.bottom;
-pos = (397,-100);
+pos = (397,-120);
 },
 {
 name = minus.top;
@@ -451,7 +451,7 @@ pos = (465,265);
 },
 {
 name = sim.bottom;
-pos = (397,-100);
+pos = (397,-120);
 },
 {
 name = tilde.bottom;
@@ -477,6 +477,9 @@ width = 794;
 );
 metricLeft = "=minus";
 metricRight = "=minus";
+tags = (
+Relations,
+);
 unicode = 60;
 userData = {
 KernOnSpecialSpacing = {

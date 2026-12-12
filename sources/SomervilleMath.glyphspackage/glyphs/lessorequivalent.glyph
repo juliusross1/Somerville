@@ -1,6 +1,4 @@
 {
-color = 0;
-export = 0;
 glyphname = lessorequivalent;
 layers = (
 {
@@ -12,9 +10,8 @@ ref = less;
 },
 {
 anchor = sim.bottom;
-pos = (5,-211);
-ref = sim;
-scale = (1,0.4);
+pos = (69,-389);
+ref = sim.relation;
 },
 );
 width = 660;
@@ -28,9 +25,8 @@ ref = less;
 },
 {
 anchor = sim.bottom;
-pos = (50,-211);
-ref = sim;
-scale = (1,0.4);
+pos = (101,-389);
+ref = sim.relation;
 },
 );
 width = 794;
@@ -44,9 +40,8 @@ ref = less;
 },
 {
 anchor = sim.bottom;
-pos = (-13,-163);
-ref = sim;
-scale = (0.9,0.35);
+pos = (34,-332);
+ref = sim.relation;
 },
 );
 width = 660;
@@ -60,9 +55,8 @@ ref = less;
 },
 {
 anchor = sim.bottom;
-pos = (34,-173);
-ref = sim;
-scale = (0.9,0.35);
+pos = (101,-362);
+ref = sim.relation;
 },
 );
 width = 794;
@@ -76,9 +70,8 @@ ref = less;
 },
 {
 anchor = sim.bottom;
-pos = (13,-289);
-ref = sim;
-scale = (1,0.75);
+pos = (59,-386);
+ref = sim.relation;
 },
 );
 width = 660;
@@ -92,9 +85,8 @@ ref = less;
 },
 {
 anchor = sim.bottom;
-pos = (58,-279);
-ref = sim;
-scale = (1,0.75);
+pos = (82,-375);
+ref = sim.relation;
 },
 );
 width = 794;
@@ -108,8 +100,8 @@ ref = less;
 },
 {
 anchor = sim.bottom;
-pos = (13,-365);
-ref = sim;
+pos = (45,-383);
+ref = sim.relation;
 },
 );
 width = 660;
@@ -123,12 +115,15 @@ ref = less;
 },
 {
 anchor = sim.bottom;
-pos = (58,-365);
-ref = sim;
+pos = (77,-395);
+ref = sim.relation;
 },
 );
 width = 794;
 },
+);
+tags = (
+Relations,
 );
 unicode = 8818;
 }

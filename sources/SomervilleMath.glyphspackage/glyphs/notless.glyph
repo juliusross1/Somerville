@@ -1,5 +1,4 @@
 {
-color = 0;
 glyphname = notless;
 layers = (
 {
@@ -11,6 +10,10 @@ ref = less;
 },
 {
 anchor = not;
+piece = {
+lengthlower = 100;
+lengthupper = 100;
+};
 pos = (276,1);
 ref = _not;
 },
@@ -26,6 +29,10 @@ ref = less;
 },
 {
 anchor = not;
+piece = {
+lengthlower = 100;
+lengthupper = 100;
+};
 pos = (388,1);
 ref = _not;
 },
@@ -41,6 +48,10 @@ ref = less;
 },
 {
 anchor = not;
+piece = {
+lengthlower = 100;
+lengthupper = 100;
+};
 pos = (276,1);
 ref = _not;
 },
@@ -56,6 +67,10 @@ ref = less;
 },
 {
 anchor = not;
+piece = {
+lengthlower = 100;
+lengthupper = 100;
+};
 pos = (276,1);
 ref = _not;
 },
@@ -71,7 +86,11 @@ ref = less;
 },
 {
 anchor = not;
-pos = (182,9);
+piece = {
+lengthlower = 100;
+lengthupper = 100;
+};
+pos = (202,9);
 ref = _not;
 },
 );
@@ -86,7 +105,11 @@ ref = less;
 },
 {
 anchor = not;
-pos = (224,-1);
+piece = {
+lengthlower = 100;
+lengthupper = 100;
+};
+pos = (254,-1);
 ref = _not;
 },
 );
@@ -101,7 +124,11 @@ ref = less;
 },
 {
 anchor = not;
-pos = (212,9);
+piece = {
+lengthlower = 100;
+lengthupper = 100;
+};
+pos = (232,9);
 ref = _not;
 },
 );
@@ -116,12 +143,19 @@ ref = less;
 },
 {
 anchor = not;
+piece = {
+lengthlower = 100;
+lengthupper = 100;
+};
 pos = (300,-2);
 ref = _not;
 },
 );
 width = 794;
 },
+);
+tags = (
+Relations,
 );
 unicode = 8814;
 }

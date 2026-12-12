@@ -8,7 +8,9 @@
 	<string>recipe</string>
 	<key>name</key>
 	<string>greaterorequivalent</string>
-	<key>refreshMetricsMastersOnly</key>
+	<key>description</key>
+	<string>U+2273: automatically aligned greater base; existing-anchor attachments where available; explicit remaining positions; no new helper glyphs or donor anchors.</string>
+	<key>deferSpacingRefresh</key>
 	<true/>
 	<key>actions</key>
 	<array>
@@ -16,101 +18,39 @@
 			<key>type</key>
 			<string>call</string>
 			<key>function</key>
-			<string>prepareGreaterEquivalent</string>
+			<string>buildSimRelation</string>
 			<key>arguments</key>
 			<dict>
 				<key>glyph</key>
 				<string>greaterorequivalent</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>type</key>
-			<string>call</string>
-			<key>function</key>
-			<string>createGlyph</string>
-			<key>arguments</key>
-			<dict>
-				<key>glyph</key>
-				<string>greaterorequivalent</string>
-				<key>export</key>
-				<true/>
-			</dict>
-		</dict>
-		<dict>
-			<key>type</key>
-			<string>call</string>
-			<key>function</key>
-			<string>addComponents</string>
-			<key>arguments</key>
-			<dict>
-				<key>glyph</key>
-				<string>greaterorequivalent</string>
-				<key>components</key>
+				<key>unicode</key>
+				<string>2273</string>
+				<key>parts</key>
 				<array>
 					<string>greater</string>
-					<string>sim</string>
+					<string>sim.relation</string>
 				</array>
-			</dict>
-		</dict>
-		<dict>
-			<key>type</key>
-			<string>call</string>
-			<key>function</key>
-			<string>setComponentAnchor</string>
-			<key>arguments</key>
-			<dict>
-				<key>glyph</key>
-				<string>greaterorequivalent</string>
-				<key>component</key>
-				<string>sim</string>
-				<key>anchor</key>
-				<string>sim.bottom</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>type</key>
-			<string>call</string>
-			<key>function</key>
-			<string>enableComponentAlignment</string>
-			<key>arguments</key>
-			<dict>
-				<key>glyph</key>
-				<string>greaterorequivalent</string>
-				<key>components</key>
-				<array>
-					<string>greater</string>
-					<string>sim</string>
-				</array>
-			</dict>
-		</dict>
-		<dict>
-			<key>type</key>
-			<string>call</string>
-			<key>function</key>
-			<string>updateMetrics</string>
-			<key>arguments</key>
-			<dict>
-				<key>glyph</key>
-				<string>greaterorequivalent</string>
-				<key>mastersOnly</key>
+				<key>negation</key>
+				<string></string>
+				<key>reverseSim</key>
+				<false/>
+				<key>matchLessEquivalent</key>
 				<true/>
-			</dict>
-		</dict>
-		<dict>
-			<key>type</key>
-			<string>call</string>
-			<key>function</key>
-			<string>copyAlignedSidebearings</string>
-			<key>arguments</key>
-			<dict>
-				<key>glyph</key>
-				<string>greaterorequivalent</string>
-				<key>sourceGlyph</key>
-				<string>lessorequivalent</string>
+				<key>preferAutomaticAlignment</key>
+				<true/>
+				<key>basePartIndex</key>
+				<integer>0</integer>
+				<key>attachments</key>
+				<array>
+					<dict>
+						<key>part</key>
+						<integer>1</integer>
+						<key>anchor</key>
+						<string>sim.bottom</string>
+					</dict>
+				</array>
 			</dict>
 		</dict>
 	</array>
-	<key>deferSpacingRefresh</key>
-	<true/>
 </dict>
 </plist>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>formatVersion</key>
+	<integer>1</integer>
+	<key>kind</key>
+	<string>recipe</string>
+	<key>name</key>
+	<string>similarAboveLessThanAboveEqualsSign</string>
+	<key>description</key>
+	<string>U+2A9F: automatically aligned less base; existing-anchor attachments where available; explicit remaining positions; no new helper glyphs or donor anchors.</string>
+	<key>deferSpacingRefresh</key>
+	<true/>
+	<key>actions</key>
+	<array>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>buildSimRelation</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>similarAboveLessThanAboveEqualsSign</string>
+				<key>unicode</key>
+				<string>2A9F</string>
+				<key>parts</key>
+				<array>
+					<string>sim.relation</string>
+					<string>less</string>
+					<string>minus</string>
+					<string>minus</string>
+				</array>
+				<key>negation</key>
+				<string></string>
+				<key>reverseSim</key>
+				<false/>
+				<key>matchLessEquivalent</key>
+				<false/>
+				<key>pairedMinusIndices</key>
+				<array>
+					<integer>2</integer>
+					<integer>3</integer>
+				</array>
+				<key>barGapSource</key>
+				<string>greaterThanAboveLessThanAboveDoubleLineEqual</string>
+				<key>axisComponent</key>
+				<string>less</string>
+				<key>preferAutomaticAlignment</key>
+				<true/>
+				<key>basePartIndex</key>
+				<integer>1</integer>
+				<key>attachments</key>
+				<array>
+					<dict>
+						<key>part</key>
+						<integer>2</integer>
+						<key>anchor</key>
+						<string>minus.bottom</string>
+					</dict>
+				</array>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

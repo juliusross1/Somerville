@@ -6067,7 +6067,70 @@ def action_build_excess(font, verbose=False, **kwargs):
     return module.run(font, helpers=globals(), verbose=verbose, **kwargs)
 
 
+def action_arrange_geometric_proportion(font, verbose=False, **kwargs):
+    import importlib.util
+    path = os.path.join(os.path.dirname(__file__), 'geometric_proportion.py')
+    spec = importlib.util.spec_from_file_location('geometric_proportion_recipe', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.run(font, helpers=globals(), verbose=verbose, **kwargs)
+
+
+def _single_line_not_equal_action(method, font, verbose=False, **kwargs):
+    import importlib.util
+    path = os.path.join(os.path.dirname(__file__), 'single_line_not_equal.py')
+    spec = importlib.util.spec_from_file_location('single_line_not_equal_recipe', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return getattr(module, method)(font, helpers=globals(), verbose=verbose, **kwargs)
+
+
+def action_prepare_minus_not_anchor(font, verbose=False, **kwargs):
+    return _single_line_not_equal_action('prepare', font, verbose=verbose, **kwargs)
+
+
+def action_arrange_single_line_not_equal(font, verbose=False, **kwargs):
+    return _single_line_not_equal_action('arrange', font, verbose=verbose, **kwargs)
+
+
+def _anchored_negation_action(method, font, verbose=False, **kwargs):
+    import importlib.util
+    path = os.path.join(os.path.dirname(__file__), 'anchored_negation.py')
+    spec = importlib.util.spec_from_file_location('anchored_negation_recipe', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return getattr(module, method)(font, helpers=globals(), verbose=verbose, **kwargs)
+
+
+def action_prepare_negation_anchor(font, verbose=False, **kwargs):
+    return _anchored_negation_action('prepare', font, verbose=verbose, **kwargs)
+
+
+def action_prepare_negation_smart_anchor(font, verbose=False, **kwargs):
+    return _anchored_negation_action('prepare_smart', font, verbose=verbose, **kwargs)
+
+
+def action_arrange_anchored_negation(font, verbose=False, **kwargs):
+    return _anchored_negation_action('arrange', font, verbose=verbose, **kwargs)
+
+
+def action_build_sim_relation(font, verbose=False, **kwargs):
+    import importlib.util
+    path = os.path.join(os.path.dirname(__file__), 'sim_relations.py')
+    spec = importlib.util.spec_from_file_location('sim_relations_recipe', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.run(font, helpers=globals(), verbose=verbose, **kwargs)
+
+
 ACTION_REGISTRY = {
+    "buildSimRelation": action_build_sim_relation,
+    "prepareNegationAnchor": action_prepare_negation_anchor,
+    "prepareNegationSmartAnchor": action_prepare_negation_smart_anchor,
+    "arrangeAnchoredNegation": action_arrange_anchored_negation,
+    "prepareMinusNotAnchor": action_prepare_minus_not_anchor,
+    "arrangeSingleLineNotEqual": action_arrange_single_line_not_equal,
+    "arrangeGeometricProportion": action_arrange_geometric_proportion,
     "prepareEqualCenterBottom": action_prepare_equal_center_bottom,
     "prepareEqualCornerDotAnchors": action_prepare_equal_corner_dot_anchors,
     "finalizeEqualFourDots": action_finalize_equal_four_dots,
@@ -6179,7 +6242,7 @@ def run_action(font, action, verbose=False, overwrite_glyphs=False):
     if function is None:
         raise RuntimeError("Unknown recipe function: %s" % function_name)
     arguments = dict(action.get("arguments", {}))
-    if function_name in ("buildDiagonalArrowFamily", "buildMirroredTipArrow", "buildCircleOnRightArrow", "buildEqualsWithAsterisk"):
+    if function_name in ("buildSimRelation", "buildDiagonalArrowFamily", "buildMirroredTipArrow", "buildCircleOnRightArrow", "buildEqualsWithAsterisk"):
         arguments["overwrite"] = bool(overwrite_glyphs)
     if function_name in ("createGlyph", "createSmartOverlay", "createSmartComponentVariants", "copySmartGlyphWithComponentOffsets", "copyGlyphWithComponentReplacements", "restoreHorizontalArrowDefaults", "buildDoubleTailArrow", "setStackedAttachmentAnchors", "buildThreeBucketHorizontalArrows", "buildRotatedUpArrow", "buildRotatedNorthEastArrow", "buildMirroredHorizontalParts", "buildRotatedVerticalArrows", "buildEquivalenceFourDotMark"):
         arguments["overwrite"] = bool(overwrite_glyphs)
@@ -6192,6 +6255,8 @@ def glyph_names_touched_by_action(action):
 
     function_name = action.get("function")
     arguments = dict(action.get("arguments", {}))
+    if function_name == "buildSimRelation":
+        return [arguments['glyph']]
     if function_name == "buildMirroredTipArrow":
         return [arguments['glyph']]
     if function_name == "buildCircleOnRightArrow":

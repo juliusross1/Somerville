@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>formatVersion</key>
+	<integer>1</integer>
+	<key>kind</key>
+	<string>recipe</string>
+	<key>name</key>
+	<string>neitherapproximatelynoractuallyequalto</string>
+	<key>description</key>
+	<string>U+2247: automatically aligned equal base with sim additions; use existing equal not anchor for negation; no new helpers or anchors.</string>
+	<key>deferSpacingRefresh</key>
+	<true/>
+	<key>actions</key>
+	<array>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>buildSimRelation</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>neitherapproximatelynoractuallyequalto</string>
+				<key>unicode</key>
+				<string>2247</string>
+				<key>parts</key>
+				<array>
+					<string>sim.relation</string>
+					<string>equal</string>
+				</array>
+				<key>negation</key>
+				<string>all</string>
+				<key>reverseSim</key>
+				<false/>
+				<key>matchLessEquivalent</key>
+				<false/>
+				<key>preferAutomaticAlignment</key>
+				<true/>
+				<key>basePartIndex</key>
+				<integer>1</integer>
+				<key>attachments</key>
+				<array/>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>
