@@ -12,9 +12,10 @@ the glyphs it modified.
 
 For each target glyph, the script derives the source glyph name, keeping
 matching variant suffixes such as .ssNN, .cvNN, and .zero, then asks
-designspace_axis_rotation.rotate_glyph_designspace() to interpolate the source
-glyph into the target while moving the effect of the source axis onto the
-target axis.
+bold_alternates.rotate_bold_with_alternates() to move the effect of the source
+weight axis onto the math-weight axis. Each alternate outline group becomes
+an owned, descriptive .alt.* glyph with ordinary interpolation layers, and a
+replaceable rvrn section selects those glyphs. Unrelated feature code is kept.
 """
 
 import os
@@ -42,7 +43,7 @@ ROTATION_TARGET_AXIS_TAG = "MGHT"
 ROTATION_SOURCE_LOW_VALUE = 360
 ROTATION_SOURCE_HIGH_VALUE = 900
 ROTATION_TARGET_VALUE = 900
-SCRIPT_VERSION = "2026-06-24 09:41 CDT zero-suffix-variants"
+SCRIPT_VERSION = "2026-12-12 generated alternates, managed rvrn and generation timestamps"
 ALTERNATE_SUFFIX_PATTERN = re.compile(r"(\.(?:ss|cv)\d+|\.zero)$")
 ALTERNATE_SUFFIX_SORT_ORDER = {
     "ss": 0,
@@ -73,6 +74,8 @@ from designspace_axis_rotation import (
     print_warning,
     rotate_glyph_designspace,
 )
+import bold_alternates
+bold_alternates = importlib.reload(bold_alternates)
 
 
 Glyphs.clearLog()
@@ -263,7 +266,7 @@ def process_target_glyph(font, glyph):
         print_warning("%s: skipped, missing source glyph %s" % (glyph.name, source_glyph_name))
         return {"copy_layers_skipped": len(glyph.layers), "modified": 0}
 
-    return rotate_glyph_designspace(
+    return bold_alternates.rotate_bold_with_alternates(
         font,
         source_glyph,
         glyph,
@@ -295,7 +298,7 @@ def run_for_glyphs(font, glyphs, open_tab=False):
         ROTATION_SOURCE_AXIS_TAG,
         ROTATION_SOURCE_HIGH_VALUE,
     ))
-    print("Alternate layer rules on %s (%s) are remapped to %s (%s)." % (
+    print("Alternate conditions on %s (%s) are remapped to %s (%s) in managed rvrn code." % (
         ROTATION_SOURCE_AXIS_TAG,
         source_axis_id,
         ROTATION_TARGET_AXIS_TAG,

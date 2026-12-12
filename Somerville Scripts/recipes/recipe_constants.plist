@@ -11,6 +11,15 @@
   <string>Recipe Constants</string>
   <key>constants</key>
   <dict>
+    <!-- Source wght samples for Agate SSTY darkening (create_ssty_glyphs.py). -->
+    <key>AgateSemiCondensedSSTY1Weight</key>
+    <integer>420</integer>
+    <key>AgateSemiCondensedSSTY2Weight</key>
+    <integer>450</integer>
+    <key>AgateSemiExpandedSSTY1Weight</key>
+    <integer>420</integer>
+    <key>AgateSemiExpandedSSTY2Weight</key>
+    <integer>460</integer>
     <!-- Number of .sXX variants for recipes that use SizeVariantCount. -->
     <key>SizeVariantCount</key>
     <integer>20</integer>

@@ -16,6 +16,8 @@ Math-bold and math-bold-italic targets also retain the source's MGHT layers.
 import os
 import sys
 import importlib
+import math
+import plistlib
 import vanilla
 from GlyphsApp import Glyphs
 
@@ -33,15 +35,12 @@ ROTATION_SOURCE_AXIS_TAG = "opsz"
 ROTATION_SOURCE_BASE_VALUE = 1200
 ROTATION_SOURCE_SMALL_VALUE = 5
 ROTATION_TARGET_VALUE = SSTY_AXIS_MAX_VALUE
-SCRIPT_VERSION = "2026-12-05 optional-agate-both-widths-ssty-weight"
-# Internal option only: sample both Agate upright widths darker without moving
-# master coordinates. Retain the legacy switch/argument name for existing callers.
-# May also be overridden per process_target_glyph call.
-DARKEN_AGATE_SEMICONDENSED_SSTY = False
+SCRIPT_VERSION = "2026-12-12 configurable-agate-ssty-weights and generation timestamps"
+# Sample both Agate upright widths darker without moving master coordinates.
+# The four sample weights live in recipes/recipe_constants.plist.
+DARKEN_AGATE_SSTY = True
 AGATE_SEMICONDENSED_SOURCE_MASTER = "Agate SemiCondensed Upright"
-AGATE_SSTY_SAMPLE_WEIGHTS = {SSTY1_SUFFIX: 420, SSTY2_SUFFIX: 450}
 AGATE_SEMIEXPANDED_SOURCE_MASTER = "Agate SemiExpanded Upright"
-AGATE_SEMIEXPANDED_SSTY_SAMPLE_WEIGHTS = {SSTY1_SUFFIX: 420, SSTY2_SUFFIX: 460}
 
 
 def script_directory():
@@ -52,6 +51,7 @@ def script_directory():
 
 
 SCRIPT_DIR = script_directory()
+CONSTANTS_PATH = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "recipes", "recipe_constants.plist"))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
@@ -166,7 +166,28 @@ def open_modified_glyphs_tab(font, glyph_names):
         print_warning("Could not open modified glyphs tab: %s" % error)
 
 
+def agate_ssty_sample_weights():
+    """Read current weights on each call, including edits made while the UI is open."""
+    with open(CONSTANTS_PATH, "rb") as handle:
+        constants = plistlib.load(handle)["constants"]
+    groups = []
+    for master_name, prefix in (
+        (AGATE_SEMICONDENSED_SOURCE_MASTER, "AgateSemiCondensed"),
+        (AGATE_SEMIEXPANDED_SOURCE_MASTER, "AgateSemiExpanded"),
+    ):
+        weights = {}
+        for suffix, level in ((SSTY1_SUFFIX, 1), (SSTY2_SUFFIX, 2)):
+            key = "%sSSTY%iWeight" % (prefix, level)
+            weight = constants.get(key)
+            if isinstance(weight, bool) or not isinstance(weight, (int, float)) or not math.isfinite(weight) or weight <= 0:
+                raise ValueError("%s must be a positive finite number in %s" % (key, CONSTANTS_PATH))
+            weights[suffix] = weight
+        groups.append((master_name, weights))
+    return groups
+
+
 def process_target_glyph(font, glyph, darken_agate_semicondensed=None):
+    # Keep the existing keyword argument compatible with external callers.
     source_glyph_name = source_name_for_ssty_glyph(glyph.name)
     if source_glyph_name is None:
         print_warning("%s: skipped, could not derive source glyph name" % glyph.name)
@@ -183,17 +204,14 @@ def process_target_glyph(font, glyph, darken_agate_semicondensed=None):
         return {"copy_layers_skipped": len(glyph.layers), "modified": 0}
 
     if darken_agate_semicondensed is None:
-        darken_agate_semicondensed = DARKEN_AGATE_SEMICONDENSED_SSTY
+        darken_agate_semicondensed = DARKEN_AGATE_SSTY
     sample_overrides = None
     if darken_agate_semicondensed:
         if axis_id_for_tag(font, "wght") is None:
             raise ValueError("Agate SSTY sampling requires a wght axis.")
         sample_overrides = {}
         suffix = ssty_suffix_for_glyph_name(glyph.name)
-        for master_name, weights in (
-            (AGATE_SEMICONDENSED_SOURCE_MASTER, AGATE_SSTY_SAMPLE_WEIGHTS),
-            (AGATE_SEMIEXPANDED_SOURCE_MASTER, AGATE_SEMIEXPANDED_SSTY_SAMPLE_WEIGHTS),
-        ):
+        for master_name, weights in agate_ssty_sample_weights():
             masters = [m for m in font.masters if m.name == master_name]
             if len(masters) != 1:
                 raise ValueError("Agate SSTY sampling requires exactly one %s master." % master_name)
@@ -201,7 +219,7 @@ def process_target_glyph(font, glyph, darken_agate_semicondensed=None):
             sample_overrides[str(masters[0].id)] = {"wght": weight}
             print("%s: sample %s at wght=%s" % (glyph.name, master_name, weight))
 
-    return rotate_glyph_designspace(
+    stats = rotate_glyph_designspace(
         font,
         source_glyph,
         glyph,
@@ -215,6 +233,10 @@ def process_target_glyph(font, glyph, darken_agate_semicondensed=None):
         preserved_source_axis_tags=preserved_axes_for_ssty_glyph(glyph.name),
         source_master_sample_axis_overrides=sample_overrides,
     )
+    if stats.get('modified') and not stats.get('skipped') and not stats.get('copy_layers_skipped'):
+        from generation_metadata import record_generation
+        record_generation(glyph, 'create_ssty_glyphs.py')
+    return stats
 
 
 def run_for_glyphs(font, glyphs, open_tab=False):

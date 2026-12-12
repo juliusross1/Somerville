@@ -1,0 +1,129 @@
+
+
+
+
+
+# BEGIN SOMERVILLE BOLD ALTERNATES gbold-math
+#ifdef VARIABLE
+condition opsz < 400;
+sub gbold-math by gbold-math.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES gbold-math
+
+# BEGIN SOMERVILLE BOLD ALTERNATES hbold-math
+#ifdef VARIABLE
+condition opsz < 400;
+sub hbold-math by hbold-math.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES hbold-math
+
+# BEGIN SOMERVILLE BOLD ALTERNATES kbold-math
+#ifdef VARIABLE
+condition opsz < 400;
+sub kbold-math by kbold-math.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES kbold-math
+
+# BEGIN SOMERVILLE BOLD ALTERNATES mbold-math
+#ifdef VARIABLE
+condition opsz < 400;
+sub mbold-math by mbold-math.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES mbold-math
+
+# BEGIN SOMERVILLE BOLD ALTERNATES nbold-math
+#ifdef VARIABLE
+condition opsz < 400;
+sub nbold-math by nbold-math.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES nbold-math
+
+# BEGIN SOMERVILLE BOLD ALTERNATES vbold-math
+#ifdef VARIABLE
+condition 700 < MGHT, opsz < 400, wdth < 97;
+sub vbold-math by vbold-math.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES vbold-math
+
+# BEGIN SOMERVILLE BOLD ALTERNATES wbold-math
+#ifdef VARIABLE
+condition 700 < MGHT, opsz < 400, wdth < 97;
+sub wbold-math by wbold-math.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES wbold-math
+
+# BEGIN SOMERVILLE BOLD ALTERNATES xbold-math
+#ifdef VARIABLE
+condition 700 < MGHT, opsz < 400, wdth < 97;
+sub xbold-math by xbold-math.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES xbold-math
+
+# BEGIN SOMERVILLE BOLD ALTERNATES ybold-math
+#ifdef VARIABLE
+condition 700 < MGHT, opsz < 400, wdth < 97;
+sub ybold-math by ybold-math.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES ybold-math
+
+# BEGIN SOMERVILLE BOLD ALTERNATES Jbolditalic-math
+#ifdef VARIABLE
+condition opsz < 200;
+sub Jbolditalic-math by Jbolditalic-math.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES Jbolditalic-math
+
+# BEGIN SOMERVILLE BOLD ALTERNATES Zbolditalic-math
+#ifdef VARIABLE
+condition opsz < 200;
+sub Zbolditalic-math by Zbolditalic-math.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES Zbolditalic-math
+
+# BEGIN SOMERVILLE BOLD ALTERNATES gbolditalic-math
+#ifdef VARIABLE
+condition opsz < 300;
+sub gbolditalic-math by gbolditalic-math.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES gbolditalic-math
+
+# BEGIN SOMERVILLE BOLD ALTERNATES vbolditalic-math
+#ifdef VARIABLE
+condition opsz < 200;
+sub vbolditalic-math by vbolditalic-math.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES vbolditalic-math
+
+# BEGIN SOMERVILLE BOLD ALTERNATES wbolditalic-math
+#ifdef VARIABLE
+condition 201 < opsz < 400;
+sub wbolditalic-math by wbolditalic-math.alt.middleoptical;
+condition opsz < 200;
+sub wbolditalic-math by wbolditalic-math.alt.smalloptical;
+sub wbolditalic-math.alt.middleoptical by wbolditalic-math.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES wbolditalic-math
+
+# BEGIN SOMERVILLE BOLD ALTERNATES zbolditalic-math
+#ifdef VARIABLE
+condition opsz < 200;
+sub zbolditalic-math by zbolditalic-math.alt.smalloptical;
+condition 600 < MGHT;
+sub zbolditalic-math by zbolditalic-math.alt.heavy;
+sub zbolditalic-math.alt.smalloptical by zbolditalic-math.alt.heavy;
+#endif
+# END SOMERVILLE BOLD ALTERNATES zbolditalic-math
+
+# BEGIN SOMERVILLE BOLD ALTERNATES Kbold-math
+#ifdef VARIABLE
+condition opsz < 400;
+sub Kbold-math by Kbold-math.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES Kbold-math
+
+# BEGIN SOMERVILLE BOLD ALTERNATES lambdabold-math
+#ifdef VARIABLE
+condition 700 < MGHT, opsz < 400;
+sub lambdabold-math by lambdabold-math.alt.opszmax400.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES lambdabold-math

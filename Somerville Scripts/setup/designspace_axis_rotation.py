@@ -578,11 +578,29 @@ def set_layer_axis_rules(layer, axis_rules):
 
 
 def has_coordinates_attribute(layer):
-    return attribute_value(layer, "coordinates") is not None
+    coordinates = attribute_value(layer, "coordinates")
+    # Glyphs 4 exposes an empty coordinates dictionary on ordinary and
+    # Alternate layers too. Only populated coordinates define an Intermediate.
+    if coordinates is None:
+        return False
+    try:
+        return len(coordinates) > 0
+    except TypeError:
+        return False
 
 
 def has_axis_rules_attribute(layer):
-    return attribute_value(layer, "axisRules") is not None
+    # Glyphs 4 may expose empty rules on ordinary and smart-component layers.
+    # Only an actual boundary makes this an Alternate layer; otherwise empty
+    # rules defeat the component-only smart-coordinate exclusion below.
+    rules = attribute_value(layer, "axisRules")
+    if rules is None:
+        return False
+    entries = rules.values() if hasattr(rules, "keys") else rules
+    return any(
+        any(rule.get(bound) is not None for bound in ("min", "max"))
+        for rule in entries if hasattr(rule, "get")
+    )
 
 
 def axis_rule_items(axis_rules):
@@ -1285,11 +1303,19 @@ def add_component_special_layers_to_composite_source(font, composite_glyph):
                 # Glyphs 4 appends smart axes after the font axes. A pole that
                 # varies only on a smart axis belongs to the component itself.
                 coordinates = attribute_value(component_layer, "coordinates")
-                if coordinates is not None and not hasattr(coordinates, "keys"):
-                    values = list(coordinates)
-                    if (len(values) > len(font.axes)
-                            and all(str(value) == "-" for value in values[:len(font.axes)])
-                            and not has_axis_rules_attribute(component_layer)):
+                if coordinates is not None and not has_axis_rules_attribute(component_layer):
+                    if hasattr(coordinates, "keys"):
+                        font_axis_ids = {str(axis_id(axis)) for axis in font.axes}
+                        varies_on_font_axis = any(
+                            str(key) in font_axis_ids and str(coordinates[key]) != "-"
+                            for key in coordinates.keys()
+                        )
+                    else:
+                        varies_on_font_axis = any(
+                            str(value) != "-"
+                            for value in list(coordinates)[:len(font.axes)]
+                        )
+                    if not varies_on_font_axis:
                         continue
                 component_special_candidates += 1
                 new_layer = add_component_special_layer_to_composite(composite_glyph, component_layer)

@@ -6,26 +6,27 @@ layers = (
 anchors = (
 {
 name = "#entry";
-pos = (105,256);
+pos = (416,256);
 },
 {
 name = "#exit";
-pos = (195,256);
+pos = (506,256);
 },
 {
 name = "%entry";
-pos = (-116,0);
+pos = (195,0);
 },
 {
 name = "%exit";
-pos = (105,0);
+pos = (416,0);
 },
 {
 name = "^entry";
+pos = (311,0);
 },
 {
 name = "^exit";
-pos = (286,0);
+pos = (597,0);
 },
 {
 name = bottom;
@@ -41,7 +42,7 @@ pos = (195,256);
 },
 {
 name = stem;
-pos = (105,256);
+pos = (416,256);
 },
 {
 name = top;
@@ -154,26 +155,27 @@ width = 612;
 anchors = (
 {
 name = "#entry";
-pos = (131,256);
+pos = (506,256);
 },
 {
 name = "#exit";
-pos = (221,256);
+pos = (596,256);
 },
 {
 name = "%entry";
-pos = (-153,0);
+pos = (222,0);
 },
 {
 name = "%exit";
-pos = (131,0);
+pos = (506,0);
 },
 {
 name = "^entry";
+pos = (375,0);
 },
 {
 name = "^exit";
-pos = (336,0);
+pos = (711,0);
 },
 {
 name = bottom;
@@ -189,7 +191,7 @@ pos = (221,256);
 },
 {
 name = stem;
-pos = (131,256);
+pos = (506,256);
 },
 {
 name = top;
@@ -302,26 +304,27 @@ width = 727;
 anchors = (
 {
 name = "#entry";
-pos = (105,256);
+pos = (416,256);
 },
 {
 name = "#exit";
-pos = (195,256);
+pos = (506,256);
 },
 {
 name = "%entry";
-pos = (-116,0);
+pos = (195,0);
 },
 {
 name = "%exit";
-pos = (105,0);
+pos = (416,0);
 },
 {
 name = "^entry";
+pos = (311,0);
 },
 {
 name = "^exit";
-pos = (286,0);
+pos = (597,0);
 },
 {
 name = bottom;
@@ -337,7 +340,7 @@ pos = (195,256);
 },
 {
 name = stem;
-pos = (105,256);
+pos = (416,256);
 },
 {
 name = top;
@@ -450,26 +453,27 @@ width = 612;
 anchors = (
 {
 name = "#entry";
-pos = (131,256);
+pos = (506,256);
 },
 {
 name = "#exit";
-pos = (221,256);
+pos = (596,256);
 },
 {
 name = "%entry";
-pos = (-153,0);
+pos = (222,0);
 },
 {
 name = "%exit";
-pos = (131,0);
+pos = (506,0);
 },
 {
 name = "^entry";
+pos = (375,0);
 },
 {
 name = "^exit";
-pos = (336,0);
+pos = (711,0);
 },
 {
 name = bottom;
@@ -485,7 +489,7 @@ pos = (221,256);
 },
 {
 name = stem;
-pos = (131,256);
+pos = (506,256);
 },
 {
 name = top;
@@ -598,26 +602,27 @@ width = 727;
 anchors = (
 {
 name = "#entry";
-pos = (176,256);
+pos = (492,256);
 },
 {
 name = "#exit";
-pos = (266,256);
+pos = (582,256);
 },
 {
 name = "%entry";
-pos = (-154,0);
+pos = (154,0);
 },
 {
 name = "%exit";
-pos = (176,0);
+pos = (492,0);
 },
 {
 name = "^entry";
+pos = (316,0);
 },
 {
 name = "^exit";
-pos = (427,0);
+pos = (743,0);
 },
 {
 name = bottom;
@@ -633,7 +638,7 @@ pos = (266,256);
 },
 {
 name = stem;
-pos = (176,256);
+pos = (492,256);
 },
 {
 name = top;
@@ -701,9 +706,9 @@ nodes = (
 (582,465,o),
 (522,529,o),
 (424,529,cs),
-(336,529,o),
-(267,468,o),
-(227,343,c),
+(335,529,o),
+(266,468,o),
+(226,342,c),
 (240,309,l),
 (277,403,o),
 (331,447,o),
@@ -729,13 +734,13 @@ nodes = (
 (582,256,l),
 (492,256,l),
 (492,162,l),
-(492,101,o),
-(470,80,o),
-(411,75,c),
-(356,70,l),
-(356,0,l),
-(409,1,o),
-(457,3,o),
+(492,100,o),
+(475,76,o),
+(426,71,c),
+(417,70,l),
+(417,0,l),
+(452,1,o),
+(484,3,o),
 (537,3,c),
 );
 },
@@ -746,26 +751,27 @@ width = 758;
 anchors = (
 {
 name = "#entry";
-pos = (218,256);
+pos = (620,256);
 },
 {
 name = "#exit";
-pos = (308,256);
+pos = (710,256);
 },
 {
 name = "%entry";
-pos = (-230,0);
+pos = (308,0);
 },
 {
 name = "%exit";
-pos = (218,0);
+pos = (620,0);
 },
 {
 name = "^entry";
+pos = (402,0);
 },
 {
 name = "^exit";
-pos = (506,0);
+pos = (908,0);
 },
 {
 name = bottom;
@@ -781,7 +787,7 @@ pos = (308,256);
 },
 {
 name = stem;
-pos = (218,256);
+pos = (620,256);
 },
 {
 name = top;
@@ -894,26 +900,27 @@ width = 928;
 anchors = (
 {
 name = "#entry";
-pos = (176,256);
+pos = (492,256);
 },
 {
 name = "#exit";
-pos = (266,256);
+pos = (582,256);
 },
 {
 name = "%entry";
-pos = (-154,0);
+pos = (154,0);
 },
 {
 name = "%exit";
-pos = (176,0);
+pos = (492,0);
 },
 {
 name = "^entry";
+pos = (316,0);
 },
 {
 name = "^exit";
-pos = (427,0);
+pos = (743,0);
 },
 {
 name = bottom;
@@ -929,7 +936,7 @@ pos = (266,256);
 },
 {
 name = stem;
-pos = (176,256);
+pos = (492,256);
 },
 {
 name = top;
@@ -997,9 +1004,9 @@ nodes = (
 (582,465,o),
 (522,529,o),
 (424,529,cs),
-(336,529,o),
-(267,468,o),
-(227,343,c),
+(335,529,o),
+(266,468,o),
+(226,342,c),
 (240,309,l),
 (277,403,o),
 (331,447,o),
@@ -1025,13 +1032,13 @@ nodes = (
 (582,256,l),
 (492,256,l),
 (492,162,l),
-(492,101,o),
-(470,80,o),
-(411,75,c),
-(356,70,l),
-(356,0,l),
-(409,1,o),
-(457,3,o),
+(492,100,o),
+(475,76,o),
+(426,71,c),
+(417,70,l),
+(417,0,l),
+(452,1,o),
+(484,3,o),
 (537,3,c),
 );
 },
@@ -1042,26 +1049,27 @@ width = 758;
 anchors = (
 {
 name = "#entry";
-pos = (218,256);
+pos = (620,256);
 },
 {
 name = "#exit";
-pos = (308,256);
+pos = (710,256);
 },
 {
 name = "%entry";
-pos = (-230,0);
+pos = (308,0);
 },
 {
 name = "%exit";
-pos = (218,0);
+pos = (620,0);
 },
 {
 name = "^entry";
+pos = (402,0);
 },
 {
 name = "^exit";
-pos = (506,0);
+pos = (908,0);
 },
 {
 name = bottom;
@@ -1077,7 +1085,7 @@ pos = (308,256);
 },
 {
 name = stem;
-pos = (218,256);
+pos = (620,256);
 },
 {
 name = top;
@@ -1190,26 +1198,27 @@ width = 928;
 anchors = (
 {
 name = "#entry";
-pos = (77,260);
+pos = (388,260);
 },
 {
 name = "#exit";
-pos = (257,260);
+pos = (568,260);
 },
 {
 name = "%entry";
-pos = (-112,0);
+pos = (199,0);
 },
 {
 name = "%exit";
-pos = (77,0);
+pos = (388,0);
 },
 {
 name = "^entry";
+pos = (311,0);
 },
 {
 name = "^exit";
-pos = (324,0);
+pos = (635,0);
 },
 {
 name = bottom;
@@ -1225,7 +1234,7 @@ pos = (257,260);
 },
 {
 name = stem;
-pos = (77,260);
+pos = (388,260);
 },
 {
 name = top;
@@ -1250,7 +1259,7 @@ coordinates = (
 0,
 );
 };
-layerId = "F0CFFBB5-8FD5-416C-BE04-9C6C1A328440";
+layerId = "E75CABF0-F010-4743-83C5-24AF4B8FDE32";
 name = "Needlepoint SemiCondensed Upright MGHT 900";
 shapes = (
 {
@@ -1353,26 +1362,27 @@ width = 644;
 anchors = (
 {
 name = "#entry";
-pos = (103,260);
+pos = (486,260);
 },
 {
 name = "#exit";
-pos = (283,260);
+pos = (666,260);
 },
 {
 name = "%entry";
-pos = (-137,0);
+pos = (246,0);
 },
 {
 name = "%exit";
-pos = (103,0);
+pos = (486,0);
 },
 {
 name = "^entry";
+pos = (383,0);
 },
 {
 name = "^exit";
-pos = (374,0);
+pos = (757,0);
 },
 {
 name = bottom;
@@ -1388,7 +1398,7 @@ pos = (283,260);
 },
 {
 name = stem;
-pos = (103,260);
+pos = (486,260);
 },
 {
 name = top;
@@ -1413,7 +1423,7 @@ coordinates = (
 0,
 );
 };
-layerId = "C8451538-2035-40F8-995E-6351F5C57226";
+layerId = "FEF26C6B-1A75-4626-A9D4-2ED38E2CD5CA";
 name = "Needlepoint SemiExpanded Upright MGHT 900";
 shapes = (
 {
@@ -1516,26 +1526,27 @@ width = 771;
 anchors = (
 {
 name = "#entry";
-pos = (77,260);
+pos = (388,260);
 },
 {
 name = "#exit";
-pos = (257,260);
+pos = (568,260);
 },
 {
 name = "%entry";
-pos = (-112,0);
+pos = (199,0);
 },
 {
 name = "%exit";
-pos = (77,0);
+pos = (388,0);
 },
 {
 name = "^entry";
+pos = (311,0);
 },
 {
 name = "^exit";
-pos = (324,0);
+pos = (635,0);
 },
 {
 name = bottom;
@@ -1551,7 +1562,7 @@ pos = (257,260);
 },
 {
 name = stem;
-pos = (77,260);
+pos = (388,260);
 },
 {
 name = top;
@@ -1576,7 +1587,7 @@ coordinates = (
 0,
 );
 };
-layerId = "522FE383-BD03-48B2-B65C-C354EC3ADE99";
+layerId = "C4ECB975-595C-4A80-BEDC-4863DAEED6F4";
 name = "Needlepoint Black SemiCondensed Upright MGHT 900";
 shapes = (
 {
@@ -1679,26 +1690,27 @@ width = 644;
 anchors = (
 {
 name = "#entry";
-pos = (103,260);
+pos = (486,260);
 },
 {
 name = "#exit";
-pos = (283,260);
+pos = (666,260);
 },
 {
 name = "%entry";
-pos = (-137,0);
+pos = (246,0);
 },
 {
 name = "%exit";
-pos = (103,0);
+pos = (486,0);
 },
 {
 name = "^entry";
+pos = (383,0);
 },
 {
 name = "^exit";
-pos = (374,0);
+pos = (757,0);
 },
 {
 name = bottom;
@@ -1714,7 +1726,7 @@ pos = (283,260);
 },
 {
 name = stem;
-pos = (103,260);
+pos = (486,260);
 },
 {
 name = top;
@@ -1739,7 +1751,7 @@ coordinates = (
 0,
 );
 };
-layerId = "83BC026F-B6E2-480B-8EA5-0C8C4F94728A";
+layerId = "0DD6616D-B291-4221-9BB0-CC19DE101331";
 name = "Needlepoint Black SemiExpanded Upright MGHT 900";
 shapes = (
 {
@@ -1842,27 +1854,27 @@ width = 771;
 anchors = (
 {
 name = "#entry";
-pos = (106,260);
+pos = (433.8,260);
 },
 {
 name = "#exit";
-pos = (286,260);
+pos = (613.8,260);
 },
 {
 name = "%entry";
-pos = (-146,0);
+pos = (149,0);
 },
 {
 name = "%exit";
-pos = (106,0);
+pos = (433.8,0);
 },
 {
 name = "^entry";
-pos = (-1,0);
+pos = (326.8,0);
 },
 {
 name = "^exit";
-pos = (383,0);
+pos = (710.8,0);
 },
 {
 name = bottom;
@@ -1878,7 +1890,7 @@ pos = (286,260);
 },
 {
 name = stem;
-pos = (106,260);
+pos = (433.8,260);
 },
 {
 name = top;
@@ -1903,7 +1915,7 @@ coordinates = (
 0,
 );
 };
-layerId = "2F0C8172-15CD-4554-8D1D-D9F2B0999230";
+layerId = "FE66B9CF-3C1B-4D65-9253-EDE83F3554CB";
 name = "Agate SemiCondensed Upright MGHT 900";
 shapes = (
 {
@@ -1911,13 +1923,13 @@ closed = 1;
 nodes = (
 (196,3,l),
 (196,3,l),
-(250,3,o),
-(293,1,o),
-(335,0,c),
-(335,70,l),
+(249,3,o),
+(291,1,o),
+(333,0,c),
+(333,70,l),
 (326,71,l),
-(294,78,o),
-(286,89,o),
+(295,76,o),
+(286,88,o),
 (286,137,c),
 (286,260,l),
 (106,260,l),
@@ -1963,7 +1975,7 @@ nodes = (
 (451,533,cs),
 (356,533,o),
 (288,484,o),
-(238,334,c),
+(238,357,c),
 (259,318,l),
 (289,391,o),
 (322,421,o),
@@ -1989,13 +2001,13 @@ nodes = (
 (614,260,l),
 (434,260,l),
 (434,137,l),
-(434,89,o),
-(426,78,o),
+(434,88,o),
+(425,76,o),
 (394,71,c),
-(385,70,l),
-(385,0,l),
-(426,1,o),
-(469,3,o),
+(387,70,l),
+(387,0,l),
+(429,1,o),
+(471,3,o),
 (524,3,c),
 );
 },
@@ -2006,27 +2018,27 @@ width = 720;
 anchors = (
 {
 name = "#entry";
-pos = (134,260);
+pos = (563,260);
 },
 {
 name = "#exit";
-pos = (314,260);
+pos = (743,260);
 },
 {
 name = "%entry";
-pos = (-192,0);
+pos = (295,0);
 },
 {
 name = "%exit";
-pos = (134,0);
+pos = (563,0);
 },
 {
 name = "^entry";
-pos = (-2,0);
+pos = (427,0);
 },
 {
 name = "^exit";
-pos = (434,0);
+pos = (863,0);
 },
 {
 name = bottom;
@@ -2042,7 +2054,7 @@ pos = (314,260);
 },
 {
 name = stem;
-pos = (134,260);
+pos = (563,260);
 },
 {
 name = top;
@@ -2067,7 +2079,7 @@ coordinates = (
 0,
 );
 };
-layerId = "8B358C84-907D-478F-A86A-7882AB6F91CA";
+layerId = "A601A681-C88B-4E79-B45C-DCDF7582F11B";
 name = "Agate SemiExpanded Upright MGHT 900";
 shapes = (
 {
@@ -2170,27 +2182,27 @@ width = 879;
 anchors = (
 {
 name = "#entry";
-pos = (106,260);
+pos = (433.8,260);
 },
 {
 name = "#exit";
-pos = (286,260);
+pos = (613.8,260);
 },
 {
 name = "%entry";
-pos = (-146,0);
+pos = (149,0);
 },
 {
 name = "%exit";
-pos = (106,0);
+pos = (433.8,0);
 },
 {
 name = "^entry";
-pos = (-1,0);
+pos = (326.8,0);
 },
 {
 name = "^exit";
-pos = (383,0);
+pos = (710.8,0);
 },
 {
 name = bottom;
@@ -2206,7 +2218,7 @@ pos = (286,260);
 },
 {
 name = stem;
-pos = (106,260);
+pos = (433.8,260);
 },
 {
 name = top;
@@ -2231,7 +2243,7 @@ coordinates = (
 0,
 );
 };
-layerId = "EBE5E342-6D6E-4237-82E2-36D2B22B965E";
+layerId = "E55AB306-3711-47CF-836A-6820296FC2DC";
 name = "Agate Black SemiCondensed Upright MGHT 900";
 shapes = (
 {
@@ -2239,13 +2251,13 @@ closed = 1;
 nodes = (
 (196,3,l),
 (196,3,l),
-(250,3,o),
-(293,1,o),
-(335,0,c),
-(335,70,l),
+(249,3,o),
+(291,1,o),
+(333,0,c),
+(333,70,l),
 (326,71,l),
-(294,78,o),
-(286,89,o),
+(295,76,o),
+(286,88,o),
 (286,137,c),
 (286,260,l),
 (106,260,l),
@@ -2291,7 +2303,7 @@ nodes = (
 (451,533,cs),
 (356,533,o),
 (288,484,o),
-(238,334,c),
+(238,357,c),
 (259,318,l),
 (289,391,o),
 (322,421,o),
@@ -2317,13 +2329,13 @@ nodes = (
 (614,260,l),
 (434,260,l),
 (434,137,l),
-(434,89,o),
-(426,78,o),
+(434,88,o),
+(425,76,o),
 (394,71,c),
-(385,70,l),
-(385,0,l),
-(426,1,o),
-(469,3,o),
+(387,70,l),
+(387,0,l),
+(429,1,o),
+(471,3,o),
 (524,3,c),
 );
 },
@@ -2334,27 +2346,27 @@ width = 720;
 anchors = (
 {
 name = "#entry";
-pos = (134,260);
+pos = (563,260);
 },
 {
 name = "#exit";
-pos = (314,260);
+pos = (743,260);
 },
 {
 name = "%entry";
-pos = (-192,0);
+pos = (295,0);
 },
 {
 name = "%exit";
-pos = (134,0);
+pos = (563,0);
 },
 {
 name = "^entry";
-pos = (-2,0);
+pos = (427,0);
 },
 {
 name = "^exit";
-pos = (434,0);
+pos = (863,0);
 },
 {
 name = bottom;
@@ -2370,7 +2382,7 @@ pos = (314,260);
 },
 {
 name = stem;
-pos = (134,260);
+pos = (563,260);
 },
 {
 name = top;
@@ -2395,7 +2407,7 @@ coordinates = (
 0,
 );
 };
-layerId = "86E53294-8D9C-43BC-93B7-0E4BA823EEC0";
+layerId = "249C112B-0ACD-4507-8ACB-85CDC132E03E";
 name = "Agate Black SemiExpanded Upright MGHT 900";
 shapes = (
 {
@@ -2499,4 +2511,9 @@ tags = (
 Generated,
 );
 unicode = 119847;
+userData = {
+com.somerville.lastGenerated = {
+create_bold_letters.py = "2026-12-12T14:35:59-06:00";
+};
+};
 }

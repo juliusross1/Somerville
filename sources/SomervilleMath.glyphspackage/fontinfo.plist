@@ -465,7 +465,6 @@ file = ssty.fea;
 tag = ssty;
 },
 {
-automatic = 1;
 file = ss01.fea;
 labels = (
 {
@@ -476,7 +475,6 @@ value = "Alternate p";
 tag = ss01;
 },
 {
-automatic = 1;
 file = ss02.fea;
 labels = (
 {
@@ -497,7 +495,6 @@ value = "Alternate g";
 tag = ss05;
 },
 {
-automatic = 1;
 file = ss06.fea;
 labels = (
 {
@@ -508,7 +505,6 @@ value = "Alternate y";
 tag = ss06;
 },
 {
-automatic = 1;
 file = ss07.fea;
 labels = (
 {
@@ -519,7 +515,6 @@ value = "Alternate T";
 tag = ss07;
 },
 {
-automatic = 1;
 file = ss08.fea;
 labels = (
 {
@@ -530,7 +525,6 @@ value = "Alternate Qitalic";
 tag = ss08;
 },
 {
-automatic = 1;
 file = ss12.fea;
 labels = (
 {
@@ -541,7 +535,6 @@ value = "Alternate Z";
 tag = ss12;
 },
 {
-automatic = 1;
 file = ss13.fea;
 labels = (
 {
@@ -579,8 +572,28 @@ file = kern.fea;
 tag = kern;
 },
 {
-file = ss08.2.fea;
-tag = ss08;
+file = cv01.fea;
+tag = cv01;
+},
+{
+file = cv01.2.fea;
+tag = cv01;
+},
+{
+file = cv01.3.fea;
+tag = cv01;
+},
+{
+file = cv01.4.fea;
+tag = cv01;
+},
+{
+file = cv01.5.fea;
+tag = cv01;
+},
+{
+file = rvrn.fea;
+tag = rvrn;
 },
 );
 fontMaster = (
@@ -1269,7 +1282,6 @@ UpperLimitBaselineRiseMin = 220;
 UpperLimitGapMin = 120;
 };
 };
-visible = 1;
 },
 {
 axesValues = (
