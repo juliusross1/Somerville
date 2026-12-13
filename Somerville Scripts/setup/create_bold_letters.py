@@ -74,6 +74,8 @@ from designspace_axis_rotation import (
     print_warning,
     rotate_glyph_designspace,
 )
+import generation_metadata
+generation_metadata = importlib.reload(generation_metadata)
 import bold_alternates
 bold_alternates = importlib.reload(bold_alternates)
 

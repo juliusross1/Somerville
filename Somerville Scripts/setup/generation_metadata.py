@@ -10,6 +10,9 @@ def generation_time():
 
 
 def record_generation(glyph, script, timestamp=None):
+    glyph.tags = list(dict.fromkeys(
+        [str(tag) for tag in (glyph.tags or []) if str(tag).casefold() != 'generated']
+        + ['Generated']))
     times = dict(glyph.userData[USER_DATA_KEY] or {})
     times[script] = timestamp or generation_time()
     glyph.userData[USER_DATA_KEY] = times

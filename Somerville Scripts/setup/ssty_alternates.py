@@ -155,8 +155,8 @@ def rotate_ssty_with_alternates(font, source, destination, source_tag, target_ta
             if glyph is None:
                 glyph = GSGlyph(name); font.glyphs.append(glyph)
             if name != destination.name:
-                glyph.unicode = None; glyph.export = True; glyph.color = 1
-                glyph.tags = list(dict.fromkeys([t for t in (glyph.tags or []) if str(t).lower() != 'generated'] + ['generated']))
+                glyph.unicode = None; glyph.export = True
+                glyph.tags = list(dict.fromkeys([t for t in (glyph.tags or []) if str(t).lower() != 'generated'] + ['Generated']))
                 entry = next(e for e in entries if e['name'] == name)
                 glyph.userData[OWNER_KEY] = {'target': destination.name, 'version': 1, 'rules': json.dumps(entry['rules'])}
             bold.replace_layers(glyph, output)

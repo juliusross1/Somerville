@@ -65,6 +65,8 @@ from designspace_axis_rotation import (
 )
 
 
+import generation_metadata
+generation_metadata = importlib.reload(generation_metadata)
 import bold_alternates
 bold_alternates = importlib.reload(bold_alternates)
 import ssty_alternates

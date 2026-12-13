@@ -252,10 +252,9 @@ def rotate_bold_with_alternates(font, source, destination, source_tag, target_ta
                     font.glyphs.append(glyph)
                 glyph.unicode = None
                 glyph.export = True
-                glyph.color = 1  # Glyphs orange
                 glyph.tags = list(dict.fromkeys(
                     [tag for tag in (glyph.tags or []) if str(tag).lower() != 'generated']
-                    + ['generated']))
+                    + ['Generated']))
                 entry = next(e for e in entries if e['name'] == name)
                 glyph.userData[OWNER_KEY] = {'target': destination.name, 'version': VERSION,
                                             'rules': json.dumps(entry['rules'])}

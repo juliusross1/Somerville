@@ -11,7 +11,7 @@
 	<key>refreshMetricsMastersOnly</key>
 	<true/>
 	<key>description</key>
-	<string>U+223A: minus with four unscaled mathdots above and below its ends, with 80-unit vertical clear gaps and minus advance width.</string>
+	<string>U+223A: minus with four automatically aligned mathdots attached at center_topleft, center_topright, center_bottomleft, and center_bottomright; minus advance width.</string>
 	<key>actions</key>
 	<array>
 		<dict>
@@ -38,8 +38,6 @@
 			<dict>
 				<key>glyph</key>
 				<string>geometricproportion</string>
-				<key>gap</key>
-				<integer>80</integer>
 			</dict>
 		</dict>
 	</array>

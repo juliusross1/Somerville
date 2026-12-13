@@ -1,49 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
-  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>formatVersion</key>
-  <integer>1</integer>
-
-  <key>kind</key>
-  <string>macro</string>
-
-  <key>constants</key>
-  <string>recipe_constants.plist</string>
-
-  <key>name</key>
-  <string>equalsSignWithDotBelow</string>
-
-  <key>template</key>
-  <string>component_sequence_template.plist</string>
-
-  <key>templateName</key>
-  <string>componentSequence</string>
-
-  <key>parameters</key>
-  <dict>
-    <key>exportGlyph</key>
-    <string>equalsSignWithDotBelow</string>
-    <key>components</key>
-    <array>
-      <string>equal</string>
-      <string>mathdot</string>
-    </array>
-    <key>disableAutomaticAlignmentComponents</key>
-    <array>
-      <string>mathdot</string>
-    </array>
-    <key>matchingAnchors</key>
-    <array>
-      <string>bottom</string>
-    </array>
-    <key>setMetrics</key>
-    <true/>
-    <key>leftMetricsGlyph</key>
-    <string>equal</string>
-    <key>rightMetricsGlyph</key>
-    <string>equal</string>
-  </dict>
+	<key>formatVersion</key>
+	<integer>1</integer>
+	<key>kind</key>
+	<string>macro</string>
+	<key>constants</key>
+	<string>recipe_constants.plist</string>
+	<key>name</key>
+	<string>equalsSignWithDotBelow</string>
+	<key>template</key>
+	<string>component_sequence_template.plist</string>
+	<key>templateName</key>
+	<string>componentSequence</string>
+	<key>parameters</key>
+	<dict>
+		<key>exportGlyph</key>
+		<string>equalsSignWithDotBelow</string>
+		<key>components</key>
+		<array>
+			<string>equal</string>
+			<string>mathdot</string>
+		</array>
+		<key>setMetrics</key>
+		<true/>
+		<key>leftMetricsGlyph</key>
+		<string>equal</string>
+		<key>rightMetricsGlyph</key>
+		<string>equal</string>
+		<key>autoMatchingAnchors</key>
+		<false/>
+		<key>disableAutomaticAlignment</key>
+		<false/>
+	</dict>
+	<key>description</key>
+	<string>Equal with an automatically aligned mathdot attached to equal's center.bottom anchor; equal advance width.</string>
+	<key>postActions</key>
+	<array>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>finalizeEqualFourDots</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>equalsSignWithDotBelow</string>
+				<key>anchorNames</key>
+				<array>
+					<string>center.bottom</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
 </dict>
 </plist>
