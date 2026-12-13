@@ -5,78 +5,195 @@ glyphname = "taubolditalic-math.ssty1";
 layers = (
 {
 layerId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
-shapes = (
-{
-ref = tau;
-},
-);
-width = 497;
+width = 481;
 },
 {
 layerId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
-shapes = (
-{
-ref = tau;
-},
-);
-width = 586;
+width = 583;
 },
 {
 layerId = "F497C50F-30EB-4580-9148-0005B36D0333";
-shapes = (
-{
-ref = tau;
-},
-);
-width = 518;
+width = 468;
 },
 {
 layerId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
-shapes = (
-{
-ref = tau;
-},
-);
-width = 591;
+width = 592;
 },
 {
 layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
-shapes = (
-{
-ref = tau;
-},
-);
-width = 508;
+width = 481;
 },
 {
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
-shapes = (
-{
-ref = tau;
-},
-);
-width = 569;
+width = 583;
 },
 {
 layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
-shapes = (
-{
-ref = tau;
-},
-);
-width = 507;
+width = 468;
 },
 {
 layerId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
-shapes = (
-{
-ref = tau;
+width = 592;
 },
+{
+associatedMasterId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
+attr = {
+coordinates = (
+95,
+360,
+360,
+1200,
+1200,
+5,
+200,
+100,
+0,
 );
-width = 581;
+};
+layerId = "7C6C0A7E-3CFD-4CC5-B351-B243C205785E";
+name = "Needlepoint SemiCondensed Upright STYA 1200";
+width = 483;
+},
+{
+associatedMasterId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
+attr = {
+coordinates = (
+113,
+360,
+360,
+1200,
+1200,
+5,
+200,
+100,
+0,
+);
+};
+layerId = "7A93E848-884F-4059-980C-B62E15228AD5";
+name = "Needlepoint SemiExpanded Upright STYA 1200";
+width = 594;
+},
+{
+associatedMasterId = "F497C50F-30EB-4580-9148-0005B36D0333";
+attr = {
+coordinates = (
+95,
+900,
+360,
+1200,
+1200,
+5,
+200,
+100,
+0,
+);
+};
+layerId = "AF732B98-F888-4094-9050-8B2F07FD13ED";
+name = "Needlepoint Black SemiCondensed Upright STYA 1200";
+width = 508;
+},
+{
+associatedMasterId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
+attr = {
+coordinates = (
+113,
+900,
+360,
+1200,
+1200,
+5,
+200,
+100,
+0,
+);
+};
+layerId = "916EEBCE-6412-4457-A595-4195149EC6ED";
+name = "Needlepoint Black SemiExpanded Upright STYA 1200";
+width = 595;
+},
+{
+associatedMasterId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
+attr = {
+coordinates = (
+95,
+360,
+360,
+5,
+1200,
+5,
+200,
+100,
+0,
+);
+};
+layerId = "CB1A1B4A-4E50-45F2-8550-3AB5E7AC164F";
+name = "Agate SemiCondensed Upright STYA 1200";
+width = 483;
+},
+{
+associatedMasterId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
+attr = {
+coordinates = (
+113,
+360,
+360,
+5,
+1200,
+5,
+200,
+100,
+0,
+);
+};
+layerId = "57964819-E2A7-4135-B767-35F9CED718FA";
+name = "Agate SemiExpanded Upright STYA 1200";
+width = 594;
+},
+{
+associatedMasterId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
+attr = {
+coordinates = (
+95,
+900,
+360,
+5,
+1200,
+5,
+200,
+100,
+0,
+);
+};
+layerId = "7B490A97-EA00-4FF5-AE06-194C68DD24A1";
+name = "Agate Black SemiCondensed Upright STYA 1200";
+width = 508;
+},
+{
+associatedMasterId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
+attr = {
+coordinates = (
+113,
+900,
+360,
+5,
+1200,
+5,
+200,
+100,
+0,
+);
+};
+layerId = "D19B6E4C-676C-43CD-9BBB-665B80426910";
+name = "Agate Black SemiExpanded Upright STYA 1200";
+width = 595;
 },
 );
 tags = (
 generated,
 );
+userData = {
+com.somerville.lastGenerated = {
+create_ssty_glyphs.py = "2026-12-12T17:24:51-06:00";
+};
+};
 }

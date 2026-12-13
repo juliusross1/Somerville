@@ -35,7 +35,7 @@ ROTATION_SOURCE_AXIS_TAG = "opsz"
 ROTATION_SOURCE_BASE_VALUE = 1200
 ROTATION_SOURCE_SMALL_VALUE = 5
 ROTATION_TARGET_VALUE = SSTY_AXIS_MAX_VALUE
-SCRIPT_VERSION = "2026-12-12 configurable-agate-ssty-weights and generation timestamps"
+SCRIPT_VERSION = "2026-12-12 managed SSTY alternates and bold helper sources"
 # Sample both Agate upright widths darker without moving master coordinates.
 # The four sample weights live in recipes/recipe_constants.plist.
 DARKEN_AGATE_SSTY = True
@@ -64,6 +64,11 @@ from designspace_axis_rotation import (
     rotate_glyph_designspace,
 )
 
+
+import bold_alternates
+bold_alternates = importlib.reload(bold_alternates)
+import ssty_alternates
+ssty_alternates = importlib.reload(ssty_alternates)
 
 Glyphs.clearLog()
 Glyphs.showMacroWindow()
@@ -219,7 +224,7 @@ def process_target_glyph(font, glyph, darken_agate_semicondensed=None):
             sample_overrides[str(masters[0].id)] = {"wght": weight}
             print("%s: sample %s at wght=%s" % (glyph.name, master_name, weight))
 
-    stats = rotate_glyph_designspace(
+    stats = ssty_alternates.rotate_ssty_with_alternates(
         font,
         source_glyph,
         glyph,
@@ -228,7 +233,6 @@ def process_target_glyph(font, glyph, darken_agate_semicondensed=None):
         ROTATION_SOURCE_SMALL_VALUE,
         ROTATION_SOURCE_BASE_VALUE,
         ROTATION_TARGET_VALUE,
-        map_source_axis_coordinates_to_target_axis=True,
         forced_destination_axis_values=sibling_axis_defaults_for_ssty_glyph(glyph.name),
         preserved_source_axis_tags=preserved_axes_for_ssty_glyph(glyph.name),
         source_master_sample_axis_overrides=sample_overrides,

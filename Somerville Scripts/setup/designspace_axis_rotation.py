@@ -1154,52 +1154,22 @@ def sync_component_alignment_from_master(master_layer, special_layer):
     except Exception:
         return
 
-    for index, master_component in enumerate(master_components):
-        try:
-            special_component = special_components[index]
-        except Exception:
-            continue
-
-        for attribute_name, setter_name in (
-            ("transform", "setTransform_"),
-            ("position", "setPosition_"),
-            ("scale", "setScale_"),
-            ("rotation", "setRotation_"),
-        ):
-            value = safe_call(getattr(master_component, attribute_name, None))
-            if value is None:
-                continue
-            try:
-                value = value.copy()
-            except Exception:
-                pass
-            setter = getattr(special_component, setter_name, None)
-            if setter is not None:
-                try:
-                    setter(value)
-                    continue
-                except Exception:
-                    pass
-            try:
-                setattr(special_component, attribute_name, value)
-            except Exception:
-                pass
-
-        alignment = getattr(master_component, "alignment", None)
-        method = getattr(special_component, "setAlignment_", None)
-        if method is not None and alignment is not None:
-            try:
-                method(alignment)
-            except Exception:
-                pass
-
-        method = getattr(special_component, "setIsAligned_", None)
-        is_aligned = safe_call(getattr(master_component, "isAligned", None))
-        if method is not None and is_aligned is not None:
-            try:
-                method(is_aligned)
-            except Exception:
-                pass
+    # These are disposable sampling layers, not the authored components.
+    # An alternate component may have no attachment anchors. Leaving automatic
+    # alignment on then places the next component after it instead of retaining
+    # the master's attachment (lambda's instroke is one such case).
+    # Capture all transforms before changing alignment, which can itself move
+    # components, then freeze alignment before restoring the full matrices.
+    transforms = [copied_value(c.transform) for c in master_components]
+    if len(master_components) != len(special_components):
+        raise ValueError("Component count changed while preparing alternate layer")
+    if any(a.componentName != b.componentName
+           for a, b in zip(master_components, special_components)):
+        raise ValueError("Component order changed while preparing alternate layer")
+    for component in special_components:
+        component.setAlignment_(-1)
+    for component, transform in zip(special_components, transforms):
+        component.transform = transform
 
 
 def add_component_special_layer_to_composite(composite_glyph, component_special_layer):

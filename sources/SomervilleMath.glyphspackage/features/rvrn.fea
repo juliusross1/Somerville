@@ -121,9 +121,512 @@ sub Kbold-math by Kbold-math.alt.smalloptical;
 #endif
 # END SOMERVILLE BOLD ALTERNATES Kbold-math
 
+
+# BEGIN SOMERVILLE BOLD ALTERNATES zitalic-math.ssty1
+#ifdef VARIABLE
+condition STYA < 200;
+sub zitalic-math.ssty1 by zitalic-math.ssty1.alt.smalloptical;
+condition 600 < wght;
+sub zitalic-math.ssty1 by zitalic-math.ssty1.alt.heavy;
+sub zitalic-math.ssty1.alt.smalloptical by zitalic-math.ssty1.alt.heavy;
+#endif
+# END SOMERVILLE BOLD ALTERNATES zitalic-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES zitalic-math.ssty2
+#ifdef VARIABLE
+condition STYB < 200;
+sub zitalic-math.ssty2 by zitalic-math.ssty2.alt.smalloptical;
+condition 600 < wght;
+sub zitalic-math.ssty2 by zitalic-math.ssty2.alt.heavy;
+sub zitalic-math.ssty2.alt.smalloptical by zitalic-math.ssty2.alt.heavy;
+#endif
+# END SOMERVILLE BOLD ALTERNATES zitalic-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES zbolditalic-math.ssty1
+#ifdef VARIABLE
+condition STYA < 200;
+sub zbolditalic-math.ssty1 by zbolditalic-math.ssty1.alt.smalloptical;
+condition 600 < MGHT;
+sub zbolditalic-math.ssty1 by zbolditalic-math.ssty1.alt.heavy;
+sub zbolditalic-math.ssty1.alt.smalloptical by zbolditalic-math.ssty1.alt.heavy;
+#endif
+# END SOMERVILLE BOLD ALTERNATES zbolditalic-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES zbolditalic-math.ssty2
+#ifdef VARIABLE
+condition STYB < 200;
+sub zbolditalic-math.ssty2 by zbolditalic-math.ssty2.alt.smalloptical;
+condition 600 < MGHT;
+sub zbolditalic-math.ssty2 by zbolditalic-math.ssty2.alt.heavy;
+sub zbolditalic-math.ssty2.alt.smalloptical by zbolditalic-math.ssty2.alt.heavy;
+#endif
+# END SOMERVILLE BOLD ALTERNATES zbolditalic-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES Jbolditalic-math.ssty1
+#ifdef VARIABLE
+condition STYA < 200;
+sub Jbolditalic-math.ssty1 by Jbolditalic-math.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES Jbolditalic-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES Jbolditalic-math.ssty2
+#ifdef VARIABLE
+condition STYB < 200;
+sub Jbolditalic-math.ssty2 by Jbolditalic-math.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES Jbolditalic-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES Jitalic-math.ssty1
+#ifdef VARIABLE
+condition STYA < 200;
+sub Jitalic-math.ssty1 by Jitalic-math.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES Jitalic-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES Jitalic-math.ssty2
+#ifdef VARIABLE
+condition STYB < 200;
+sub Jitalic-math.ssty2 by Jitalic-math.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES Jitalic-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES K.ssty1
+#ifdef VARIABLE
+condition STYA < 400;
+sub K.ssty1 by K.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES K.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES K.ssty2
+#ifdef VARIABLE
+condition STYB < 400;
+sub K.ssty2 by K.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES K.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES Kbold-math.ssty1
+#ifdef VARIABLE
+condition STYA < 400;
+sub Kbold-math.ssty1 by Kbold-math.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES Kbold-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES Kbold-math.ssty2
+#ifdef VARIABLE
+condition STYB < 400;
+sub Kbold-math.ssty2 by Kbold-math.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES Kbold-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES Zbolditalic-math.ssty1
+#ifdef VARIABLE
+condition STYA < 200;
+sub Zbolditalic-math.ssty1 by Zbolditalic-math.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES Zbolditalic-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES Zbolditalic-math.ssty2
+#ifdef VARIABLE
+condition STYB < 200;
+sub Zbolditalic-math.ssty2 by Zbolditalic-math.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES Zbolditalic-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES Zitalic-math.ssty1
+#ifdef VARIABLE
+condition STYA < 200;
+sub Zitalic-math.ssty1 by Zitalic-math.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES Zitalic-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES Zitalic-math.ssty2
+#ifdef VARIABLE
+condition STYB < 200;
+sub Zitalic-math.ssty2 by Zitalic-math.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES Zitalic-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES g.ssty1
+#ifdef VARIABLE
+condition STYA < 400;
+sub g.ssty1 by g.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES g.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES g.ssty2
+#ifdef VARIABLE
+condition STYB < 400;
+sub g.ssty2 by g.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES g.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES gbold-math.ssty1
+#ifdef VARIABLE
+condition STYA < 400;
+sub gbold-math.ssty1 by gbold-math.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES gbold-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES gbold-math.ssty2
+#ifdef VARIABLE
+condition STYB < 400;
+sub gbold-math.ssty2 by gbold-math.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES gbold-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES gbolditalic-math.ssty1
+#ifdef VARIABLE
+condition STYA < 300;
+sub gbolditalic-math.ssty1 by gbolditalic-math.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES gbolditalic-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES gbolditalic-math.ssty2
+#ifdef VARIABLE
+condition STYB < 300;
+sub gbolditalic-math.ssty2 by gbolditalic-math.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES gbolditalic-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES gitalic-math.ssty1
+#ifdef VARIABLE
+condition STYA < 300;
+sub gitalic-math.ssty1 by gitalic-math.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES gitalic-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES gitalic-math.ssty2
+#ifdef VARIABLE
+condition STYB < 300;
+sub gitalic-math.ssty2 by gitalic-math.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES gitalic-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES h.ssty1
+#ifdef VARIABLE
+condition STYA < 400;
+sub h.ssty1 by h.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES h.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES h.ssty2
+#ifdef VARIABLE
+condition STYB < 400;
+sub h.ssty2 by h.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES h.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES hbold-math.ssty1
+#ifdef VARIABLE
+condition STYA < 400;
+sub hbold-math.ssty1 by hbold-math.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES hbold-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES hbold-math.ssty2
+#ifdef VARIABLE
+condition STYB < 400;
+sub hbold-math.ssty2 by hbold-math.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES hbold-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES k.ssty1
+#ifdef VARIABLE
+condition STYA < 400;
+sub k.ssty1 by k.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES k.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES k.ssty2
+#ifdef VARIABLE
+condition STYB < 400;
+sub k.ssty2 by k.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES k.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES kbold-math.ssty1
+#ifdef VARIABLE
+condition STYA < 400;
+sub kbold-math.ssty1 by kbold-math.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES kbold-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES kbold-math.ssty2
+#ifdef VARIABLE
+condition STYB < 400;
+sub kbold-math.ssty2 by kbold-math.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES kbold-math.ssty2
+
+
+
+# BEGIN SOMERVILLE BOLD ALTERNATES m.ssty1
+#ifdef VARIABLE
+condition STYA < 400;
+sub m.ssty1 by m.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES m.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES m.ssty2
+#ifdef VARIABLE
+condition STYB < 400;
+sub m.ssty2 by m.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES m.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES mbold-math.ssty1
+#ifdef VARIABLE
+condition STYA < 400;
+sub mbold-math.ssty1 by mbold-math.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES mbold-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES mbold-math.ssty2
+#ifdef VARIABLE
+condition STYB < 400;
+sub mbold-math.ssty2 by mbold-math.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES mbold-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES n.ssty1
+#ifdef VARIABLE
+condition STYA < 400;
+sub n.ssty1 by n.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES n.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES n.ssty2
+#ifdef VARIABLE
+condition STYB < 400;
+sub n.ssty2 by n.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES n.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES nbold-math.ssty1
+#ifdef VARIABLE
+condition STYA < 400;
+sub nbold-math.ssty1 by nbold-math.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES nbold-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES nbold-math.ssty2
+#ifdef VARIABLE
+condition STYB < 400;
+sub nbold-math.ssty2 by nbold-math.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES nbold-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES v.ssty1
+#ifdef VARIABLE
+condition STYA < 400, wdth < 97, 700 < wght;
+sub v.ssty1 by v.ssty1.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES v.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES v.ssty2
+#ifdef VARIABLE
+condition STYB < 400, wdth < 97, 700 < wght;
+sub v.ssty2 by v.ssty2.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES v.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES vbold-math.ssty1
+#ifdef VARIABLE
+condition 700 < MGHT, STYA < 400, wdth < 97;
+sub vbold-math.ssty1 by vbold-math.ssty1.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES vbold-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES vbold-math.ssty2
+#ifdef VARIABLE
+condition 700 < MGHT, STYB < 400, wdth < 97;
+sub vbold-math.ssty2 by vbold-math.ssty2.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES vbold-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES vbolditalic-math.ssty1
+#ifdef VARIABLE
+condition STYA < 200;
+sub vbolditalic-math.ssty1 by vbolditalic-math.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES vbolditalic-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES vbolditalic-math.ssty2
+#ifdef VARIABLE
+condition STYB < 200;
+sub vbolditalic-math.ssty2 by vbolditalic-math.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES vbolditalic-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES vitalic-math.ssty1
+#ifdef VARIABLE
+condition STYA < 200;
+sub vitalic-math.ssty1 by vitalic-math.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES vitalic-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES vitalic-math.ssty2
+#ifdef VARIABLE
+condition STYB < 200;
+sub vitalic-math.ssty2 by vitalic-math.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES vitalic-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES w.ssty1
+#ifdef VARIABLE
+condition STYA < 400, wdth < 97, 700 < wght;
+sub w.ssty1 by w.ssty1.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES w.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES w.ssty2
+#ifdef VARIABLE
+condition STYB < 400, wdth < 97, 700 < wght;
+sub w.ssty2 by w.ssty2.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES w.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES wbold-math.ssty1
+#ifdef VARIABLE
+condition 700 < MGHT, STYA < 400, wdth < 97;
+sub wbold-math.ssty1 by wbold-math.ssty1.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES wbold-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES wbold-math.ssty2
+#ifdef VARIABLE
+condition 700 < MGHT, STYB < 400, wdth < 97;
+sub wbold-math.ssty2 by wbold-math.ssty2.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES wbold-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES wbolditalic-math.ssty1
+#ifdef VARIABLE
+condition 201 < STYA < 400;
+sub wbolditalic-math.ssty1 by wbolditalic-math.ssty1.alt.middleoptical;
+condition STYA < 200;
+sub wbolditalic-math.ssty1 by wbolditalic-math.ssty1.alt.smalloptical;
+sub wbolditalic-math.ssty1.alt.middleoptical by wbolditalic-math.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES wbolditalic-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES wbolditalic-math.ssty2
+#ifdef VARIABLE
+condition 201 < STYB < 400;
+sub wbolditalic-math.ssty2 by wbolditalic-math.ssty2.alt.middleoptical;
+condition STYB < 200;
+sub wbolditalic-math.ssty2 by wbolditalic-math.ssty2.alt.smalloptical;
+sub wbolditalic-math.ssty2.alt.middleoptical by wbolditalic-math.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES wbolditalic-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES witalic-math.ssty1
+#ifdef VARIABLE
+condition 201 < STYA < 400;
+sub witalic-math.ssty1 by witalic-math.ssty1.alt.middleoptical;
+condition STYA < 200;
+sub witalic-math.ssty1 by witalic-math.ssty1.alt.smalloptical;
+sub witalic-math.ssty1.alt.middleoptical by witalic-math.ssty1.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES witalic-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES witalic-math.ssty2
+#ifdef VARIABLE
+condition 201 < STYB < 400;
+sub witalic-math.ssty2 by witalic-math.ssty2.alt.middleoptical;
+condition STYB < 200;
+sub witalic-math.ssty2 by witalic-math.ssty2.alt.smalloptical;
+sub witalic-math.ssty2.alt.middleoptical by witalic-math.ssty2.alt.smalloptical;
+#endif
+# END SOMERVILLE BOLD ALTERNATES witalic-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES x.ssty1
+#ifdef VARIABLE
+condition STYA < 400, wdth < 97, 700 < wght;
+sub x.ssty1 by x.ssty1.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES x.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES x.ssty2
+#ifdef VARIABLE
+condition STYB < 400, wdth < 97, 700 < wght;
+sub x.ssty2 by x.ssty2.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES x.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES xbold-math.ssty1
+#ifdef VARIABLE
+condition 700 < MGHT, STYA < 400, wdth < 97;
+sub xbold-math.ssty1 by xbold-math.ssty1.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES xbold-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES xbold-math.ssty2
+#ifdef VARIABLE
+condition 700 < MGHT, STYB < 400, wdth < 97;
+sub xbold-math.ssty2 by xbold-math.ssty2.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES xbold-math.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES y.ssty1
+#ifdef VARIABLE
+condition STYA < 400, wdth < 97, 700 < wght;
+sub y.ssty1 by y.ssty1.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES y.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES y.ssty2
+#ifdef VARIABLE
+condition STYB < 400, wdth < 97, 700 < wght;
+sub y.ssty2 by y.ssty2.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES y.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES ybold-math.ssty1
+#ifdef VARIABLE
+condition 700 < MGHT, STYA < 400, wdth < 97;
+sub ybold-math.ssty1 by ybold-math.ssty1.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES ybold-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES ybold-math.ssty2
+#ifdef VARIABLE
+condition 700 < MGHT, STYB < 400, wdth < 97;
+sub ybold-math.ssty2 by ybold-math.ssty2.alt.opszmax400.wdthmax97.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES ybold-math.ssty2
+
 # BEGIN SOMERVILLE BOLD ALTERNATES lambdabold-math
 #ifdef VARIABLE
 condition 700 < MGHT, opsz < 400;
 sub lambdabold-math by lambdabold-math.alt.opszmax400.wghtmin700;
 #endif
 # END SOMERVILLE BOLD ALTERNATES lambdabold-math
+
+# BEGIN SOMERVILLE BOLD ALTERNATES lambda.ssty1
+#ifdef VARIABLE
+condition STYA < 400, 700 < wght;
+sub lambda.ssty1 by lambda.ssty1.alt.opszmax400.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES lambda.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES lambda.ssty2
+#ifdef VARIABLE
+condition STYB < 400, 700 < wght;
+sub lambda.ssty2 by lambda.ssty2.alt.opszmax400.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES lambda.ssty2
+
+# BEGIN SOMERVILLE BOLD ALTERNATES lambdabold-math.ssty1
+#ifdef VARIABLE
+condition 700 < MGHT, STYA < 400;
+sub lambdabold-math.ssty1 by lambdabold-math.ssty1.alt.opszmax400.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES lambdabold-math.ssty1
+
+# BEGIN SOMERVILLE BOLD ALTERNATES lambdabold-math.ssty2
+#ifdef VARIABLE
+condition 700 < MGHT, STYB < 400;
+sub lambdabold-math.ssty2 by lambdabold-math.ssty2.alt.opszmax400.wghtmin700;
+#endif
+# END SOMERVILLE BOLD ALTERNATES lambdabold-math.ssty2
