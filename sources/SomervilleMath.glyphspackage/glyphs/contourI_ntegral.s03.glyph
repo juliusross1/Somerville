@@ -17,7 +17,7 @@ alignment = -1;
 piece = {
 height = -80;
 };
-pos = (-39,-48);
+pos = (-47.5,-48);
 ref = _smart.circle.small;
 scale = (1.2,1.2);
 },
@@ -40,7 +40,7 @@ alignment = -1;
 piece = {
 height = -80;
 };
-pos = (37.5,-48);
+pos = (24,-48);
 ref = _smart.circle.small;
 scale = (1.2,1.2);
 },
@@ -63,7 +63,7 @@ alignment = -1;
 piece = {
 height = -80.75;
 };
-pos = (1.65,-132.8);
+pos = (-28.7,-132.8);
 ref = _smart.circle.small;
 scale = (1.52,1.52);
 },
@@ -86,7 +86,7 @@ alignment = -1;
 piece = {
 height = -77.88918;
 };
-pos = (-12.6,-154.9);
+pos = (-25.35,-154.9);
 ref = _smart.circle.small;
 scale = (1.605,1.605);
 },
@@ -107,11 +107,11 @@ ref = _smart.integral;
 {
 alignment = -1;
 piece = {
-height = -78.50549;
+height = -77.00549;
 };
-pos = (41.05,-15.55);
+pos = (27.95,-22.75);
 ref = _smart.circle.small;
-scale = (1.075,1.075);
+scale = (1.1,1.1);
 },
 );
 width = 592;
@@ -130,11 +130,11 @@ ref = _smart.integral;
 {
 alignment = -1;
 piece = {
-height = -80;
+height = -78.5;
 };
-pos = (-32.1,-93.85);
+pos = (35.25,-22);
 ref = _smart.circle.small;
-scale = (1.415,1.3725);
+scale = (1.1,1.1);
 },
 );
 width = 669;
@@ -153,11 +153,11 @@ ref = _smart.integral;
 {
 alignment = -1;
 piece = {
-height = -80;
+height = -65.4;
 };
-pos = (34.8,-59.85);
+pos = (-23.5,-35);
 ref = _smart.circle.small;
-scale = (1.245,1.245);
+scale = (1.15,1.15);
 },
 );
 width = 660;
@@ -176,11 +176,11 @@ ref = _smart.integral;
 {
 alignment = -1;
 piece = {
-height = -80;
+height = -65.4;
 };
-pos = (75.05,-59.85);
+pos = (6.05,-35);
 ref = _smart.circle.small;
-scale = (1.245,1.245);
+scale = (1.15,1.15);
 },
 );
 width = 803;
@@ -200,7 +200,7 @@ coordinates = (
 100,
 );
 };
-layerId = "04CE3A49-429F-449E-A16B-0258F2184395";
+layerId = "1C5AAA48-2A85-4828-9C21-18C118EC526C";
 name = "Needlepoint Black SemiCondensed Upright INSL=100";
 shapes = (
 {
@@ -213,11 +213,11 @@ ref = _smart.integral;
 },
 {
 alignment = -1;
-angle = -14.7;
+angle = -15;
 piece = {
 height = -80.75;
 };
-pos = (138.85,-41.5);
+pos = (119,-33.65);
 ref = _smart.circle.small;
 scale = (1.52,1.52);
 },
@@ -239,7 +239,7 @@ coordinates = (
 100,
 );
 };
-layerId = "A82C1701-A095-4B14-9B27-F03D81AB7FE9";
+layerId = "27693C28-78D2-4414-9C21-13EB3E037B16";
 name = "Needlepoint Black SemiExpanded Upright INSL=100";
 shapes = (
 {
@@ -252,11 +252,11 @@ ref = _smart.integral;
 },
 {
 alignment = -1;
-angle = -14.55;
+angle = -15;
 piece = {
 height = -77.88918;
 };
-pos = (122.85,-43.9);
+pos = (119.25,-39.25);
 ref = _smart.circle.small;
 scale = (1.605,1.605);
 },
@@ -278,7 +278,7 @@ coordinates = (
 100,
 );
 };
-layerId = "E48898AF-EC27-4F07-BF50-7C3206925F4F";
+layerId = "BEB7A429-2553-43C4-B53D-4150950E757C";
 name = "Agate Black SemiCondensed Upright INSL=100";
 shapes = (
 {
@@ -291,10 +291,11 @@ ref = _smart.integral;
 },
 {
 alignment = -1;
+angle = -15;
 piece = {
 height = -80;
 };
-pos = (250.4,-59.85);
+pos = (174.7,24.15);
 ref = _smart.circle.small;
 scale = (1.245,1.245);
 },
@@ -316,7 +317,7 @@ coordinates = (
 100,
 );
 };
-layerId = "C2840E20-8C04-47D6-82CB-2DBF77FB781A";
+layerId = "C65B2DB3-2595-40AC-A1D9-191D4CD6E377";
 name = "Agate SemiCondensed Upright INSL=100";
 shapes = (
 {
@@ -329,10 +330,11 @@ ref = _smart.integral;
 },
 {
 alignment = -1;
+angle = -15;
 piece = {
 height = -78.50549;
 };
-pos = (264.85,-15.55);
+pos = (199.2,56.95);
 ref = _smart.circle.small;
 scale = (1.075,1.075);
 },
@@ -354,7 +356,7 @@ coordinates = (
 100,
 );
 };
-layerId = "3DD0D5FE-E847-4E65-9B01-300DD0A3314C";
+layerId = "8C3B5A65-F587-4DF7-94F3-3A558E500967";
 name = "Agate Black SemiExpanded Upright INSL=100";
 shapes = (
 {
@@ -367,12 +369,13 @@ ref = _smart.integral;
 },
 {
 alignment = -1;
+angle = -15;
 piece = {
 height = -80;
 };
-pos = (280.65,-59.85);
+pos = (158.95,41.3);
 ref = _smart.circle.small;
-scale = (1.245,1.245);
+scale = (1.445,1.245);
 },
 );
 width = 1260;
@@ -392,7 +395,7 @@ coordinates = (
 100,
 );
 };
-layerId = "B0D4F66E-CDA0-4A4E-9A99-2494C2BAFB01";
+layerId = "FB78FDE9-1FCE-4D16-8453-9D8B6547F834";
 name = "Needlepoint SemiCondensed Upright INSL=100";
 shapes = (
 {
@@ -431,7 +434,7 @@ coordinates = (
 100,
 );
 };
-layerId = "6AF955D2-A1FA-48AD-8115-B2DFEA2FC0DF";
+layerId = "6F7C4ECB-580D-4E7B-97BE-1C8F28659F5C";
 name = "Needlepoint SemiExpanded Upright INSL=100";
 shapes = (
 {
@@ -444,11 +447,11 @@ ref = _smart.integral;
 },
 {
 alignment = -1;
-angle = -14.55;
+angle = -15;
 piece = {
 height = -80;
 };
-pos = (202.3,34.3);
+pos = (195.35,39);
 ref = _smart.circle.small;
 scale = (1.2,1.2);
 },
@@ -470,7 +473,7 @@ coordinates = (
 100,
 );
 };
-layerId = "A70EC4FF-B9B4-46B8-8DBF-AE3EDF7168C2";
+layerId = "76BBECA9-10C4-442A-B127-91B8C479D3A4";
 name = "Agate SemiExpanded Upright INSL=100";
 shapes = (
 {
@@ -483,11 +486,11 @@ ref = _smart.integral;
 },
 {
 alignment = -1;
-angle = -12;
+angle = -15;
 piece = {
 height = -80;
 };
-pos = (138.45,-15.1);
+pos = (123.15,7.2);
 ref = _smart.circle.small;
 scale = (1.415,1.3725);
 },

@@ -2356,6 +2356,135 @@ def action_expand_integral_with_bullet(font, verbose=False, glyph=None, N=None, 
         expand_integral_with_bullet(font.glyphs[name], glyph)
 
 
+def action_expand_masked_rectangular_integral(font, verbose=False, glyph=None, N=None,
+                                             fallbackComponent=None, **_kwargs):
+    """Resolve the rectangular cutout with matching, authored contour topology.
+
+    Boolean flattening creates different intersections and start nodes per master.
+    Join the two authored hooks to the eight box corners instead; retain all hook
+    nodes, including coincident nodes, and transform fractional positions exactly.
+    """
+    from GlyphsApp import GSPath, GSNode, LINE
+
+    identity = (1., 0., 0., 1., 0., 0.)
+
+    def point(matrix, xy):
+        a, b, c, d, x, y = matrix
+        return (a * xy[0] + c * xy[1] + x, b * xy[0] + d * xy[1] + y)
+
+    def compose(outer, inner):
+        a, b, c, d, x, y = outer
+        e, f, g, h, u, v = inner
+        return (a*e+c*f, b*e+d*f, a*g+c*h, b*g+d*h,
+                a*u+c*v+x, b*u+d*v+y)
+
+    def node_xy(node):
+        q = node.positionPrecise()
+        return float(q.x), float(q.y)
+
+    def transformed_path(path, matrix):
+        copied = path.copy()
+        for node in copied.nodes:
+            node.setPositionFast_(NSMakePoint(*point(matrix, node_xy(node))))
+        return copied
+
+    def component_paths(component, outer=identity):
+        matrix = compose(outer, tuple(component.transform))
+        resolved = component.componentLayer
+        paths = [transformed_path(path, matrix) for path in resolved.paths]
+        for child in resolved.components:
+            paths.extend(component_paths(child, matrix))
+        return paths
+
+    def corner(xy):
+        node = GSNode(NSMakePoint(*xy), type=LINE)
+        node.setPositionFast_(NSMakePoint(*xy))
+        return node
+
+    replacements = []
+    for name in variant_names(glyph, int(N)):
+        target = font.glyphs[name]
+        for layer in target.layers:
+            wrapper, = layer.components
+            matrix = tuple(wrapper.transform)
+            resolved = wrapper.componentLayer
+            anchors = []
+            for anchor in resolved.anchorsTraversingComponents():
+                if anchor.name in ("box", "_box", "dot", "_dot"):
+                    continue
+                copied = anchor.copy()
+                copied.setPositionFast_(NSMakePoint(*point(matrix, node_xy(anchor))))
+                anchors.append(copied)
+            if fallbackComponent and wrapper.componentName == fallbackComponent:
+                # Keep the archived slanted contour, rather than boolean-unioning
+                # its authored coincident nodes and creating spurious fragments.
+                body, = resolved.paths
+                if len(body.nodes) != 56:
+                    raise RuntimeError("Unexpected archived contour: %s/%s" % (name, layer.name))
+                shapes = [transformed_path(body, matrix)]
+                dot, = resolved.components
+                if dot.componentName != "mathdot":
+                    raise RuntimeError("Unexpected archived dot: %s/%s" % (name, layer.name))
+                shapes.extend(component_paths(dot, matrix))
+            elif wrapper.componentName == "_smart." + glyph:
+                cutout, box = resolved.components
+                base, mask = cutout.componentLayer.components
+                if base.componentName != "_smart.integral" or not mask.attributes.get("mask"):
+                    raise RuntimeError("Unexpected mask construction: %s/%s" % (name, layer.name))
+                integral_matrix = compose(matrix, compose(tuple(cutout.transform), tuple(base.transform)))
+                box_matrix = compose(matrix, tuple(box.transform))
+                if any(abs(m[i]) > .000001 for m in (integral_matrix, box_matrix) for i in (1, 2)):
+                    raise RuntimeError("Expected upright integral: %s/%s" % (name, layer.name))
+                integral = base.componentLayer
+                if [len(path.nodes) for path in integral.paths] != [4, 4, 4, 24, 24]:
+                    raise RuntimeError("Unexpected authored hooks: %s/%s" % (name, layer.name))
+                top = transformed_path(integral.paths[3], integral_matrix)
+                bottom = transformed_path(integral.paths[4], integral_matrix)
+                outline, = box.componentLayer.paths
+                xs = sorted({node_xy(n)[0] for n in outline.nodes})
+                ys = sorted({node_xy(n)[1] for n in outline.nodes})
+                if len(outline.nodes) != 8 or len(xs) != 3 or len(ys) != 4:
+                    raise RuntimeError("Unexpected open box: %s/%s" % (name, layer.name))
+                left, inner_right, outer_right = xs
+                outer_bottom, inner_bottom, inner_top, outer_top = ys
+                inside = [point(box_matrix, q) for q in (
+                    (left, inner_top), (inner_right, inner_top),
+                    (inner_right, inner_bottom), (left, inner_bottom))]
+                mask_path, = component_paths(mask, compose(matrix, tuple(cutout.transform)))
+                expected_mask = sorted(inside)
+                actual_mask = sorted(node_xy(node) for node in mask_path.nodes)
+                if len(actual_mask) != 4 or any(abs(a-b) > .00001
+                        for p, q in zip(actual_mask, expected_mask) for a, b in zip(p, q)):
+                    raise RuntimeError("Mask no longer matches the box interior: %s/%s" % (name, layer.name))
+                outer_br = point(box_matrix, (outer_right, outer_bottom))
+                outer_tr = point(box_matrix, (outer_right, outer_top))
+                body = GSPath()
+                body.closed = True
+                body.nodes = ([corner(q) for q in inside]
+                              + [node.copy() for node in bottom.nodes]
+                              + [corner((node_xy(bottom.nodes[-1])[0], outer_br[1])),
+                                 corner(outer_br), corner(outer_tr),
+                                 corner((node_xy(top.nodes[0])[0], outer_tr[1]))]
+                              + [node.copy() for node in top.nodes])
+                shapes = [body]
+                dot, = box.componentLayer.components
+                if dot.componentName != "mathdot":
+                    raise RuntimeError("Unexpected box dot: %s/%s" % (name, layer.name))
+                shapes.extend(component_paths(dot, box_matrix))
+            else:
+                raise RuntimeError("Unexpected integral source: %s/%s" % (name, layer.name))
+            if [len(path.nodes) for path in shapes] != [56, 12]:
+                raise RuntimeError("Unexpected integral topology: %s/%s" % (name, layer.name))
+            replacements.append((layer, shapes, anchors, float(layer.width)))
+    # Prepare every contour successfully before changing any generated layer.
+    for layer, shapes, anchors, width in replacements:
+        layer.shapes = shapes
+        layer.anchors = anchors
+        layer.setWidthFast_(width)
+        layer.setNeedUpdateShapes()
+    return len(replacements)
+
+
 def expand_integral_with_bullet(target, glyph):
     replacements = []
     for layer in target.layers:
@@ -2573,16 +2702,37 @@ def action_size_integral_rectangle(font, verbose=False, glyph=None, rotationBySl
 
 
 def action_map_layer_axis_to_component(font, verbose=False, glyph=None, fontAxis=None,
-                                       component=None, componentAxis=None, **_kwargs):
+                                       component=None, componentAxis=None,
+                                       fallbackComponent=None, **_kwargs):
     """Use each layer's font-axis coordinate as the nested smart component setting."""
     axis, = [a for a in font.axes if a.axisTag == fontAxis]
+    assignments = []
     for layer in font.glyphs[glyph].layers:
         master = master_for_layer(font, layer)
         coords = dict(layer.attributes["coordinates"] or {})
         value = coords.get(axis.axisId, master.axes[list(font.axes).index(axis)])
         item, = [c for c in layer.components if c.componentName == component]
+        source = font.glyphs[component]
+        selected = component
+        smart_axis = smart_axis_for_name(source, componentAxis)
+        if smart_axis is None:
+            if not fallbackComponent:
+                raise RuntimeError("%s has no smart axis %s." % (component, componentAxis))
+            # A replacement can initially cover only upright layers. Keep the
+            # archived source for the slanted layers until those are redesigned.
+            if abs(float(value)) < 0.000001:
+                continue
+            selected = fallbackComponent
+            source = font.glyphs[selected]
+            smart_axis = smart_axis_for_name(source, componentAxis) if source is not None else None
+            if smart_axis is None:
+                raise RuntimeError("%s has no smart axis %s." % (selected, componentAxis))
+        assignments.append((layer, item, selected, axis_identifier(smart_axis), value))
+    for layer, item, selected, key, value in assignments:
         with defer_component_alignment(layer):
-            item.smartComponentValues[smart_axis_id_for_component(font, item, componentAxis)] = value
+            if selected != component:
+                item.componentName = selected
+            item.smartComponentValues[key] = value
 
 
 def action_set_glyph_metadata(
@@ -6174,6 +6324,7 @@ ACTION_REGISTRY = {
     "createGlyph": action_create_glyph,
     "copyGlyphWithComponentReplacements": action_copy_glyph_with_component_replacements,
     "expandIntegralWithBullet": action_expand_integral_with_bullet,
+    "expandMaskedRectangularIntegral": action_expand_masked_rectangular_integral,
     "expandPointIntegralEndpoint": action_expand_point_integral_endpoint,
     "expandIntegralWrapper": action_expand_integral_wrapper,
     "sizeCircledDash": action_size_circled_dash,
