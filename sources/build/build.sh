@@ -49,17 +49,6 @@ export SOMERVILLE_PROOF_SUBSETS="${(j:,:)subsets}"
 set -e
 
 build_dir="$(CDPATH= cd "$(dirname "$0")" && pwd -P)"
-glyphs_app="/Applications/Glyphs 4205.app"
-math_plugin="$HOME/Library/Application Support/Glyphs 4/Plugins/MATHPlugin.glyphsPlugin"
-# The installed bundle is a symlink into the checkout containing the CLI bootstrap.
-math_plugin="${math_plugin:A}"
-export SOMERVILLE_MATH_BOOTSTRAP="${math_plugin:h}/glyphs-cli-bootstrap.py"
-for required in "$glyphs_app" "$math_plugin" "$SOMERVILLE_MATH_BOOTSTRAP"; do
-  if [[ ! -e "$required" ]]; then
-    printf 'Missing Glyphs build dependency: %s\n' "$required" >&2
-    exit 1
-  fi
-done
 # Glyphs runs one pre-export script: optionally prune to the proof subset,
 # resolve the nested double-vee weight overrides in memory, then initialize
 # the MATH plug-in. The editable .glyphspackage is never saved by this step.
@@ -86,8 +75,7 @@ run_step() {
 
 printf 'Glyphs export (%s): prepare glyphs, then export the variable TTF.\n' "${*:-full font}"
 run_step glyphs export \
-  --app "$glyphs_app" \
-  --plugins "$math_plugin" \
+  --plugins "$HOME/Developer/Glyphs-MATH-Plugin/MATHPlugin.glyphsPlugin" \
   --script "$export_script" \
   --config "$build_dir/somerville-vf-export.json" \
   --format tt \

@@ -2356,53 +2356,9 @@ def action_expand_integral_with_bullet(font, verbose=False, glyph=None, N=None, 
         expand_integral_with_bullet(font.glyphs[name], glyph)
 
 
-def _point_integral_hooks(hooks, ring, node_xy, corner):
-    """Close each shaft inside the ring, using identical nodes at every size."""
-    # Project parallel to the slanted shaft. Sample the two cubic contours
-    # only to locate hidden joins. The actual ring retains its authored curves.
-    top, bottom = hooks
-    a, b = node_xy(top.nodes[0]), node_xy(bottom.nodes[-1])
-    slope = (a[0] - b[0]) / (a[1] - b[1])
-
-    def project(q):
-        return q[0] - slope*q[1]
-
-    def samples(path):
-        points = [node_xy(n) for n in path.nodes]
-        if len(points) != 12:
-            raise RuntimeError("Expected a four-cubic point integral ring")
-        for i in range(0, 12, 3):
-            p, q, r, s = points[i-1:i+3] if i else [points[-1]] + points[:3]
-            for j in range(49):
-                t = j / 48.
-                u = 1 - t
-                xy = tuple(u**3*p[k] + 3*u*u*t*q[k] + 3*u*t*t*r[k] + t**3*s[k]
-                           for k in (0, 1))
-                yield project(xy), xy[1]
-
-    contours = [list(samples(path)) for path in ring]
-    for hook, extreme in zip(hooks, (max, min)):
-        start, end = (project(node_xy(hook.nodes[i])) for i in (-1, 0))
-        # Three chords stay inside the ring even at the widest stem.
-        for j in range(4):
-            x = start + (end-start)*j/3.
-            heights = []
-            for contour in contours:
-                hits = [y + (v-y)*(x-u)/(w-u)
-                        for (u,y), (w,v) in zip(contour, contour[1:])
-                        if min(u,w) <= x <= max(u,w) and u != w]
-                if hits:
-                    heights.append(extreme(hits))
-            if not heights:
-                raise RuntimeError("Point integral shaft misses the ring")
-            y = sum(heights) / len(heights)
-            hook.nodes.append(corner((x + slope*y, y)))
-    return hooks
-
-
-def action_expand_masked_integral(font, verbose=False, glyph=None, N=None,
+def action_expand_masked_rectangular_integral(font, verbose=False, glyph=None, N=None,
                                              fallbackComponent=None, **_kwargs):
-    """Resolve the point or rectangular cutout with matching, authored contour topology.
+    """Resolve the rectangular cutout with matching, authored contour topology.
 
     Boolean flattening creates different intersections and start nodes per master.
     Join the two authored hooks to the eight box corners instead; retain all hook
@@ -2470,19 +2426,6 @@ def action_expand_masked_integral(font, verbose=False, glyph=None, N=None,
                 if dot.componentName != "mathdot":
                     raise RuntimeError("Unexpected archived dot: %s/%s" % (name, layer.name))
                 shapes.extend(component_paths(dot, matrix))
-            elif glyph == "pointIntegral" and wrapper.componentName == "_smart.pointIntegral":
-                cutout, circle, dot = resolved.components
-                base, mask = cutout.componentLayer.components
-                if (base.componentName != "_smart.integral" or not mask.attributes.get("mask")
-                        or dot.componentName != "mathdot"):
-                    raise RuntimeError("Unexpected point integral construction: %s/%s" % (name, layer.name))
-                stem = component_paths(base, compose(matrix, tuple(cutout.transform)))
-                if [len(p.nodes) for p in stem] != [4, 4, 4, 24, 24]:
-                    raise RuntimeError("Unexpected integral hooks: %s/%s" % (name, layer.name))
-                ring = component_paths(circle, matrix)
-                shapes = _point_integral_hooks(stem[3:], ring, node_xy, corner)
-                shapes.extend(ring)
-                shapes.extend(component_paths(dot, matrix))
             elif wrapper.componentName == "_smart." + glyph:
                 cutout, box = resolved.components
                 base, mask = cutout.componentLayer.components
@@ -2530,8 +2473,7 @@ def action_expand_masked_integral(font, verbose=False, glyph=None, N=None,
                 shapes.extend(component_paths(dot, box_matrix))
             else:
                 raise RuntimeError("Unexpected integral source: %s/%s" % (name, layer.name))
-            expected = [28, 28, 12, 12, 12] if glyph == "pointIntegral" else [56, 12]
-            if [len(path.nodes) for path in shapes] != expected:
+            if [len(path.nodes) for path in shapes] != [56, 12]:
                 raise RuntimeError("Unexpected integral topology: %s/%s" % (name, layer.name))
             replacements.append((layer, shapes, anchors, float(layer.width)))
     # Prepare every contour successfully before changing any generated layer.
@@ -6382,8 +6324,7 @@ ACTION_REGISTRY = {
     "createGlyph": action_create_glyph,
     "copyGlyphWithComponentReplacements": action_copy_glyph_with_component_replacements,
     "expandIntegralWithBullet": action_expand_integral_with_bullet,
-    "expandMaskedRectangularIntegral": action_expand_masked_integral,
-    "expandMaskedPointIntegral": action_expand_masked_integral,
+    "expandMaskedRectangularIntegral": action_expand_masked_rectangular_integral,
     "expandPointIntegralEndpoint": action_expand_point_integral_endpoint,
     "expandIntegralWrapper": action_expand_integral_wrapper,
     "sizeCircledDash": action_size_circled_dash,

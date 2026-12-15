@@ -9,7 +9,7 @@
 	<key>name</key>
 	<string>lessThanAboveSimilarAboveGreaterThan</string>
 	<key>description</key>
-	<string>Center the tilde on the math axis with less above and greater below.</string>
+	<string>U+2A8F: automatically aligned less base; existing-anchor attachments where available; explicit remaining positions; no new helper glyphs or donor anchors.</string>
 	<key>deferSpacingRefresh</key>
 	<true/>
 	<key>actions</key>
@@ -37,8 +37,19 @@
 				<false/>
 				<key>matchLessEquivalent</key>
 				<false/>
-				<key>axisComponent</key>
-				<string>sim.relation</string>
+				<key>preferAutomaticAlignment</key>
+				<true/>
+				<key>basePartIndex</key>
+				<integer>0</integer>
+				<key>attachments</key>
+				<array>
+					<dict>
+						<key>part</key>
+						<integer>1</integer>
+						<key>anchor</key>
+						<string>sim.bottom</string>
+					</dict>
+				</array>
 			</dict>
 		</dict>
 	</array>
