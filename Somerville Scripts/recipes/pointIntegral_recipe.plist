@@ -101,7 +101,20 @@
 			<key>type</key>
 			<string>call</string>
 			<key>function</key>
-			<string>expandPointIntegralEndpoint</string>
+			<string>enableComponentAlignment</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>pointIntegral</string>
+				<key>variantCount</key>
+				<string>${SizeVariantCount}</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>expandMaskedPointIntegral</string>
 			<key>arguments</key>
 			<dict>
 				<key>glyph</key>

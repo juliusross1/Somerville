@@ -7,7 +7,6 @@ name = height;
 name = slant;
 },
 );
-color = 9;
 export = 0;
 glyphname = _smart.quaternionIntegral;
 layers = (
@@ -28,12 +27,12 @@ ref = _smart.integral;
 },
 {
 piece = {
-Hthickness = 1;
+Hthickness = 15;
 Vthickness = 60;
-horizontal = 347.20001;
-vertical = 347.20001;
+horizontal = 374.84616;
+vertical = 396;
 };
-pos = (39,5);
+pos = (26,5);
 ref = _smart.rectangle;
 },
 );
@@ -58,10 +57,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 68;
 Vthickness = 68;
-horizontal = 414.39996;
-vertical = 414.39996;
+horizontal = 374.84616;
+vertical = 396;
 };
-pos = (74,5);
+pos = (94,5);
 ref = _smart.rectangle;
 },
 );
@@ -84,12 +83,12 @@ ref = _smart.integral;
 },
 {
 piece = {
-Hthickness = 57.91722;
+Hthickness = 68;
 Vthickness = 68;
-horizontal = 464.80005;
-vertical = 464.80005;
+horizontal = 451;
+vertical = 396;
 };
-pos = (75,5);
+pos = (82,5);
 ref = _smart.rectangle;
 },
 );
@@ -112,12 +111,12 @@ ref = _smart.integral;
 },
 {
 piece = {
-Hthickness = 1;
-Vthickness = 60;
-horizontal = 527.79999;
-vertical = 527.79999;
+Hthickness = 35;
+Vthickness = 110;
+horizontal = 340;
+vertical = 360;
 };
-pos = (28,5);
+pos = (122,5);
 ref = _smart.rectangle;
 },
 );
@@ -140,12 +139,12 @@ ref = _smart.integral;
 },
 {
 piece = {
-Hthickness = 1;
-Vthickness = 60;
-horizontal = 625.79999;
-vertical = 625.79999;
+Hthickness = 35;
+Vthickness = 110;
+horizontal = 410;
+vertical = 360;
 };
-pos = (49,5);
+pos = (157,5);
 ref = _smart.rectangle;
 },
 );
@@ -168,12 +167,12 @@ ref = _smart.integral;
 },
 {
 piece = {
-Hthickness = 1;
+Hthickness = 15;
 Vthickness = 60;
-horizontal = 415.80005;
-vertical = 415.80005;
+horizontal = 451;
+vertical = 396;
 };
-pos = (94,5);
+pos = (77,5);
 ref = _smart.rectangle;
 },
 );
@@ -198,10 +197,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 110;
 Vthickness = 110;
-horizontal = 527.79999;
-vertical = 527.79999;
+horizontal = 340;
+vertical = 360;
 };
-pos = (43,5);
+pos = (137,5);
 ref = _smart.rectangle;
 },
 );
@@ -226,10 +225,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 110;
 Vthickness = 110;
-horizontal = 593.59998;
-vertical = 593.59998;
+horizontal = 410;
+vertical = 360;
 };
-pos = (67,5);
+pos = (159,5);
 ref = _smart.rectangle;
 },
 );
@@ -268,10 +267,10 @@ ref = _smart.integral;
 },
 {
 piece = {
-Hthickness = 1;
+Hthickness = 15;
 Vthickness = 60;
-horizontal = 375.20001;
-vertical = 375.20001;
+horizontal = 374.84616;
+vertical = 396;
 };
 pos = (38,5);
 ref = _smart.rectangle;
@@ -312,12 +311,12 @@ ref = _smart.integral;
 },
 {
 piece = {
-Hthickness = 1;
+Hthickness = 15;
 Vthickness = 60;
-horizontal = 541.80005;
-vertical = 541.80005;
+horizontal = 451;
+vertical = 396;
 };
-pos = (114,5);
+pos = (159,5);
 ref = _smart.rectangle;
 },
 );
@@ -356,15 +355,16 @@ ref = _smart.integral;
 },
 {
 piece = {
-Hthickness = 1;
-Vthickness = 60;
-horizontal = 583.79999;
-vertical = 583.79999;
+Hthickness = 35;
+Vthickness = 110;
+horizontal = 340;
+vertical = 360;
 };
-pos = (23,7);
+pos = (145,7);
 ref = _smart.rectangle;
 },
 );
+visible = 1;
 width = 734;
 },
 {
@@ -400,12 +400,12 @@ ref = _smart.integral;
 },
 {
 piece = {
-Hthickness = 1;
-Vthickness = 60;
-horizontal = 667.79993;
-vertical = 667.79993;
+Hthickness = 35;
+Vthickness = 110;
+horizontal = 410;
+vertical = 360;
 };
-pos = (58,5);
+pos = (187,5);
 ref = _smart.rectangle;
 },
 );
@@ -442,10 +442,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 110;
 Vthickness = 110;
-horizontal = 593.59998;
-vertical = 593.59998;
+horizontal = 410;
+vertical = 360;
 };
-pos = (70,5);
+pos = (162,5);
 ref = _smart.rectangle;
 },
 );
@@ -482,10 +482,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 110;
 Vthickness = 110;
-horizontal = 651;
-vertical = 651;
+horizontal = 410;
+vertical = 360;
 };
-pos = (134,5);
+pos = (254,5);
 ref = _smart.rectangle;
 },
 );
@@ -522,10 +522,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 110;
 Vthickness = 110;
-horizontal = 652.40002;
-vertical = 652.40002;
+horizontal = 410;
+vertical = 360;
 };
-pos = (937,5);
+pos = (1058,5);
 ref = _smart.rectangle;
 },
 );
@@ -562,10 +562,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 110;
 Vthickness = 110;
-horizontal = 527.79999;
-vertical = 527.79999;
+horizontal = 340;
+vertical = 360;
 };
-pos = (46,5);
+pos = (140,5);
 ref = _smart.rectangle;
 },
 );
@@ -602,10 +602,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 110;
 Vthickness = 110;
-horizontal = 586.59998;
-vertical = 586.59998;
+horizontal = 340;
+vertical = 360;
 };
-pos = (119,5);
+pos = (242,5);
 ref = _smart.rectangle;
 },
 );
@@ -642,10 +642,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 68;
 Vthickness = 68;
-horizontal = 506.79999;
-vertical = 506.79999;
+horizontal = 451;
+vertical = 396;
 };
-pos = (56,5);
+pos = (84,5);
 ref = _smart.rectangle;
 },
 );
@@ -682,10 +682,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 110;
 Vthickness = 110;
-horizontal = 588;
-vertical = 588;
+horizontal = 340;
+vertical = 360;
 };
-pos = (922,5);
+pos = (1046,5);
 ref = _smart.rectangle;
 },
 );
@@ -726,10 +726,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 68;
 Vthickness = 68;
-horizontal = 442.39996;
-vertical = 442.39996;
+horizontal = 374.84616;
+vertical = 396;
 };
-pos = (62,5);
+pos = (96,5);
 ref = _smart.rectangle;
 },
 );
@@ -766,10 +766,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 68;
 Vthickness = 68;
-horizontal = 527.79993;
-vertical = 527.79993;
+horizontal = 451;
+vertical = 396;
 };
-pos = (152,5);
+pos = (191,5);
 ref = _smart.rectangle;
 },
 );
@@ -806,10 +806,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 68;
 Vthickness = 68;
-horizontal = 571.20001;
-vertical = 571.20001;
+horizontal = 451;
+vertical = 396;
 };
-pos = (1004,5);
+pos = (1065,5);
 ref = _smart.rectangle;
 },
 );
@@ -846,10 +846,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 68;
 Vthickness = 68;
-horizontal = 477.39999;
-vertical = 477.39999;
+horizontal = 374.84616;
+vertical = 396;
 };
-pos = (141,5);
+pos = (193,5);
 ref = _smart.rectangle;
 },
 );
@@ -886,10 +886,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 68;
 Vthickness = 68;
-horizontal = 506.79999;
-vertical = 506.79999;
+horizontal = 374.84616;
+vertical = 396;
 };
-pos = (969,0);
+pos = (1035,0);
 ref = _smart.rectangle;
 },
 );
@@ -926,10 +926,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 1;
 Vthickness = 60;
-horizontal = 690.19995;
-vertical = 690.19995;
+horizontal = 410;
+vertical = 360;
 };
-pos = (140,5);
+pos = (280,5);
 ref = _smart.rectangle;
 },
 );
@@ -966,10 +966,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 1;
 Vthickness = 60;
-horizontal = 732.19995;
-vertical = 732.19995;
+horizontal = 410;
+vertical = 360;
 };
-pos = (950,5);
+pos = (1111,5);
 ref = _smart.rectangle;
 },
 );
@@ -1006,10 +1006,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 1;
 Vthickness = 60;
-horizontal = 592.20001;
-vertical = 592.20001;
+horizontal = 340;
+vertical = 360;
 };
-pos = (119,5);
+pos = (245,5);
 ref = _smart.rectangle;
 },
 );
@@ -1046,10 +1046,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 1;
 Vthickness = 60;
-horizontal = 648.20001;
-vertical = 648.20001;
+horizontal = 340;
+vertical = 360;
 };
-pos = (934,5);
+pos = (1088,5);
 ref = _smart.rectangle;
 },
 );
@@ -1086,10 +1086,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 1;
 Vthickness = 60;
-horizontal = 494.20001;
-vertical = 494.20001;
+horizontal = 451;
+vertical = 396;
 };
-pos = (184,5);
+pos = (206,5);
 ref = _smart.rectangle;
 },
 );
@@ -1126,10 +1126,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 1;
 Vthickness = 60;
-horizontal = 620.20001;
-vertical = 620.20001;
+horizontal = 451;
+vertical = 396;
 };
-pos = (990,5);
+pos = (1075,5);
 ref = _smart.rectangle;
 },
 );
@@ -1166,10 +1166,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 1;
 Vthickness = 60;
-horizontal = 425.60001;
-vertical = 425.60001;
+horizontal = 374.84616;
+vertical = 396;
 };
-pos = (130,5);
+pos = (156,5);
 ref = _smart.rectangle;
 },
 );
@@ -1206,10 +1206,10 @@ ref = _smart.integral;
 piece = {
 Hthickness = 1;
 Vthickness = 60;
-horizontal = 455;
-vertical = 455;
+horizontal = 374.84616;
+vertical = 396;
 };
-pos = (938,5);
+pos = (978,5);
 ref = _smart.rectangle;
 },
 );

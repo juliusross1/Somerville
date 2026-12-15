@@ -5,7 +5,6 @@ layers = (
 layerId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
 shapes = (
 {
-alignment = -1;
 piece = {
 height = 40;
 slant = 0;
@@ -13,23 +12,21 @@ slant = 0;
 ref = _smart.integral;
 },
 {
-alignment = -1;
-anchor = bottom;
+anchor = center.bottom;
 piece = {
 Thickness = 25;
-width = 384;
+width = 257.39999;
 };
-pos = (123,-1754);
+pos = (114,-1785);
 ref = _smart.minus;
 },
 );
-width = 470;
+width = 466;
 },
 {
 layerId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
 shapes = (
 {
-alignment = -1;
 piece = {
 height = 40;
 slant = 0;
@@ -37,23 +34,21 @@ slant = 0;
 ref = _smart.integral;
 },
 {
-alignment = -1;
-anchor = bottom;
+anchor = center.bottom;
 piece = {
 Thickness = 25;
-width = 499.5;
+width = 342.10001;
 };
-pos = (230,-1754);
+pos = (193,-1785);
 ref = _smart.minus;
 },
 );
-width = 614;
+width = 710;
 },
 {
 layerId = "F497C50F-30EB-4580-9148-0005B36D0333";
 shapes = (
 {
-alignment = -1;
 piece = {
 height = 40;
 slant = 0;
@@ -61,23 +56,21 @@ slant = 0;
 ref = _smart.integral;
 },
 {
-alignment = -1;
-anchor = bottom;
+anchor = center.bottom;
 piece = {
 Thickness = 55;
-width = 589.5;
+width = 392.70001;
 };
-pos = (174,-1775.4);
+pos = (173,-1785);
 ref = _smart.minus;
 },
 );
-width = 654;
+width = 686;
 },
 {
 layerId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
 shapes = (
 {
-alignment = -1;
 piece = {
 height = 40;
 slant = 0;
@@ -85,23 +78,21 @@ slant = 0;
 ref = _smart.integral;
 },
 {
-alignment = -1;
-anchor = bottom;
+anchor = center.bottom;
 piece = {
 Thickness = 55;
-width = 686.70001;
+width = 474.10001;
 };
-pos = (233.8,-1777);
+pos = (221,-1785);
 ref = _smart.minus;
 },
 );
-width = 754;
+width = 817;
 },
 {
 layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
 shapes = (
 {
-alignment = -1;
 piece = {
 height = 40;
 slant = 0;
@@ -109,23 +100,21 @@ slant = 0;
 ref = _smart.integral;
 },
 {
-alignment = -1;
-anchor = bottom;
+anchor = center.bottom;
 piece = {
 Thickness = 65;
-width = 456;
+width = 327.79999;
 };
-pos = (168,-1772);
+pos = (167,-1785);
 ref = _smart.minus;
 },
 );
-width = 592;
+width = 596;
 },
 {
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
 shapes = (
 {
-alignment = -1;
 piece = {
 height = 40;
 slant = 0;
@@ -133,23 +122,21 @@ slant = 0;
 ref = _smart.integral;
 },
 {
-alignment = -1;
-anchor = bottom;
+anchor = center.bottom;
 piece = {
 Thickness = 65;
-width = 510;
+width = 371.79999;
 };
-pos = (183,-1772);
+pos = (181,-1785);
 ref = _smart.minus;
 },
 );
-width = 676;
+width = 672;
 },
 {
 layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
 shapes = (
 {
-alignment = -1;
 piece = {
 height = 40;
 slant = 0;
@@ -157,23 +144,21 @@ slant = 0;
 ref = _smart.integral;
 },
 {
-alignment = -1;
-anchor = bottom;
+anchor = center.bottom;
 piece = {
 Thickness = 99;
-width = 565.5;
+width = 394.89999;
 };
-pos = (196,-1805);
+pos = (196,-1815);
 ref = _smart.minus;
 },
 );
-width = 664;
+width = 668;
 },
 {
 layerId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
 shapes = (
 {
-alignment = -1;
 piece = {
 height = 40;
 slant = 0;
@@ -181,17 +166,16 @@ slant = 0;
 ref = _smart.integral;
 },
 {
-alignment = -1;
-anchor = bottom;
+anchor = center.bottom;
 piece = {
 Thickness = 99;
-width = 636;
+width = 446.60001;
 };
-pos = (220,-1805);
+pos = (220,-1815);
 ref = _smart.minus;
 },
 );
-width = 798;
+width = 810;
 },
 {
 associatedMasterId = "F497C50F-30EB-4580-9148-0005B36D0333";
@@ -208,11 +192,10 @@ coordinates = (
 100,
 );
 };
-layerId = "96FBBD47-D217-497C-BC1A-2FFC48040A1C";
+layerId = "992B00D2-621B-443A-9190-2D564532C0CB";
 name = "Needlepoint Black SemiCondensed Upright INSL=100";
 shapes = (
 {
-alignment = -1;
 piece = {
 height = 40;
 slant = 100;
@@ -220,17 +203,16 @@ slant = 100;
 ref = _smart.integral;
 },
 {
-alignment = -1;
-anchor = bottom;
+anchor = center.bottom;
 piece = {
 Thickness = 55;
-width = 656.09998;
+width = 482.89999;
 };
-pos = (145.4,-1775.4);
+pos = (144,-1802);
 ref = _smart.minus;
 },
 );
-width = 654;
+width = 1546;
 },
 {
 associatedMasterId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
@@ -247,11 +229,10 @@ coordinates = (
 100,
 );
 };
-layerId = "ECFCFB9C-DF39-48D8-BAF7-1D1355F960DD";
+layerId = "D0331AE4-648F-4CA2-BBFD-CCC9F24266EE";
 name = "Needlepoint Black SemiExpanded Upright INSL=100";
 shapes = (
 {
-alignment = -1;
 piece = {
 height = 40;
 slant = 100;
@@ -259,17 +240,16 @@ slant = 100;
 ref = _smart.integral;
 },
 {
-alignment = -1;
-anchor = bottom;
+anchor = center.bottom;
 piece = {
 Thickness = 55;
-width = 752.70001;
+width = 555.5;
 };
-pos = (204.8,-1777);
+pos = (204,-1804);
 ref = _smart.minus;
 },
 );
-width = 754;
+width = 1721;
 },
 {
 associatedMasterId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
@@ -286,11 +266,10 @@ coordinates = (
 100,
 );
 };
-layerId = "E4199128-9AFC-491C-82D7-18DA3880FB2D";
+layerId = "BDB0650F-CF95-42B3-A1D4-074828E7E92C";
 name = "Agate Black SemiCondensed Upright INSL=100";
 shapes = (
 {
-alignment = -1;
 piece = {
 height = 40;
 slant = 100;
@@ -298,17 +277,16 @@ slant = 100;
 ref = _smart.integral;
 },
 {
-alignment = -1;
-anchor = bottom;
+anchor = center.bottom;
 piece = {
 Thickness = 99;
-width = 627.59998;
+width = 461.34;
 };
-pos = (154,-1755);
+pos = (154,-1804);
 ref = _smart.minus;
 },
 );
-width = 664;
+width = 1517;
 },
 {
 associatedMasterId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
@@ -325,11 +303,10 @@ coordinates = (
 100,
 );
 };
-layerId = "511A927D-0AFF-4429-8128-7BB999952AE9";
+layerId = "BE78E16C-2081-4968-BC54-99B1A4089E96";
 name = "Agate SemiCondensed Upright INSL=100";
 shapes = (
 {
-alignment = -1;
 piece = {
 height = 40;
 slant = 100;
@@ -337,17 +314,16 @@ slant = 100;
 ref = _smart.integral;
 },
 {
-alignment = -1;
-anchor = bottom;
+anchor = center.bottom;
 piece = {
 Thickness = 65;
-width = 522.59998;
+width = 384.34;
 };
-pos = (142.4,-1772);
+pos = (141,-1804);
 ref = _smart.minus;
 },
 );
-width = 592;
+width = 1460;
 },
 {
 associatedMasterId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
@@ -364,11 +340,10 @@ coordinates = (
 100,
 );
 };
-layerId = "6D97AFE1-6241-4BB8-B504-D9BA391FE54A";
+layerId = "E2A8AD03-A056-4384-822E-9C813761576D";
 name = "Agate Black SemiExpanded Upright INSL=100";
 shapes = (
 {
-alignment = -1;
 piece = {
 height = 40;
 slant = 100;
@@ -376,17 +351,16 @@ slant = 100;
 ref = _smart.integral;
 },
 {
-alignment = -1;
-anchor = bottom;
+anchor = center.bottom;
 piece = {
 Thickness = 99;
-width = 696.59998;
+width = 511.94;
 };
-pos = (168,-1755);
+pos = (168,-1804);
 ref = _smart.minus;
 },
 );
-width = 798;
+width = 1666;
 },
 {
 associatedMasterId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
@@ -403,11 +377,10 @@ coordinates = (
 100,
 );
 };
-layerId = "E63C8FDC-2FDC-4071-92FE-1D4DCEDE0709";
+layerId = "03A52C41-73D1-44DF-A949-18D80E00C915";
 name = "Needlepoint SemiCondensed Upright INSL=100";
 shapes = (
 {
-alignment = -1;
 piece = {
 height = 40;
 slant = 100;
@@ -415,17 +388,16 @@ slant = 100;
 ref = _smart.integral;
 },
 {
-alignment = -1;
-anchor = bottom;
+anchor = center.bottom;
 piece = {
 Thickness = 25;
-width = 466.5;
+width = 343.64001;
 };
-pos = (116,-1754);
+pos = (115,-1764);
 ref = _smart.minus;
 },
 );
-width = 446;
+width = 1408;
 },
 {
 associatedMasterId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
@@ -442,11 +414,10 @@ coordinates = (
 100,
 );
 };
-layerId = "B99E9102-757D-4345-AC78-8D21E5E8CF9C";
+layerId = "DB9057D9-CCA9-4BE7-9369-E033F148D3D4";
 name = "Needlepoint SemiExpanded Upright INSL=100";
 shapes = (
 {
-alignment = -1;
 piece = {
 height = 40;
 slant = 100;
@@ -454,17 +425,16 @@ slant = 100;
 ref = _smart.integral;
 },
 {
-alignment = -1;
-anchor = bottom;
+anchor = center.bottom;
 piece = {
 Thickness = 25;
-width = 581.70001;
+width = 427.89999;
 };
-pos = (212.8,-1754);
+pos = (212,-1764);
 ref = _smart.minus;
 },
 );
-width = 614;
+width = 1626;
 },
 {
 associatedMasterId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
@@ -481,11 +451,10 @@ coordinates = (
 100,
 );
 };
-layerId = "60AB4657-5777-48DD-A6CD-80704C601D00";
+layerId = "F5772E7E-B7C6-40A4-8C04-CE009C0E87CE";
 name = "Agate SemiExpanded Upright INSL=100";
 shapes = (
 {
-alignment = -1;
 piece = {
 height = 40;
 slant = 100;
@@ -493,17 +462,16 @@ slant = 100;
 ref = _smart.integral;
 },
 {
-alignment = -1;
-anchor = bottom;
+anchor = center.bottom;
 piece = {
 Thickness = 65;
-width = 576.59998;
+width = 428.34;
 };
-pos = (179.4,-1772);
+pos = (177,-1804);
 ref = _smart.minus;
 },
 );
-width = 664;
+width = 1564;
 },
 );
 tags = (
