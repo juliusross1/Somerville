@@ -9,7 +9,7 @@
 	<key>constants</key>
 	<string>recipe_constants.plist</string>
 	<key>preserveExistingWidths</key>
-	<true/>
+	<false/>
 	<key>deferSpacingRefresh</key>
 	<true/>
 	<key>name</key>
@@ -61,8 +61,6 @@
 				<string>_smart.rectangularLineIntegral</string>
 				<key>componentAxis</key>
 				<string>slant</string>
-				<key>fallbackComponent</key>
-				<string>_smart.rectangularLineIntegral.original</string>
 			</dict>
 		</dict>
 		<dict>
@@ -110,8 +108,6 @@
 				<string>rectangularLineIntegral</string>
 				<key>N</key>
 				<string>${SizeVariantCount}</string>
-				<key>fallbackComponent</key>
-				<string>_smart.rectangularLineIntegral.original</string>
 			</dict>
 		</dict>
 	</array>
