@@ -11,7 +11,7 @@
 	<key>deferSpacingRefresh</key>
 	<true/>
 	<key>description</key>
-	<string>U+2266: comparison above full unscaled equal, 50-unit clear gap, complete stack centered on math axis; same width as comparison.</string>
+	<string>U+2266: manual equal base with less attached at less.top through _less; complete stack centered on the math axis to the nearest unit.</string>
 	<key>actions</key>
 	<array>
 		<dict>
@@ -38,22 +38,9 @@
 			<dict>
 				<key>glyph</key>
 				<string>lessoverequal</string>
-				<key>gap</key>
-				<integer>50</integer>
-			</dict>
-		</dict>
-		<dict>
-			<key>type</key>
-			<string>call</string>
-			<key>function</key>
-			<string>prepareNegationAnchor</string>
-			<key>arguments</key>
-			<dict>
-				<key>glyph</key>
-				<string>lessoverequal</string>
-				<key>anchor</key>
-				<string>not.equal</string>
-				<key>component</key>
+				<key>useAnchors</key>
+				<true/>
+				<key>baseGlyph</key>
 				<string>equal</string>
 			</dict>
 		</dict>

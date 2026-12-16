@@ -9,7 +9,7 @@
 	<key>name</key>
 	<string>lessThanAboveSimilarAboveGreaterThan</string>
 	<key>description</key>
-	<string>U+2A8F: automatically aligned less base; existing-anchor attachments where available; explicit remaining positions; no new helper glyphs or donor anchors.</string>
+	<string>U+2A8F: aligned sim.relation base, less above at less.top and greater below at less.bottom through _less. All components automatically aligned; no stack translation.</string>
 	<key>deferSpacingRefresh</key>
 	<true/>
 	<key>actions</key>
@@ -40,14 +40,20 @@
 				<key>preferAutomaticAlignment</key>
 				<true/>
 				<key>basePartIndex</key>
-				<integer>0</integer>
+				<integer>1</integer>
 				<key>attachments</key>
 				<array>
 					<dict>
 						<key>part</key>
-						<integer>1</integer>
+						<integer>0</integer>
 						<key>anchor</key>
-						<string>sim.bottom</string>
+						<string>less.top</string>
+					</dict>
+					<dict>
+						<key>part</key>
+						<integer>2</integer>
+						<key>anchor</key>
+						<string>less.bottom</string>
 					</dict>
 				</array>
 			</dict>

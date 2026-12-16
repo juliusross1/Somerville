@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>formatVersion</key>
+	<integer>1</integer>
+	<key>kind</key>
+	<string>recipe</string>
+	<key>name</key>
+	<string>doubleSucceeds</string>
+	<key>deferSpacingRefresh</key>
+	<true/>
+	<key>description</key>
+	<string>One automatically aligned horizontal mirror of doublePrecedes. Build doublePrecedes first.</string>
+	<key>actions</key>
+	<array>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>buildPrecedenceRelation</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>doublePrecedes</string>
+				<key>unicode</key>
+				<string>2ABB</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>buildPrecedenceRelation</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>doubleSucceeds</string>
+				<key>unicode</key>
+				<string>2ABC</string>
+				<key>gap</key>
+				<integer>50</integer>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

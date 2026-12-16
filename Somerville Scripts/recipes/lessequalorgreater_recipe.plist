@@ -34,12 +34,12 @@
 			<dict>
 				<key>glyph</key>
 				<string>lessequalorgreater</string>
-				<key>gap</key>
-				<integer>50</integer>
+				<key>useAnchors</key>
+				<true/>
 			</dict>
 		</dict>
 	</array>
 	<key>description</key>
-	<string>U+22DA: less above one minus on the math axis, above greater; 50-unit gaps.</string>
+	<string>U+22DA: aligned minus base, less attached at less.top, and greater attached at less.bottom through _less. Spacing is owned by the minus anchors.</string>
 </dict>
 </plist>

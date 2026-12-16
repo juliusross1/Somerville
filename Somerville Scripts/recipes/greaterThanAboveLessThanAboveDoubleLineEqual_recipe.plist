@@ -11,7 +11,7 @@
 	<key>deferSpacingRefresh</key>
 	<true/>
 	<key>description</key>
-	<string>U+2A92: greater above less above two minus bars, in explicit top-to-bottom order; comparison spacing from lessorgreater, pair-bar spacing half equal, centered on the math axis.</string>
+	<string>U+2A92: greater, less, and one full unscaled equal; comparison spacing from lessorgreater, 50-unit gap above equal, complete ink stack centered on math axis.</string>
 	<key>actions</key>
 	<array>
 		<dict>
@@ -42,6 +42,36 @@
 				<integer>50</integer>
 				<key>comparisonGapSourceGlyph</key>
 				<string>lessorgreater</string>
+				<key>useFullEqual</key>
+				<true/>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>setSideMetricKeys</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>greaterThanAboveLessThanAboveDoubleLineEqual</string>
+				<key>right</key>
+				<string>=less</string>
+				<key>glyphLevel</key>
+				<true/>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>updateMetrics</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>greaterThanAboveLessThanAboveDoubleLineEqual</string>
+				<key>mastersOnly</key>
+				<true/>
 			</dict>
 		</dict>
 	</array>

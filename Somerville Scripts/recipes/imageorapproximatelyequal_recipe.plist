@@ -36,7 +36,7 @@
 		<false/>
 	</dict>
 	<key>description</key>
-	<string>Equal and two automatically aligned mathdots attached at center_topright and center_bottomleft.</string>
+	<string>Equal and two automatically aligned mathdots attached at dot.topright and dot.bottomleft.</string>
 	<key>postActions</key>
 	<array>
 		<dict>
@@ -58,8 +58,8 @@
 				<string>imageorapproximatelyequal</string>
 				<key>anchorNames</key>
 				<array>
-					<string>center_topright</string>
-					<string>center_bottomleft</string>
+					<string>dot.topright</string>
+					<string>dot.bottomleft</string>
 				</array>
 			</dict>
 		</dict>

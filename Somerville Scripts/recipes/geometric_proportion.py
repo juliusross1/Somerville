@@ -1,7 +1,7 @@
 """Arrange U+223A using the four center corner anchors on minus."""
 
-ANCHORS = ('center_topleft', 'center_topright',
-           'center_bottomleft', 'center_bottomright')
+ANCHORS = ('dot.topleft', 'dot.topright',
+           'dot.bottomleft', 'dot.bottomright')
 
 
 def run(font, helpers, glyph='geometricproportion', verbose=False, **kwargs):

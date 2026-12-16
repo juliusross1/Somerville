@@ -1,4 +1,5 @@
 {
+color = 11;
 glyphname = lessThanAboveSimilarOrEqual;
 layers = (
 {
@@ -6,117 +7,112 @@ layerId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
 shapes = (
 {
 alignment = -1;
-pos = (0,390);
+pos = (0,156);
 ref = less;
-traverseAnchors = 0;
 },
 {
-alignment = -1;
-pos = (68.5,1);
+alignment = 1;
+anchor = sim.bottom;
+pos = (5,-233);
 ref = sim.relation;
-traverseAnchors = 0;
 },
 {
-alignment = -1;
-pos = (0,-168);
+alignment = 1;
+anchor = minus.bottom;
+pos = (1,-380);
 ref = minus;
-traverseAnchors = 0;
 },
 );
-width = 660;
+width = 661;
 },
 {
 layerId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
 shapes = (
 {
 alignment = -1;
-pos = (0,390);
+pos = (0,150);
 ref = less;
-traverseAnchors = 0;
 },
 {
-alignment = -1;
-pos = (100.5,1);
+alignment = 1;
+anchor = sim.bottom;
+pos = (18,-239);
 ref = sim.relation;
-traverseAnchors = 0;
 },
 {
-alignment = -1;
-pos = (0,-152);
+alignment = 1;
+anchor = minus.bottom;
+pos = (1,-388);
 ref = minus;
-traverseAnchors = 0;
 },
 );
-width = 794;
+width = 795;
 },
 {
 layerId = "F497C50F-30EB-4580-9148-0005B36D0333";
 shapes = (
 {
 alignment = -1;
-pos = (0,355);
+pos = (0,163);
 ref = less;
-traverseAnchors = 0;
 },
 {
-alignment = -1;
-pos = (33.5,23);
+alignment = 1;
+anchor = sim.bottom;
+pos = (3,-169);
 ref = sim.relation;
-traverseAnchors = 0;
 },
 {
-alignment = -1;
-pos = (0,-151);
+alignment = 1;
+anchor = minus.bottom;
+pos = (1,-368);
 ref = minus;
-traverseAnchors = 0;
 },
 );
-width = 660;
+width = 661;
 },
 {
 layerId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
 shapes = (
 {
 alignment = -1;
-pos = (0,365);
+pos = (0,158);
 ref = less;
-traverseAnchors = 0;
 },
 {
-alignment = -1;
-pos = (100.5,3);
+alignment = 1;
+anchor = sim.bottom;
+pos = (2,-204);
 ref = sim.relation;
-traverseAnchors = 0;
 },
 {
-alignment = -1;
-pos = (0,-141);
+alignment = 1;
+anchor = minus.bottom;
+pos = (1,-383);
 ref = minus;
-traverseAnchors = 0;
 },
 );
-width = 794;
+width = 795;
 },
 {
 layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
 shapes = (
 {
 alignment = -1;
-pos = (0,374.5);
+pos = (0,192);
 ref = less;
-traverseAnchors = 0;
 },
 {
-alignment = -1;
-pos = (59,-11.5);
+alignment = 1;
+anchor = sim.bottom;
+pos = (-3,-194);
 ref = sim.relation;
-traverseAnchors = 0;
 },
 {
-alignment = -1;
-pos = (0,-172.5);
+alignment = 1;
+anchor = minus.bottom;
+pos = (0,-396);
 ref = minus;
-traverseAnchors = 0;
 },
 );
 width = 660;
@@ -126,74 +122,72 @@ layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
 shapes = (
 {
 alignment = -1;
-pos = (0,364.5);
+pos = (0,180);
 ref = less;
-traverseAnchors = 0;
 },
 {
-alignment = -1;
-pos = (81.5,-10.5);
+alignment = 1;
+anchor = sim.bottom;
+pos = (1,-195);
 ref = sim.relation;
-traverseAnchors = 0;
 },
 {
-alignment = -1;
-pos = (0,-150.5);
+alignment = 1;
+anchor = minus.bottom;
+pos = (1,-397);
 ref = minus;
-traverseAnchors = 0;
 },
 );
-width = 794;
+width = 795;
 },
 {
 layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
 shapes = (
 {
 alignment = -1;
-pos = (0,384.5);
+pos = (0,218);
 ref = less;
-traverseAnchors = 0;
 },
 {
-alignment = -1;
-pos = (45,1.5);
+alignment = 1;
+anchor = sim.bottom;
+pos = (-1,-165);
 ref = sim.relation;
-traverseAnchors = 0;
 },
 {
-alignment = -1;
-pos = (0,-194.5);
+alignment = 1;
+anchor = minus.bottom;
+pos = (0,-408);
 ref = minus;
-traverseAnchors = 0;
 },
 );
-width = 660;
+width = 661;
 },
 {
 layerId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
 shapes = (
 {
 alignment = -1;
-pos = (0,384.5);
+pos = (0,218);
 ref = less;
-traverseAnchors = 0;
 },
 {
-alignment = -1;
-pos = (76.5,-10.5);
+alignment = 1;
+anchor = sim.bottom;
+pos = (0,-177);
 ref = sim.relation;
-traverseAnchors = 0;
 },
 {
-alignment = -1;
-pos = (0,-189.5);
+alignment = 1;
+anchor = minus.bottom;
+pos = (1,-414);
 ref = minus;
-traverseAnchors = 0;
 },
 );
-width = 794;
+width = 795;
 },
 );
+metricRight = "=less";
 tags = (
 Relation,
 );

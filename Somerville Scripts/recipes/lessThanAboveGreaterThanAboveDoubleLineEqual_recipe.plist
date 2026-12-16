@@ -11,7 +11,7 @@
 	<key>deferSpacingRefresh</key>
 	<true/>
 	<key>description</key>
-	<string>U+2A91: less/greater spacing measured from lessorgreater in each master; 50 units above paired minus bars, whose clear gap is half equal. Full stack centered on math axis.</string>
+	<string>U+2A91: less, greater, and full unscaled equal. Comparison gap measured from lessorgreater in each master; 50-unit gap above equal; complete ink stack centered on math axis. Components positioned by recipe.</string>
 	<key>actions</key>
 	<array>
 		<dict>
@@ -42,6 +42,36 @@
 				<integer>50</integer>
 				<key>comparisonGapSourceGlyph</key>
 				<string>lessorgreater</string>
+				<key>useFullEqual</key>
+				<true/>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>setSideMetricKeys</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>lessThanAboveGreaterThanAboveDoubleLineEqual</string>
+				<key>right</key>
+				<string>=less</string>
+				<key>glyphLevel</key>
+				<true/>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>updateMetrics</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>lessThanAboveGreaterThanAboveDoubleLineEqual</string>
+				<key>mastersOnly</key>
+				<true/>
 			</dict>
 		</dict>
 	</array>

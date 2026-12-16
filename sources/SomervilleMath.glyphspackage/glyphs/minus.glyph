@@ -1,5 +1,5 @@
 {
-color = 8;
+color = 9;
 glyphname = minus;
 kernLeft = KO_minus;
 kernRight = KO_minus;
@@ -27,20 +27,40 @@ name = center;
 pos = (330,266);
 },
 {
-name = center_bottomleft;
-pos = (120,105);
+name = dot.bottomleft;
+pos = (120,125);
 },
 {
-name = center_bottomright;
-pos = (540,105);
+name = dot.bottomright;
+pos = (540,125);
 },
 {
-name = center_topleft;
-pos = (120,426);
+name = dot.topleft;
+pos = (120,406);
 },
 {
-name = center_topright;
-pos = (540,426);
+name = dot.topright;
+pos = (540,406);
+},
+{
+name = less.bottom;
+pos = (330,-32);
+},
+{
+name = less.top;
+pos = (330,563);
+},
+{
+name = not.minus;
+pos = (330,265.5);
+},
+{
+name = sim.bottom;
+pos = (330,99);
+},
+{
+name = sim.top;
+pos = (330,432);
 },
 {
 name = top;
@@ -86,20 +106,40 @@ name = center;
 pos = (330,266);
 },
 {
-name = center_bottomleft;
-pos = (120,103);
+name = dot.bottomleft;
+pos = (137,83);
 },
 {
-name = center_bottomright;
-pos = (540,103);
+name = dot.bottomright;
+pos = (524,83);
 },
 {
-name = center_topleft;
-pos = (120,428);
+name = dot.topleft;
+pos = (137,448);
 },
 {
-name = center_topright;
-pos = (540,428);
+name = dot.topright;
+pos = (524,448);
+},
+{
+name = less.bottom;
+pos = (330,-52);
+},
+{
+name = less.top;
+pos = (330,583);
+},
+{
+name = not.minus;
+pos = (330,265.5);
+},
+{
+name = sim.bottom;
+pos = (330,53);
+},
+{
+name = sim.top;
+pos = (330,479);
 },
 {
 name = top;
@@ -150,20 +190,40 @@ name = center;
 pos = (397,266);
 },
 {
-name = center_bottomleft;
-pos = (142,43);
+name = dot.bottomleft;
+pos = (162,83);
 },
 {
-name = center_bottomright;
-pos = (652,43);
+name = dot.bottomright;
+pos = (632,83);
 },
 {
-name = center_topleft;
-pos = (142,488);
+name = dot.topleft;
+pos = (162,448);
 },
 {
-name = center_topright;
-pos = (652,488);
+name = dot.topright;
+pos = (642,448);
+},
+{
+name = less.bottom;
+pos = (397,-65);
+},
+{
+name = less.top;
+pos = (397,596);
+},
+{
+name = not.minus;
+pos = (397,265.5);
+},
+{
+name = sim.bottom;
+pos = (397,54);
+},
+{
+name = sim.top;
+pos = (397,478);
 },
 {
 name = top;
@@ -207,20 +267,40 @@ name = center;
 pos = (330,266);
 },
 {
-name = center_bottomleft;
+name = dot.bottomleft;
 pos = (120,108);
 },
 {
-name = center_bottomright;
+name = dot.bottomright;
 pos = (540,108);
 },
 {
-name = center_topleft;
+name = dot.topleft;
 pos = (120,423);
 },
 {
-name = center_topright;
+name = dot.topright;
 pos = (540,423);
+},
+{
+name = less.bottom;
+pos = (330,-44);
+},
+{
+name = less.top;
+pos = (330,575);
+},
+{
+name = not.minus;
+pos = (330,265.5);
+},
+{
+name = sim.bottom;
+pos = (330,49);
+},
+{
+name = sim.top;
+pos = (330,482);
 },
 {
 name = top;
@@ -266,20 +346,40 @@ name = center;
 pos = (397,266);
 },
 {
-name = center_bottomleft;
+name = dot.bottomleft;
 pos = (142,108);
 },
 {
-name = center_bottomright;
+name = dot.bottomright;
 pos = (652,108);
 },
 {
-name = center_topleft;
+name = dot.topleft;
 pos = (142,423);
 },
 {
-name = center_topright;
+name = dot.topright;
 pos = (652,423);
+},
+{
+name = less.bottom;
+pos = (397,-64);
+},
+{
+name = less.top;
+pos = (397,595);
+},
+{
+name = not.minus;
+pos = (397,265.5);
+},
+{
+name = sim.bottom;
+pos = (397,49);
+},
+{
+name = sim.top;
+pos = (397,482);
 },
 {
 name = top;
@@ -325,20 +425,40 @@ name = center;
 pos = (397,266);
 },
 {
-name = center_bottomleft;
-pos = (142,115);
+name = dot.bottomleft;
+pos = (142,135);
 },
 {
-name = center_bottomright;
-pos = (652,115);
+name = dot.bottomright;
+pos = (652,135);
 },
 {
-name = center_topleft;
-pos = (142,416);
+name = dot.topleft;
+pos = (142,396);
 },
 {
-name = center_topright;
-pos = (652,416);
+name = dot.topright;
+pos = (652,396);
+},
+{
+name = less.bottom;
+pos = (397,-48);
+},
+{
+name = less.top;
+pos = (397,579);
+},
+{
+name = not.minus;
+pos = (397,265.5);
+},
+{
+name = sim.bottom;
+pos = (397,97);
+},
+{
+name = sim.top;
+pos = (397,434);
 },
 {
 name = top;
@@ -384,20 +504,40 @@ name = center;
 pos = (330,266);
 },
 {
-name = center_bottomleft;
-pos = (120,56);
+name = dot.bottomleft;
+pos = (150,56);
 },
 {
-name = center_bottomright;
-pos = (540,56);
+name = dot.bottomright;
+pos = (510,56);
 },
 {
-name = center_topleft;
-pos = (120,475);
+name = dot.topleft;
+pos = (160,475);
 },
 {
-name = center_topright;
-pos = (540,475);
+name = dot.topright;
+pos = (500,475);
+},
+{
+name = less.bottom;
+pos = (330,-74);
+},
+{
+name = less.top;
+pos = (330,605);
+},
+{
+name = not.minus;
+pos = (330,265.5);
+},
+{
+name = sim.bottom;
+pos = (330,29);
+},
+{
+name = sim.top;
+pos = (330,507);
 },
 {
 name = top;
@@ -448,20 +588,40 @@ name = center;
 pos = (397,266);
 },
 {
-name = center_bottomleft;
-pos = (142,56);
+name = dot.bottomleft;
+pos = (192,56);
 },
 {
-name = center_bottomright;
-pos = (652,56);
+name = dot.bottomright;
+pos = (602,56);
 },
 {
-name = center_topleft;
-pos = (142,475);
+name = dot.topleft;
+pos = (192,475);
 },
 {
-name = center_topright;
-pos = (652,475);
+name = dot.topright;
+pos = (602,475);
+},
+{
+name = less.bottom;
+pos = (397,-79);
+},
+{
+name = less.top;
+pos = (397,610);
+},
+{
+name = not.minus;
+pos = (397,265.5);
+},
+{
+name = sim.bottom;
+pos = (397,27);
+},
+{
+name = sim.top;
+pos = (397,513);
 },
 {
 name = top;

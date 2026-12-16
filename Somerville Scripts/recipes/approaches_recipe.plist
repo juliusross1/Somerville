@@ -35,7 +35,7 @@
 		<false/>
 	</dict>
 	<key>description</key>
-	<string>Equal plus automatically aligned mathdot at center_bottomleft. Anchor x is 65 units inward from bottomleft; y is below bottomleft by the center.top-to-ink-top gap in each layer.</string>
+	<string>Equal plus automatically aligned mathdot at dot.bottomleft. Anchor x is 65 units inward from bottomleft; y is below bottomleft by the center.top-to-ink-top gap in each layer.</string>
 	<key>postActions</key>
 	<array>
 		<dict>
@@ -58,7 +58,7 @@
 				<key>component</key>
 				<string>mathdot</string>
 				<key>anchor</key>
-				<string>center_bottomleft</string>
+				<string>dot.bottomleft</string>
 				<key>componentIndices</key>
 				<array>
 					<integer>1</integer>

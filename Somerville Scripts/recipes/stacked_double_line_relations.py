@@ -15,6 +15,10 @@ def run(font, helpers, glyph=None, gap=50, comparisonGapSourceGlyph=None, verbos
     if glyph not in BASES:
         raise RuntimeError("Unknown stacked double-line relation: " + str(glyph))
     names = BASES[glyph]
+    if _kwargs.get("useFullEqual"):
+        if names[-2:] != ("minus", "minus"):
+            raise RuntimeError("Full equal replacement requires a final pair of minus components")
+        names = names[:-2] + ("equal",)
     target = font.glyphs[glyph]
     if target is None:
         raise RuntimeError("Create the target before arranging components")

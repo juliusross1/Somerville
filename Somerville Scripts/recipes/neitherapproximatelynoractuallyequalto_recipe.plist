@@ -9,7 +9,7 @@
 	<key>name</key>
 	<string>neitherapproximatelynoractuallyequalto</string>
 	<key>description</key>
-	<string>U+2247: automatically aligned equal base with sim additions; use existing equal not anchor for negation; no new helpers or anchors.</string>
+	<string>U+2247: equal automatically aligned on the math axis; sim.relation attaches above at sim.top; negation attaches at not.equal and spans the complete stack.</string>
 	<key>deferSpacingRefresh</key>
 	<true/>
 	<key>actions</key>
@@ -41,7 +41,16 @@
 				<key>basePartIndex</key>
 				<integer>1</integer>
 				<key>attachments</key>
-				<array/>
+				<array>
+					<dict>
+						<key>part</key>
+						<integer>0</integer>
+						<key>anchor</key>
+						<string>sim.top</string>
+					</dict>
+				</array>
+				<key>negationAnchor</key>
+				<string>not.equal</string>
 			</dict>
 		</dict>
 	</array>

@@ -2,7 +2,7 @@
 import math
 
 
-def install(font,helpers,target,plans,basePartIndex,attachments,negation='',pairedMinusIndices=None,**kwargs):
+def install(font,helpers,target,plans,basePartIndex,attachments,negation='',pairedMinusIndices=None,negationAnchor='',**kwargs):
     from GlyphsApp import GSComponent
     mapping={int(a['part']):a['anchor'] for a in attachments}
     records=[]
@@ -23,9 +23,9 @@ def install(font,helpers,target,plans,basePartIndex,attachments,negation='',pair
         if stroke:
             t=list(p['stroke']);t[4]+=dx;t[5]+=dy
             stroke.setTransformStructFast_grid_(tuple(t),(0.,0.,0,0,1,1,0,1));stroke.setTraverseAnchors_(True)
-            auto_not=(negation=='all' and p['parts'][base] in ('less','greater')) or (negation in ('all','equal') and p['parts'][base]=='equal')
+            auto_not=bool(negationAnchor) or (negation=='all' and p['parts'][base] in ('less','greater')) or (negation in ('all','equal') and p['parts'][base]=='equal')
             stroke.setAlignment_(1 if auto_not else -1)
-            if auto_not:stroke.anchor='not'
+            if auto_not:stroke.anchor=negationAnchor or ('not.equal' if p['parts'][base]=='equal' else 'not')
             settings=p['values'] if auto_not else old_settings.get('_not',p['values'])
             for key,value in settings.items():stroke.smartComponentValues[key]=int(round(float(value)))
         l.leftMetricsKey=None;l.rightMetricsKey=None;l.widthMetricsKey=None
@@ -40,7 +40,7 @@ def install(font,helpers,target,plans,basePartIndex,attachments,negation='',pair
             t=list(b.transform);t[4]=float(ab.origin.x+ab.size.width/2-source.origin.x-source.size.width/2);t[5]=float(ab.origin.y-planned_gap-source.origin.y-source.size.height)
             b.setTransformStructFast_grid_(tuple(t),(0.,0.,0,0,1,1,0,1))
         if stroke:
-            auto_not=(negation=='all' and p['parts'][base] in ('less','greater')) or (negation in ('all','equal') and p['parts'][base]=='equal')
+            auto_not=bool(negationAnchor) or (negation=='all' and p['parts'][base] in ('less','greater')) or (negation in ('all','equal') and p['parts'][base]=='equal')
             if negation=='sim':selected=[components[p['parts'].index('sim.relation')]]
             elif negation=='equal':selected=[components[i] for i in pairedMinusIndices] if pairedMinusIndices else [components[p['parts'].index('equal')]]
             else:selected=list(components.values())
@@ -56,9 +56,32 @@ def install(font,helpers,target,plans,basePartIndex,attachments,negation='',pair
                 t=list(stroke.transform);t[4]=float(l.width)/2-float(center.x);t[5]=float(lo+hi)/2-float(center.y)
                 stroke.setTransformStructFast_grid_(tuple(t),(0.,0.,0,0,1,1,0,1))
         l.setNeedUpdateShapes();l.doAlignComponents()
-        # Read native effective alignment rather than merely the requested flag.
+        # A manual base retains the vertical centering offset while the other
+        # components continue to follow their selected attachment anchors.
         base_component=components[base]
-        if not base_component.doesAlign():raise RuntimeError('Base not automatically aligned: '+target.name+' '+l.name)
+        center_stack=bool(kwargs.get('centerStackOnMathAxis',False))
+        if center_stack:
+            if stroke or pairedMinusIndices or len(mapping)!=len(components)-1:
+                raise RuntimeError('Stack centering requires a fully attached, unnegated stack')
+            before=[tuple(c.transform) for c in l.components]
+            bounds=l.bounds
+            dy=float(helpers['math_axis_for_layer'](font,l))-float(bounds.origin.y+bounds.size.height/2)
+            # Native attachment rounds component translations to the unit grid.
+            # Shift the stack by a whole unit to preserve both anchor gaps.
+            dy=float(round(dy))
+            base_component.setAlignment_(-1)
+            for c,old in zip(l.components,before):
+                t=list(old);t[5]+=dy
+                c.setTransformStructFast_grid_(tuple(t),(0.,0.,0,0,1,1,0,1))
+            l.setNeedUpdateShapes();l.setNeedsAlignment();l.doAlignComponents()
+            for c,old in zip(l.components,before):
+                current=tuple(c.transform)
+                if any(abs(float(current[i])-float(old[i]))>0.01 for i in range(5)) or abs(float(current[5])-float(old[5])-dy)>0.01:
+                    raise RuntimeError('Stack attachment shifted unexpectedly: '+target.name+' '+l.name+' '+str((c.componentName,old,current,dy)))
+            bounds=l.bounds
+            if abs(float(bounds.origin.y+bounds.size.height/2)-float(helpers['math_axis_for_layer'](font,l)))>0.50001:
+                raise RuntimeError('Stack is not centered on math axis: '+target.name+' '+l.name)
+        if not center_stack and not base_component.doesAlign():raise RuntimeError('Base not automatically aligned: '+target.name+' '+l.name)
         for i,anchor in mapping.items():
             if not components[i].doesAttach():raise RuntimeError('Anchor attachment failed: '+target.name+' '+anchor+' '+l.name)
         if stroke and auto_not and not stroke.doesAttach():raise RuntimeError('Negation attachment failed: '+target.name)

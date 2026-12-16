@@ -1,4 +1,5 @@
 {
+color = 11;
 glyphname = minustilde;
 layers = (
 {
@@ -9,8 +10,9 @@ alignment = 1;
 ref = minus;
 },
 {
-alignment = -1;
-pos = (68.5,-166);
+alignment = 1;
+anchor = sim.bottom;
+pos = (5,-165);
 ref = sim.relation;
 },
 );
@@ -24,8 +26,9 @@ alignment = 1;
 ref = minus;
 },
 {
-alignment = -1;
-pos = (100.5,-150);
+alignment = 1;
+anchor = sim.bottom;
+pos = (18,-167);
 ref = sim.relation;
 },
 );
@@ -39,8 +42,9 @@ alignment = 1;
 ref = minus;
 },
 {
-alignment = -1;
-pos = (33.5,-127);
+alignment = 1;
+anchor = sim.bottom;
+pos = (3,-193);
 ref = sim.relation;
 },
 );
@@ -54,8 +58,9 @@ alignment = 1;
 ref = minus;
 },
 {
-alignment = -1;
-pos = (100.5,-137);
+alignment = 1;
+anchor = sim.bottom;
+pos = (2,-213);
 ref = sim.relation;
 },
 );
@@ -69,8 +74,9 @@ alignment = 1;
 ref = minus;
 },
 {
-alignment = -1;
-pos = (59,-183);
+alignment = 1;
+anchor = sim.bottom;
+pos = (-3,-223);
 ref = sim.relation;
 },
 );
@@ -84,8 +90,9 @@ alignment = 1;
 ref = minus;
 },
 {
-alignment = -1;
-pos = (81.5,-160);
+alignment = 1;
+anchor = sim.bottom;
+pos = (1,-221);
 ref = sim.relation;
 },
 );
@@ -99,8 +106,9 @@ alignment = 1;
 ref = minus;
 },
 {
-alignment = -1;
-pos = (45,-192);
+alignment = 1;
+anchor = sim.bottom;
+pos = (-1,-234);
 ref = sim.relation;
 },
 );
@@ -114,8 +122,9 @@ alignment = 1;
 ref = minus;
 },
 {
-alignment = -1;
-pos = (76.5,-199);
+alignment = 1;
+anchor = sim.bottom;
+pos = (0,-248);
 ref = sim.relation;
 },
 );

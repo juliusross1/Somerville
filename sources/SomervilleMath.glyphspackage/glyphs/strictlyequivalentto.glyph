@@ -1,4 +1,5 @@
 {
+color = 11;
 glyphname = strictlyequivalentto;
 layers = (
 {
@@ -110,26 +111,26 @@ layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
 shapes = (
 {
 alignment = -1;
-pos = (0,-278);
+pos = (3,-278);
 ref = minus;
 },
 {
 alignment = -1;
-pos = (0,-93);
+pos = (3,-93);
 ref = minus;
 },
 {
 alignment = -1;
-pos = (0,92);
+pos = (3,92);
 ref = minus;
 },
 {
 alignment = -1;
-pos = (0,277);
+pos = (3,277);
 ref = minus;
 },
 );
-width = 660;
+width = 667;
 },
 {
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
@@ -210,6 +211,8 @@ ref = minus;
 width = 794;
 },
 );
+metricLeft = "=equal";
+metricRight = "=equal";
 tags = (
 Relation,
 );

@@ -11,7 +11,7 @@
 	<key>deferSpacingRefresh</key>
 	<true/>
 	<key>description</key>
-	<string>U+2267: comparison above full unscaled equal, 50-unit clear gap, complete stack centered on math axis; same width as comparison.</string>
+	<string>U+2267: one automatically aligned lessoverequal component flipped horizontally; inherits its spacing, vertical centering, and anchors.</string>
 	<key>actions</key>
 	<array>
 		<dict>
@@ -33,28 +33,45 @@
 			<key>type</key>
 			<string>call</string>
 			<key>function</key>
-			<string>arrangeComparisonOverEqual</string>
+			<string>addComponent</string>
 			<key>arguments</key>
 			<dict>
 				<key>glyph</key>
 				<string>greateroverequal</string>
-				<key>gap</key>
-				<integer>50</integer>
+				<key>component</key>
+				<string>lessoverequal</string>
 			</dict>
 		</dict>
 		<dict>
 			<key>type</key>
 			<string>call</string>
 			<key>function</key>
-			<string>prepareNegationAnchor</string>
+			<string>flipComponentsAcrossYAxis</string>
 			<key>arguments</key>
 			<dict>
 				<key>glyph</key>
 				<string>greateroverequal</string>
-				<key>anchor</key>
-				<string>not.equal</string>
-				<key>component</key>
-				<string>equal</string>
+				<key>components</key>
+				<array>
+					<string>lessoverequal</string>
+				</array>
+				<key>requireAll</key>
+				<true/>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>enableComponentAlignment</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>greateroverequal</string>
+				<key>components</key>
+				<array>
+					<string>lessoverequal</string>
+				</array>
 			</dict>
 		</dict>
 	</array>

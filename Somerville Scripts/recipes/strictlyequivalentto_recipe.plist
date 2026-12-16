@@ -38,6 +38,36 @@
 				<string>strictlyequivalentto</string>
 			</dict>
 		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>setSideMetricKeys</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>strictlyequivalentto</string>
+				<key>left</key>
+				<string>=equal</string>
+				<key>right</key>
+				<string>=equal</string>
+				<key>glyphLevel</key>
+				<true/>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>updateMetrics</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>strictlyequivalentto</string>
+				<key>mastersOnly</key>
+				<true/>
+			</dict>
+		</dict>
 	</array>
 </dict>
 </plist>

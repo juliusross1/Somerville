@@ -9,7 +9,7 @@
 	<key>name</key>
 	<string>lessthanbutnotequivalentto</string>
 	<key>description</key>
-	<string>U+22E6: automatically aligned less base; existing-anchor attachments where available; explicit remaining positions; no new helper glyphs or donor anchors.</string>
+	<string>U+22E6: automatically aligned less base, sim.bottom attachment, and negation attached to sim.relation's not.sim anchor.</string>
 	<key>deferSpacingRefresh</key>
 	<true/>
 	<key>actions</key>
@@ -32,6 +32,8 @@
 				</array>
 				<key>negation</key>
 				<string>sim</string>
+				<key>negationAnchor</key>
+				<string>not.sim</string>
 				<key>reverseSim</key>
 				<false/>
 				<key>matchLessEquivalent</key>

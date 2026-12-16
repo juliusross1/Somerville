@@ -1,5 +1,5 @@
 {
-color = 8;
+color = 11;
 glyphname = lessorgreater;
 layers = (
 {
@@ -105,12 +105,12 @@ layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
 shapes = (
 {
 alignment = -1;
-pos = (0,205);
+pos = (0,210);
 ref = less;
 },
 {
 alignment = -1;
-pos = (660,-205);
+pos = (660,-210);
 ref = less;
 scale = (-1,1);
 },
@@ -128,12 +128,12 @@ layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
 shapes = (
 {
 alignment = -1;
-pos = (0,216);
+pos = (0,222);
 ref = less;
 },
 {
 alignment = -1;
-pos = (794,-218);
+pos = (794,-224);
 ref = less;
 scale = (-1,1);
 },
@@ -187,6 +187,7 @@ scale = (-1,1);
 width = 794;
 },
 );
+metricRight = "=less";
 tags = (
 Relation,
 );

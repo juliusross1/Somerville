@@ -51,6 +51,34 @@
 				<string>not</string>
 			</dict>
 		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>setSideMetricKeys</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>lessorgreater</string>
+				<key>right</key>
+				<string>=less</string>
+				<key>glyphLevel</key>
+				<true/>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>updateMetrics</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>lessorgreater</string>
+				<key>mastersOnly</key>
+				<true/>
+			</dict>
+		</dict>
 	</array>
 </dict>
 </plist>

@@ -1,10 +1,14 @@
 {
-color = 8;
+color = 9;
 glyphname = greater;
 kernRight = KO_greater;
 layers = (
 {
 anchors = (
+{
+name = equal.bottom;
+pos = (330,-128);
+},
 {
 name = not;
 pos = (290,265);
@@ -24,6 +28,10 @@ width = 660;
 {
 anchors = (
 {
+name = equal.bottom;
+pos = (330,-145);
+},
+{
 name = not;
 pos = (290,265);
 },
@@ -41,6 +49,10 @@ width = 660;
 },
 {
 anchors = (
+{
+name = equal.bottom;
+pos = (397,-157);
+},
 {
 name = not;
 pos = (347,266);
@@ -60,6 +72,10 @@ width = 794;
 {
 anchors = (
 {
+name = equal.bottom;
+pos = (330,-148);
+},
+{
 name = not;
 pos = (290,265);
 },
@@ -77,6 +93,10 @@ width = 660;
 },
 {
 anchors = (
+{
+name = equal.bottom;
+pos = (397,-168);
+},
 {
 name = not;
 pos = (347,265);
@@ -96,6 +116,10 @@ width = 794;
 {
 anchors = (
 {
+name = equal.bottom;
+pos = (397,-157);
+},
+{
 name = not;
 pos = (347,265);
 },
@@ -114,6 +138,10 @@ width = 794;
 {
 anchors = (
 {
+name = equal.bottom;
+pos = (330,-178);
+},
+{
 name = not;
 pos = (280,265);
 },
@@ -131,6 +159,10 @@ width = 660;
 },
 {
 anchors = (
+{
+name = equal.bottom;
+pos = (397,-183);
+},
 {
 name = not;
 pos = (337,265);

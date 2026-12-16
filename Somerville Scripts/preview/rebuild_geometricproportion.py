@@ -18,7 +18,7 @@ if font is None:
 minus, equal, dot = (font.glyphs[n] for n in ('minus', 'equal', 'mathdot'))
 if any(g is None for g in (minus, equal, dot)):
     raise RuntimeError('Missing minus, equal, or mathdot')
-names = ('center_topleft', 'center_topright', 'center_bottomleft', 'center_bottomright')
+names = ('dot.topleft', 'dot.topright', 'dot.bottomleft', 'dot.bottomright')
 old_names = ('topleft', 'topright', 'bottomleft', 'bottomright')
 plan = []
 for layer in minus.layers:

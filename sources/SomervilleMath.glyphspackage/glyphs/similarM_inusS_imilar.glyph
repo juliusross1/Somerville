@@ -1,4 +1,5 @@
 {
+color = 11;
 glyphname = similarMinusSimilar;
 layers = (
 {
@@ -9,13 +10,15 @@ alignment = 1;
 ref = minus;
 },
 {
-alignment = -1;
-pos = (68.5,169);
+alignment = 1;
+anchor = sim.top;
+pos = (5,168);
 ref = sim.relation;
 },
 {
-alignment = -1;
-pos = (68.5,-166);
+alignment = 1;
+anchor = sim.bottom;
+pos = (5,-165);
 ref = sim.relation;
 },
 );
@@ -29,13 +32,15 @@ alignment = 1;
 ref = minus;
 },
 {
-alignment = -1;
-pos = (100.5,153);
+alignment = 1;
+anchor = sim.top;
+pos = (18,170);
 ref = sim.relation;
 },
 {
-alignment = -1;
-pos = (100.5,-150);
+alignment = 1;
+anchor = sim.bottom;
+pos = (18,-167);
 ref = sim.relation;
 },
 );
@@ -49,13 +54,15 @@ alignment = 1;
 ref = minus;
 },
 {
-alignment = -1;
-pos = (33.5,174);
+alignment = 1;
+anchor = sim.top;
+pos = (3,240);
 ref = sim.relation;
 },
 {
-alignment = -1;
-pos = (33.5,-127);
+alignment = 1;
+anchor = sim.bottom;
+pos = (3,-193);
 ref = sim.relation;
 },
 );
@@ -69,13 +76,15 @@ alignment = 1;
 ref = minus;
 },
 {
-alignment = -1;
-pos = (100.5,144);
+alignment = 1;
+anchor = sim.top;
+pos = (2,220);
 ref = sim.relation;
 },
 {
-alignment = -1;
-pos = (100.5,-137);
+alignment = 1;
+anchor = sim.bottom;
+pos = (2,-213);
 ref = sim.relation;
 },
 );
@@ -89,13 +98,15 @@ alignment = 1;
 ref = minus;
 },
 {
-alignment = -1;
-pos = (59,161);
+alignment = 1;
+anchor = sim.top;
+pos = (-3,203);
 ref = sim.relation;
 },
 {
-alignment = -1;
-pos = (59,-183);
+alignment = 1;
+anchor = sim.bottom;
+pos = (-3,-223);
 ref = sim.relation;
 },
 );
@@ -109,13 +120,15 @@ alignment = 1;
 ref = minus;
 },
 {
-alignment = -1;
-pos = (81.5,140);
+alignment = 1;
+anchor = sim.top;
+pos = (1,203);
 ref = sim.relation;
 },
 {
-alignment = -1;
-pos = (81.5,-160);
+alignment = 1;
+anchor = sim.bottom;
+pos = (1,-221);
 ref = sim.relation;
 },
 );
@@ -129,13 +142,15 @@ alignment = 1;
 ref = minus;
 },
 {
-alignment = -1;
-pos = (45,196);
+alignment = 1;
+anchor = sim.top;
+pos = (-1,244);
 ref = sim.relation;
 },
 {
-alignment = -1;
-pos = (45,-192);
+alignment = 1;
+anchor = sim.bottom;
+pos = (-1,-234);
 ref = sim.relation;
 },
 );
@@ -149,13 +164,15 @@ alignment = 1;
 ref = minus;
 },
 {
-alignment = -1;
-pos = (76.5,179);
+alignment = 1;
+anchor = sim.top;
+pos = (0,238);
 ref = sim.relation;
 },
 {
-alignment = -1;
-pos = (76.5,-199);
+alignment = 1;
+anchor = sim.bottom;
+pos = (0,-248);
 ref = sim.relation;
 },
 );

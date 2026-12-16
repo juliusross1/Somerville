@@ -1,4 +1,5 @@
 {
+color = 11;
 glyphname = equalsSignAboveTildeOperator;
 layers = (
 {
@@ -9,8 +10,9 @@ alignment = 1;
 ref = equal;
 },
 {
-alignment = -1;
-pos = (72,-262);
+alignment = 1;
+anchor = sim.bottom;
+pos = (9,-261);
 ref = sim.relation;
 },
 );
@@ -24,8 +26,9 @@ alignment = 1;
 ref = equal;
 },
 {
-alignment = -1;
-pos = (101,-259);
+alignment = 1;
+anchor = sim.bottom;
+pos = (19,-276);
 ref = sim.relation;
 },
 );
@@ -39,8 +42,9 @@ alignment = 1;
 ref = equal;
 },
 {
-alignment = -1;
-pos = (55,-231);
+alignment = 1;
+anchor = sim.bottom;
+pos = (25,-297);
 ref = sim.relation;
 },
 );
@@ -54,8 +58,9 @@ alignment = 1;
 ref = equal;
 },
 {
-alignment = -1;
-pos = (119,-241);
+alignment = 1;
+anchor = sim.bottom;
+pos = (21,-317);
 ref = sim.relation;
 },
 );
@@ -69,12 +74,13 @@ alignment = 1;
 ref = equal;
 },
 {
-alignment = -1;
-pos = (62.5,-276);
+alignment = 1;
+anchor = sim.bottom;
+pos = (-3,-316);
 ref = sim.relation;
 },
 );
-width = 667;
+width = 660;
 },
 {
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
@@ -84,8 +90,9 @@ alignment = 1;
 ref = equal;
 },
 {
-alignment = -1;
-pos = (82,-253);
+alignment = 1;
+anchor = sim.bottom;
+pos = (2,-314);
 ref = sim.relation;
 },
 );
@@ -99,8 +106,9 @@ alignment = 1;
 ref = equal;
 },
 {
-alignment = -1;
-pos = (66,-296);
+alignment = 1;
+anchor = sim.bottom;
+pos = (20,-338);
 ref = sim.relation;
 },
 );
@@ -114,8 +122,9 @@ alignment = 1;
 ref = equal;
 },
 {
-alignment = -1;
-pos = (95.5,-303);
+alignment = 1;
+anchor = sim.bottom;
+pos = (19,-352);
 ref = sim.relation;
 },
 );

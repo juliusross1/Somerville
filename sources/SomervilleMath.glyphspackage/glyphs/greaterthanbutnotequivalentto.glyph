@@ -1,4 +1,5 @@
 {
+color = 11;
 glyphname = greaterthanbutnotequivalentto;
 layers = (
 {
@@ -11,16 +12,17 @@ ref = greater;
 {
 alignment = 1;
 anchor = sim.bottom;
-pos = (69,-389);
+pos = (5,-389);
 ref = sim.relation;
 },
 {
-alignment = -1;
+alignment = 1;
+anchor = not.sim;
 piece = {
-lengthlower = 21;
-lengthupper = 21;
+lengthlower = 22;
+lengthupper = 20;
 };
-pos = (203.25,-392.25);
+pos = (205,-390);
 ref = _not;
 },
 );
@@ -36,16 +38,17 @@ ref = greater;
 {
 alignment = 1;
 anchor = sim.bottom;
-pos = (101,-389);
+pos = (18,-389);
 ref = sim.relation;
 },
 {
-alignment = -1;
+alignment = 1;
+anchor = not.sim;
 piece = {
 lengthlower = 22;
-lengthupper = 22;
+lengthupper = 21;
 };
-pos = (270.25,-392.25);
+pos = (272,-390);
 ref = _not;
 },
 );
@@ -61,16 +64,17 @@ ref = greater;
 {
 alignment = 1;
 anchor = sim.bottom;
-pos = (34,-332);
+pos = (3,-332);
 ref = sim.relation;
 },
 {
-alignment = -1;
+alignment = 1;
+anchor = not.sim;
 piece = {
-lengthlower = 31;
-lengthupper = 31;
+lengthlower = 32;
+lengthupper = 30;
 };
-pos = (204,-358.25);
+pos = (205,-355);
 ref = _not;
 },
 );
@@ -86,16 +90,17 @@ ref = greater;
 {
 alignment = 1;
 anchor = sim.bottom;
-pos = (101,-362);
+pos = (2,-362);
 ref = sim.relation;
 },
 {
-alignment = -1;
+alignment = 1;
+anchor = not.sim;
 piece = {
-lengthlower = 31;
-lengthupper = 31;
+lengthlower = 32;
+lengthupper = 30;
 };
-pos = (271,-368.25);
+pos = (272,-365);
 ref = _not;
 },
 );
@@ -111,16 +116,17 @@ ref = greater;
 {
 alignment = 1;
 anchor = sim.bottom;
-pos = (59,-386);
+pos = (-3,-386);
 ref = sim.relation;
 },
 {
-alignment = -1;
+alignment = 1;
+anchor = not.sim;
 piece = {
-lengthlower = 27;
-lengthupper = 27;
+lengthlower = 28;
+lengthupper = 28;
 };
-pos = (164.5,-376.5);
+pos = (165,-377);
 ref = _not;
 },
 );
@@ -136,16 +142,17 @@ ref = greater;
 {
 alignment = 1;
 anchor = sim.bottom;
-pos = (82,-375);
+pos = (1,-375);
 ref = sim.relation;
 },
 {
-alignment = -1;
+alignment = 1;
+anchor = not.sim;
 piece = {
 lengthlower = 28;
 lengthupper = 28;
 };
-pos = (231.5,-366.5);
+pos = (233,-367);
 ref = _not;
 },
 );
@@ -161,16 +168,17 @@ ref = greater;
 {
 alignment = 1;
 anchor = sim.bottom;
-pos = (45,-383);
+pos = (-1,-383);
 ref = sim.relation;
 },
 {
-alignment = -1;
+alignment = 1;
+anchor = not.sim;
 piece = {
-lengthlower = 29;
-lengthupper = 29;
+lengthlower = 30;
+lengthupper = 30;
 };
-pos = (164.75,-386.75);
+pos = (165,-389);
 ref = _not;
 },
 );
@@ -186,16 +194,17 @@ ref = greater;
 {
 alignment = 1;
 anchor = sim.bottom;
-pos = (77,-395);
+pos = (0,-395);
 ref = sim.relation;
 },
 {
-alignment = -1;
+alignment = 1;
+anchor = not.sim;
 piece = {
-lengthlower = 30;
-lengthupper = 30;
+lengthlower = 32;
+lengthupper = 31;
 };
-pos = (231.75,-386.75);
+pos = (233,-391);
 ref = _not;
 },
 );

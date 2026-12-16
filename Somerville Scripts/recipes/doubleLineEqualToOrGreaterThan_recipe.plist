@@ -11,7 +11,7 @@
 	<key>deferSpacingRefresh</key>
 	<true/>
 	<key>description</key>
-	<string>U+2A9A: horizontal mirror of doubleLineEqualToOrLessThan, with automatic component alignment.</string>
+	<string>U+2A9A: equal base with greater attached below at less.bottom through inherited _less; complete ink stack centered on the math axis.</string>
 	<key>actions</key>
 	<array>
 		<dict>
@@ -33,29 +33,33 @@
 			<key>type</key>
 			<string>call</string>
 			<key>function</key>
-			<string>addComponent</string>
+			<string>arrangeComparisonOverEqual</string>
 			<key>arguments</key>
 			<dict>
 				<key>glyph</key>
 				<string>doubleLineEqualToOrGreaterThan</string>
-				<key>component</key>
-				<string>doubleLineEqualToOrLessThan</string>
+				<key>useAnchors</key>
+				<true/>
+				<key>baseGlyph</key>
+				<string>equal</string>
+				<key>attachmentAnchor</key>
+				<string>less.bottom</string>
 			</dict>
 		</dict>
 		<dict>
 			<key>type</key>
 			<string>call</string>
 			<key>function</key>
-			<string>flipComponentsAcrossYAxis</string>
+			<string>setSideMetricKeys</string>
 			<key>arguments</key>
 			<dict>
 				<key>glyph</key>
 				<string>doubleLineEqualToOrGreaterThan</string>
-				<key>components</key>
-				<array>
-					<string>doubleLineEqualToOrLessThan</string>
-				</array>
-				<key>requireAll</key>
+				<key>left</key>
+				<string>=equal</string>
+				<key>right</key>
+				<string>=equal</string>
+				<key>glyphLevel</key>
 				<true/>
 			</dict>
 		</dict>
@@ -63,15 +67,13 @@
 			<key>type</key>
 			<string>call</string>
 			<key>function</key>
-			<string>enableComponentAlignment</string>
+			<string>updateMetrics</string>
 			<key>arguments</key>
 			<dict>
 				<key>glyph</key>
 				<string>doubleLineEqualToOrGreaterThan</string>
-				<key>components</key>
-				<array>
-					<string>doubleLineEqualToOrLessThan</string>
-				</array>
+				<key>mastersOnly</key>
+				<true/>
 			</dict>
 		</dict>
 	</array>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>formatVersion</key>
+	<integer>1</integer>
+	<key>kind</key>
+	<string>recipe</string>
+	<key>name</key>
+	<string>precedesAboveAlmostEqualTo</string>
+	<key>deferSpacingRefresh</key>
+	<true/>
+	<key>description</key>
+	<string>Anchor-attached precedence relation. Every component automatically aligned; main body on math axis. Negation smart settings copied per master from the corresponding existing comparison glyph.</string>
+	<key>actions</key>
+	<array>
+		<dict>
+			<key>type</key>
+			<string>call</string>
+			<key>function</key>
+			<string>buildPrecedenceRelation</string>
+			<key>arguments</key>
+			<dict>
+				<key>glyph</key>
+				<string>precedesAboveAlmostEqualTo</string>
+				<key>unicode</key>
+				<string>2AB7</string>
+				<key>gap</key>
+				<integer>50</integer>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

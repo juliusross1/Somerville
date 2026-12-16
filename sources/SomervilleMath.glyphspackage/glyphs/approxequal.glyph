@@ -1,8 +1,18 @@
 {
-color = 8;
+color = 11;
 glyphname = approxequal;
 layers = (
 {
+anchors = (
+{
+name = _approxequal;
+pos = (325.5,265);
+},
+{
+name = not.approxequal;
+pos = (325.5,265);
+},
+);
 guides = (
 {
 angle = 90;
@@ -17,18 +27,28 @@ layerId = "DF17D77B-A5C4-4843-826A-BC0F1C4CB224";
 shapes = (
 {
 alignment = -1;
-pos = (0,95);
-ref = sim;
+pos = (0,80);
+ref = sim.relation;
 },
 {
 alignment = -1;
-pos = (0,-95);
-ref = sim;
+pos = (0,-78);
+ref = sim.relation;
 },
 );
-width = 650;
+width = 651;
 },
 {
+anchors = (
+{
+name = _approxequal;
+pos = (333,265);
+},
+{
+name = not.approxequal;
+pos = (333,265);
+},
+);
 guides = (
 {
 angle = 90;
@@ -43,18 +63,28 @@ layerId = "7300F074-2CFD-43CC-B20F-1BF1EAE6C2C7";
 shapes = (
 {
 alignment = -1;
-pos = (0,101);
-ref = sim;
+pos = (0,95);
+ref = sim.relation;
 },
 {
 alignment = -1;
-pos = (0,-102);
-ref = sim;
+pos = (0,-116);
+ref = sim.relation;
 },
 );
-width = 635;
+width = 667;
 },
 {
+anchors = (
+{
+name = _approxequal;
+pos = (379.5,265);
+},
+{
+name = not.approxequal;
+pos = (379.5,265);
+},
+);
 guides = (
 {
 angle = 90;
@@ -69,18 +99,28 @@ layerId = "2AEC198B-4747-4E5F-80A7-B5A71C2761F9";
 shapes = (
 {
 alignment = -1;
-pos = (50,95);
-ref = sim;
+pos = (0,82);
+ref = sim.relation;
 },
 {
 alignment = -1;
-pos = (50,-95);
-ref = sim;
+pos = (0,-80);
+ref = sim.relation;
 },
 );
-width = 794;
+width = 759;
 },
 {
+anchors = (
+{
+name = _approxequal;
+pos = (327.5,265);
+},
+{
+name = not.approxequal;
+pos = (327.5,265);
+},
+);
 guides = (
 {
 angle = 90;
@@ -95,18 +135,28 @@ layerId = "F497C50F-30EB-4580-9148-0005B36D0333";
 shapes = (
 {
 alignment = -1;
-pos = (0,147);
-ref = sim;
+pos = (0,137);
+ref = sim.relation;
 },
 {
 alignment = -1;
-pos = (0,-147);
-ref = sim;
+pos = (0,-91);
+ref = sim.relation;
 },
 );
-width = 762;
+width = 655;
 },
 {
+anchors = (
+{
+name = _approxequal;
+pos = (397,265);
+},
+{
+name = not.approxequal;
+pos = (397,265);
+},
+);
 guides = (
 {
 angle = 90;
@@ -121,18 +171,28 @@ layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
 shapes = (
 {
 alignment = -1;
-pos = (40,101);
-ref = sim;
+pos = (0,95);
+ref = sim.relation;
 },
 {
 alignment = -1;
-pos = (40,-102);
-ref = sim;
+pos = (0,-114);
+ref = sim.relation;
 },
 );
-width = 759;
+width = 794;
 },
 {
+anchors = (
+{
+name = _approxequal;
+pos = (331,265);
+},
+{
+name = not.approxequal;
+pos = (331,265);
+},
+);
 guides = (
 {
 angle = 90;
@@ -147,18 +207,28 @@ layerId = "29EF49B2-C370-4E88-B36E-A4ACD23E3F3A";
 shapes = (
 {
 alignment = -1;
-pos = (0,101);
-ref = sim;
+pos = (0,119);
+ref = sim.relation;
 },
 {
 alignment = -1;
-pos = (0,-102);
-ref = sim;
+pos = (0,-110);
+ref = sim.relation;
 },
 );
-width = 635;
+width = 662;
 },
 {
+anchors = (
+{
+name = _approxequal;
+pos = (395.5,265);
+},
+{
+name = not.approxequal;
+pos = (395.5,265);
+},
+);
 guides = (
 {
 angle = 90;
@@ -173,18 +243,28 @@ layerId = "41FE8A15-28AA-4FFF-A503-D6748EB37864";
 shapes = (
 {
 alignment = -1;
-pos = (40,147);
-ref = sim;
+pos = (0,117);
+ref = sim.relation;
 },
 {
 alignment = -1;
-pos = (40,-147);
-ref = sim;
+pos = (0,-111);
+ref = sim.relation;
 },
 );
-width = 886;
+width = 791;
 },
 {
+anchors = (
+{
+name = _approxequal;
+pos = (397.5,265);
+},
+{
+name = not.approxequal;
+pos = (397.5,265);
+},
+);
 guides = (
 {
 angle = 90;
@@ -199,20 +279,20 @@ layerId = "58AEE805-6805-4A0B-A273-5ABBCB55D365";
 shapes = (
 {
 alignment = -1;
-pos = (40,101);
-ref = sim;
+pos = (0,113);
+ref = sim.relation;
 },
 {
 alignment = -1;
-pos = (40,-102);
-ref = sim;
+pos = (0,-124);
+ref = sim.relation;
 },
 );
-width = 759;
+width = 795;
 },
 );
-metricLeft = minus;
-metricRight = minus;
+metricLeft = "=equal";
+metricRight = "=equal";
 tags = (
 Relation,
 );

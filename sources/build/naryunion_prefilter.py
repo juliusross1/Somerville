@@ -5,7 +5,6 @@ Proof builds first prune glyphs and features to the selected subset, including
 its component dependencies. No step saves the source font.
 """
 
-from pathlib import Path
 from string import ascii_letters
 import os
 import re
@@ -340,6 +339,4 @@ if __name__ == "__main__" or "__file__" not in globals():
         # export the full or partially filtered font when preparation fails.
         os._exit(1)
     # Keep the callback target alive for the complete CLI export.
-    math_bootstrap = runpy.run_path(str(
-        Path.home() / "Developer/Glyphs-MATH-Plugin/glyphs-cli-bootstrap.py"
-    ))
+    math_bootstrap = runpy.run_path(os.environ["SOMERVILLE_MATH_BOOTSTRAP"])

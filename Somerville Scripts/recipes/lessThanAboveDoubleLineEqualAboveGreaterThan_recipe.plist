@@ -34,12 +34,14 @@
 			<dict>
 				<key>glyph</key>
 				<string>lessThanAboveDoubleLineEqualAboveGreaterThan</string>
-				<key>gap</key>
-				<integer>50</integer>
 				<key>doubleBars</key>
+				<true/>
+				<key>useAnchors</key>
 				<true/>
 			</dict>
 		</dict>
 	</array>
+	<key>description</key>
+	<string>Equal base, less attached above at less.top and greater below at less.bottom through inherited _less. All components automatically aligned; spacing owned by equal anchors.</string>
 </dict>
 </plist>

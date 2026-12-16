@@ -1,5 +1,5 @@
 {
-color = 8;
+color = 11;
 glyphname = notequal;
 layers = (
 {
@@ -10,12 +10,8 @@ alignment = 1;
 ref = equal;
 },
 {
-anchor = not;
-piece = {
-lengthlower = 100;
-lengthupper = 100;
-};
-pos = (208,0);
+anchor = not.equal;
+pos = (207,-2);
 ref = _not;
 },
 );
@@ -29,16 +25,12 @@ alignment = 1;
 ref = equal;
 },
 {
-anchor = not;
-piece = {
-lengthlower = 100;
-lengthupper = 100;
-};
-pos = (169,-2);
+anchor = not.equal;
+pos = (166,-2);
 ref = _not;
 },
 );
-width = 667;
+width = 660;
 },
 {
 layerId = "2895B92B-45F5-4972-B85C-1A160E6E6488";
@@ -48,11 +40,7 @@ alignment = 1;
 ref = equal;
 },
 {
-anchor = not;
-piece = {
-lengthlower = 100;
-lengthupper = 100;
-};
+anchor = not.equal;
 pos = (233,-2);
 ref = _not;
 },
@@ -67,12 +55,8 @@ alignment = 1;
 ref = equal;
 },
 {
-anchor = not;
-piece = {
-lengthlower = 100;
-lengthupper = 100;
-};
-pos = (226,0);
+anchor = not.equal;
+pos = (226,-3);
 ref = _not;
 },
 );
@@ -86,12 +70,8 @@ alignment = 1;
 ref = equal;
 },
 {
-anchor = not;
-piece = {
-lengthlower = 100;
-lengthupper = 100;
-};
-pos = (290,0);
+anchor = not.equal;
+pos = (290,-3);
 ref = _not;
 },
 );
@@ -105,12 +85,8 @@ alignment = 1;
 ref = equal;
 },
 {
-anchor = not;
-piece = {
-lengthlower = 100;
-lengthupper = 100;
-};
-pos = (272,0);
+anchor = not.equal;
+pos = (271,-2);
 ref = _not;
 },
 );
@@ -124,11 +100,7 @@ alignment = 1;
 ref = equal;
 },
 {
-anchor = not;
-piece = {
-lengthlower = 100;
-lengthupper = 100;
-};
+anchor = not.equal;
 pos = (186,-2);
 ref = _not;
 },
@@ -143,11 +115,7 @@ alignment = 1;
 ref = equal;
 },
 {
-anchor = not;
-piece = {
-lengthlower = 100;
-lengthupper = 100;
-};
+anchor = not.equal;
 pos = (251,-2);
 ref = _not;
 },

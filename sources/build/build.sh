@@ -49,6 +49,8 @@ export SOMERVILLE_PROOF_SUBSETS="${(j:,:)subsets}"
 set -e
 
 build_dir="$(CDPATH= cd "$(dirname "$0")" && pwd -P)"
+. "$build_dir/glyphs_build_paths.zsh"
+resolve_glyphs_build_paths
 # Glyphs runs one pre-export script: optionally prune to the proof subset,
 # resolve the nested double-vee weight overrides in memory, then initialize
 # the MATH plug-in. The editable .glyphspackage is never saved by this step.
@@ -75,7 +77,8 @@ run_step() {
 
 printf 'Glyphs export (%s): prepare glyphs, then export the variable TTF.\n' "${*:-full font}"
 run_step glyphs export \
-  --plugins "$HOME/Developer/Glyphs-MATH-Plugin/MATHPlugin.glyphsPlugin" \
+  --app "$glyphs_app" \
+  --plugins "$math_plugin" \
   --script "$export_script" \
   --config "$build_dir/somerville-vf-export.json" \
   --format tt \

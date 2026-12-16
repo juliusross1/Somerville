@@ -2356,9 +2356,53 @@ def action_expand_integral_with_bullet(font, verbose=False, glyph=None, N=None, 
         expand_integral_with_bullet(font.glyphs[name], glyph)
 
 
-def action_expand_masked_rectangular_integral(font, verbose=False, glyph=None, N=None,
+def _point_integral_hooks(hooks, ring, node_xy, corner):
+    """Close each shaft inside the ring, using identical nodes at every size."""
+    # Project parallel to the slanted shaft. Sample the two cubic contours
+    # only to locate hidden joins. The actual ring retains its authored curves.
+    top, bottom = hooks
+    a, b = node_xy(top.nodes[0]), node_xy(bottom.nodes[-1])
+    slope = (a[0] - b[0]) / (a[1] - b[1])
+
+    def project(q):
+        return q[0] - slope*q[1]
+
+    def samples(path):
+        points = [node_xy(n) for n in path.nodes]
+        if len(points) != 12:
+            raise RuntimeError("Expected a four-cubic point integral ring")
+        for i in range(0, 12, 3):
+            p, q, r, s = points[i-1:i+3] if i else [points[-1]] + points[:3]
+            for j in range(49):
+                t = j / 48.
+                u = 1 - t
+                xy = tuple(u**3*p[k] + 3*u*u*t*q[k] + 3*u*t*t*r[k] + t**3*s[k]
+                           for k in (0, 1))
+                yield project(xy), xy[1]
+
+    contours = [list(samples(path)) for path in ring]
+    for hook, extreme in zip(hooks, (max, min)):
+        start, end = (project(node_xy(hook.nodes[i])) for i in (-1, 0))
+        # Three chords stay inside the ring even at the widest stem.
+        for j in range(4):
+            x = start + (end-start)*j/3.
+            heights = []
+            for contour in contours:
+                hits = [y + (v-y)*(x-u)/(w-u)
+                        for (u,y), (w,v) in zip(contour, contour[1:])
+                        if min(u,w) <= x <= max(u,w) and u != w]
+                if hits:
+                    heights.append(extreme(hits))
+            if not heights:
+                raise RuntimeError("Point integral shaft misses the ring")
+            y = sum(heights) / len(heights)
+            hook.nodes.append(corner((x + slope*y, y)))
+    return hooks
+
+
+def action_expand_masked_integral(font, verbose=False, glyph=None, N=None,
                                              fallbackComponent=None, **_kwargs):
-    """Resolve the rectangular cutout with matching, authored contour topology.
+    """Resolve the point or rectangular cutout with matching, authored contour topology.
 
     Boolean flattening creates different intersections and start nodes per master.
     Join the two authored hooks to the eight box corners instead; retain all hook
@@ -2426,6 +2470,19 @@ def action_expand_masked_rectangular_integral(font, verbose=False, glyph=None, N
                 if dot.componentName != "mathdot":
                     raise RuntimeError("Unexpected archived dot: %s/%s" % (name, layer.name))
                 shapes.extend(component_paths(dot, matrix))
+            elif glyph == "pointIntegral" and wrapper.componentName == "_smart.pointIntegral":
+                cutout, circle, dot = resolved.components
+                base, mask = cutout.componentLayer.components
+                if (base.componentName != "_smart.integral" or not mask.attributes.get("mask")
+                        or dot.componentName != "mathdot"):
+                    raise RuntimeError("Unexpected point integral construction: %s/%s" % (name, layer.name))
+                stem = component_paths(base, compose(matrix, tuple(cutout.transform)))
+                if [len(p.nodes) for p in stem] != [4, 4, 4, 24, 24]:
+                    raise RuntimeError("Unexpected integral hooks: %s/%s" % (name, layer.name))
+                ring = component_paths(circle, matrix)
+                shapes = _point_integral_hooks(stem[3:], ring, node_xy, corner)
+                shapes.extend(ring)
+                shapes.extend(component_paths(dot, matrix))
             elif wrapper.componentName == "_smart." + glyph:
                 cutout, box = resolved.components
                 base, mask = cutout.componentLayer.components
@@ -2473,7 +2530,8 @@ def action_expand_masked_rectangular_integral(font, verbose=False, glyph=None, N
                 shapes.extend(component_paths(dot, box_matrix))
             else:
                 raise RuntimeError("Unexpected integral source: %s/%s" % (name, layer.name))
-            if [len(path.nodes) for path in shapes] != [56, 12]:
+            expected = [28, 28, 12, 12, 12] if glyph == "pointIntegral" else [56, 12]
+            if [len(path.nodes) for path in shapes] != expected:
                 raise RuntimeError("Unexpected integral topology: %s/%s" % (name, layer.name))
             replacements.append((layer, shapes, anchors, float(layer.width)))
     # Prepare every contour successfully before changing any generated layer.
@@ -4582,7 +4640,7 @@ def action_align_component_left_bounds_and_set_metrics(
     return changed_layers
 
 
-def action_set_side_metric_keys(font, verbose=False, glyph=None, left=None, right=None, variantCount=0, **_kwargs):
+def action_set_side_metric_keys(font, verbose=False, glyph=None, left=None, right=None, variantCount=0, glyphLevel=False, **_kwargs):
     count = float(variantCount)
     if not math.isfinite(count) or count < 0 or not count.is_integer():
         raise RuntimeError("%s: variantCount must be a non-negative integer." % glyph)
@@ -4594,6 +4652,12 @@ def action_set_side_metric_keys(font, verbose=False, glyph=None, left=None, righ
     changed = 0
     layer_count = 0
     for target_glyph in targets:
+        if glyphLevel:
+            if left is not None and set_layer_metrics_key(target_glyph, "leftMetricsKey", left):
+                changed += 1
+            if right is not None and set_layer_metrics_key(target_glyph, "rightMetricsKey", right):
+                changed += 1
+            continue
         for layer in target_glyph.layers:
             layer_count += 1
             if left is not None and set_layer_metrics_key(layer, "leftMetricsKey", left):
@@ -5296,6 +5360,40 @@ def action_stack_less_minus_greater(font, verbose=False, glyph=None, gap=50, dou
     minus = font.glyphs["minus"]
     if target is None or less is None or minus is None:
         raise RuntimeError("Missing stack glyph dependency")
+    if boolean_value(_kwargs.get("useAnchors", False)):
+        base_name = "equal" if doubleBars else "minus"
+        base_glyph = font.glyphs[base_name]
+        if base_glyph is None:
+            raise RuntimeError("Missing stack base: " + base_name)
+        greater = font.glyphs["greater"]
+        if greater is None:
+            raise RuntimeError("Missing greater")
+        for layer in target.layers:
+            master_id = layer.associatedMasterId
+            donor = base_glyph.layers[master_id]
+            for name in ("less.top", "less.bottom"):
+                if donor.anchors[name] is None:
+                    raise RuntimeError("Missing " + base_name + " anchor " + name)
+            if less.layers[master_id].anchors["_less"] is None:
+                raise RuntimeError("Missing less _less")
+        for layer in target.layers:
+            bar, upper, lower = GSComponent(base_name), GSComponent("less"), GSComponent("greater")
+            upper.anchor = "less.top"
+            lower.anchor = "less.bottom"
+            layer.setShapes_([bar, upper, lower])
+            for component in layer.components:
+                component.setAlignment_(1)
+            layer.leftMetricsKey = None
+            layer.rightMetricsKey = None
+            layer.widthMetricsKey = None
+            layer.setNeedsAlignment()
+            layer.doAlignComponents()
+            if not bar.doesAlign() or not upper.doesAttach() or not lower.doesAttach():
+                raise RuntimeError("Comparison anchor attachment failed: " + layer.name)
+        target.resetMasterCompatibilityCheckStatus()
+        if not target.mastersCompatible:
+            raise RuntimeError("Incompatible anchored comparison stack")
+        return target
     gap = float(gap)
     for layer in target.layers:
         ref = less.layers[layer.layerId] or less.layers[layer.associatedMasterId]
@@ -5510,25 +5608,124 @@ def action_stack_four_minus(font, verbose=False, glyph=None, **_kwargs):
         log("%s/%s: four bars, clear gap %s, axis %s"%(glyph,layer.name,clear_gap,axis),verbose)
 
 
-def action_stack_sim(font, verbose=False, glyph=None, gap=50, **_kwargs):
-    source = font.glyphs["sim"]
+def action_stack_sim(font, verbose=False, glyph=None, gap=50, sourceGlyph="sim", **_kwargs):
+    source = font.glyphs[sourceGlyph]
     target = font.glyphs[glyph]
     if source is None or target is None:
-        raise RuntimeError("Missing sim or target")
+        raise RuntimeError("Missing %s or target" % sourceGlyph)
     gap = float(gap)
     for layer in target.layers:
         ref = source.layers[layer.layerId] or source.layers[layer.associatedMasterId]
         b = ref.bounds
         axis = math_axis_for_layer(font, layer)
-        upper, lower = GSComponent("sim"), GSComponent("sim")
-        layer.shapes = [upper, lower]
+        upper, lower = GSComponent(sourceGlyph), GSComponent(sourceGlyph)
+        layer.setShapes_([upper, lower])
         for component, dy in ((upper, axis+gap/2-b.origin.y),
                               (lower, axis-gap/2-b.origin.y-b.size.height)):
             disable_component_alignment(component)
             if not set_component_transform(component, (1,0,0,1,0,dy)):
                 raise RuntimeError("Could not place sim")
         layer.width = ref.width
-        log("%s/%s: stacked sim at axis %s with gap %s." % (glyph, layer.name, axis, gap), verbose)
+        if _kwargs.get("centerAnchor"):
+            bounds=layer.bounds
+            if not set_layer_anchor(layer,_kwargs["centerAnchor"],(bounds.origin.x+bounds.size.width/2,bounds.origin.y+bounds.size.height/2)):
+                raise RuntimeError("Could not set stack center anchor")
+        log("%s/%s: stacked %s at axis %s with gap %s." % (glyph, layer.name, sourceGlyph, axis, gap), verbose)
+
+
+def action_build_approx_equal_attachment(font, verbose=False, glyph="approximatelyEqualOrEqualTo", gap=50, **_kwargs):
+    equal, approx, target = [font.glyphs[n] for n in ("equal", "approxequal", glyph)]
+    if any(g is None for g in (equal, approx, target)):
+        raise RuntimeError("Missing equal, approxequal or target")
+    plan=[]
+    for layer in target.layers:
+        mid=layer.associatedMasterId
+        e,a=equal.layers[mid],approx.layers[mid]
+        if e is None or a is None:raise RuntimeError("Missing dependency layer")
+        eb,ab=e.bounds,a.bounds
+        plan.append((layer,e,a,(eb.origin.x+eb.size.width/2,eb.origin.y+eb.size.height+float(gap)+ab.size.height/2),(ab.origin.x+ab.size.width/2,ab.origin.y+ab.size.height/2)))
+    for layer,e,a,outgoing,incoming in plan:
+        if not set_layer_anchor(e,"approxequal",outgoing) or not set_layer_anchor(a,"_approxequal",incoming):
+            raise RuntimeError("Could not set approxequal anchors")
+        base,mark=GSComponent("equal"),GSComponent("approxequal")
+        mark.anchor="approxequal"
+        layer.setShapes_([base,mark])
+        base.setAlignment_(1);mark.setAlignment_(1)
+        layer.leftMetricsKey=None;layer.rightMetricsKey=None;layer.widthMetricsKey=None
+        layer.setWidthFast_(e.width)
+        layer.setNeedUpdateShapes();layer.setNeedsAlignment();layer.doAlignComponents()
+        if not base.doesAlign() or not mark.doesAttach():raise RuntimeError("Approxequal attachment failed")
+        eb,ab=base.bounds,mark.bounds
+        actual=ab.origin.y-eb.origin.y-eb.size.height
+        assert abs(actual-float(gap))<=0.50001,(layer.name,actual)
+        assert abs(ab.origin.x+ab.size.width/2-eb.origin.x-eb.size.width/2)<=0.50001
+        log("%s/%s: equal + approxequal, gap %s"%(glyph,layer.name,actual),verbose)
+    target.resetMasterCompatibilityCheckStatus()
+    assert target.mastersCompatible
+    return target
+
+
+def action_build_sim_comparison_equal(font, verbose=False, glyph=None, **_kwargs):
+    comparisons={"similarAboveLessThanAboveEqualsSign":"less","similarAboveGreaterThanAboveEqualsSign":"greater"}
+    comparison=comparisons[glyph]
+    target=font.glyphs[glyph]
+    if target is None:raise RuntimeError("Missing target")
+    for layer in target.layers:
+        mid=layer.associatedMasterId
+        for name,anchor in ((comparison,"equal.bottom"),("equal","_equal"),(comparison,"sim.top"),("sim.relation","_sim")):
+            g=font.glyphs[name]
+            if g is None or (g.layers[mid].anchors[anchor] is None and g.layers[mid].copyDecomposedLayer().anchors[anchor] is None):
+                raise RuntimeError("Missing anchor %s.%s in %s"%(name,anchor,layer.name))
+    for layer in target.layers:
+        base,sim,equal=[GSComponent(n) for n in (comparison,"sim.relation","equal")]
+        sim.anchor="sim.top";equal.anchor="equal.bottom"
+        layer.setShapes_([base,sim,equal])
+        for c in layer.components:c.setAlignment_(1)
+        layer.leftMetricsKey=None;layer.rightMetricsKey=None;layer.widthMetricsKey=None
+        ref=font.glyphs[comparison].layers[layer.associatedMasterId]
+        layer.setWidthFast_(ref.width)
+        layer.setNeedUpdateShapes();layer.setNeedsAlignment();layer.doAlignComponents()
+        assert base.doesAlign() and sim.doesAttach() and equal.doesAttach(),layer.name
+        assert all(c.alignment==1 for c in layer.components)
+        assert abs(base.transform[5])<0.01,"Base moved off its authored math-axis position"
+        cb,sb,eb=[c.bounds for c in layer.components]
+        axis=float(math_axis_for_layer(font,layer))
+        assert abs(cb.origin.y+cb.size.height/2-(ref.bounds.origin.y+ref.bounds.size.height/2))<0.01,(glyph,layer.name,"comparison moved")
+        gap=cb.origin.y-eb.origin.y-eb.size.height
+        assert abs(gap-50)<=0.50001,(glyph,layer.name,gap)
+        log("%s/%s: all automatic; comparison center %s; equal gap %s; sim gap %s"%(glyph,layer.name,cb.origin.y+cb.size.height/2,gap,sb.origin.y-cb.origin.y-cb.size.height),verbose)
+    target.resetMasterCompatibilityCheckStatus()
+    assert target.mastersCompatible
+    return target
+
+
+def action_build_congruent_dot(font, verbose=False, glyph="congruentWithDotAbove", **_kwargs):
+    target=font.glyphs[glyph]
+    if target is None:raise RuntimeError("Missing target")
+    for layer in target.layers:
+        mid=layer.associatedMasterId
+        for name,anchor in (("equal","sim.top"),("sim.relation","_sim"),("sim.relation","dot"),("mathdot","_dot")):
+            if font.glyphs[name] is None or font.glyphs[name].layers[mid].anchors[anchor] is None:
+                raise RuntimeError("Missing %s.%s"%(name,anchor))
+    for layer in target.layers:
+        base,sim,dot=[GSComponent(n) for n in ("equal","sim.relation","mathdot")]
+        sim.anchor="sim.top";dot.anchor="dot"
+        layer.setShapes_([base,sim,dot])
+        for c in layer.components:c.setAlignment_(1)
+        layer.leftMetricsKey=None;layer.rightMetricsKey=None;layer.widthMetricsKey=None
+        layer.setWidthFast_(font.glyphs["equal"].layers[layer.associatedMasterId].width)
+        layer.setNeedUpdateShapes();layer.setNeedsAlignment();layer.doAlignComponents()
+        assert base.doesAlign() and sim.doesAttach() and dot.doesAttach()
+        assert all(c.alignment==1 for c in layer.components)
+        assert abs(base.transform[5])<0.01
+        eb,sb,db=[c.bounds for c in layer.components]
+        assert abs(eb.origin.y+eb.size.height/2-float(math_axis_for_layer(font,layer)))<=0.50001
+        gap=db.origin.y-sb.origin.y-sb.size.height
+        assert abs(gap-50)<=0.50001,(layer.name,gap)
+        log("%s/%s: equal base centered; all automatic; dot gap %s"%(glyph,layer.name,gap),verbose)
+    target.resetMasterCompatibilityCheckStatus()
+    assert target.mastersCompatible
+    return target
 
 
 def action_prepare_greater_equivalent(font, verbose=False, **_kwargs):
@@ -6025,13 +6222,81 @@ def action_build_rotated_vertical_arrows(font, verbose=False, overwrite=False, *
     return module.build(font, overwrite=overwrite, verbose=verbose, **kwargs)
 
 
-def action_arrange_comparison_over_equal(font, verbose=False, **kwargs):
-    import importlib.util
-    path = os.path.join(os.path.dirname(__file__), 'comparison_over_equal.py')
-    spec = importlib.util.spec_from_file_location('comparison_over_equal_recipe', path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.run(font, helpers=globals(), verbose=verbose, **kwargs)
+def action_arrange_comparison_over_equal(font, verbose=False, glyph=None, gap=50, **kwargs):
+    """Arrange a comparison and full equal, optionally using donor anchors."""
+    bases = {"lessoverequal": ("less", "2266"), "greateroverequal": ("greater", "2267"), "doubleLineEqualToOrGreaterThan": ("greater", "2A9A")}
+    from GlyphsApp import GSComponent
+    if glyph not in bases:
+        raise RuntimeError('Unknown comparison over equal: ' + str(glyph))
+    comparison, unicode = bases[glyph]
+    target = font.glyphs[glyph]
+    if target is None:
+        raise RuntimeError('Create target before arranging: ' + glyph)
+    for name in (comparison,'equal'):
+        if font.glyphs[name] is None:
+            raise RuntimeError('Missing dependency: ' + name)
+    if kwargs.get('useAnchors'):
+        equal_base=kwargs.get('baseGlyph')=='equal'
+        base_name='equal' if equal_base else comparison
+        attached_name=comparison if equal_base else 'equal'
+        outgoing=kwargs.get('attachmentAnchor','less.top') if equal_base else 'equal.bottom'
+        incoming='_less' if equal_base else '_equal'
+        for layer in target.layers:
+            mid=layer.associatedMasterId
+            if font.glyphs[base_name].layers[mid].anchors[outgoing] is None or font.glyphs['less' if equal_base else 'equal'].layers[mid].anchors[incoming] is None:
+                raise RuntimeError('Missing equal attachment anchors: '+layer.name)
+        for layer in target.layers:
+            base=GSComponent(base_name)
+            attached=GSComponent(attached_name)
+            attached.anchor=outgoing
+            layer.setShapes_([base,attached])
+            base.setAlignment_(-1)
+            attached.setAlignment_(1)
+            layer.leftMetricsKey=None;layer.rightMetricsKey=None;layer.widthMetricsKey=None
+            layer.setWidthFast_(font.glyphs[comparison].layers[layer.associatedMasterId].width)
+            layer.setNeedsAlignment();layer.doAlignComponents()
+            before=[tuple(c.transform) for c in layer.components]
+            bounds=layer.bounds
+            axis=float(math_axis_for_layer(font,layer))
+            dy=float(round(axis-float(bounds.origin.y+bounds.size.height/2)))
+            for c,t in zip(layer.components,before):
+                t=list(t);t[5]+=dy
+                c.setTransformStructFast_grid_(tuple(t),(0.,0.,0,0,1,1,0,1))
+            layer.setNeedUpdateShapes();layer.setNeedsAlignment();layer.doAlignComponents()
+            if not attached.doesAttach():raise RuntimeError('Equal attachment failed')
+            bounds=layer.bounds
+            if abs(float(bounds.origin.y+bounds.size.height/2)-axis)>0.50001:raise RuntimeError('Stack centering failed')
+        target.resetMasterCompatibilityCheckStatus()
+        if not target.mastersCompatible:raise RuntimeError('Incompatible comparison over equal')
+        return target
+    plan = []
+    for layer in target.layers:
+        mid = str(layer.associatedMasterId)
+        upper = font.glyphs[comparison].layers[mid]
+        lower = font.glyphs['equal'].layers[mid]
+        ub, lb = upper.bounds, lower.bounds
+        axis = float(math_axis_for_layer(font,layer))
+        full_height = ub.size.height+float(gap)+lb.size.height
+        top = axis+full_height/2
+        center = ub.origin.x+ub.size.width/2
+        upper_y = top-ub.origin.y-ub.size.height
+        lower_y = top-ub.size.height-float(gap)-lb.origin.y-lb.size.height
+        plan.append((layer,float(upper.width),
+                     (1,0,0,1,0,upper_y),
+                     (1,0,0,1,center-lb.origin.x-lb.size.width/2,lower_y)))
+    for layer,width,upper_transform,lower_transform in plan:
+        components = [GSComponent(comparison),GSComponent('equal')]
+        layer.setShapes_(components)
+        for component,transform in zip(components,(upper_transform,lower_transform)):
+            component.setAlignment_(-1)
+            component.setTraverseAnchors_(False)
+            component.setTransformStructFast_grid_(transform,(0.,0.,0,0,1,1,0,1))
+        layer.setWidthFast_(width)
+        layer.setNeedUpdateShapes()
+        if verbose:
+            print('Arranged',glyph,layer.name,'top',comparison,'bottom equal','gap',float(gap))
+    return target
+
 
 
 def action_build_equals_with_asterisk(font, verbose=False, overwrite=False, **kwargs):
@@ -6142,8 +6407,8 @@ def action_prepare_approaches_anchor(font, verbose=False, **kwargs):
         gap = float(top.position.y - bounds.origin.y - bounds.size.height)
         plan.append((layer, float(bounds.origin.x) + 65, float(bounds.origin.y) - gap))
     for layer, x, y in plan:
-        if not set_layer_anchor(layer, 'center_bottomleft', (x, y)):
-            raise RuntimeError('Could not set center_bottomleft')
+        if not set_layer_anchor(layer, 'dot.bottomleft', (x, y)):
+            raise RuntimeError('Could not set dot.bottomleft')
     return equal
 
 
@@ -6155,16 +6420,16 @@ def action_prepare_equal_corner_dot_anchors(font, verbose=False, **kwargs):
     for layer in equal.layers:
         if not (layer.isMasterLayer or layer.isSpecialLayer):
             continue
-        anchor = layer.anchors['center_bottomleft']
+        anchor = layer.anchors['dot.bottomleft']
         if anchor is None:
-            raise RuntimeError('Missing center_bottomleft: ' + layer.name)
+            raise RuntimeError('Missing dot.bottomleft: ' + layer.name)
         bounds = layer.bounds
         x, y = float(anchor.position.x), float(anchor.position.y)
         right = float(2*bounds.origin.x + bounds.size.width - x)
         top = float(2*bounds.origin.y + bounds.size.height - y)
-        plan.append((layer, [('center_bottomright', (right, y)),
-                             ('center_topleft', (x, top)),
-                             ('center_topright', (right, top))]))
+        plan.append((layer, [('dot.bottomright', (right, y)),
+                             ('dot.topleft', (x, top)),
+                             ('dot.topright', (right, top))]))
     for layer, anchors in plan:
         for name, position in anchors:
             if not set_layer_anchor(layer, name, position):
@@ -6174,7 +6439,7 @@ def action_prepare_equal_corner_dot_anchors(font, verbose=False, **kwargs):
 
 def action_finalize_equal_four_dots(font, verbose=False, glyph='equalsSignWithTwoDotsAboveAndTwoDotsBelow', anchorNames=None, **kwargs):
     target = font.glyphs[glyph]
-    names = anchorNames or ['center_topleft', 'center_topright', 'center_bottomleft', 'center_bottomright']
+    names = anchorNames or ['dot.topleft', 'dot.topright', 'dot.bottomleft', 'dot.bottomright']
     for layer in target.layers:
         components = list(layer.components)
         if len(components) != len(names) + 1:
@@ -6273,7 +6538,53 @@ def action_build_sim_relation(font, verbose=False, **kwargs):
     return module.run(font, helpers=globals(), verbose=verbose, **kwargs)
 
 
+def _subset_relation_action(method,font,verbose=False,**kwargs):
+    import importlib.util
+    path=os.path.join(os.path.dirname(__file__),'subset_relations.py')
+    spec=importlib.util.spec_from_file_location('subset_relations_runtime',path)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return getattr(module,method)(font,helpers=globals(),verbose=verbose,**kwargs)
+
+
+def action_prepare_subset_relation_anchors(font,verbose=False,**kwargs):
+    return _subset_relation_action('prepare',font,verbose=verbose,**kwargs)
+
+
+def action_build_subset_relation(font,verbose=False,**kwargs):
+    return _subset_relation_action('run',font,verbose=verbose,**kwargs)
+
+
+def _square_subset_action(method,font,verbose=False,**kwargs):
+    import importlib.util
+    path=os.path.join(os.path.dirname(__file__),'square_subset_relations.py')
+    spec=importlib.util.spec_from_file_location('square_subset_relations_runtime',path)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return getattr(module,method)(font,helpers=globals(),verbose=verbose,**kwargs)
+
+
+def action_prepare_square_subset_anchors(font,verbose=False,**kwargs):
+    return _square_subset_action('prepare',font,verbose=verbose,**kwargs)
+
+
+def action_build_square_subset_relation(font,verbose=False,**kwargs):
+    return _square_subset_action('run',font,verbose=verbose,**kwargs)
+
+
+def action_build_precedence_relation(font, verbose=False, **kwargs):
+    import importlib.util
+    path=os.path.join(os.path.dirname(__file__),'precedence_relations.py')
+    spec=importlib.util.spec_from_file_location('precedence_relations_runtime',path)
+    module=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.run(font,**kwargs)
+
+
 ACTION_REGISTRY = {
+    "buildPrecedenceRelation": action_build_precedence_relation,
+    "prepareSquareSubsetRelationAnchors": action_prepare_square_subset_anchors,
+    "buildSquareSubsetRelation": action_build_square_subset_relation,
+    "prepareSubsetRelationAnchors": action_prepare_subset_relation_anchors,
+    "buildSubsetRelation": action_build_subset_relation,
     "buildSimRelation": action_build_sim_relation,
     "prepareNegationAnchor": action_prepare_negation_anchor,
     "prepareNegationSmartAnchor": action_prepare_negation_smart_anchor,
@@ -6317,6 +6628,9 @@ ACTION_REGISTRY = {
     "copyAlignedSidebearings": action_copy_aligned_sidebearings,
     "prepareGreaterEquivalent": action_prepare_greater_equivalent,
     "stackSim": action_stack_sim,
+    "buildCongruentDot": action_build_congruent_dot,
+    "buildSimComparisonEqual": action_build_sim_comparison_equal,
+    "buildApproxEqualAttachment": action_build_approx_equal_attachment,
     "stackLessMinusGreater": action_stack_less_minus_greater,
     "stackLessOrGreater": action_stack_less_or_greater,
     "prepareLessRelationAnchors": action_prepare_less_relation_anchors,
@@ -6324,7 +6638,8 @@ ACTION_REGISTRY = {
     "createGlyph": action_create_glyph,
     "copyGlyphWithComponentReplacements": action_copy_glyph_with_component_replacements,
     "expandIntegralWithBullet": action_expand_integral_with_bullet,
-    "expandMaskedRectangularIntegral": action_expand_masked_rectangular_integral,
+    "expandMaskedRectangularIntegral": action_expand_masked_integral,
+    "expandMaskedPointIntegral": action_expand_masked_integral,
     "expandPointIntegralEndpoint": action_expand_point_integral_endpoint,
     "expandIntegralWrapper": action_expand_integral_wrapper,
     "sizeCircledDash": action_size_circled_dash,

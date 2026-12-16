@@ -9,7 +9,7 @@
 	<key>name</key>
 	<string>similarMinusSimilar</string>
 	<key>description</key>
-	<string>U+2A6C: automatically aligned minus base; existing-anchor attachments where available; explicit remaining positions; no new helper glyphs or donor anchors.</string>
+	<string>U+2A6C: automatically aligned minus base; sim.relation automatically attached to sim.top, sim.bottom; explicit remaining positions; no new helper glyphs or donor anchors.</string>
 	<key>deferSpacingRefresh</key>
 	<true/>
 	<key>actions</key>
@@ -42,7 +42,20 @@
 				<key>basePartIndex</key>
 				<integer>1</integer>
 				<key>attachments</key>
-				<array/>
+				<array>
+					<dict>
+						<key>part</key>
+						<integer>0</integer>
+						<key>anchor</key>
+						<string>sim.top</string>
+					</dict>
+					<dict>
+						<key>part</key>
+						<integer>2</integer>
+						<key>anchor</key>
+						<string>sim.bottom</string>
+					</dict>
+				</array>
 			</dict>
 		</dict>
 	</array>
