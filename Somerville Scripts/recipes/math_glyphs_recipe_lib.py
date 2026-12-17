@@ -2401,11 +2401,7 @@ def _point_integral_hooks(hooks, ring, node_xy, corner):
 
 
 def action_expand_masked_integral(font, verbose=False, glyph=None, N=None,
-<<<<<<< HEAD
-                                             fallbackComponent=None, **_kwargs):
-=======
                                   **_kwargs):
->>>>>>> 7ee6aa0330cf488cf5b797012fe2e082fcfe83b7
     """Resolve the point or rectangular cutout with matching, authored contour topology.
 
     Boolean flattening creates different intersections and start nodes per master.
@@ -2463,22 +2459,7 @@ def action_expand_masked_integral(font, verbose=False, glyph=None, N=None,
                 copied = anchor.copy()
                 copied.setPositionFast_(NSMakePoint(*point(matrix, node_xy(anchor))))
                 anchors.append(copied)
-<<<<<<< HEAD
-            if fallbackComponent and wrapper.componentName == fallbackComponent:
-                # Keep the archived slanted contour, rather than boolean-unioning
-                # its authored coincident nodes and creating spurious fragments.
-                body, = resolved.paths
-                if len(body.nodes) != 56:
-                    raise RuntimeError("Unexpected archived contour: %s/%s" % (name, layer.name))
-                shapes = [transformed_path(body, matrix)]
-                dot, = resolved.components
-                if dot.componentName != "mathdot":
-                    raise RuntimeError("Unexpected archived dot: %s/%s" % (name, layer.name))
-                shapes.extend(component_paths(dot, matrix))
-            elif glyph == "pointIntegral" and wrapper.componentName == "_smart.pointIntegral":
-=======
             if glyph == "pointIntegral" and wrapper.componentName == "_smart.pointIntegral":
->>>>>>> 7ee6aa0330cf488cf5b797012fe2e082fcfe83b7
                 cutout, circle, dot = resolved.components
                 base, mask = cutout.componentLayer.components
                 if (base.componentName != "_smart.integral" or not mask.attributes.get("mask")
@@ -2490,9 +2471,6 @@ def action_expand_masked_integral(font, verbose=False, glyph=None, N=None,
                 ring = component_paths(circle, matrix)
                 shapes = _point_integral_hooks(stem[3:], ring, node_xy, corner)
                 shapes.extend(ring)
-<<<<<<< HEAD
-                shapes.extend(component_paths(dot, matrix))
-=======
                 # Automatic component placement can round a scaled dot's origin.
                 # Center its final ink on the inherited integral anchor.
                 dot_path, = component_paths(dot, matrix)
@@ -2502,7 +2480,6 @@ def action_expand_masked_integral(font, verbose=False, glyph=None, N=None,
                 dx = x - bounds.origin.x - bounds.size.width / 2
                 dy = y - bounds.origin.y - bounds.size.height / 2
                 shapes.append(transformed_path(dot_path, (1, 0, 0, 1, dx, dy)))
->>>>>>> 7ee6aa0330cf488cf5b797012fe2e082fcfe83b7
             elif wrapper.componentName == "_smart." + glyph:
                 cutout, box = resolved.components
                 base, mask = cutout.componentLayer.components
