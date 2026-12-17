@@ -2401,7 +2401,11 @@ def _point_integral_hooks(hooks, ring, node_xy, corner):
 
 
 def action_expand_masked_integral(font, verbose=False, glyph=None, N=None,
+<<<<<<< HEAD
                                              fallbackComponent=None, **_kwargs):
+=======
+                                  **_kwargs):
+>>>>>>> 7ee6aa0330cf488cf5b797012fe2e082fcfe83b7
     """Resolve the point or rectangular cutout with matching, authored contour topology.
 
     Boolean flattening creates different intersections and start nodes per master.
@@ -2459,6 +2463,7 @@ def action_expand_masked_integral(font, verbose=False, glyph=None, N=None,
                 copied = anchor.copy()
                 copied.setPositionFast_(NSMakePoint(*point(matrix, node_xy(anchor))))
                 anchors.append(copied)
+<<<<<<< HEAD
             if fallbackComponent and wrapper.componentName == fallbackComponent:
                 # Keep the archived slanted contour, rather than boolean-unioning
                 # its authored coincident nodes and creating spurious fragments.
@@ -2471,6 +2476,9 @@ def action_expand_masked_integral(font, verbose=False, glyph=None, N=None,
                     raise RuntimeError("Unexpected archived dot: %s/%s" % (name, layer.name))
                 shapes.extend(component_paths(dot, matrix))
             elif glyph == "pointIntegral" and wrapper.componentName == "_smart.pointIntegral":
+=======
+            if glyph == "pointIntegral" and wrapper.componentName == "_smart.pointIntegral":
+>>>>>>> 7ee6aa0330cf488cf5b797012fe2e082fcfe83b7
                 cutout, circle, dot = resolved.components
                 base, mask = cutout.componentLayer.components
                 if (base.componentName != "_smart.integral" or not mask.attributes.get("mask")
@@ -2482,7 +2490,19 @@ def action_expand_masked_integral(font, verbose=False, glyph=None, N=None,
                 ring = component_paths(circle, matrix)
                 shapes = _point_integral_hooks(stem[3:], ring, node_xy, corner)
                 shapes.extend(ring)
+<<<<<<< HEAD
                 shapes.extend(component_paths(dot, matrix))
+=======
+                # Automatic component placement can round a scaled dot's origin.
+                # Center its final ink on the inherited integral anchor.
+                dot_path, = component_paths(dot, matrix)
+                center = next(a for a in anchors if a.name == "center")
+                x, y = node_xy(center)
+                bounds = dot_path.bounds
+                dx = x - bounds.origin.x - bounds.size.width / 2
+                dy = y - bounds.origin.y - bounds.size.height / 2
+                shapes.append(transformed_path(dot_path, (1, 0, 0, 1, dx, dy)))
+>>>>>>> 7ee6aa0330cf488cf5b797012fe2e082fcfe83b7
             elif wrapper.componentName == "_smart." + glyph:
                 cutout, box = resolved.components
                 base, mask = cutout.componentLayer.components
@@ -2490,8 +2510,6 @@ def action_expand_masked_integral(font, verbose=False, glyph=None, N=None,
                     raise RuntimeError("Unexpected mask construction: %s/%s" % (name, layer.name))
                 integral_matrix = compose(matrix, compose(tuple(cutout.transform), tuple(base.transform)))
                 box_matrix = compose(matrix, tuple(box.transform))
-                if any(abs(m[i]) > .000001 for m in (integral_matrix, box_matrix) for i in (1, 2)):
-                    raise RuntimeError("Expected upright integral: %s/%s" % (name, layer.name))
                 integral = base.componentLayer
                 if [len(path.nodes) for path in integral.paths] != [4, 4, 4, 24, 24]:
                     raise RuntimeError("Unexpected authored hooks: %s/%s" % (name, layer.name))
@@ -2515,13 +2533,21 @@ def action_expand_masked_integral(font, verbose=False, glyph=None, N=None,
                     raise RuntimeError("Mask no longer matches the box interior: %s/%s" % (name, layer.name))
                 outer_br = point(box_matrix, (outer_right, outer_bottom))
                 outer_tr = point(box_matrix, (outer_right, outer_top))
+                # The outer shaft edge follows the box's local vertical.
+                # Intersect it with each rotated horizontal rail in box space.
+                def shaft_join(node, rail_y):
+                    a, b, c, d, tx, ty = box_matrix
+                    x, y = node_xy(node)
+                    local_x = (d*(x-tx) - c*(y-ty)) / (a*d-b*c)
+                    return corner(point(box_matrix, (local_x, rail_y)))
+
                 body = GSPath()
                 body.closed = True
                 body.nodes = ([corner(q) for q in inside]
                               + [node.copy() for node in bottom.nodes]
-                              + [corner((node_xy(bottom.nodes[-1])[0], outer_br[1])),
+                              + [shaft_join(bottom.nodes[-1], outer_bottom),
                                  corner(outer_br), corner(outer_tr),
-                                 corner((node_xy(top.nodes[0])[0], outer_tr[1]))]
+                                 shaft_join(top.nodes[0], outer_top)]
                               + [node.copy() for node in top.nodes])
                 shapes = [body]
                 dot, = box.componentLayer.components
@@ -2533,7 +2559,10 @@ def action_expand_masked_integral(font, verbose=False, glyph=None, N=None,
             expected = [28, 28, 12, 12, 12] if glyph == "pointIntegral" else [56, 12]
             if [len(path.nodes) for path in shapes] != expected:
                 raise RuntimeError("Unexpected integral topology: %s/%s" % (name, layer.name))
-            replacements.append((layer, shapes, anchors, float(layer.width)))
+            # The slanted shaft grows horizontally with height. Capture its
+            # resolved advance before replacing the wrapper with paths.
+            width = resolved.width if glyph == "rectangularLineIntegral" else layer.width
+            replacements.append((layer, shapes, anchors, float(width)))
     # Prepare every contour successfully before changing any generated layer.
     for layer, shapes, anchors, width in replacements:
         layer.shapes = shapes
@@ -2568,7 +2597,8 @@ def expand_integral_with_bullet(target, glyph):
         actual = trial.bounds
         if any(abs(a-b) > 1 for a,b in zip((*actual.origin, *actual.size), (*expected.origin, *expected.size))):
             raise ValueError(f"Expanded bounds differ in {target.name}/{layer.name}")
-        replacements.append((layer, trial, anchors, layer.width))
+        width = resolved.width if glyph == "semicircularLineIntegral" else layer.width
+        replacements.append((layer, trial, anchors, width))
     for layer, trial, anchors, width in replacements:
         layer.shapes = [shape.copy() for shape in trial.shapes]
         layer.anchors = anchors

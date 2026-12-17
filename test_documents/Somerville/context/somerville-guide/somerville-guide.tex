@@ -25,13 +25,30 @@
 }
 \setuphead[section]
   [command=\GuideSectionHeading,
-   style={\switchtobodyfont[somerville-subheading,12pt]\tf\addff{guide-smallcaps}},
+   style={\switchtobodyfont[somervillesubheading,12pt]\tf\addff{guide-smallcaps}},
    number=yes,
    conversion=Romannumerals,
    sectionsegments=current,
    before={\blank[2*big]},
    after={\blank[big]},
    indentnext=yes]
+% Subsections use centered, bold lettered headings beneath the Roman sections.
+\unexpanded\def\GuideSubsectionHeading#1#2{%
+  \vbox{%
+    \hsize\textwidth
+    \midaligned{#1.\enspace#2}%
+  }%
+}
+\setuphead[subsection]
+  [command=\GuideSubsectionHeading,
+   style={\switchtobodyfont[somervillesubheadingbold,12pt]\tf\addfeature[guide-smallcaps]},
+   number=yes,
+   conversion=Characters,
+   sectionsegments=current,
+   align=middle,
+   before={\blank[2*big]},
+   after={\blank[medium]},
+   indentnext=no]
 \unexpanded\def\GuidePartHeading#1#2{%
   \vbox{%
     \hsize\textwidth
@@ -42,7 +59,7 @@
 }
 \setuphead[part]
   [command=\GuidePartHeading,
-   style={\switchtobodyfont[somerville-subheading,17pt]\tf\addff{guide-smallcaps}},
+   style={\switchtobodyfont[somervillesubheading,17pt]\tf\addff{guide-smallcaps}},
    placehead=yes,
    number=yes,
    conversion=Characters,
@@ -53,22 +70,22 @@
    indentnext=yes]
 
 \setuppagenumbering[location=]
-\setupheader[style={\switchtobodyfont[somerville-micro,8pt]\rm\tf}]
+\setupheader[style={\switchtobodyfont[somervillemicro,8pt]\rm\tf}]
 \setupheadertexts
   [{\hbox to \makeupwidth{%
       \hss\WORD{\getmarking[part]}\hss\llap{\userfolio}%
     }}]
 \setupfootertexts[]
 
-\setupbodyfont[somerville-regular,12pt]
+\setupbodyfont[somerville,12pt]
 \setupmathematics[differentiald=upright]
 \setupindenting[yes,medium]
 
 % Use the Micro optical design for inline and displayed verbatim text.
-\setuptype[style={\switchtobodyfont[somerville-micro]\rm\tf}]
+\setuptype[style={\switchtobodyfont[somervillemicro]\rm\tf}]
 % Verbatim resets added features, so bake lining figures into its font.
 \definefontsynonym[GuideTypingFont][file:PlayfairRomanVF.ttf]
-  [features={default,somerville-micro-text-axes,guide-typing-figures}]
+  [features={default,somervillemicrofeatures,guide-typing-figures}]
 \definefont[GuideTyping][GuideTypingFont sa 1]
 \setuptyping[style=\GuideTyping]
 
@@ -99,7 +116,7 @@
         \doifnotempty{\ShowSampletitle}{%
           \rotate[rotation=90]{%
             \framed[frame=off,offset=0pt,align=middle,width=\ht\ShowSampleBox]
-              {\switchtobodyfont[somerville-micro,8pt]\ShowSampletitle}%
+              {\switchtobodyfont[somervillemicro,8pt]\ShowSampletitle}%
           }%
         }%
         \hss
@@ -114,80 +131,72 @@
 
 
 
-\definefontfeature[somerville-ss15][ss15=yes]
-\starttypescript[math][somerville-regular-ss15]
-  \definefontsynonym[MathRoman][file:SomervilleMathVF.ttf]
-    [features={math\mathsizesuffix,mathextra,somerville-regular-math-axes,somerville-ss15}]
-\stoptypescript
-\definetypeface[somerville-regular-ss15][rm][serif][somerville-regular-text][default]
-\definetypeface[somerville-regular-ss15][mm][math][somerville-regular-ss15][default]
+% Custom sample configurations built with the public typescript interface.
+\definefontfeature[guide-ss15-features]
+  [axis={\somervilleaxes},ss15=yes]
+\definesomerville[somervilless15][features=guide-ss15-features]
 
-\definefontfeature[somerville-ss16][ss16=yes]
-\starttypescript[math][somerville-regular-ss16]
-  \definefontsynonym[MathRoman][file:SomervilleMathVF.ttf]
-    [features={math\mathsizesuffix,mathextra,somerville-regular-math-axes,somerville-ss16}]
-\stoptypescript
-\definetypeface[somerville-regular-ss16][rm][serif][somerville-regular-text][default]
-\definetypeface[somerville-regular-ss16][mm][math][somerville-regular-ss16][default]
+\definefontfeature[guide-ss16-features]
+  [axis={\somervilleaxes},ss16=yes]
+\definesomerville[somervilless16][features=guide-ss16-features]
 
+\definefontfeature[guide-semisemiexpanded-features]
+  [axis={\somervilleaxes,wdth=107}]
+\definesomerville[somervillesemisemiexpanded][features=guide-semisemiexpanded-features]
 
-\setupSomerville
-  {instance=regular,Width=107}
-  {somerville-regular-semisemiexpanded}
+\definefontfeature[guide-integralslant50-features]
+  [axis={\somervilleaxes,INSL=50}]
+\definesomerville[somervilleintegralslant50][features=guide-integralslant50-features]
 
-\setupSomerville
-  {instance=regular,Integral Slant=50}
-  {somerville-regular-integralslant50}
+\definefontfeature[guide-integralslant100-features]
+  [axis={\somervilleaxes,INSL=100}]
+\definesomerville[somervilleintegralslant100][features=guide-integralslant100-features]
 
-\setupSomerville
-  {instance=regular,Integral Slant=100}
-  {somerville-regular-integralslant100}
+\definefontfeature[guide-arrowlength50-features]
+  [axis={\somervilleaxes,ARLN=50}]
+\definesomerville[somervillearrowlength50][features=guide-arrowlength50-features]
 
-\setupSomerville
-  {instance=regular,Arrow Length=50}
-  {somerville-regular-arrowlength50}
+\definefontfeature[guide-arrowlength200-features]
+  [axis={\somervilleaxes,ARLN=200}]
+\definesomerville[somervillearrowlength200][features=guide-arrowlength200-features]
 
-\setupSomerville
-  {instance=regular,Arrow Length=200}
-  {somerville-regular-arrowlength200}
+\definefontfeature[guide-arrowhead150-features]
+  [axis={\somervilleaxes,ARHD=150}]
+\definesomerville[somervillearrowhead150][features=guide-arrowhead150-features]
 
-\setupSomerville
-  {instance=regular,Arrow Head=150}
-  {somerville-regular-arrowhead150}
+\definefontfeature[guide-arrowhead200-features]
+  [axis={\somervilleaxes,ARHD=200}]
+\definesomerville[somervillearrowhead200][features=guide-arrowhead200-features]
 
-\setupSomerville
-  {instance=regular,Arrow Head=200}
-  {somerville-regular-arrowhead200}
+\definefontfeature[guide-mathweight25-features]
+  [axis={\somervilleaxes,MGHT=25}]
+\definesomerville[somervillemathweight25][features=guide-mathweight25-features]
 
-\setupSomerville
-  {instance=regular,Math Weight=25}
-  {somerville-regular-mathweight25}
+\definefontfeature[guide-mathweight75-features]
+  [axis={\somervilleaxes,MGHT=75}]
+\definesomerville[somervillemathweight75][features=guide-mathweight75-features]
 
-\setupSomerville
-  {instance=regular,Math Weight=75}
-  {somerville-regular-mathweight75}
+\definefontfeature[guide-mathweight0-features]
+  [axis={\somervilleaxes,MGHT=0}]
+\definesomerville[somervillemathweight0][features=guide-mathweight0-features]
 
-\setupSomerville
-  {instance=regular,Math Weight=0}
-  {somerville-regular-mathweight0}
-
-\setupSomerville
-  {instance=regular,Math Weight=100}
-  {somerville-regular-mathweight100}
+\definefontfeature[guide-mathweight100-features]
+  [axis={\somervilleaxes,MGHT=100}]
+\definesomerville[somervillemathweight100][features=guide-mathweight100-features]
 
 \starttext
 
 \startstandardmakeup[align=middle]
   \blank[15mm]
-  {\switchtobodyfont[somerville-headline,26pt]\setcharacterkerning[guide-capitals]SOMERVILLE}\par
+  {\switchtobodyfont[somervilleheadline,26pt]\setcharacterkerning[guide-capitals]SOMERVILLE}\par
   \blank[18mm]
-  {\switchtobodyfont[somerville-headline,22pt]\setcharacterkerning[guide-capitals]GUIDE.}\par
+  {\switchtobodyfont[somervilleheadline,22pt]\setcharacterkerning[guide-capitals]GUIDE.}\par
   \blank[20mm]
-  {\switchtobodyfont[somerville-micro,8pt]BY}\par
+  {\switchtobodyfont[somervillemicro,8pt]BY}\par
   \blank[8mm]
-  {\switchtobodyfont[somerville-subheading,13pt]\setcharacterkerning[guide-headings]JULIUS ROSS.}\par
+  {\switchtobodyfont[somervillesubheading,13pt]\setcharacterkerning[guide-headings]JULIUS ROSS.}\par
   \vfill
-  {\switchtobodyfont[somerville-subheading,10pt]SPECIMENS AND USAGE.}\par
+  {\switchtobodyfont[somervillesubheading,10pt]SPECIMENS AND USAGE.}\par
   \blank[4mm]
   \midaligned{\blackrule[width=8mm,height=.3pt,depth=0pt]}
   \blank[15mm]
@@ -196,7 +205,7 @@
 Somerville is a work-in-progress Opentype mathematics font designed by Julius Ross to accompany Playfair designed by Claus Eggers Sørensen.  It is intended to be used in {\CONTEXT} where it has received the most testing, but can also be used in other systems such as {\LATEX}.     The font is not expected at present to be useful for actual mathematics documents since it remains incomplete in many ways, the most serious being a lack of greek characters.   
 
 \blank[2*big]
-\midaligned{{\switchtobodyfont[somerville-subheading,12pt]\addff{guide-smallcaps}Contents}}
+\midaligned{{\switchtobodyfont[somervillesubheading,12pt]\addff{guide-smallcaps}Contents}}
 \blank[big]
 \placelist[part][criterium=all,alternative=c,headnumber=always,numbersegments=1,numberstarter={Part\space},numberstopper={:},width=5em,style={\addff{guide-smallcaps}}]
 
@@ -219,14 +228,14 @@ Somerville experiments with combining OpenType variation and the OpenType mathem
 \hbox to \textwidth{\pagereference[tab:somerville-axis-values]\hfil%
 \vtop{\hsize=.30\textwidth
 \starttabulate[|p(70pt)|r|][unit=.4em,before={\blank[small]},after={\blank[medium]}]
-\NC {Width} \NC {\switchtobodyfont[somerville-regular]\addff{guide-tabular-figures}88--113} \NR
+\NC {Width} \NC {\switchtobodyfont[somerville]\addff{guide-tabular-figures}88--113} \NR
 \HL
 \NC SemiCondensed \NC {\addff{guide-tabular-figures}88} \NR
 \NC Regular \NC {\addff{guide-tabular-figures}100} \NR
 \NC SemiExpanded \NC {\addff{guide-tabular-figures}113} \NR
 \HL
 \TB[big]
-\NC {Weight} \NC {\switchtobodyfont[somerville-regular]\addff{guide-tabular-figures}360--900} \NR
+\NC {Weight} \NC {\switchtobodyfont[somerville]\addff{guide-tabular-figures}360--900} \NR
 \HL
 \NC SemiLight \NC {\addff{guide-tabular-figures}360} \NR
 \NC Regular \NC {\addff{guide-tabular-figures}400} \NR
@@ -237,7 +246,7 @@ Somerville experiments with combining OpenType variation and the OpenType mathem
 \NC Black \NC {\addff{guide-tabular-figures}900} \NR
 \HL
 \TB[big]
-\NC {Math Weight} \NC {\switchtobodyfont[somerville-regular]\addff{guide-tabular-figures}0--100} \NR
+\NC {Math Weight} \NC {\switchtobodyfont[somerville]\addff{guide-tabular-figures}0--100} \NR
 \HL
 \NC None \NC {\addff{guide-tabular-figures}0} \NR
 \NC Lighter \NC {\addff{guide-tabular-figures}25} \NR
@@ -251,7 +260,7 @@ Somerville experiments with combining OpenType variation and the OpenType mathem
 \hskip.06\textwidth
 \vtop{\hsize=.30\textwidth
 \starttabulate[|p(70pt)|r|][unit=.4em,before={\blank[small]},after={\blank[medium]}]
-\NC {Optical Size} \NC {\switchtobodyfont[somerville-regular]\addff{guide-tabular-figures}5--1200} \NR
+\NC {Optical Size} \NC {\switchtobodyfont[somerville]\addff{guide-tabular-figures}5--1200} \NR
 \HL
 \NC Micro \NC {\addff{guide-tabular-figures}5} \NR
 \NC Minuscule \NC {\addff{guide-tabular-figures}6} \NR
@@ -272,14 +281,14 @@ Somerville experiments with combining OpenType variation and the OpenType mathem
 \hskip.06\textwidth
 \vtop{\hsize=.30\textwidth
 \starttabulate[|p(70pt)|r|][unit=.4em,before={\blank[small]},after={\blank[medium]}]
-\NC {Integral Slant} \NC {\switchtobodyfont[somerville-regular]\addff{guide-tabular-figures}0--100} \NR
+\NC {Integral Slant} \NC {\switchtobodyfont[somerville]\addff{guide-tabular-figures}0--100} \NR
 \HL
 \NC Regular \NC {\addff{guide-tabular-figures}0} \NR
 \NC SemiSlanted \NC {\addff{guide-tabular-figures}50} \NR
 \NC Slanted \NC {\addff{guide-tabular-figures}100} \NR
 \HL
 \TB[big]
-\NC {Arrow Length} \NC {\switchtobodyfont[somerville-regular]\addff{guide-tabular-figures}0--200} \NR
+\NC {Arrow Length} \NC {\switchtobodyfont[somerville]\addff{guide-tabular-figures}0--200} \NR
 \HL
 \NC Shortest \NC {\addff{guide-tabular-figures}0} \NR
 \NC Short \NC {\addff{guide-tabular-figures}50} \NR
@@ -288,7 +297,7 @@ Somerville experiments with combining OpenType variation and the OpenType mathem
 \NC Longest \NC {\addff{guide-tabular-figures}200} \NR
 \HL
 \TB[big]
-\NC {Arrow Head} \NC {\switchtobodyfont[somerville-regular]\addff{guide-tabular-figures}100--200} \NR
+\NC {Arrow Head} \NC {\switchtobodyfont[somerville]\addff{guide-tabular-figures}100--200} \NR
 \HL
 \NC Regular \NC {\addff{guide-tabular-figures}100} \NR
 \NC Larger \NC {\addff{guide-tabular-figures}150} \NR
@@ -308,7 +317,7 @@ Lorem ipsum dolor sit amet, \m{x^n + y^n=z^n} consectetur adipiscing elit, sed \
 Lorem ipsum dolor sit amet, \m{x^n + y^n=z^n} consectetur adipiscing elit, sed \m{g=|\hat{w}|} eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad min veniam, \m{\fenced[angle]{\tilde{u},\dot{v}}=0} quis nostrud exercitation ullamco laboris nisi ut \m{ \{ \hbar: \hbar<2 \}} aliquip ex ea commodo consequat
 \startformula
 \edef\GuideSampleOperatorSize{\the\dimexpr\bodyfontsize*16/12\relax}
-\bigoplus[size=\GuideSampleOperatorSize]_{i=1}^n \frac{U_i}{V_i} = \sum[size=\GuideSampleOperatorSize]{\sqrt{\frac{1}{n^s} + \frac{1}{m^s}}}_{n=1}^{\infty} = \prod[size=\GuideSampleOperatorSize]{\fenced[parenthesis]{1-\frac{1}{p^s}}^{-1}}_{p\ \mathrm{primi}}.
+\bigoplus[size=\GuideSampleOperatorSize]_{i=1}^n \frac{M_i}{N_i} = \sum[size=\GuideSampleOperatorSize]{\sqrt{\frac{1}{n^s} + \frac{1}{m^s}}}_{n=1}^{\infty} = \prod[size=\GuideSampleOperatorSize]{\fenced[parenthesis]{1-\frac{1}{p^s}}^{-1}}_{p\ \mathrm{primi}}.
 \stopformula
 \stopbuffer
 
@@ -341,55 +350,55 @@ Lorem ips.\crlf
 \section{Width}
 %\chapter[Widths]
 
-\ShowSample[mathsampleone][title={Width = 88\crlf (SemiCondensed)},font=somerville-regular-semicondensed]
+\ShowSample[mathsampleone][title={Width = 88\crlf (SemiCondensed)},font=somervillesemicondensed]
 
-\ShowSample[mathsampleone][title={Width = 100\crlf (Regular)},font=somerville-regular]
+\ShowSample[mathsampleone][title={Width = 100\crlf (Regular)},font=somerville]
 
-\ShowSample[mathsampleone][title={Width = 107},font=somerville-regular-semisemiexpanded]
+\ShowSample[mathsampleone][title={Width = 107},font=somervillesemisemiexpanded]
 
-\ShowSample[mathsampleone][title={Width = 113\crlf (SemiExpanded)},font=somerville-regular-semiexpanded]
+\ShowSample[mathsampleone][title={Width = 113\crlf (SemiExpanded)},font=somervillesemiexpanded]
 
 \page
 \section{Weight}
 
-\ShowSample[mathsampleone][title={Weight = 360\crlf (SemiLight)},font=somerville-regular-semilight]
+\ShowSample[mathsampleone][title={Weight = 360\crlf (SemiLight)},font=somervillesemilight]
 
-\ShowSample[mathsampleone][title={Weight = 400\crlf (Regular)},font=somerville-regular]
+\ShowSample[mathsampleone][title={Weight = 400\crlf (Regular)},font=somerville]
 
-\ShowSample[mathsampleone][title={Weight = 500\crlf (Medium)},font=somerville-regular-medium]
+\ShowSample[mathsampleone][title={Weight = 500\crlf (Medium)},font=somervillemedium]
 
-\ShowSample[mathsampleone][title={Weight = 600\crlf (SemiBold)},font=somerville-regular-semibold]
+\ShowSample[mathsampleone][title={Weight = 600\crlf (SemiBold)},font=somervillesemibold]
 
-\ShowSample[mathsampleone][title={Weight = 700\crlf (Bold)},font=somerville-regular-bold]
+\ShowSample[mathsampleone][title={Weight = 700\crlf (Bold)},font=somervillebold]
 
-\ShowSample[mathsampleone][title={Weight = 800\crlf (ExtraBold)},font=somerville-regular-extrabold]
+\ShowSample[mathsampleone][title={Weight = 800\crlf (ExtraBold)},font=somervilleextrabold]
 
-\ShowSample[mathsampleone][title={Weight = 900\crlf (Black)},font=somerville-regular-black]
+\ShowSample[mathsampleone][title={Weight = 900\crlf (Black)},font=somervilleblack]
 
 \page
 \section{Optical Size}
 
-\ShowSample[mathsampleone][title={opsz = 5 at 5pt\crlf (Micro)},font={somerville-micro,5pt}]
+\ShowSample[mathsampleone][title={opsz = 5 at 5pt\crlf (Micro)},font={somervillemicro,5pt}]
 
-\ShowSample[mathsampleone][title={opsz = 6 at 6pt\crlf (Minuscule)},font={somerville-minuscule,6pt}]
+\ShowSample[mathsampleone][title={opsz = 6 at 6pt\crlf (Minuscule)},font={somervilleminuscule,6pt}]
 
-\ShowSample[mathsampleone][title={opsz = 7 at 7pt\crlf (Miniature)},font={somerville-miniature,7pt}]
+\ShowSample[mathsampleone][title={opsz = 7 at 7pt\crlf (Miniature)},font={somervilleminiature,7pt}]
 
-\ShowSample[mathsampleone][title={opsz = 8 at 8pt\crlf (Caption)},font={somerville-caption,8pt}]
+\ShowSample[mathsampleone][title={opsz = 8 at 8pt\crlf (Caption)},font={somervillecaption,8pt}]
 
-\ShowSample[mathsampleone][title={opsz = 12 at 12pt\crlf (Regular)},font={somerville-regular,12pt}]
+\ShowSample[mathsampleone][title={opsz = 12 at 12pt\crlf (Regular)},font={somerville,12pt}]
 
-\ShowSample[mathsamplesubheading][title={opsz = 16 at 16pt\crlf (SubHeading)},font={somerville-subheading,16pt}]
+\ShowSample[mathsamplesubheading][title={opsz = 16 at 16pt\crlf (SubHeading)},font={somervillesubheading,16pt}]
 
-\ShowSample[mathsamplemedium][title={opsz = 21 at 21pt\crlf (Trumpet)},font={somerville-trumpet,21pt},minheight=80pt]
+\ShowSample[mathsamplemedium][title={opsz = 21 at 21pt\crlf (Trumpet)},font={somervilletrumpet,21pt},minheight=80pt]
 \page
-\ShowSample[mathsampleheadline][title={opsz = 32 \crlf at 32pt\crlf (Headline)},font={somerville-headline,32pt}]
+\ShowSample[mathsampleheadline][title={opsz = 32 \crlf at 32pt\crlf (Headline)},font={somervilleheadline,32pt}]
 
-\ShowSample[mathsampledisplay][title={opsz = 48 at 48pt\crlf (Display)},font={somerville-display,48pt}]
+\ShowSample[mathsampledisplay][title={opsz = 48 at 48pt\crlf (Display)},font={somervilledisplay,48pt}]
 
-\ShowSample[mathsampletitling][title={opsz = 72 at 72pt\crlf (Titling)},font={somerville-titling,72pt}]
+\ShowSample[mathsampletitling][title={opsz = 72 at 72pt\crlf (Titling)},font={somervilletitling,72pt}]
 
-\ShowSample[mathsampleshort][title={opsz = 96 at 96pt\crlf (Hairline)},font={somerville-hairline,96pt}]
+\ShowSample[mathsampleshort][title={opsz = 96 at 96pt\crlf (Hairline)},font={somervillehairline,96pt}]
 
 
 \section{Integral Slant}
@@ -413,11 +422,11 @@ Sit fundamentalum \m{\int_a^b u'(t) \dd t=u(b)-u(a)} et amet Pompeii integralis:
 % \stopformula
 \stopbuffer
 
-\ShowSample[integralsample][title={Integral \crlf Slant = 0\crlf (Regular)},font={somerville-regular,12pt}]
+\ShowSample[integralsample][title={Integral \crlf Slant = 0\crlf (Regular)},font={somerville,12pt}]
 
-\ShowSample[integralsample][title={Integral \crlf Slant = 50\crlf (SemiSlanted)},font={somerville-regular-integralslant50,12pt}]
+\ShowSample[integralsample][title={Integral \crlf Slant = 50\crlf (SemiSlanted)},font={somervilleintegralslant50,12pt}]
 
-\ShowSample[integralsample][title={Integral \crlf Slant = 100\crlf (Slanted)},font={somerville-regular-integralslant100,12pt}]
+\ShowSample[integralsample][title={Integral \crlf Slant = 100\crlf (Slanted)},font={somervilleintegralslant100,12pt}]
 
 \section{Arrows}
 
@@ -446,15 +455,15 @@ Sit fundamentalum \m{\int_a^b u'(t) \dd t=u(b)-u(a)} et amet Pompeii integralis:
 \vfil}
 \stopbuffer
 
-\ShowSample[arrowsample][title={Arrow Length\crlf = 50\crlf (Short)},font={somerville-regular-arrowlength50}]
+\ShowSample[arrowsample][title={Arrow Length\crlf = 50\crlf (Short)},font={somervillearrowlength50}]
 
-\ShowSample[arrowsample][title={Arrow Length\crlf = 100\crlf (Regular)},font={somerville-regular}]
+\ShowSample[arrowsample][title={Arrow Length\crlf = 100\crlf (Regular)},font={somerville}]
 
-\ShowSample[arrowsample][title={Arrow Length\crlf = 200\crlf (Longest)},font={somerville-regular-arrowlength200}]
+\ShowSample[arrowsample][title={Arrow Length\crlf = 200\crlf (Longest)},font={somervillearrowlength200}]
 
-\ShowSample[arrowsample][title={Arrow Head\crlf = 150\crlf (Larger)},font={somerville-regular-arrowhead150}]
+\ShowSample[arrowsample][title={Arrow Head\crlf = 150\crlf (Larger)},font={somervillearrowhead150}]
 
-\ShowSample[arrowsample][title={Arrow Head\crlf = 200\crlf (Largest)},font={somerville-regular-arrowhead200}]
+\ShowSample[arrowsample][title={Arrow Head\crlf = 200\crlf (Largest)},font={somervillearrowhead200}]
 
 
 
@@ -472,15 +481,15 @@ Sit fundamentalum \m{\int_a^b u'(t) \dd t=u(b)-u(a)} et amet Pompeii integralis:
 \stopformula
 \stopbuffer
 
-\ShowSample[mathweightsample][title={Math\crlf Weight = 0\crlf (None)},font={somerville-regular-mathweight0}]
+\ShowSample[mathweightsample][title={Math\crlf Weight = 0\crlf (None)},font={somervillemathweight0}]
 
-\ShowSample[mathweightsample][title={Math\crlf Weight= 25\crlf (Lighter)},font={somerville-regular-mathweight25}]
+\ShowSample[mathweightsample][title={Math\crlf Weight= 25\crlf (Lighter)},font={somervillemathweight25}]
 
 \ShowSample[mathweightsample][title={Math\crlf Weight= 50\crlf (Regular)},font={somerville}]
 
-\ShowSample[mathweightsample][title={Math\crlf Weight= 75\crlf (Heavier)},font={somerville-regular-mathweight75}]
+\ShowSample[mathweightsample][title={Math\crlf Weight= 75\crlf (Heavier)},font={somervillemathweight75}]
 
-\ShowSample[mathweightsample][title={Math\crlf Weight = 100\crlf (Heaviest)},font={somerville-regular-mathweight100}]
+\ShowSample[mathweightsample][title={Math\crlf Weight = 100\crlf (Heaviest)},font={somervillemathweight100}]
 
 
 \part{Symbols}
@@ -522,7 +531,7 @@ Sit fundamentalum \m{\int_a^b u'(t) \dd t=u(b)-u(a)} et amet Pompeii integralis:
 
 % Greek letters available in the exported font; each row uses supported styles.
 \startformula
-  \mathrm{\Delta\Omega\beta\gamma\lambda\mu\pi\tau}
+  \mathrm{\Delta\Omega\beta\lambda\mu\pi\tau}
 \stopformula
 
 \startformula
@@ -725,16 +734,49 @@ f' = u'' = g'''= u''''
 
 
 
+\section{Mathematical Symbols}
+
+% Supported symbols not already catalogued as arrows, big operators,
+% integrals, accents/primes, or radicals. Rows differ by at most one item.
+% Center the rows on the text block, spanning 64 percent of the paper width.
+\newdimen\GuideSymbolRowWidth
+\GuideSymbolRowWidth=.64\paperwidth
+\unexpanded\def\GuideSymbolRow#1{%
+  \noindent\hbox to \textwidth{%
+    \hss\hbox to \GuideSymbolRowWidth{#1}\hss}%
+  \par
+}
+\start
+\setupinterlinespace[line=18pt]
+\GuideSymbolRow{\m{!}\hfil \m{+}\hfil \m{.}\hfil \m{<}\hfil \m{=}\hfil \m{>}\hfil \m{|}\hfil \m{¬}\hfil \m{±}\hfil \m{×}\hfil \m{÷}\hfil \m{•}\hfil \m{․}\hfil \m{‥}\hfil \m{…}\hfil \m{⁄}\hfil \m{⁒}\hfil \m{⅋}\hfil \m{∂}}
+\GuideSymbolRow{\m{∆}\hfil \m{∇}\hfil \m{∈}\hfil \m{∋}\hfil \m{−}\hfil \m{∓}\hfil \m{∕}\hfil \m{∖}\hfil \m{∗}\hfil \m{∘}\hfil \m{∞}\hfil \m{∣}\hfil \m{∧}\hfil \m{∨}\hfil \m{∩}\hfil \m{∪}\hfil \m{∴}\hfil \m{∵}\hfil \m{∶}}
+\GuideSymbolRow{\m{∷}\hfil \m{∹}\hfil \m{∺}\hfil \m{≂}\hfil \m{≃}\hfil \m{≄}\hfil \m{≅}\hfil \m{≆}\hfil \m{≇}\hfil \m{≈}\hfil \m{≌}\hfil \m{≐}\hfil \m{≑}\hfil \m{≒}\hfil \m{≓}\hfil \m{≔}\hfil \m{≕}\hfil \m{≖}\hfil \m{≗}}
+\GuideSymbolRow{\m{≝}\hfil \m{≠}\hfil \m{≡}\hfil \m{≢}\hfil \m{≣}\hfil \m{≤}\hfil \m{≥}\hfil \m{≦}\hfil \m{≧}\hfil \m{≨}\hfil \m{≩}\hfil \m{≪}\hfil \m{≫}\hfil \m{≮}\hfil \m{≯}\hfil \m{≰}\hfil \m{≱}\hfil \m{≲}\hfil \m{≳}}
+\GuideSymbolRow{\m{≴}\hfil \m{≵}\hfil \m{≶}\hfil \m{≷}\hfil \m{≸}\hfil \m{≹}\hfil \m{≺}\hfil \m{≻}\hfil \m{≾}\hfil \m{≿}\hfil \m{⊀}\hfil \m{⊁}\hfil \m{⊂}\hfil \m{⊃}\hfil \m{⊄}\hfil \m{⊅}\hfil \m{⊆}\hfil \m{⊇}\hfil \m{⊈}}
+\GuideSymbolRow{\m{⊉}\hfil \m{⊊}\hfil \m{⊋}\hfil \m{⊍}\hfil \m{⊏}\hfil \m{⊐}\hfil \m{⊑}\hfil \m{⊒}\hfil \m{⊕}\hfil \m{⊖}\hfil \m{⊗}\hfil \m{⊘}\hfil \m{⊙}\hfil \m{⊚}\hfil \m{⊛}\hfil \m{⊜}\hfil \m{⊝}\hfil \m{⊞}\hfil \m{⊟}}
+\GuideSymbolRow{\m{⊠}\hfil \m{⊡}\hfil \m{⊤}\hfil \m{⊥}\hfil \m{⋅}\hfil \m{⋖}\hfil \m{⋗}\hfil \m{⋘}\hfil \m{⋙}\hfil \m{⋚}\hfil \m{⋛}\hfil \m{⋜}\hfil \m{⋝}\hfil \m{⋠}\hfil \m{⋡}\hfil \m{⋢}\hfil \m{⋣}\hfil \m{⋤}\hfil \m{⋥}}
+\GuideSymbolRow{\m{⋦}\hfil \m{⋧}\hfil \m{⋨}\hfil \m{⋩}\hfil \m{⋮}\hfil \m{⋯}\hfil \m{⋰}\hfil \m{⋱}\hfil \m{■}\hfil \m{□}\hfil \m{◊}\hfil \m{○}\hfil \m{⦀}\hfil \m{⦵}\hfil \m{⦶}\hfil \m{⦷}\hfil \m{⦸}\hfil \m{⦹}\hfil \m{⦺}}
+\GuideSymbolRow{\m{⦻}\hfil \m{⦾}\hfil \m{⧀}\hfil \m{⧁}\hfil \m{⧄}\hfil \m{⧅}\hfil \m{⧆}\hfil \m{⧇}\hfil \m{⧈}\hfil \m{⨯}\hfil \m{⨰}\hfil \m{⨸}\hfil \m{⩦}\hfil \m{⩧}\hfil \m{⩬}\hfil \m{⩭}\hfil \m{⩮}\hfil \m{⩰}}
+\GuideSymbolRow{\m{⩳}\hfil \m{⩴}\hfil \m{⩵}\hfil \m{⩶}\hfil \m{⩷}\hfil \m{⩸}\hfil \m{⪇}\hfil \m{⪈}\hfil \m{⪋}\hfil \m{⪌}\hfil \m{⪍}\hfil \m{⪎}\hfil \m{⪏}\hfil \m{⪐}\hfil \m{⪑}\hfil \m{⪒}\hfil \m{⪙}\hfil \m{⪚}}
+\GuideSymbolRow{\m{⪝}\hfil \m{⪞}\hfil \m{⪟}\hfil \m{⪠}\hfil \m{⪯}\hfil \m{⪰}\hfil \m{⪱}\hfil \m{⪲}\hfil \m{⪳}\hfil \m{⪴}\hfil \m{⪵}\hfil \m{⪶}\hfil \m{⪷}\hfil \m{⪸}\hfil \m{⪹}\hfil \m{⪺}\hfil \m{⪻}\hfil \m{⪼}}
+\GuideSymbolRow{\m{⪽}\hfil \m{⪾}\hfil \m{⪿}\hfil \m{⫀}\hfil \m{⫁}\hfil \m{⫂}\hfil \m{⫃}\hfil \m{⫄}\hfil \m{⫅}\hfil \m{⫆}\hfil \m{⫇}\hfil \m{⫈}\hfil \m{⫉}\hfil \m{⫊}\hfil \m{⫓}\hfil \m{⫔}\hfil \m{⫕}\hfil \m{⫖}}
+\stop
+
 \section{Arrows}
-% Standard-size horizontal arrows and harpoons supported by Somerville.
+% Standard-size arrows and harpoons supported by Somerville.
 \startbuffer[allhorizontalarrows]
 \startformula
 \startalign[n=1]
-  \NC ← \quad → \quad ↔ \quad ⇐ \quad ⇒ \quad ⇔ \quad ↚ \quad ↛ \quad ↮ \quad ⇍ \quad ⇏ \quad ⇎ \quad ↞ \quad ↠ \quad ↢ \quad ↣ \NR
-  \NC ↤ \quad ↦ \quad ⇤ \quad ⇥ \quad ⤆ \quad ⤇ \quad ⇷ \quad ⇸ \quad ⇹ \quad ⇺ \quad ⇻ \quad ⤀ \quad ⤁ \quad ⤂ \quad ⤃ \quad ⤄ \NR
-  \NC ⤅ \quad ⤑ \quad ⤔ \quad ⤕ \quad ⤖ \quad ⤗ \quad ⤘ \quad ⇄ \quad ⇆ \quad ⇇ \quad ⇉ \quad ↹ \quad ⤙ \quad ⤚ \quad ⤛ \quad ⤜ \NR
-  \NC ↼ \quad ↽ \quad ⇀ \quad ⇁ \quad ⇋ \quad ⇌ \quad ⥊ \quad ⥋ \quad ⥎ \quad ⥐ \quad ⥒ \quad ⥓ \quad ⥖ \quad ⥗ \quad ⥚ \quad ⥛ \NR
-  \NC ⥞ \quad ⥟ \quad ⥢ \quad ⥤ \quad ⥦ \quad ⥧ \quad ⥨ \quad ⥩ \quad ⥪ \quad ⥫ \quad ⥬ \quad ⥭ \NR
+  \NC ← \quad ↑ \quad → \quad ↓ \quad ↔ \quad ↕ \quad ↖ \quad ↗ \quad ↘ \quad ↙ \quad ↚ \quad ↛ \quad ↞ \quad ↟ \quad ↠ \NR
+  \NC ↡ \quad ↢ \quad ↣ \quad ↤ \quad ↥ \quad ↦ \quad ↧ \quad ↮ \quad ↰ \quad ↱ \quad ↲ \quad ↳ \quad ↹ \quad ↼ \quad ↽ \NR
+  \NC ↾ \quad ↿ \quad ⇀ \quad ⇁ \quad ⇂ \quad ⇃ \quad ⇄ \quad ⇅ \quad ⇆ \quad ⇇ \quad ⇈ \quad ⇉ \quad ⇊ \quad ⇋ \quad ⇌ \NR
+  \NC ⇍ \quad ⇎ \quad ⇏ \quad ⇐ \quad ⇑ \quad ⇒ \quad ⇓ \quad ⇔ \quad ⇕ \quad ⇖ \quad ⇗ \quad ⇘ \quad ⇙ \quad ⇤ \quad ⇥ \NR
+  \NC ⇴ \quad ⇵ \quad ⇶ \quad ⇷ \quad ⇸ \quad ⇹ \quad ⇺ \quad ⇻ \quad ⇼ \quad ⤀ \quad ⤁ \quad ⤂ \quad ⤃ \quad ⤄ \quad ⤅ \NR
+  \NC ⤆ \quad ⤇ \quad ⤈ \quad ⤉ \quad ⤑ \quad ⤒ \quad ⤓ \quad ⤔ \quad ⤕ \quad ⤖ \quad ⤗ \quad ⤘ \quad ⤙ \quad ⤚ \NR
+  \NC ⤛ \quad ⤜ \quad ⤡ \quad ⤢ \quad ⤧ \quad ⤨ \quad ⤩ \quad ⤪ \quad ⥊ \quad ⥋ \quad ⥌ \quad ⥍ \quad ⥎ \quad ⥏ \NR
+  \NC ⥐ \quad ⥑ \quad ⥒ \quad ⥓ \quad ⥔ \quad ⥕ \quad ⥖ \quad ⥗ \quad ⥘ \quad ⥙ \quad ⥚ \quad ⥛ \quad ⥜ \quad ⥝ \NR
+  \NC ⥞ \quad ⥟ \quad ⥠ \quad ⥡ \quad ⥢ \quad ⥣ \quad ⥤ \quad ⥥ \quad ⥦ \quad ⥧ \quad ⥨ \quad ⥩ \quad ⥪ \quad ⥫ \NR
+  \NC ⥬ \quad ⥭ \quad ⥮ \quad ⥯ \quad ⬱ \quad ⬴ \quad ⬵ \quad ⬶ \quad ⬸ \quad ⬹ \quad ⬺ \quad ⬻ \quad ⬼ \quad ⬽ \NR
 \stopalign
 \stopformula
 % Long horizontal variants.
@@ -745,31 +787,16 @@ f' = u'' = g'''= u''''
 \stopformula
 \stopbuffer
 \getbuffer[allhorizontalarrows]
-\section{Docked Arrows}
-
-\startbuffer[dockedhorizontalarrows]
-\startformula
-\startalign[n=1]
-  \NC ← \quad → \quad ⇐ \quad ⇒ \quad ↚ \quad ↛ \quad ↮ \quad ⇍ \quad ⇏ \quad ↞ \quad ↠ \quad ↢ \quad ↣ \quad ⇤ \quad ⇥ \NR
-  \NC ⇷ \quad ⇸ \quad ⇺ \quad ⇻ \quad ⤀ \quad ⤁ \quad ⤂ \quad ⤃ \quad ⤔ \quad ⤕ \quad ⤖ \quad ⤗ \quad ⤘ \quad ⇄ \quad ⇆ \NR
-  \NC ⇇ \quad ⇉ \quad ↹ \quad ↼ \quad ↽ \quad ⇀ \quad ⇁ \quad ⇋ \quad ⇌ \quad ⥒ \quad ⥓ \quad ⥖ \quad ⥗ \quad ⥢ \quad ⥤ \NR
-  \NC ⥦ \quad ⥧ \quad ⥨ \quad ⥩ \quad ⥪ \quad ⥫ \quad ⥬ \quad ⥭ \quad ⟵ \quad ⟶ \quad ⟸ \quad ⟹ \NR
-\stopalign
-\stopformula
-\stopbuffer
-
-\ShowSample[dockedhorizontalarrows][title={Default docked arrows},font={somerville-regular,12pt}]
-
 \section{Extended Arrows}
 
 
 \start
-\switchtobodyfont[somerville-regular,10pt]
+\switchtobodyfont[somerville,10pt]
 \startlinecorrection[blank]
 \midaligned{
 \startMPcode
-  picture arrow[], uppernode[], lowernode[], thirdnode[];
-  numeric dx[], nodewidth[], dy, gap, arrowcode[];
+  picture arrow[], verticalarrow[], uppernode[], lowernode[], thirdnode[];
+  numeric dx[], nodewidth[], dy, gap, arrowcode[], verticalcode[];
   arrowcode[0] := 8594; % U+2192 →
   arrowcode[1] := 8596; % U+2194 ↔
   arrowcode[2] := 8658; % U+21D2 ⇒
@@ -778,30 +805,31 @@ f' = u'' = g'''= u''''
   arrowcode[5] := 8603; % U+219B ↛
   arrowcode[6] := 8622; % U+21AE ↮
   arrowcode[7] := 8653; % U+21CD ⇍
-  arrowcode[8] := 8606; % U+219E ↞
-  arrowcode[9] := 8608; % U+21A0 ↠
-  arrowcode[10] := 8647; % U+21C7 ⇇
-  arrowcode[11] := 8649; % U+21C9 ⇉
-  arrowcode[12] := 8644; % U+21C4 ⇄
   arrowcode[13] := 8655; % U+21CF ⇏
   arrowcode[14] := 8654; % U+21CE ⇎
   arrowcode[15] := 8614; % U+21A6 ↦
   arrowcode[16] := 8612; % U+21A4 ↤
-  arrowcode[17] := 8646; % U+21C6 ⇆
-  arrowcode[18] := 8651; % U+21CB ⇋
-  arrowcode[19] := 8652; % U+21CC ⇌
-  arrowcode[20] := 8640; % U+21C0 ⇀
-  arrowcode[21] := 8641; % U+21C1 ⇁
-  for i = 0 upto 21:
-    if (i < 8) or ((i >= 13) and (i <= 16)):
-      arrow[i] := textext("\hbox to 6em{\mathfiller{" & decimal arrowcode[i] & "}}");
-    else:
-      arrow[i] := textext("\hbox to 2em{\mathfiller{" & decimal arrowcode[i] & "}}");
-    fi;
+  for i = 0,1,2,3,4,5,6,7,13,14,15,16:
+    arrow[i] := textext("\hbox to 6em{\mathfiller{" & decimal arrowcode[i] & "}}");
     arrow[i] := arrow[i] shifted -(center arrow[i]);
   endfor;
+  % Native vertical MATH assemblies, preserving the previous directions.
+  verticalcode[0] := 8607; % U+219F ↟
+  verticalcode[1] := 8609; % U+21A1 ↡
+  verticalcode[2] := 8648; % U+21C8 ⇈
+  verticalcode[3] := 8650; % U+21CA ⇊
+  verticalcode[4] := 8645; % U+21C5 ⇅
+  verticalcode[5] := 8693; % U+21F5 ⇵
+  verticalcode[6] := 10607; % U+296F ⥯
+  verticalcode[7] := 10606; % U+296E ⥮
+  verticalcode[8] := 8642; % U+21C2 ⇂
+  verticalcode[9] := 8643; % U+21C3 ⇃
+  for i = 0 upto 9:
+    verticalarrow[i] := textext("\m{\Uvextensible exact height 2em depth 0pt \Umathchar 0 0 " & decimal verticalcode[i] & "\relax}");
+    verticalarrow[i] := verticalarrow[i] shifted -(center verticalarrow[i]);
+  endfor;
   gap := 4pt;
-  dy := bbwidth(arrow[8]) + 18pt;
+  dy := bbheight(verticalarrow[0]) + 18pt;
   uppernode[0] := textext("\m{0}");
   uppernode[1] := textext("\m{H_n(X)}");
   uppernode[2] := textext("\m{\displaystyle\frac{C_n(X)}{B_n(X)}}");
@@ -830,8 +858,8 @@ f' = u'' = g'''= u''''
     draw uppernode[c] shifted ((dx[c],0) - center uppernode[c]);
     draw lowernode[c] shifted ((dx[c],-dy) - center lowernode[c]);
     draw thirdnode[c] shifted ((dx[c],-2dy) - center thirdnode[c]);
-    draw arrow[c+8] rotated -90 shifted (dx[c], -dy/2);
-    draw arrow[c+17] rotated -90 shifted (dx[c], -1.5dy);
+    draw verticalarrow[c] shifted (dx[c], -dy/2);
+    draw verticalarrow[c+5] shifted (dx[c], -1.5dy);
   endfor;
   for c = 0 upto 3:
     draw arrow[c] shifted (dx[c] + nodewidth[c]/2 + gap + bbwidth(arrow[0])/2, 0);
@@ -844,25 +872,6 @@ f' = u'' = g'''= u''''
 \stop
 
 
-\section{Mathematical Symbols}
-
-% Symbols beyond the samples above, including planned operators.
-\m{%
-  ÷\quad\allowbreak ∓ \quad\allowbreak ∔ \quad\allowbreak ∸ \quad\allowbreak ⁒ \quad\allowbreak
-  ∗ \quad\allowbreak ∘ \quad\allowbreak ∖ \quad\allowbreak ∩ \quad\allowbreak ∪ \quad\allowbreak
-  ⊍ \quad\allowbreak
-  ∈ \quad\allowbreak ∣ \quad\allowbreak ≠ \quad\allowbreak ≤ \quad\allowbreak
-  ≐ \quad\allowbreak ≑ \quad\allowbreak ≒ \quad\allowbreak ≓ \quad\allowbreak ≕ \quad\allowbreak
-  ≖ \quad\allowbreak ≗ \quad\allowbreak ⩦ \quad\allowbreak ⩵ \quad\allowbreak ⩶ \quad\allowbreak ⩷ \quad\allowbreak . \quad\allowbreak • \quad\allowbreak …
-  \quad\allowbreak
-  ! \quad\allowbreak ■ \quad\allowbreak □ \quad\allowbreak ◊ \quad\allowbreak
-  ⊞ \quad\allowbreak ⊟ \quad\allowbreak ⊠ \quad\allowbreak ⊡ \quad\allowbreak
-  ⧄ \quad\allowbreak ⧅ \quad\allowbreak ⧆ \quad\allowbreak ⧇ \quad\allowbreak ⧈ \quad\allowbreak
-  ⊕ \quad\allowbreak ⊖ \quad\allowbreak ⊗ \quad\allowbreak ⊘ \quad\allowbreak ⊙ \quad\allowbreak ⊚ \quad\allowbreak ⊛ \quad\allowbreak ⊜ \quad\allowbreak ⊝ \quad\allowbreak
-  ⦵ \quad\allowbreak ⦶ \quad\allowbreak ⦷ \quad\allowbreak ⦸ \quad\allowbreak ⦹ \quad\allowbreak
-  ⦺ \quad\allowbreak ⦻ \quad\allowbreak ⦾ \quad\allowbreak ⧀ \quad\allowbreak ⧁ \quad\allowbreak ⨸
-}
-
 \section{Serif Symbols}
 
 \startbuffer[serifalternates]
@@ -873,7 +882,7 @@ f' = u'' = g'''= u''''
 \stopformula
 \stopbuffer
 
-\ShowSample[serifalternates][title={ss15 = yes},font={somerville-regular-ss15,12pt}]
+\ShowSample[serifalternates][title={ss15 = yes},font={somervilless15,12pt}]
 
 
 \section{White Rim Alternates}
@@ -885,7 +894,7 @@ f' = u'' = g'''= u''''
 \stopformula
 \stopbuffer
 
-\ShowSample[whiterimalternates][title={ss16 = yes},font={somerville-regular-ss16,12pt}]
+\ShowSample[whiterimalternates][title={ss16 = yes},font={somervilless16,12pt}]
 
 
 % Needlepoint omitted for now.
@@ -903,6 +912,9 @@ f' = u'' = g'''= u''''
 \part{Usage}
 
 \section{ Usage in ConTeXt}
+
+\subsection{Font Selection}
+
 The simplest usage in {\CONTEXT} is with
 
 \starttyping
@@ -912,78 +924,83 @@ The simplest usage in {\CONTEXT} is with
 
 \noindent Other instances are available such as
 \starttyping
-\setupbodyfont[somerville-regular-semiexpanded-bold]
+\setupbodyfont[somervillesemiexpandedbold]
 \stoptyping
 
-\noindent The naming convention for the instances is \starttyping somerville-OPTICALSIZE[-WIDTH][-WEIGHT]
+\noindent The naming convention for the instances is
+\starttyping
+somerville[OPTICALSIZE][WIDTH][WEIGHT]
 \stoptyping
-\noindent Omit the width/weight suffix for regular width/weight. To use the OpenType features in \at{page}[tab:somerville-math-features] set them in \type{mathextra}:
+\noindent  Omit any part whose value is regular, so the base name \type{somerville} selects all regular values.  The example \type{\setupbodyfont[somervillesemiexpandedbold]} selects regular optical size, semiexpanded width and bold weight.\blank[12pt]
+
+
+To use custom variation (listed on \at{page}[tab:somerville-axis-values]) or select OpenType features (listed on \at{page}[tab:somerville-opentype-features]): 
 
 \starttyping
-\definefontfeature[mathextra][ss16=yes]
-\input type-imp-somerville.mkxl
-\setupbodyfont[somerville]
+\definefontfeature[somerville-custom-features-one]
+  [axis={Width=88,Weight=400,Math Weight=50,Optical size=5,
+         Arrow Length=100,Arrow Head=200,
+         Integral Slant=0},ss16=yes]
+\definesomerville[somerville-custom-one]
+  [features=somerville-custom-features-one]
+\setupbodyfont[somerville-custom-two,15pt]
 \stoptyping
 
-% \section{Instances in ConTeXt}
-
-% Other instances of the font are named as follows:
-% \starttyping
-% somerville-OPTICALSIZE[-WIDTH][-WEIGHT]
-% \stoptyping
-% \noindent where the square brackets indicate optional terms.  The options are:
-% \startitemize
-% \item \type{OPTICALSIZE} is one of \type{micro}, \type{minuscule}, \type{miniature}, \type{caption}, \type{regular}, \crlf \type{subheading}, \type{trumpet}, \type{headline}, \type{display}, \type{titling}, \type{hairline}.
-% \item \type{WIDTH} is one of \type{semicondensed} or \type{semiexpanded}; omit this for regular width.
-% \item \type{WEIGHT} is one of \type{semilight}, \type{medium}, \type{semibold}, \type{bold}, \type{extrabold}, or \type{black}; omit this for regular weight.
-% \stopitemize
-% \noindent For example: 
-% \noindent \starttyping
-
-% \setupbodyfont[somerville-regular-semicondensed]
-% \setupbodyfont[somerville-micro,5pt]
-% \stoptyping
-% \noindent In particular \type{somerville-regular} selects regular optical size, width, and weight and \type{somerville} is an alias for this instance.
-
-%\section{Variations in ConTeXt}
-
-\noindent To get a different variation use \type{\setupSomerville} as follows:
+\noindent Optical size is independent of point size. So in the above example, \type{Optical Size=5} selects an optical design, while \type{15pt} sets the text size.  You can also start with an existing instance and modify only certain variations:
 
 \starttyping
-\setupSomerville{Width=105,Weight=Bold,Optical Size=12,Math Weight=75,
-   Arrow Length=100,Arrow Head=Largest,Integral Slant=55}
-  {somerville-custom}
-\setupbodyfont[somerville-custom, 12pt]
+\definefontfeature[somerville-custom-features-two]
+  [axis={\somervillemicrosemicondensedaxes,arrow head=200}]
+\definesomerville[somerville-custom-two]
+  [features=somerville-custom-features-two]
+\setupbodyfont[somerville-custom-two]
 \stoptyping
 
-\noindent The range of valid values as well as the allowed names are in the tables on \at{page}[tab:somerville-axis-values]. You can also optionally start from a named instance and/or omit values which will default to regular:
+
+
+
+\subsection{Features and Alternates}
+
+\noindent OpenType features within text can be selected as follows.
+
 \starttyping
-\setupSomerville
-  {instance=micro-semiexpanded-bold,Arrow Length=Long}
-  {somerville-micro-semiexpanded-bold-with-long-arrows}
-\setupbodyfont[somerville-micro-semiexpanded-bold-with-long-arrows]
+\definefontfeature[alternateg][ss05=yes]
+\addfeature[alternateg]
+  Alternate g.
+\subtractfeature[alternateg]
+  Normal g.
 \stoptyping
 
+
+\noindent Somerville offers the following mathematics alternates in {\CONTEXT}:
+
+\starttabulate[|l|l|l|]
+\NC Name \NC Feature \NC Alternate forms \NR
+\HL
+\NC \type{alternatep} \NC \type{ss01} \NC Italic p \NR
+\NC \type{alternateE} \NC \type{ss02} \NC Italic E \NR
+\NC \type{alternateg} \NC \type{ss05} \NC Upright and italic g \NR
+\NC \type{alternatey} \NC \type{ss06} \NC Italic y \NR
+\NC \type{alternateT} \NC \type{ss07} \NC Italic T \NR
+\NC \type{alternateQ} \NC \type{ss08} \NC Italic Q \NR
+\NC \type{alternateZ} \NC \type{ss12} \NC Italic Z and z \NR
+\NC \type{alternateX} \NC \type{ss13} \NC Italic X and x \NR
+\NC \type{serifsymbols} \NC \type{ss15} \NC Serif set operators \NR
+\NC \type{whiterim} \NC \type{ss16} \NC White rim circled operators \NR
+\NC \type{alternateJ} \NC \type{cv01} \NC Upright J and j \NR
+\NC \type{slashedzero} \NC \type{zero} \NC Slashed upright zero \NR
+\HL
+\stoptabulate
+
+\noindent These mathematics alternates can be selected in two ways. For global settings use
 \starttyping
-\setupSomerville
-  {Optical Size=15,Arrow Length=Long}
-  {somerville-customtwo}
-\setupbodyfont[somerville-customtwo,15pt]
+\setupmathematics[stylealternative={whiterim,alternateg}]
 \stoptyping
-
-\noindent Note: the optical size value is independent of the point size: \type{Optical Size=15} selects the optical sizing designed for 15 point text, while \type{15pt} sets the size of the text.  These do not have to agree, so this is also valid
+\noindent and to return to the default selection, use
 \starttyping
-\setupbodyfont[somerville-customtwo, 22pt]
+\setupmathematics[stylealternative=]
 \stoptyping
-
-% \noindent It is also possible to start from a name instance and override individual axes, and set features:
-% \starttyping
-% \definefontfeature[myfeatures][ss16=yes]
-% \setupSomerville
-%   {instance=micro-semicondensed,Arrow Head=200,mathfeatures=myfeatures}
-%   {somerville-micro-semicondensed-largearrowheads}
-% \setupbodyfont[somerville-micro-semicondensed-largearrowheads]
-% \stoptyping
+\noindent Inside a formula use \type{\mathalternate} such as: \type{$g + {\mathalternate{alternateg}g}$}
 
 \section{Usage in LaTeX}
 
@@ -1019,7 +1036,7 @@ and \emph{some italic text}.  Here is some mathematics in Somerville:
 \start
 \switchtobodyfont[small]
 \starttabulate[|l|l|c|c|]
-\NC {Tag} \NC {Feature} \NC {Roman} \NC {\bf Italic} \NR
+\NC {Tag} \NC {Feature} \NC {Roman} \NC {Italic} \NR
 \HL
 \NC \type{aalt} \NC Access all alternates \NC Yes \NC Yes \NR
 \NC \type{afrc} \NC Alternative fractions \NC Yes \NC Yes \NR
@@ -1069,7 +1086,8 @@ and \emph{some italic text}.  Here is some mathematics in Somerville:
 \stop
 
 \blank[medium]
-\noindent\pagereference[tab:somerville-math-features]{SomervilleMath}\par
+\testpage[5]
+\noindent\pagereference[tab:somerville-opentype-features]{SomervilleMath}\par
 
 \start
 \switchtobodyfont[small]
@@ -1080,6 +1098,7 @@ and \emph{some italic text}.  Here is some mathematics in Somerville:
 \NC \type{case} \NC Case-sensitive forms \NR
 \NC \type{ccmp} \NC Glyph composition and decomposition \NR
 \NC \type{curs} \NC Cursive attachment positioning \NR
+\NC \type{cv01} \NC Alternate upright J and j \NR
 \NC \type{dtls} \NC Dotless forms for mathematical accents \NR
 \NC \type{kern} \NC Kerning \NR
 \NC \type{mark} \NC Mark-to-base positioning \NR
@@ -1090,6 +1109,7 @@ and \emph{some italic text}.  Here is some mathematics in Somerville:
 \NC \type{ss05} \NC Alternate g \NR
 \NC \type{ss06} \NC Alternate y \NR
 \NC \type{ss07} \NC Alternate T \NR
+\NC \type{ss08} \NC Alternate italic Q \NR
 \NC \type{ss12} \NC Alternate Z \NR
 \NC \type{ss13} \NC Alternate X \NR
 \NC \type{ss15} \NC Serif Symbols \NR

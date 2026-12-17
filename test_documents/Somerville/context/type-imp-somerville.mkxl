@@ -1,448 +1,110 @@
-% Custom-axis setup, available after loading this typescript file.
-% Todo: fix up textbold and textitalic
-%
-
-\startluacode
-userdata = userdata or {}
-
--- Names and fallback values follow the guide's axis reference tables.
--- Omitted axes use the font defaults.
--- I think if Hans supports stat and or instances then we can remove a lot of this code
-local function axisname(value)
-    return tostring(value):lower():gsub("[%s_%-]+", "")
-end
-local namedaxes = {
-    wdth = { default = 100, semicondensed = 88, regular = 100, semiexpanded = 113 },
-    wght = { default = 400, semilight = 360, regular = 400, medium = 500,
-             semibold = 600, bold = 700, extrabold = 800, black = 900 },
-    opsz = { default = 12, micro = 5, minuscule = 6, miniature = 7, caption = 8,
-             regular = 12, subheading = 16, trumpet = 21, headline = 32,
-             display = 48, titling = 72, hairline = 96, needlepoint = 1200 },
-    MGHT = { default = 50, none = 0, lighter = 25, regular = 50,
-             heavier = 75, heaviest = 100, maximum = 100 },
-    INSL = { default = 0, slanted = 100 },
-    ARLN = { default = 100, short = 0, long = 200 },
-    ARHD = { default = 100, large = 200 },
-}
-local axistags = {
-    width = "wdth", wdth = "wdth", weight = "wght", wght = "wght",
-    opticalsize = "opsz", opsz = "opsz",
-    mathweight = "MGHT", mathematicalweight = "MGHT", mght = "MGHT",
-    integralslant = "INSL", insl = "INSL",
-    arrowlength = "ARLN", arln = "ARLN", arrowhead = "ARHD", arhd = "ARHD",
-}
-userdata.somervilleinstances = {}
-function userdata.somervilleaxes(axes, bold, text)
-    local settings = utilities.parsers.settings_to_hash(axes)
-    local resolved, result = {}, {}
-    -- Resolve the base first so explicit axes win regardless of input order.
-    for key, value in pairs(settings) do
-        if axisname(key) == "instance" then
-            local name = axisname(value):gsub("^somm?erville", "")
-            if name == "" then name = "regular" end
-            local instance = userdata.somervilleinstances[name]
-                          or userdata.somervilleinstances.regular
-            for tag, coordinate in pairs(instance[text and "text" or "math"]) do
-                resolved[tag] = coordinate
-            end
-        end
-    end
-    for key, value in pairs(settings) do
-        local option = axisname(key)
-        if option ~= "mathfeatures" and (axistags[option] or #key == 4) then
-            local tag = axistags[option]
-            local targetkey, targetvalue = key, value
-            if tag then
-                local names = namedaxes[tag]
-                targetvalue = tonumber(value) or names[axisname(value)]
-                           or resolved[tag] or names.default
-                targetkey = tag
-            end
-            resolved[targetkey] = targetvalue
-        end
-    end
-    if bold and resolved.wght then
-        resolved.wght = math.min(resolved.wght + 300, 900)
-    end
-    for key, value in pairs(resolved) do
-        result[#result + 1] = key .. "=" .. tostring(value)
-    end
-    table.sort(result)
-    return table.concat(result, ",")
-end
-
--- A separate option: feature-set names must not enter the axis assignments.
-function userdata.somervillemathfeatures(axes)
-    local settings = utilities.parsers.settings_to_hash(axes)
-    for key, value in pairs(settings) do
-        if axisname(key) == "mathfeatures" then return value end
-    end
-    return ""
-end
-
--- Resolve names before applying the custom-axis text bold increment.
-function userdata.somervilleboldaxes(axes)
-    return userdata.somervilleaxes(axes, true, true)
-end
-\stopluacode
-
-
-\unexpanded\gdef\defineSomervilleFonts#1#2{%
-  \definefontfeature[#2-math-axes]
-    [\cldcontext{userdata.somervillemathfeatures("\luaescapestring{#1}")}]
-    [axis={\cldcontext{userdata.somervilleaxes("\luaescapestring{#1}")}},%
-     goodies={somerville}]%
-    
-  \definefontfeature[#2-text-axes][default]
-    [axis={\cldcontext{userdata.somervilleaxes("\luaescapestring{#1}", false, true)}}]%
-  \definefontfeature[#2-bold-axes][default]
-    [axis={\cldcontext{
-      userdata.somervilleboldaxes("\luaescapestring{#1}")
-    }}]%
-  \starttypescript[serif][#2-text]
+\starttypescriptcollection[somerville]
+  \starttypescript[serif][somerville][name]
     \definefontsynonym[Serif]
       [file:PlayfairRomanVF.ttf]
-      [features=#2-text-axes]
     \definefontsynonym[SerifItalic]
       [file:PlayfairItalicVF.ttf]
-      [features=#2-text-axes]
-    \definefontsynonym[SerifBold]
-      [file:PlayfairRomanVF.ttf]
-      [features=#2-bold-axes]
-    \definefontsynonym[SerifBoldItalic]
-      [file:PlayfairItalicVF.ttf]
-      [features=#2-bold-axes]
+%    \definefontsynonym[SerifBold]
+%      [file:PlayfairRomanVF.ttf][features=somerville-test-text-bold]
+%    \definefontsynonym[SerifBoldItalic]
+%      [file:PlayfairItalicVF.ttf][features=somerville-test-text-bold]
     \definefontsynonym[SerifSlanted][SerifItalic]
     \definefontsynonym[SerifBoldSlanted][SerifBoldItalic]
   \stoptypescript
-  \starttypescript[math][#2]
+
+  \starttypescript[math][somerville][name]
     \definefontsynonym[MathRoman]
       [file:SomervilleMathVF.ttf]
-      [features={math\mathsizesuffix,mathextra,#2-math-axes}]
-  \stoptypescript}
+      [goodies=somerville]
+%   \definefontsynonym[MathRomanBold]
+%     [file:SomervilleMathVF.ttf]
+%     [features={math\mathsizesuffix,mathextra,somerville-test-math-bold},goodies=somerville]
+  \stoptypescript
 
-\unexpanded\gdef\defineSomervilleBodyfont#1{%
-  \definetypeface[#1][rm][serif][#1-text][default]%
-  \definetypeface[#1][tt][mono][modern][default]%
-  \definetypeface[#1][mm][math][#1][default]%
+\stoptypescriptcollection
+
+% \definesomerville[name][features=feature-set]
+% Define a named Somerville configuration for upright text, italic text and math.
+% The name is required; the second argument is optional. Select the configuration
+% afterwards with \setupbodyfont[name] or \switchtobodyfont[name].
+%
+% Use the defaults:
+%   \definesomerville[somervilledefault]
+%   \setupbodyfont[somervilledefault,12pt]
+%
+% Add a named feature set (custom settings take priority over the defaults):
+%   \definefontfeature[myfeatures]
+%     [axis={wdth=88,wght=400,MGHT=50,opsz=5,ARHD=200},ss16=yes]
+%   \definesomerville[mycustomfont][features=myfeatures]
+%   \setupbodyfont[mycustomfont,12pt]
+%
+% somerville-default-features is always inherited; define it before using this
+% command if you want shared defaults. Put axes and OpenType options such as
+% ss16=yes inside the feature set.
+\unprotect
+\unexpanded\def\definesomerville{\dodoubleempty\somerville_define}
+\unexpanded\def\somerville_define[#1][#2]{%
+  \getparameters[somerville_setup_][features=,#2]%
+  \doifelse{\somerville_setup_features}{}
+    {\definefontfeature[#1-features][somerville-default-features][]}
+    {\expanded{\definefontfeature[#1-features]
+       [\somerville_setup_features,somerville-default-features][]}}%
+  \definetypeface[#1][rm][serif][somerville][default]
+    [features={#1-features}]%
+  \definetypeface[#1][mm][math][somerville][default]
+    [features={math\mathsizesuffix,mathextra,#1-features}]%
 }
 
-\unexpanded\gdef\setupSomerville#1#2{%
-  \defineSomervilleFonts{#1}{#2}%
-  \defineSomervilleBodyfont{#2}}
 
-% ConTeXt loads each named bodyfont on first selection.
-\unexpanded\gdef\registerSomervilleInstance#1#2{%
-  \defineSomervilleFonts{instance=#1}{#2}%
-  \starttypescript[#2]
-    \defineSomervilleBodyfont{#2}%
-  \stoptypescript}
+% Internal helper used by the loop below to define one named instance.
+% Supply the suffix without "somerville" and a comma-separated axis list, e.g.
+% For example, suffix microsemicondensed and axes wdth=88,wght=400,MGHT=50,opsz=5.
+% This creates \somervillemicrosemicondensedaxes for reusing the axis values,
+% the feature set somervillemicrosemicondensedfeatures, and a text/italic/math
+% typeface selected with \setupbodyfont[somervillemicrosemicondensed].
+% Use an empty suffix, [][axes], to define the base typeface "somerville".
+\unexpanded\def\somerville_define_instance[#1][#2]{%
+  \setvalue{somerville#1axes}{#2}%
+  \expanded{\definefontfeature[somerville#1features][axis={#2}]}%
+  \definesomerville[somerville#1][features=somerville#1features]%
+}
 
+
+% The loop defines a reusable axis macro, feature set and typeface for each
+% optical-size/width/weight combination. For example, micro + semicondensed
+% creates \somervillemicrosemicondensedaxes (wdth=88,wght=400,opsz=5, etc.)
+% and the typeface selected by \setupbodyfont[somervillemicrosemicondensed].
+% Every "regular" name fragment is omitted; all-regular gives \somervilleaxes
+% and \setupbodyfont[somerville]. 
+\protect
 \startluacode
--- Snapshot of sources/SomervilleMath.glyphspackage/fontinfo.plist.
--- Internal design coordinates, in source axis order:
--- name, wdth, wght, MGHT, opsz, STYA, STYB, ARLN, ARHD, INSL.
--- Roman source instances have the same wdth/wght/opsz coordinates.
-local instances = {
-    { "Micro SemiCondensed SemiLight", 95, 360, 660, 5, 5, 5, 100, 100, 0 },
-    { "Micro SemiCondensed", 95, 400, 700, 5, 5, 5, 100, 100, 0 },
-    { "Micro SemiCondensed Medium", 95, 475, 775, 5, 5, 5, 100, 100, 0 },
-    { "Micro SemiCondensed SemiBold", 95, 550, 850, 5, 5, 5, 100, 100, 0 },
-    { "Micro SemiCondensed Bold", 95, 650, 900, 5, 5, 5, 100, 100, 0 },
-    { "Micro SemiCondensed ExtraBold", 95, 750, 900, 5, 5, 5, 100, 100, 0 },
-    { "Micro SemiCondensed Black", 95, 900, 900, 5, 5, 5, 100, 100, 0 },
-    { "Micro SemiLight", 100, 360, 660, 5, 5, 5, 100, 100, 0 },
-    { "Micro", 100, 400, 700, 5, 5, 5, 100, 100, 0 },
-    { "Micro Medium", 100, 475, 775, 5, 5, 5, 100, 100, 0 },
-    { "Micro SemiBold", 100, 550, 850, 5, 5, 5, 100, 100, 0 },
-    { "Micro Bold", 100, 650, 900, 5, 5, 5, 100, 100, 0 },
-    { "Micro ExtraBold", 100, 750, 900, 5, 5, 5, 100, 100, 0 },
-    { "Micro Black", 100, 900, 900, 5, 5, 5, 100, 100, 0 },
-    { "Micro SemiExpanded SemiLight", 113, 360, 660, 5, 5, 5, 100, 100, 0 },
-    { "Micro SemiExpanded", 113, 400, 700, 5, 5, 5, 100, 100, 0 },
-    { "Micro SemiExpanded Medium", 113, 475, 775, 5, 5, 5, 100, 100, 0 },
-    { "Micro SemiExpanded SemiBold", 113, 550, 850, 5, 5, 5, 100, 100, 0 },
-    { "Micro SemiExpanded Bold", 113, 650, 900, 5, 5, 5, 100, 100, 0 },
-    { "Micro SemiExpanded ExtraBold", 113, 750, 900, 5, 5, 5, 100, 100, 0 },
-    { "Micro SemiExpanded Black", 113, 900, 900, 5, 5, 5, 100, 100, 0 },
-    { "Minuscule SemiCondensed SemiLight", 95, 360, 660, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule SemiCondensed", 95, 400, 700, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule SemiCondensed Medium", 95, 475, 775, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule SemiCondensed SemiBold", 95, 550, 850, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule SemiCondensed Bold", 95, 650, 900, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule SemiCondensed ExtraBold", 95, 750, 900, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule SemiCondensed Black", 95, 900, 900, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule SemiLight", 100, 360, 660, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule", 100, 400, 700, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule Medium", 100, 475, 775, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule SemiBold", 100, 550, 850, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule Bold", 100, 650, 900, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule ExtraBold", 100, 750, 900, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule Black", 100, 900, 900, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule SemiExpanded SemiLight", 113, 360, 660, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule SemiExpanded", 113, 400, 700, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule SemiExpanded Medium", 113, 475, 775, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule SemiExpanded SemiBold", 113, 550, 850, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule SemiExpanded Bold", 113, 650, 900, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule SemiExpanded ExtraBold", 113, 750, 900, 200, 5, 5, 100, 100, 0 },
-    { "Minuscule SemiExpanded Black", 113, 900, 900, 200, 5, 5, 100, 100, 0 },
-    { "Miniature SemiCondensed SemiLight", 95, 360, 660, 325, 5, 5, 100, 100, 0 },
-    { "Miniature SemiCondensed", 95, 400, 700, 325, 5, 5, 100, 100, 0 },
-    { "Miniature SemiCondensed Medium", 95, 475, 775, 325, 5, 5, 100, 100, 0 },
-    { "Miniature SemiCondensed SemiBold", 95, 550, 850, 325, 5, 5, 100, 100, 0 },
-    { "Miniature SemiCondensed Bold", 95, 650, 900, 325, 5, 5, 100, 100, 0 },
-    { "Miniature SemiCondensed ExtraBold", 95, 750, 900, 325, 5, 5, 100, 100, 0 },
-    { "Miniature SemiCondensed Black", 95, 900, 900, 325, 5, 5, 100, 100, 0 },
-    { "Miniature SemiLight", 100, 360, 660, 325, 5, 5, 100, 100, 0 },
-    { "Miniature", 100, 400, 700, 325, 5, 5, 100, 100, 0 },
-    { "Miniature Medium", 100, 475, 775, 325, 5, 5, 100, 100, 0 },
-    { "Miniature SemiBold", 100, 550, 850, 325, 5, 5, 100, 100, 0 },
-    { "Miniature Bold", 100, 650, 900, 325, 5, 5, 100, 100, 0 },
-    { "Miniature ExtraBold", 100, 750, 900, 325, 5, 5, 100, 100, 0 },
-    { "Miniature Black", 100, 900, 900, 325, 5, 5, 100, 100, 0 },
-    { "Miniature SemiExpanded SemiLight", 113, 360, 660, 325, 5, 5, 100, 100, 0 },
-    { "Miniature SemiExpanded", 113, 400, 700, 325, 5, 5, 100, 100, 0 },
-    { "Miniature SemiExpanded Medium", 113, 475, 775, 325, 5, 5, 100, 100, 0 },
-    { "Miniature SemiExpanded SemiBold", 113, 550, 850, 325, 5, 5, 100, 100, 0 },
-    { "Miniature SemiExpanded Bold", 113, 650, 900, 325, 5, 5, 100, 100, 0 },
-    { "Miniature SemiExpanded ExtraBold", 113, 750, 900, 325, 5, 5, 100, 100, 0 },
-    { "Miniature SemiExpanded Black", 113, 900, 900, 325, 5, 5, 100, 100, 0 },
-    { "Caption SemiCondensed SemiLight", 95, 360, 660, 400, 5, 5, 100, 100, 0 },
-    { "Caption SemiCondensed", 95, 400, 700, 400, 5, 5, 100, 100, 0 },
-    { "Caption SemiCondensed Medium", 95, 475, 775, 400, 5, 5, 100, 100, 0 },
-    { "Caption SemiCondensed SemiBold", 95, 550, 850, 400, 5, 5, 100, 100, 0 },
-    { "Caption SemiCondensed Bold", 95, 650, 900, 400, 5, 5, 100, 100, 0 },
-    { "Caption SemiCondensed ExtraBold", 95, 750, 900, 400, 5, 5, 100, 100, 0 },
-    { "Caption SemiCondensed Black", 95, 900, 900, 400, 5, 5, 100, 100, 0 },
-    { "Caption SemiLight", 100, 360, 660, 400, 5, 5, 100, 100, 0 },
-    { "Caption", 100, 400, 700, 400, 5, 5, 100, 100, 0 },
-    { "Caption Medium", 100, 475, 775, 400, 5, 5, 100, 100, 0 },
-    { "Caption SemiBold", 100, 550, 850, 400, 5, 5, 100, 100, 0 },
-    { "Caption Bold", 100, 650, 900, 400, 5, 5, 100, 100, 0 },
-    { "Caption ExtraBold", 100, 750, 900, 400, 5, 5, 100, 100, 0 },
-    { "Caption Black", 100, 900, 900, 400, 5, 5, 100, 100, 0 },
-    { "Caption SemiExpanded SemiLight", 113, 360, 660, 400, 5, 5, 100, 100, 0 },
-    { "Caption SemiExpanded", 113, 400, 700, 400, 5, 5, 100, 100, 0 },
-    { "Caption SemiExpanded Medium", 113, 475, 775, 400, 5, 5, 100, 100, 0 },
-    { "Caption SemiExpanded SemiBold", 113, 550, 850, 400, 5, 5, 100, 100, 0 },
-    { "Caption SemiExpanded Bold", 113, 650, 900, 400, 5, 5, 100, 100, 0 },
-    { "Caption SemiExpanded ExtraBold", 113, 750, 900, 400, 5, 5, 100, 100, 0 },
-    { "Caption SemiExpanded Black", 113, 900, 900, 400, 5, 5, 100, 100, 0 },
-    { "Regular SemiCondensed SemiLight", 95, 360, 660, 550, 5, 5, 100, 100, 0 },
-    { "Regular SemiCondensed", 95, 400, 700, 550, 5, 5, 100, 100, 0 },
-    { "Regular SemiCondensed Medium", 95, 475, 775, 550, 5, 5, 100, 100, 0 },
-    { "Regular SemiCondensed SemiBold", 95, 550, 850, 550, 5, 5, 100, 100, 0 },
-    { "Regular SemiCondensed Bold", 95, 650, 900, 550, 5, 5, 100, 100, 0 },
-    { "Regular SemiCondensed ExtraBold", 95, 750, 900, 550, 5, 5, 100, 100, 0 },
-    { "Regular SemiCondensed Black", 95, 900, 900, 550, 5, 5, 100, 100, 0 },
-    { "Regular SemiLight", 100, 360, 660, 550, 5, 5, 100, 100, 0 },
-    { "Regular", 100, 400, 700, 550, 5, 5, 100, 100, 0 },
-    { "Regular Medium", 100, 475, 775, 550, 5, 5, 100, 100, 0 },
-    { "Regular SemiBold", 100, 550, 850, 550, 5, 5, 100, 100, 0 },
-    { "Regular Bold", 100, 650, 900, 550, 5, 5, 100, 100, 0 },
-    { "Regular ExtraBold", 100, 750, 900, 550, 5, 5, 100, 100, 0 },
-    { "Regular Black", 100, 900, 900, 550, 5, 5, 100, 100, 0 },
-    { "Regular SemiExpanded SemiLight", 113, 360, 660, 550, 5, 5, 100, 100, 0 },
-    { "Regular SemiExpanded", 113, 400, 700, 550, 5, 5, 100, 100, 0 },
-    { "Regular SemiExpanded Medium", 113, 475, 775, 550, 5, 5, 100, 100, 0 },
-    { "Regular SemiExpanded SemiBold", 113, 550, 850, 550, 5, 5, 100, 100, 0 },
-    { "Regular SemiExpanded Bold", 113, 650, 900, 550, 5, 5, 100, 100, 0 },
-    { "Regular SemiExpanded ExtraBold", 113, 750, 900, 550, 5, 5, 100, 100, 0 },
-    { "Regular SemiExpanded Black", 113, 900, 900, 550, 5, 5, 100, 100, 0 },
-    { "SubHeading SemiCondensed SemiLight", 95, 360, 660, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading SemiCondensed", 95, 400, 700, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading SemiCondensed Medium", 95, 475, 775, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading SemiCondensed SemiBold", 95, 550, 850, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading SemiCondensed Bold", 95, 650, 900, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading SemiCondensed ExtraBold", 95, 750, 900, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading SemiCondensed Black", 95, 900, 900, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading SemiLight", 100, 360, 660, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading", 100, 400, 700, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading Medium", 100, 475, 775, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading SemiBold", 100, 550, 850, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading Bold", 100, 650, 900, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading ExtraBold", 100, 750, 900, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading Black", 100, 900, 900, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading SemiExpanded SemiLight", 113, 360, 660, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading SemiExpanded", 113, 400, 700, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading SemiExpanded Medium", 113, 475, 775, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading SemiExpanded SemiBold", 113, 550, 850, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading SemiExpanded Bold", 113, 650, 900, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading SemiExpanded ExtraBold", 113, 750, 900, 640, 5, 5, 100, 100, 0 },
-    { "SubHeading SemiExpanded Black", 113, 900, 900, 640, 5, 5, 100, 100, 0 },
-    { "Trumpet SemiCondensed SemiLight", 95, 360, 660, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet SemiCondensed", 95, 400, 700, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet SemiCondensed Medium", 95, 475, 775, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet SemiCondensed SemiBold", 95, 550, 850, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet SemiCondensed Bold", 95, 650, 900, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet SemiCondensed ExtraBold", 95, 750, 900, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet SemiCondensed Black", 95, 900, 900, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet SemiLight", 100, 360, 660, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet", 100, 400, 700, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet Medium", 100, 475, 775, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet SemiBold", 100, 550, 850, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet Bold", 100, 650, 900, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet ExtraBold", 100, 750, 900, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet Black", 100, 900, 900, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet SemiExpanded SemiLight", 113, 360, 660, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet SemiExpanded", 113, 400, 700, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet SemiExpanded Medium", 113, 475, 775, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet SemiExpanded SemiBold", 113, 550, 850, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet SemiExpanded Bold", 113, 650, 900, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet SemiExpanded ExtraBold", 113, 750, 900, 700, 5, 5, 100, 100, 0 },
-    { "Trumpet SemiExpanded Black", 113, 900, 900, 700, 5, 5, 100, 100, 0 },
-    { "Headline SemiCondensed SemiLight", 95, 360, 660, 800, 5, 5, 100, 100, 0 },
-    { "Headline SemiCondensed", 95, 400, 700, 800, 5, 5, 100, 100, 0 },
-    { "Headline SemiCondensed Medium", 95, 475, 775, 800, 5, 5, 100, 100, 0 },
-    { "Headline SemiCondensed SemiBold", 95, 550, 850, 800, 5, 5, 100, 100, 0 },
-    { "Headline SemiCondensed Bold", 95, 650, 900, 800, 5, 5, 100, 100, 0 },
-    { "Headline SemiCondensed ExtraBold", 95, 750, 900, 800, 5, 5, 100, 100, 0 },
-    { "Headline SemiCondensed Black", 95, 900, 900, 800, 5, 5, 100, 100, 0 },
-    { "Headline SemiLight", 100, 360, 660, 800, 5, 5, 100, 100, 0 },
-    { "Headline", 100, 400, 700, 800, 5, 5, 100, 100, 0 },
-    { "Headline Medium", 100, 475, 775, 800, 5, 5, 100, 100, 0 },
-    { "Headline SemiBold", 100, 550, 850, 800, 5, 5, 100, 100, 0 },
-    { "Headline Bold", 100, 650, 900, 800, 5, 5, 100, 100, 0 },
-    { "Headline ExtraBold", 100, 750, 900, 800, 5, 5, 100, 100, 0 },
-    { "Headline Black", 100, 900, 900, 800, 5, 5, 100, 100, 0 },
-    { "Headline SemiExpanded SemiLight", 113, 360, 660, 800, 5, 5, 100, 100, 0 },
-    { "Headline SemiExpanded", 113, 400, 700, 800, 5, 5, 100, 100, 0 },
-    { "Headline SemiExpanded Medium", 113, 475, 775, 800, 5, 5, 100, 100, 0 },
-    { "Headline SemiExpanded SemiBold", 113, 550, 850, 800, 5, 5, 100, 100, 0 },
-    { "Headline SemiExpanded Bold", 113, 650, 900, 800, 5, 5, 100, 100, 0 },
-    { "Headline SemiExpanded ExtraBold", 113, 750, 900, 800, 5, 5, 100, 100, 0 },
-    { "Headline SemiExpanded Black", 113, 900, 900, 800, 5, 5, 100, 100, 0 },
-    { "Display SemiCondensed SemiLight", 95, 360, 660, 900, 5, 5, 100, 100, 0 },
-    { "Display SemiCondensed", 95, 400, 700, 900, 5, 5, 100, 100, 0 },
-    { "Display SemiCondensed Medium", 95, 475, 775, 900, 5, 5, 100, 100, 0 },
-    { "Display SemiCondensed SemiBold", 95, 550, 850, 900, 5, 5, 100, 100, 0 },
-    { "Display SemiCondensed Bold", 95, 650, 900, 900, 5, 5, 100, 100, 0 },
-    { "Display SemiCondensed ExtraBold", 95, 750, 900, 900, 5, 5, 100, 100, 0 },
-    { "Display SemiCondensed Black", 95, 900, 900, 900, 5, 5, 100, 100, 0 },
-    { "Display SemiLight", 100, 360, 660, 900, 5, 5, 100, 100, 0 },
-    { "Display", 100, 400, 700, 900, 5, 5, 100, 100, 0 },
-    { "Display Medium", 100, 475, 775, 900, 5, 5, 100, 100, 0 },
-    { "Display SemiBold", 100, 550, 850, 900, 5, 5, 100, 100, 0 },
-    { "Display Bold", 100, 650, 900, 900, 5, 5, 100, 100, 0 },
-    { "Display ExtraBold", 100, 750, 900, 900, 5, 5, 100, 100, 0 },
-    { "Display Black", 100, 900, 900, 900, 5, 5, 100, 100, 0 },
-    { "Display SemiExpanded SemiLight", 113, 360, 660, 900, 5, 5, 100, 100, 0 },
-    { "Display SemiExpanded", 113, 400, 700, 900, 5, 5, 100, 100, 0 },
-    { "Display SemiExpanded Medium", 113, 475, 775, 900, 5, 5, 100, 100, 0 },
-    { "Display SemiExpanded SemiBold", 113, 550, 850, 900, 5, 5, 100, 100, 0 },
-    { "Display SemiExpanded Bold", 113, 650, 900, 900, 5, 5, 100, 100, 0 },
-    { "Display SemiExpanded ExtraBold", 113, 750, 900, 900, 5, 5, 100, 100, 0 },
-    { "Display SemiExpanded Black", 113, 900, 900, 900, 5, 5, 100, 100, 0 },
-    { "Titling SemiCondensed SemiLight", 95, 360, 660, 980, 5, 5, 100, 100, 0 },
-    { "Titling SemiCondensed", 95, 400, 700, 980, 5, 5, 100, 100, 0 },
-    { "Titling SemiCondensed Medium", 95, 475, 775, 980, 5, 5, 100, 100, 0 },
-    { "Titling SemiCondensed SemiBold", 95, 550, 850, 980, 5, 5, 100, 100, 0 },
-    { "Titling SemiCondensed Bold", 95, 650, 900, 980, 5, 5, 100, 100, 0 },
-    { "Titling SemiCondensed ExtraBold", 95, 750, 900, 980, 5, 5, 100, 100, 0 },
-    { "Titling SemiCondensed Black", 95, 900, 900, 980, 5, 5, 100, 100, 0 },
-    { "Titling SemiLight", 100, 360, 660, 980, 5, 5, 100, 100, 0 },
-    { "Titling", 100, 400, 700, 980, 5, 5, 100, 100, 0 },
-    { "Titling Medium", 100, 475, 775, 980, 5, 5, 100, 100, 0 },
-    { "Titling SemiBold", 100, 550, 850, 980, 5, 5, 100, 100, 0 },
-    { "Titling Bold", 100, 650, 900, 980, 5, 5, 100, 100, 0 },
-    { "Titling ExtraBold", 100, 750, 900, 980, 5, 5, 100, 100, 0 },
-    { "Titling Black", 100, 900, 900, 980, 5, 5, 100, 100, 0 },
-    { "Titling SemiExpanded SemiLight", 113, 360, 660, 980, 5, 5, 100, 100, 0 },
-    { "Titling SemiExpanded", 113, 400, 700, 980, 5, 5, 100, 100, 0 },
-    { "Titling SemiExpanded Medium", 113, 475, 775, 980, 5, 5, 100, 100, 0 },
-    { "Titling SemiExpanded SemiBold", 113, 550, 850, 980, 5, 5, 100, 100, 0 },
-    { "Titling SemiExpanded Bold", 113, 650, 900, 980, 5, 5, 100, 100, 0 },
-    { "Titling SemiExpanded ExtraBold", 113, 750, 900, 980, 5, 5, 100, 100, 0 },
-    { "Titling SemiExpanded Black", 113, 900, 900, 980, 5, 5, 100, 100, 0 },
-    { "Hairline SemiCondensed SemiLight", 95, 360, 660, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline SemiCondensed", 95, 400, 700, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline SemiCondensed Medium", 95, 475, 775, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline SemiCondensed SemiBold", 95, 550, 850, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline SemiCondensed Bold", 95, 650, 900, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline SemiCondensed ExtraBold", 95, 750, 900, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline SemiCondensed Black", 95, 900, 900, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline SemiLight", 100, 360, 660, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline", 100, 400, 700, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline Medium", 100, 475, 775, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline SemiBold", 100, 550, 850, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline Bold", 100, 650, 900, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline ExtraBold", 100, 750, 900, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline Black", 100, 900, 900, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline SemiExpanded SemiLight", 113, 360, 660, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline SemiExpanded", 113, 400, 700, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline SemiExpanded Medium", 113, 475, 775, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline SemiExpanded SemiBold", 113, 550, 850, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline SemiExpanded Bold", 113, 650, 900, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline SemiExpanded ExtraBold", 113, 750, 900, 1020, 5, 5, 100, 100, 0 },
-    { "Hairline SemiExpanded Black", 113, 900, 900, 1020, 5, 5, 100, 100, 0 },
-    { "Needlepoint SemiCondensed SemiLight", 95, 360, 660, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint SemiCondensed", 95, 400, 700, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint SemiCondensed Medium", 95, 475, 775, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint SemiCondensed SemiBold", 95, 550, 850, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint SemiCondensed Bold", 95, 650, 900, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint SemiCondensed ExtraBold", 95, 750, 900, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint SemiCondensed Black", 95, 900, 900, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint SemiLight", 100, 360, 660, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint", 100, 400, 700, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint Medium", 100, 475, 775, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint SemiBold", 100, 550, 850, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint Bold", 100, 650, 900, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint ExtraBold", 100, 750, 900, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint Black", 100, 900, 900, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint SemiExpanded SemiLight", 113, 360, 660, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint SemiExpanded", 113, 400, 700, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint SemiExpanded Medium", 113, 475, 775, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint SemiExpanded SemiBold", 113, 550, 850, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint SemiExpanded Bold", 113, 650, 900, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint SemiExpanded ExtraBold", 113, 750, 900, 1200, 5, 5, 100, 100, 0 },
-    { "Needlepoint SemiExpanded Black", 113, 900, 900, 1200, 5, 5, 100, 100, 0 },
+local opticalsizes = {
+    {"micro",5}, {"minuscule",6}, {"miniature",7}, {"caption",8},
+    {"regular",12}, {"subheading",16}, {"trumpet",21}, {"headline",32},
+    {"display",48}, {"titling",72}, {"hairline",96}, {"needlepoint",1200},
 }
-
--- Convert source design coordinates to the user coordinates expected by the
--- currently exported fonts. ConTeXt then applies the fonts' avar mappings.
--- Endpoint weights use 360 (the exported minimum), rather than source label 300.
--- Math and Playfair have different exported width mappings.
-local weight = { {360,360}, {400,400}, {475,500}, {550,600},
-                 {650,700}, {750,800}, {900,900} }
-local optical = { {5,5}, {200,6}, {325,7}, {400,8}, {550,12},
-                  {640,16}, {700,21}, {800,32}, {860,41}, {900,48},
-                  {980,72}, {1020,96}, {1200,1200} }
--- insertavar2tables.py exposes internal math width 95 as user width 88.
-local mathwidth = { {95,88}, {100,100}, {113,113} }
-local textwidth = { {95,88}, {100,100}, {113,112.5} }
-local function mapped(value, mapping)
-    if value <= mapping[1][1] then return mapping[1][2] end
-    for j=2,#mapping do
-        local a,b = mapping[j-1],mapping[j]
-        if value <= b[1] then
-            return a[2] + (value-a[1])*(b[2]-a[2])/(b[1]-a[1])
+local widths = {
+    {"semicondensed",88}, {"regular",100}, {"semiexpanded",113},
+}
+local weights = {
+    {"semilight",360}, {"regular",400}, {"medium",500},
+    {"semibold",600}, {"bold",700}, {"extrabold",800}, {"black",900},
+}
+for _, optical in ipairs(opticalsizes) do
+    for _, width in ipairs(widths) do
+        for _, weight in ipairs(weights) do
+            local parts = {}
+            for _, name in ipairs({optical[1],width[1],weight[1]}) do
+                if name ~= "regular" then
+                    parts[#parts+1] = name
+                end
+            end
+            local suffix = table.concat(parts)
+            local axes = string.format(
+                "wdth=%g,wght=%g,MGHT=50,opsz=%g,STYA=5,STYB=5,ARLN=100,ARHD=100,INSL=0",
+                width[2],weight[2],optical[2])
+            context("\\csname somerville_define_instance\\endcsname[%s][%s]",suffix,axes)
         end
-    end
-    return mapping[#mapping][2]
-end
-for _, entry in ipairs(instances) do
-    local name = "somerville-" .. string.lower(entry[1]):gsub("%s+", "-")
-    local wght = mapped(entry[3],weight)
-    local opsz = mapped(entry[5],optical)
-    -- Every named instance uses the default strength of the new MGHT scale.
-    local mathaxes = string.format(
-        "wdth=%g,wght=%g,MGHT=%g,opsz=%g,STYA=%g,STYB=%g,ARLN=%g,ARHD=%g,INSL=%g",
-        mapped(entry[2],mathwidth),wght,50,opsz,
-        entry[6],entry[7],entry[8],entry[9],entry[10])
-    local textaxes = string.format("wdth=%g,wght=%g,opsz=%g",
-        mapped(entry[2],textwidth),wght,opsz)
-    local key = string.lower(entry[1]):gsub("[%s_%-]+", "")
-    userdata.somervilleinstances[key] = {
-        math = utilities.parsers.settings_to_hash(mathaxes),
-        text = utilities.parsers.settings_to_hash(textaxes),
-    }
-    for _, coordinates in pairs(userdata.somervilleinstances[key]) do
-        for tag, value in pairs(coordinates) do coordinates[tag] = tonumber(value) end
-    end
-    context.registerSomervilleInstance(key,name)
-    context.registerSomervilleInstance(key,(name:gsub("^somerville", "sommerville")))
-    if entry[1] == "Regular" then
-        context.setupSomerville("instance=regular","somerville")
     end
 end
 \stopluacode

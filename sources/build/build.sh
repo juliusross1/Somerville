@@ -124,11 +124,11 @@ cd "$build_dir/../../test_documents/Somerville/context"
 #(cd somerville-guide && run_step context somerville-guide.tex)
 #run_step open -a Skim somerville-guide/somerville-guide.pdf
 
-(cd svc && run_step context "${context_options[@]}" scv_context.tex)
-run_step open -a Skim svc/scv_context.pdf
+# (cd svc && run_step context "${context_options[@]}" scv_context.tex)
+# run_step open -a Skim svc/scv_context.pdf
 
-#run_step context somerville-integral-test.tex
-#run_step open -a Skim somerville-integral-test.pdf
+run_step context somerville-letter-test.tex
+run_step open -a Skim somerville-letter-test.pdf
 
 #context somerville-sample.tex
 #open -a Skim somerville-sample.pdf

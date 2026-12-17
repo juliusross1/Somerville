@@ -4,11 +4,11 @@
 % Show line boxes, including their baselines (equivalent to \showmakeup[line]).
 %\enabletrackers[visualizers.line]
 
-%\definepapersize[somerville-wide][width=315mm,height=297mm]
-%\setuppapersize[somerville-wide][somerville-wide]
-\definepapersize[somerville-long][width=460mm,height=594mm]
-\setuppapersize[somerville-long][somerville-long]
-\definefontfeature[mathextra][{ss15=yes}]
+\definepapersize[somerville-wide][width=315mm,height=297mm]
+\setuppapersize[somerville-wide][somerville-wide]
+%\definepapersize[somerville-long][width=460mm,height=594mm]
+%\setuppapersize[somerville-long][somerville-long]
+\definefontfeature[mathextra][ss15=yes]
 
 % This proof also loads reduced fonts. ConTeXt's expansion vector assumes a
 % complete math glyph set, so disable it for direct editor builds as well.
@@ -61,9 +61,9 @@ end
 
 % Width columns, in display order. Edit this comma-separated list.
 % Available: semicondensed, regular, slightlyexpanded, semiexpanded.
-\def\LetterTestWidths{semicondensed,regular,slightlyexpanded,semiexpanded}
-%\def\LetterTestWidths{semicondensed,semiexpanded}
-%\def\LetterTestWidths{semiexpanded}
+%\def\LetterTestWidths{semicondensed,regular,slightlyexpanded,semiexpanded}
+%\def\LetterTestWidths{semicondensed,regular,semiexpanded}
+\def\LetterTestWidths{semiexpanded}
 
 
 \getparameters[LetterTestWidthTitle]
@@ -114,12 +114,22 @@ end
 
 \def\LetterTestFontName#1{lettertest-\testopticalsize-\testweight-#1}
 
+% User coordinates for the current public typescript interface.
+\getparameters[LetterTestWeightCoordinate]
+  [SemiLight=360,Regular=400,Medium=500,SemiBold=600,Bold=700,ExtraBold=800,Black=900]
+\getparameters[LetterTestWidthCoordinate]
+  [semicondensed=88,regular=100,slightlyexpanded=107,semiexpanded=113]
+\getparameters[LetterTestOpticalUserCoordinate]
+  [micro=5,minuscule=6,miniature=7,caption=8,regular=12,subheading=16,
+   trumpet=21,headline=32,display=48,titling=72,hairline=96,needlepoint=1200]
 \unexpanded\def\LetterTestRegisterWidth#1{%
-  \def\testwidthaxis{#1}%
-  \doif{#1}{slightlyexpanded}{\def\testwidthaxis{107}}%
-  \expanded{\setupSomerville
-    {wght=\testweight,opsz=\testopticalsize,wdth=\testwidthaxis}
-    {\LetterTestFontName{#1}}}%
+  \expanded{\definefontfeature[\LetterTestFontName{#1}-features]
+    [axis={wdth=\getvalue{LetterTestWidthCoordinate#1},
+           wght=\getvalue{LetterTestWeightCoordinate\testweight},
+           opsz=\getvalue{LetterTestOpticalUserCoordinate\testopticalsize},
+           MGHT=50,STYA=5,STYB=5,ARLN=100,ARHD=100,INSL=0}]}%
+  \expanded{\definesomerville[\LetterTestFontName{#1}]
+    [features=\LetterTestFontName{#1}-features]}%
 }
 
 \unexpanded\def\LetterTestWidthCell#1{%
@@ -151,7 +161,7 @@ end
   \LetterTestOpticalTable{#1}{\getvalue{LetterTestOpticalCoordinate#1}}%
 }
 
-\startbuffer[lettertest]
+\startbuffer[lettertest-previous]
 %\setupbodyfont[ibmplex]
 %% == Accents done
 %% Acute
@@ -307,9 +317,134 @@ end
 
 
 \stopbuffer
-\getbuffer[radicals]
+%\getbuffer[radicals]
+
+\m{ABCDEFGHIJKLMNOPQRSTUVWZYZ}
+
+\m{\rm ABCDEFGHIJKLMNOPQRSTUVWZYZ}
 
 
+\m{abcdefghijklmnopqrstuvwxyz}
+
+\m{\rm abcdefghijklmnopqrstuvwxyz}
+
+
+\startbuffer[primes]
+We say that \m{u' = a' = f'}
+\startformula
+u^2=u'=v'=w'=y'=f'=h'=w''=u''
+\stopformula
+\stopbuffer
+
+\startbuffer[integrals]
+\m{\int_0^1 f(x) dx}
+\stopbuffer
+\getbuffer[integrals]
+
+
+\startbuffer[ellipsis]
+
+
+\m{[x+y]= \fenced[bracket]{\frac{a}{b}}} $n\to \infty$ if 
+
+\m{[a]=[b]=\int f(x) =0}
+\startformula
+\int_0^1 f(x) dx = 0
+\stopformula
+\startformula
+\fenced[bracket][factor=force,height=18pt,depth=9pt]{test}\int[size=18pt,bottom=0,top=1]f(x) dx = 0
+\stopformula
+\m{ a+ b + \overline{a} + \overline{z} - \frac{a}{b}}
+We start with some standard notation.
+We use \pagereference[gls:not:C]\m{\mathbb C} for complex numbers, \pagereference[gls:not:R]\m{\mathbb R}
+for real numbers,
+\pagereference[gls:not:Z]\m{\mathbb Z} for integers,
+\pagereference[gls:not:N]\m{\mathbb N = \{ 1,2,3,\ldots \}} for natural
+numbers,
+\pagereference[gls:not:i]\m{i = \sqrt{-1}}.  Throughout this book,
+the standard terminology of \emph{domain\index{domain}} means a connected open
+set.  We try to avoid using it if connectedness is not needed, but
+sometimes we use it just for simplicity.
+\stopbuffer
+\getbuffer[ellipsis]
+
+\startbuffer[svgsummation]
+
+Let us see how the Hessian of \m{r} changes under a biholomorphic change
+of coordinates.  Let \m{f \colon V \to V'} be a biholomorphic map
+between two domains in \m{{\mathbb C}^n}, and let \m{r \colon V' \to {\mathbb R}} be a smooth
+function with nonvanishing derivative.  Let us compute the Hessian of
+\m{r \circ f \colon V \to {\mathbb R}}.
+\startformula
+\sum_{i=1}^n i = \frac{n(n+1)}{2}
+\stopformula
+
+We first compute what happens to the nonmixed derivatives.
+As we have to apply chain rule twice, to keep better track of things,
+we write where the derivatives are being evaluated inside the computation,
+as they are, after all, functions.
+For clarity, let \m{z} be the coordinates in \m{V}
+and \m{w} the coordinates in \m{V'}.
+That is, \m{r} is a function of \m{w} and \m{\bar{w}},
+\m{f} is a function of \m{z}, and \m{\bar{f}} is a function of \m{\bar{z}}.
+So \m{r \circ f} is a function of \m{z} and \m{\bar{z}}.
+\startformula
+\startalign[n=2]
+  \NC \frac{\partial^2 (r \circ f)}{\partial z_k \partial z_\ell} \NC =
+\frac{\partial}{\partial z_k }
+\sum[size=16pt]{\biggl(
+\frac{\partial r}{\partial w_m}
+\bigg|_{(f(z),\bar{f}(\bar{z}))}
+\frac{\partial f_m}{\partial z_\ell} \bigg|_{z}
++
+\frac{\partial r}{\partial \bar{w}_m}
+\bigg|_{(f(z),\bar{f}(\bar{z}))}
+{\frac{\partial \bar{f}_m}{\partial z_\ell} \bigg|_{\bar{z}}}
+\biggr)}_{m=1}^n \NR
+  \NC  \NC =
+\sum[size=16pt]{\biggl(
+\frac{\partial^2 r}{\partial w_j \partial w_m}
+\bigg|_{(f(z),\bar{f}(\bar{z}))}
+\frac{\partial f_j}{\partial z_k} \bigg|_z
+\frac{\partial f_m}{\partial z_\ell} \bigg|_z
++
+\frac{\partial^2 r}{\partial \bar{w}_j \partial w_m}
+\bigg|_{(f(z),\bar{f}(\bar{z}))}
+\smash{{\frac{\partial \bar{f}_j}{\partial z_k} \bigg|_{\bar{z}} }}
+\frac{\partial f_m}{\partial z_\ell} \bigg|_z
+\biggr)}_{m,j=1}^n \NR
+  \NC  \NC +
+\sum[size=16pt]{\frac{\partial r}{\partial w_m} \bigg|_{(f(z),\bar{f}(\bar{z}))}
+\frac{\partial^2 f_m}{\partial z_k \partial z_\ell} \bigg|_z}_{m=1}^n \NR
+  \NC  \NC =
+\sum[size=16pt]{\frac{\partial^2 r}{\partial w_j \partial w_m}
+\frac{\partial f_j}{\partial z_k}
+\frac{\partial f_m}{\partial z_\ell}}_{m,j=1}^n +
+\sum[size=16pt]{\frac{\partial r}{\partial w_m}
+\frac{\partial^2 f_m}{\partial z_k \partial z_\ell}}_{m=1}^n . \NR
+\stopalign
+\stopformula
+The matrix
+\m{\fenced[bracket]{ \frac{\partial^2 (r \circ f)}{\partial z_k \partial z_\ell} }}
+can have different eigenvalues than the matrix
+\m{\fenced[bracket]{ \frac{\partial^2 r}{\partial w_k \partial w_\ell} }}.
+If \m{r} has nonvanishing gradient, then
+using the second term, we can (locally) choose \m{f} in such a way as to make
+the matrix
+\m{\fenced[bracket]{ \frac{\partial^2 (r \circ f)}{\partial z_k \partial z_\ell} }}
+be the zero matrix (or anything else) at a certain point as we can choose
+the second derivatives of \m{f} arbitrarily at that point.  See the exercise below.  Nothing about the matrix
+\m{\fenced[bracket]{ \frac{\partial^2 r}{\partial w_k \partial w_\ell} }} is
+preserved under a biholomorphic map.  And that is precisely why it does not
+appear in the definition of pseudoconvexity.
+The story for
+\m{\fenced[bracket]{ \frac{\partial^2 (r \circ f)}{\partial \bar{z}_k \partial
+\bar{z}_\ell} }}
+and
+\m{\fenced[bracket]{ \frac{\partial^2 r}{\partial \bar{w}_k \partial \bar{w}_\ell} }} is
+exactly the same.
+\stopbuffer
+\getbuffer[svgsummation]
 
 \startbuffer[plusminus]
 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.
@@ -319,7 +454,7 @@ Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.
 A\oplus B + C = C - E + F = g = L = y = x = i +u+v+w
 \stopformula
 \stopbuffer
-
+%\getbuffer[plusminus]
 
 
 \startbuffer[bigoperators]
@@ -401,6 +536,116 @@ Ut labore et dolore magna aliqua, quis nostrud exercitation ullamco laboris nisi
 % }
 % \crlf
 
+\stopbuffer
+
+% Each pair requests the same horizontal assembly at exactly 2em and 6em.
+% A glyph's fixed parts can impose a larger minimum width, especially long arrows.
+\unexpanded\def\LetterTestArrowPair#1#2{%
+  \hbox{%
+    \hbox to 3em{{\txx #1}\hss}%
+    \hbox to 2em{\mathfiller{#2}}%
+    \kern.5em
+    \hbox to 6em{\mathfiller{#2}}%
+  }%
+}
+\unexpanded\def\LetterTestArrowRow#1{%
+  \noindent\hbox to \hsize{#1\hss}\par
+}
+\unexpanded\def\LetterTestArrowHeading{%
+  \hbox{\hbox to 3em{\hss}\hbox to 2em{2em\hss}\kern.5em\hbox to 6em{6em\hss}}%
+}
+
+% The 93 horizontal arrow/harpoon assemblies; dotted U+2911/U+2B38 are excluded.
+% Each row contains three pairs; labels give the Unicode code point in hex.
+\startbuffer[extended-horizontal-arrows]
+\begingroup
+\setupindenting[no]
+\setupinterlinespace[line=13pt]
+\LetterTestArrowRow{\LetterTestArrowHeading\hss\LetterTestArrowHeading\hss\LetterTestArrowHeading}
+\LetterTestArrowRow{\LetterTestArrowPair{2190}{8592}\hss\LetterTestArrowPair{2192}{8594}\hss\LetterTestArrowPair{2194}{8596}}
+\LetterTestArrowRow{\LetterTestArrowPair{219A}{8602}\hss\LetterTestArrowPair{219B}{8603}\hss\LetterTestArrowPair{219E}{8606}}
+\LetterTestArrowRow{\LetterTestArrowPair{21A0}{8608}\hss\LetterTestArrowPair{21A2}{8610}\hss\LetterTestArrowPair{21A3}{8611}}
+\LetterTestArrowRow{\LetterTestArrowPair{21A4}{8612}\hss\LetterTestArrowPair{21A6}{8614}\hss\LetterTestArrowPair{21AE}{8622}}
+\LetterTestArrowRow{\LetterTestArrowPair{21B9}{8633}\hss\LetterTestArrowPair{21BC}{8636}\hss\LetterTestArrowPair{21BD}{8637}}
+\LetterTestArrowRow{\LetterTestArrowPair{21C0}{8640}\hss\LetterTestArrowPair{21C1}{8641}\hss\LetterTestArrowPair{21C4}{8644}}
+\LetterTestArrowRow{\LetterTestArrowPair{21C6}{8646}\hss\LetterTestArrowPair{21C7}{8647}\hss\LetterTestArrowPair{21C9}{8649}}
+\LetterTestArrowRow{\LetterTestArrowPair{21CB}{8651}\hss\LetterTestArrowPair{21CC}{8652}\hss\LetterTestArrowPair{21CD}{8653}}
+\LetterTestArrowRow{\LetterTestArrowPair{21CE}{8654}\hss\LetterTestArrowPair{21CF}{8655}\hss\LetterTestArrowPair{21D0}{8656}}
+\LetterTestArrowRow{\LetterTestArrowPair{21D2}{8658}\hss\LetterTestArrowPair{21D4}{8660}\hss\LetterTestArrowPair{21E4}{8676}}
+\LetterTestArrowRow{\LetterTestArrowPair{21E5}{8677}\hss\LetterTestArrowPair{21F7}{8695}\hss\LetterTestArrowPair{21F8}{8696}}
+\LetterTestArrowRow{\LetterTestArrowPair{21F9}{8697}\hss\LetterTestArrowPair{21FA}{8698}\hss\LetterTestArrowPair{21FB}{8699}}
+\LetterTestArrowRow{\LetterTestArrowPair{21FC}{8700}\hss\LetterTestArrowPair{27F5}{10229}\hss\LetterTestArrowPair{27F6}{10230}}
+\LetterTestArrowRow{\LetterTestArrowPair{27F7}{10231}\hss\LetterTestArrowPair{27F8}{10232}\hss\LetterTestArrowPair{27F9}{10233}}
+\LetterTestArrowRow{\LetterTestArrowPair{27FA}{10234}\hss\LetterTestArrowPair{27FB}{10235}\hss\LetterTestArrowPair{27FC}{10236}}
+\LetterTestArrowRow{\LetterTestArrowPair{27FD}{10237}\hss\LetterTestArrowPair{27FE}{10238}\hss\LetterTestArrowPair{2900}{10496}}
+\LetterTestArrowRow{\LetterTestArrowPair{2901}{10497}\hss\LetterTestArrowPair{2902}{10498}\hss\LetterTestArrowPair{2903}{10499}}
+\LetterTestArrowRow{\LetterTestArrowPair{2904}{10500}\hss\LetterTestArrowPair{2905}{10501}\hss\LetterTestArrowPair{2906}{10502}}
+\LetterTestArrowRow{\LetterTestArrowPair{2907}{10503}\hss\LetterTestArrowPair{2914}{10516}\hss\LetterTestArrowPair{2915}{10517}}
+\LetterTestArrowRow{\LetterTestArrowPair{2916}{10518}\hss\LetterTestArrowPair{2917}{10519}\hss\LetterTestArrowPair{2918}{10520}}
+\LetterTestArrowRow{\LetterTestArrowPair{2919}{10521}\hss\LetterTestArrowPair{291A}{10522}\hss\LetterTestArrowPair{291B}{10523}}
+\LetterTestArrowRow{\LetterTestArrowPair{291C}{10524}\hss\LetterTestArrowPair{294A}{10570}\hss\LetterTestArrowPair{294B}{10571}}
+\LetterTestArrowRow{\LetterTestArrowPair{294E}{10574}\hss\LetterTestArrowPair{2950}{10576}\hss\LetterTestArrowPair{2952}{10578}}
+\LetterTestArrowRow{\LetterTestArrowPair{2953}{10579}\hss\LetterTestArrowPair{2956}{10582}\hss\LetterTestArrowPair{2957}{10583}}
+\LetterTestArrowRow{\LetterTestArrowPair{295A}{10586}\hss\LetterTestArrowPair{295B}{10587}\hss\LetterTestArrowPair{295E}{10590}}
+\LetterTestArrowRow{\LetterTestArrowPair{295F}{10591}\hss\LetterTestArrowPair{2962}{10594}\hss\LetterTestArrowPair{2964}{10596}}
+\LetterTestArrowRow{\LetterTestArrowPair{2966}{10598}\hss\LetterTestArrowPair{2967}{10599}\hss\LetterTestArrowPair{2968}{10600}}
+\LetterTestArrowRow{\LetterTestArrowPair{2969}{10601}\hss\LetterTestArrowPair{296A}{10602}\hss\LetterTestArrowPair{296B}{10603}}
+\LetterTestArrowRow{\LetterTestArrowPair{296C}{10604}\hss\LetterTestArrowPair{296D}{10605}\hss\LetterTestArrowPair{2B34}{11060}}
+\LetterTestArrowRow{\LetterTestArrowPair{2B35}{11061}\hss\LetterTestArrowPair{2B39}{11065}\hss\LetterTestArrowPair{2B3A}{11066}}
+\LetterTestArrowRow{\LetterTestArrowPair{2B3B}{11067}\hss\LetterTestArrowPair{2B3C}{11068}\hss\LetterTestArrowPair{2B3D}{11069}}
+\endgroup
+\stopbuffer
+
+% Exact total heights, built from U+2191's vertical MATH assembly.
+\unexpanded\def\LetterTestVerticalUparrow#1{%
+  \m{\Uvextensible exact height #1 depth 0pt \Umathchar 0 0 "2191\relax}%
+}
+\startbuffer[extended-vertical-uparrow]
+\noindent\hbox to \hsize{%
+  \hss
+  \vbox{\hbox{2em}\kern1em\hbox{\LetterTestVerticalUparrow{2em}}}%
+  \kern4em
+  \vbox{\hbox{6em}\kern1em\hbox{\LetterTestVerticalUparrow{6em}}}%
+  \hss
+}\par
+\stopbuffer
+
+
+% Vertical MATH assemblies: every pair shows exact total heights of 2em and 6em.
+\unexpanded\def\LetterTestVerticalArrow#1#2{%
+  \m{\Uvextensible exact height #2 depth 0pt \Umathchar 0 0 "#1\relax}%
+}
+\unexpanded\def\LetterTestVerticalArrowPair#1{%
+  \vbox{%
+    \hbox{\tfxx U+#1}\kern.4em
+    \hbox{%
+      \vbox{\hbox{\tfxx 2em}\kern.3em\hbox{\LetterTestVerticalArrow{#1}{2em}}}%
+      \kern1em
+      \vbox{\hbox{\tfxx 6em}\kern.3em\hbox{\LetterTestVerticalArrow{#1}{6em}}}%
+    }%
+  }%
+}
+\startbuffer[extended-vertical-arrows]
+\begingroup
+\noindent\hbox to \hsize{\hss\LetterTestVerticalArrowPair{2191}\hss\kern2em\hss\LetterTestVerticalArrowPair{2193}\hss\kern2em\hss\LetterTestVerticalArrowPair{2195}\hss}\par\smallskip
+\noindent\hbox to \hsize{\hss\LetterTestVerticalArrowPair{219F}\hss\kern2em\hss\LetterTestVerticalArrowPair{21A1}\hss\kern2em\hss\LetterTestVerticalArrowPair{21A5}\hss}\par\smallskip
+\noindent\hbox to \hsize{\hss\LetterTestVerticalArrowPair{21A7}\hss\kern2em\hss\LetterTestVerticalArrowPair{21BE}\hss\kern2em\hss\LetterTestVerticalArrowPair{21BF}\hss}\par\smallskip
+\noindent\hbox to \hsize{\hss\LetterTestVerticalArrowPair{21C2}\hss\kern2em\hss\LetterTestVerticalArrowPair{21C3}\hss\kern2em\hss\LetterTestVerticalArrowPair{21C5}\hss}\par\smallskip
+\noindent\hbox to \hsize{\hss\LetterTestVerticalArrowPair{21C8}\hss\kern2em\hss\LetterTestVerticalArrowPair{21CA}\hss\kern2em\hss\LetterTestVerticalArrowPair{21D1}\hss}\par\smallskip
+\noindent\hbox to \hsize{\hss\LetterTestVerticalArrowPair{21D3}\hss\kern2em\hss\LetterTestVerticalArrowPair{21D5}\hss\kern2em\hss\LetterTestVerticalArrowPair{21F5}\hss}\par\smallskip
+\noindent\hbox to \hsize{\hss\LetterTestVerticalArrowPair{2908}\hss\kern2em\hss\LetterTestVerticalArrowPair{2909}\hss\kern2em\hss\LetterTestVerticalArrowPair{2912}\hss}\par\smallskip
+\noindent\hbox to \hsize{\hss\LetterTestVerticalArrowPair{2913}\hss\kern2em\hss\LetterTestVerticalArrowPair{294C}\hss\kern2em\hss\LetterTestVerticalArrowPair{294D}\hss}\par\smallskip
+\noindent\hbox to \hsize{\hss\LetterTestVerticalArrowPair{294F}\hss\kern2em\hss\LetterTestVerticalArrowPair{2951}\hss\kern2em\hss\LetterTestVerticalArrowPair{2954}\hss}\par\smallskip
+\noindent\hbox to \hsize{\hss\LetterTestVerticalArrowPair{2955}\hss\kern2em\hss\LetterTestVerticalArrowPair{2958}\hss\kern2em\hss\LetterTestVerticalArrowPair{2959}\hss}\par\smallskip
+\noindent\hbox to \hsize{\hss\LetterTestVerticalArrowPair{295C}\hss\kern2em\hss\LetterTestVerticalArrowPair{295D}\hss\kern2em\hss\LetterTestVerticalArrowPair{2960}\hss}\par\smallskip
+\noindent\hbox to \hsize{\hss\LetterTestVerticalArrowPair{2961}\hss\kern2em\hss\LetterTestVerticalArrowPair{2963}\hss\kern2em\hss\LetterTestVerticalArrowPair{2965}\hss}\par\smallskip
+\noindent\hbox to \hsize{\hss\LetterTestVerticalArrowPair{296E}\hss\kern2em\hss\LetterTestVerticalArrowPair{296F}\hss}\par\smallskip
+\endgroup
+\stopbuffer
+
+% Active proof: switch this buffer name to choose a test.
+\startbuffer[lettertest]
+\getbuffer[extended-vertical-arrows]
 \stopbuffer
 
 \startbuffer[lettertest-table]

@@ -12,7 +12,10 @@
 \definecolor[ink][h=214F58]
 \definecolor[muted][h=526971]
 \definecolor[rulegray][h=C6D1D2]
-\input ../type-imp-somerville.mkxl
+\usepath[..]
+\input type-imp-somerville.mkxl
+% Keep raw encoded-glyph comparisons; use the regular instance feature set
+% defined by the current typescript (wdth=100, wght=400, opsz=12).
 \startluacode
 local function selectfile(env,choices)
     local given=os.getenv(env)
@@ -24,7 +27,7 @@ local home=os.getenv("HOME")
 local stix={"/opt/homebrew/opt/texlive/share/texmf-dist/fonts/opentype/public/stix2-otf/STIXTwoMath-Regular.otf"}
 stix[#stix+1]="STIXTwoMath-Regular.otf"
 context.definefont({"SpecStix"},{"file:"..selectfile("STIX_MATH_FONT",stix).." at 14pt"})
-context.definefont({"SpecSom"},{"file:"..selectfile("SOMERVILLE_MATH_FONT",{home.."/Documents/fontoutputs/SomervilleMathVF.ttf","SomervilleMathVF.ttf"}).."*somerville-regular-math-axes at 16pt"})
+context.definefont({"SpecSom"},{"file:"..selectfile("SOMERVILLE_MATH_FONT",{home.."/Documents/fontoutputs/SomervilleMathVF.ttf","SomervilleMathVF.ttf"}).."*somervillefeatures at 16pt"})
 \stopluacode
 \definefont[SpecLm][file:latinmodern-math.otf at 14pt]
 \definefont[SpecPagella][file:texgyrepagella-math.otf at 14pt]

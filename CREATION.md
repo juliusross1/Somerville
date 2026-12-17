@@ -450,6 +450,39 @@ varianttester??
 
 (see Arrows.md)
 
+Horizontal three-bucket trial (December 2026): run
+`Somerville Scripts/recipes/horizontal_three_buckets_recipe.plist` with overwrite
+enabled. The individual recipes for its 82 arrows use the same builder. Long
+arrows, dotted arrows, and vertical arrows retain their previous sources.
+
+The trial uses ShortShort, ShortLong and LongLong ends. End advances are
+340/500 in SemiCondensed and 450/680 in SemiExpanded. The `.horizontal` end
+copies have flattened drawings, explicit math-axis entry/exit anchors, and a
+one-unit outline overlap at the joining face. The original donor helpers remain
+available to excluded arrows. To propagate a later donor edit, rerun the full
+three-bucket recipe with `rebuildHelpers` enabled.
+
+Each horizontal middle starts at width zero at ARLN=0; old Floor variants are
+not used. Its width is the desired whole-arrow advance minus both end advances,
+clamped to zero. At ARLN=100 the whole-arrow targets are 1000/1200, except that
+SemiExpanded LongLong arrows remain at their natural minimum of 1360. All three
+classes share advances of 1240/1550 at 130, 1400/1700 at 150, and 1600/1900 at
+200. The same knots apply in all masters and at both Arrow Head endpoints.
+These control layers belong to the shared middle and end helpers. Assembled
+arrows contain only the eight master layers and inherit component variation;
+they must not duplicate the ARLN or ARHD intermediates. An internal native
+interpolation test compared 80-, 16- and 8-layer parents, including between-knot
+samples, and found identical advances and outlines.
+Drawing thickness and Arrow Head shapes come from the existing donor layers.
+The earlier manual up-harpoon head offsets are retained. Reflected odd-thickness
+stem rows are translated as complete drawing rows to match the middle, avoiding
+the one-unit step produced by reflection about y=265.
+
+The runnable verification script is
+`Somerville Scripts/verification/check_horizontal_three_buckets.py`; it reports
+native advances, component alignment, matching connector rows and gaps. It does
+not export or save the font. Export verification is a separate user-run step.
+
 I decided to make all the arrows from components consisting of a "tail" "middle" and "head".  The naming convention is arrowname.lft,  arrowname.mid, arrowname.rgt.  Exceptions are made, in particular when reusing components.  The .mid pieces are smart that have a width axis (so that the total width of the arrow can be adjusted).   The left-to-right arrows are considered primary.  #exit/#entry anchors helped.  Putting a short .mid component on the .lft and .rhg is useful for extendibles as some typesetting systems take into account the sidebearings of the components.  with this sytem creating extendibles is immediate (it was decided that all overlaps should be 30 units which was set to be the smallest value of the .mid).
 
 Somewhat painful is to make double arrows, e.g. two right arrows on top of each other as you need to adjust 3 glyphs.  The script **blah** helps with this, but some manual adjustment is needed
@@ -458,9 +491,33 @@ Design choice: semiexpanded arrows have expanded heads and tails.  This is consi
 
 Design choice: Not all the arrows have the same base width.  SemiExpanded ones are longer than the semicondensed ones.  This is true for vertical and horizontal.  Again this is not really consistent with the text expansion so need to think about this more perhaps.
 
+Design choice: When diagonal arrows are not at 45 degrees, match their height to the corresponding vertical arrow rather than matching their width to the horizontal arrow.
+
 Design Choice: Playfair arrows had beautiful double tails.  One of these tails were kept on all arrows, with the double tail kept for double tail.  I imagine somebody will one day ask for a stylstic set without the tails.
 
 Design Choice: Black Micro arrows were made skightly thicker, consistent with our choice on minus,plus (and not consistent with Playfair)
+
+New upward-arrow trial (December 2026): `upArrow_recipe.plist` replaces only
+`upArrow` with a 90-degree counterclockwise rotation of the normalized
+`rightArrow` parts. It is exporting and centered by its visible bounds on
+math axis y=265. The three `_upArrow.*` helpers are non-exporting. The centered
+middle uses `up`/`down` anchors, and the head and tail use `_up`/`_down`, so the
+parent retains only its eight masters. Length controls and head-dependent
+spacing belong to the helpers. The outer bearings copy equal's symmetric
+spacing in each master; the original horizontal helpers remain unchanged.
+The 37 arrows in `Somerville Scripts/arrows/rotated_vertical_inventory.json`
+now use the same construction through their individual recipes, or the batch
+`rotated_vertical_arrows_recipe.plist`. Each exporting parent has eight master
+layers and three automatically aligned `_vertical.<glyph>.*` components. The
+non-exporting path ends carry Arrow Head controls; the path-only middle carries the five
+Arrow Length knots and both head endpoints. Unequal end advances and asymmetric
+harpoon bounds are compensated before rotation, preserving the horizontal
+donor's length curve, visible-ink centering at y=265, and equal-derived bearings.
+Only assembled parents need an explicit alignment pass; manually positioned
+helper controls must not trigger repeated whole-font interpolation. The original
+horizontal donors and `upArrow` are not rebuilt by this batch.
+
+The following vertical-arrow notes describe the older construction.
 
 Design choice: Horizontal arrows align on the math axis Vertical arrows do not need assembly data (but we could easily add it).  They align to the baseline.  Some are all but that is fine.  If need be we can consider shrinking tails for some of them.
 

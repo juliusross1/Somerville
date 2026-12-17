@@ -9,7 +9,11 @@
 	<key>name</key>
 	<string>lessThanAboveSimilarOrEqual</string>
 	<key>description</key>
+<<<<<<< HEAD
 	<string>U+2A8D: less base with sim.relation and minus attached using existing sim.bottom and minus.bottom anchors; complete stack centered on math axis.</string>
+=======
+	<string>Center the tilde on the math axis with less above and a bar below.</string>
+>>>>>>> 7ee6aa0330cf488cf5b797012fe2e082fcfe83b7
 	<key>deferSpacingRefresh</key>
 	<true/>
 	<key>actions</key>
@@ -37,6 +41,7 @@
 				<false/>
 				<key>matchLessEquivalent</key>
 				<false/>
+<<<<<<< HEAD
 				<key>preferAutomaticAlignment</key>
 				<true/>
 				<key>basePartIndex</key>
@@ -86,6 +91,10 @@
 				<string>lessThanAboveSimilarOrEqual</string>
 				<key>mastersOnly</key>
 				<true/>
+=======
+				<key>axisComponent</key>
+				<string>sim.relation</string>
+>>>>>>> 7ee6aa0330cf488cf5b797012fe2e082fcfe83b7
 			</dict>
 		</dict>
 	</array>

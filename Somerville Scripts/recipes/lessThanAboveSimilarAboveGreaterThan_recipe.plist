@@ -9,7 +9,11 @@
 	<key>name</key>
 	<string>lessThanAboveSimilarAboveGreaterThan</string>
 	<key>description</key>
+<<<<<<< HEAD
 	<string>U+2A8F: aligned sim.relation base, less above at less.top and greater below at less.bottom through _less. All components automatically aligned; no stack translation.</string>
+=======
+	<string>Center the tilde on the math axis with less above and greater below.</string>
+>>>>>>> 7ee6aa0330cf488cf5b797012fe2e082fcfe83b7
 	<key>deferSpacingRefresh</key>
 	<true/>
 	<key>actions</key>
@@ -37,6 +41,7 @@
 				<false/>
 				<key>matchLessEquivalent</key>
 				<false/>
+<<<<<<< HEAD
 				<key>preferAutomaticAlignment</key>
 				<true/>
 				<key>basePartIndex</key>
@@ -56,6 +61,10 @@
 						<string>less.bottom</string>
 					</dict>
 				</array>
+=======
+				<key>axisComponent</key>
+				<string>sim.relation</string>
+>>>>>>> 7ee6aa0330cf488cf5b797012fe2e082fcfe83b7
 			</dict>
 		</dict>
 	</array>

@@ -1,14 +1,16 @@
 system          > 
-system          > ConTeXt  ver: 2026.10.31 00:52 LMTX  fmt: 2026.11.29  int: english/english
+system          > ConTeXt  ver: 2026.10.31 00:52 LMTX  fmt: 2026.12.11  int: english/english
 system          > 
 system          > 'cont-new.mkxl' loaded
 open source     > level 1, order 1, name '/Users/juliusross/context/tex/texmf-context/tex/context/base/mkxl/cont-new.mkxl'
 system          > beware: some patches loaded from cont-new.mkxl
 close source    > level 1, order 1, name '/Users/juliusross/context/tex/texmf-context/tex/context/base/mkxl/cont-new.mkxl'
+
 system          > files > jobname './unimath-symbols-context', input './unimath-symbols-context.tex', result './unimath-symbols-context'
 fonts           > latin modern fonts are not preloaded
 languages       > language 'en' is active
 open source     > level 1, order 2, name './unimath-symbols-context.tex'
+system          > jobfiles > using path: ..
 open source     > level 2, order 3, name 'type-imp-somerville.mkxl'
 close source    > level 2, order 3, name 'type-imp-somerville.mkxl'
 structures      > bookmark: Unicode math symbols
@@ -16,22 +18,6 @@ structure       > sectioning > subject @ level 3 : 0.0.0 -> Unicode math symbols
 structures      > bookmark: Contents
 structure       > sectioning > subject @ level 3 : 0.0.0 -> Contents
 pages           > flushing realpage 1, userpage 1, subpage 1
-fonts           > otf loading > loading '/Users/juliusross/context/tex/texmf/fonts/data/gust/tex-gyre/pagella/texgyrepagella-math.otf', hash 'texgyrepagella-math'
-otf reader      > discarding 82 self referencing horizontal variant entries
-otf reader      > discarding 95 self referencing vertical variant entries
-fonts           > otf loading > loading done
-fonts           > otf loading > saving '/Users/juliusross/context/tex/texmf/fonts/data/gust/tex-gyre/pagella/texgyrepagella-math.otf' in cache
-system          > lua > compiling '/Users/juliusross/context/tex/texmf-cache/luametatex-cache/context/5fe67e0bfe781ce0dde776fb1556f32e/fonts/otl/texgyrepagella-math.tma' into '/Users/juliusross/context/tex/texmf-cache/luametatex-cache/context/5fe67e0bfe781ce0dde776fb1556f32e/fonts/otl/texgyrepagella-math.tmd'
-system          > lua > dumping '/Users/juliusross/context/tex/texmf-cache/luametatex-cache/context/5fe67e0bfe781ce0dde776fb1556f32e/fonts/otl/texgyrepagella-math.tma' into '/Users/juliusross/context/tex/texmf-cache/luametatex-cache/context/5fe67e0bfe781ce0dde776fb1556f32e/fonts/otl/texgyrepagella-math.tmd' stripped
-fonts           > otf loading > loading, optimizing, packing and caching time 0.062
-fonts           > otf loading > loading '/Users/juliusross/context/tex/texmf/fonts/data/public/xcharter/XCharter-Math.otf', hash 'xcharter-math'
-otf reader      > discarding 25 self referencing horizontal variant entries
-otf reader      > discarding 59 self referencing vertical variant entries
-fonts           > otf loading > loading done
-fonts           > otf loading > saving '/Users/juliusross/context/tex/texmf/fonts/data/public/xcharter/XCharter-Math.otf' in cache
-system          > lua > compiling '/Users/juliusross/context/tex/texmf-cache/luametatex-cache/context/5fe67e0bfe781ce0dde776fb1556f32e/fonts/otl/xcharter-math.tma' into '/Users/juliusross/context/tex/texmf-cache/luametatex-cache/context/5fe67e0bfe781ce0dde776fb1556f32e/fonts/otl/xcharter-math.tmd'
-system          > lua > dumping '/Users/juliusross/context/tex/texmf-cache/luametatex-cache/context/5fe67e0bfe781ce0dde776fb1556f32e/fonts/otl/xcharter-math.tma' into '/Users/juliusross/context/tex/texmf-cache/luametatex-cache/context/5fe67e0bfe781ce0dde776fb1556f32e/fonts/otl/xcharter-math.tmd' stripped
-fonts           > otf loading > loading, optimizing, packing and caching time 0.037
 pages           > flushing realpage 2, userpage 2, subpage 2
 pages           > flushing realpage 3, userpage 3, subpage 3
 pages           > flushing realpage 4, userpage 4, subpage 4
@@ -194,15 +180,6 @@ backend         > fonts >     9 : file 'XCharter-Math.otf', base 'YSGOEO+XCharte
 backend         > fonts >    10 : file 'SomervilleMathVF.ttf', base 'PUSDQC+SomervilleMathSomervilleMathVariable-SomervilleMathVariable', instance 'somervillemathvfttf-1-arhd100arln100insl0mght50opsz12stya5styb5wdth100wght400-0'
 backend         > fonts >    11 : file 'LatinModernMathCompanion-Regular.otf', base 'WDRHKU+LatinModernMathCompanion-Regular', instance 'latinmodernmathcompanionregularotf-1-0-0'
 backend         > fonts > stop embedded fonts
-otf reader      > cff > missing .notdef, using a rectangle instead
-otf reader      > discarding 82 self referencing horizontal variant entries
-otf reader      > discarding 95 self referencing vertical variant entries
-system          > lua > compiling '/Users/juliusross/context/tex/texmf-cache/luametatex-cache/context/5fe67e0bfe781ce0dde776fb1556f32e/fonts/streams/texgyrepagellamathotf-1-0-0.tma' into '/Users/juliusross/context/tex/texmf-cache/luametatex-cache/context/5fe67e0bfe781ce0dde776fb1556f32e/fonts/streams/texgyrepagellamathotf-1-0-0.tmd'
-system          > lua > dumping '/Users/juliusross/context/tex/texmf-cache/luametatex-cache/context/5fe67e0bfe781ce0dde776fb1556f32e/fonts/streams/texgyrepagellamathotf-1-0-0.tma' into '/Users/juliusross/context/tex/texmf-cache/luametatex-cache/context/5fe67e0bfe781ce0dde776fb1556f32e/fonts/streams/texgyrepagellamathotf-1-0-0.tmd' stripped
-otf reader      > discarding 25 self referencing horizontal variant entries
-otf reader      > discarding 59 self referencing vertical variant entries
-system          > lua > compiling '/Users/juliusross/context/tex/texmf-cache/luametatex-cache/context/5fe67e0bfe781ce0dde776fb1556f32e/fonts/streams/xchartermathotf-1-0-0.tma' into '/Users/juliusross/context/tex/texmf-cache/luametatex-cache/context/5fe67e0bfe781ce0dde776fb1556f32e/fonts/streams/xchartermathotf-1-0-0.tmd'
-system          > lua > dumping '/Users/juliusross/context/tex/texmf-cache/luametatex-cache/context/5fe67e0bfe781ce0dde776fb1556f32e/fonts/streams/xchartermathotf-1-0-0.tma' into '/Users/juliusross/context/tex/texmf-cache/luametatex-cache/context/5fe67e0bfe781ce0dde776fb1556f32e/fonts/streams/xchartermathotf-1-0-0.tmd' stripped
 system          > start used files
 system          > text: ./unimath-symbols-context
 system          > stop used files
@@ -211,7 +188,7 @@ system          >    1: filename=publ-imp-default.lua filetype=lua foundname=/Us
 system          >    2: filename=cont-new.mkxl filetype=tex foundname=/Users/juliusross/context/tex/texmf-context/tex/context/base/mkxl/cont-new.mkxl fullname=/Users/juliusross/context/tex/texmf-context/tex/context/base/mkxl/cont-new.mkxl usedmethod=database
 system          >    3: filename=lang-exc.lua filetype=lua foundname=/Users/juliusross/context/tex/texmf-context/tex/context/base/mkiv/lang-exc.lua fullname=/Users/juliusross/context/tex/texmf-context/tex/context/base/mkiv/lang-exc.lua usedmethod=database
 system          >    4: filename=lang-us.lua filetype=lua foundname=/Users/juliusross/context/tex/texmf-context/tex/context/patterns/mkiv/lang-us.lua fullname=/Users/juliusross/context/tex/texmf-context/tex/context/patterns/mkiv/lang-us.lua usedmethod=database
-system          >    5: filename=/Users/juliusross/Documents/Somerville/test_documents/Somerville/context/unimath-symbols-context.tex format=tex foundname=/Users/juliusross/Documents/Somerville/test_documents/Somerville/context/unimath-symbols-context.tex fullname=/Users/juliusross/Documents/Somerville/test_documents/Somerville/context/unimath-symbols-context.tex usedmethod=direct
+system          >    5: filename=/Users/juliusross/Documents/Somerville/test_documents/Somerville/context/unimath/unimath-symbols-context.tex format=tex foundname=/Users/juliusross/Documents/Somerville/test_documents/Somerville/context/unimath/unimath-symbols-context.tex fullname=/Users/juliusross/Documents/Somerville/test_documents/Somerville/context/unimath/unimath-symbols-context.tex usedmethod=direct
 system          >    6: filename=context-libraries.tma filetype=lua foundname=/Users/juliusross/context/tex/texmf-context/tex/context/base/mkxl/context-libraries.tma fullname=/Users/juliusross/context/tex/texmf-context/tex/context/base/mkxl/context-libraries.tma usedmethod=database
 system          >    7: filename=lm.lfg filetype=tex foundname=/Users/juliusross/context/tex/texmf-context/tex/context/fonts/mkiv/lm.lfg fullname=/Users/juliusross/context/tex/texmf-context/tex/context/fonts/mkiv/lm.lfg usedmethod=database
 system          >    8: filename=lmroman10-regular filetype=otf format=otf foundname=/Users/juliusross/context/tex/texmf/fonts/data/gust/lm/lmroman10-regular.otf fullname=/Users/juliusross/context/tex/texmf/fonts/data/gust/lm/lmroman10-regular.otf usedmethod=database
@@ -220,19 +197,19 @@ system          >   10: filename=latinmodern-math.otf filetype=otf format=otf fo
 system          >   11: filename=modern-math.lfg filetype=tex foundname=/Users/juliusross/context/tex/texmf-context/tex/context/fonts/mkiv/modern-math.lfg fullname=/Users/juliusross/context/tex/texmf-context/tex/context/fonts/mkiv/modern-math.lfg usedmethod=database
 system          >   12: filename=common-math.lfg filetype=tex foundname=/Users/juliusross/context/tex/texmf-context/tex/context/fonts/mkiv/common-math.lfg fullname=/Users/juliusross/context/tex/texmf-context/tex/context/fonts/mkiv/common-math.lfg usedmethod=database
 system          >   13: filename=latinmodernmathcompanion-regular.otf filetype=otf format=otf foundname=/Users/juliusross/context/tex/texmf/fonts/data/cms/companion/LatinModernMathCompanion-Regular.otf fullname=/Users/juliusross/context/tex/texmf/fonts/data/cms/companion/LatinModernMathCompanion-Regular.otf usedmethod=database
-system          >   14: filename=type-imp-somerville.mkxl format=tex foundname=type-imp-somerville.mkxl fullname=/Users/juliusross/Documents/Somerville/test_documents/Somerville/context/type-imp-somerville.mkxl usedmethod=direct
+system          >   14: filename=type-imp-somerville.mkxl filetype=tex format=tex foundname=../type-imp-somerville.mkxl fullname=/Users/juliusross/Documents/Somerville/test_documents/Somerville/context/type-imp-somerville.mkxl usedmethod=filesystem
 system          >   15: filename=lmmono10-regular filetype=otf format=otf foundname=/Users/juliusross/context/tex/texmf/fonts/data/gust/lm/lmmono10-regular.otf fullname=/Users/juliusross/context/tex/texmf/fonts/data/gust/lm/lmmono10-regular.otf usedmethod=database
 system          >   16: filename=lmroman10-bold filetype=otf format=otf foundname=/Users/juliusross/context/tex/texmf/fonts/data/gust/lm/lmroman10-bold.otf fullname=/Users/juliusross/context/tex/texmf/fonts/data/gust/lm/lmroman10-bold.otf usedmethod=database
 system          >   17: filename=lmsans10-regular filetype=otf format=otf foundname=/Users/juliusross/context/tex/texmf/fonts/data/gust/lm/lmsans10-regular.otf fullname=/Users/juliusross/context/tex/texmf/fonts/data/gust/lm/lmsans10-regular.otf usedmethod=database
 system          >   18: filename=lmsans10-bold filetype=otf format=otf foundname=/Users/juliusross/context/tex/texmf/fonts/data/gust/lm/lmsans10-bold.otf fullname=/Users/juliusross/context/tex/texmf/fonts/data/gust/lm/lmsans10-bold.otf usedmethod=database
 system          >   19: filename=/Users/juliusross/Documents/fontoutputs/SomervilleMathVF.ttf format=ttf foundname=/Users/juliusross/Documents/fontoutputs/SomervilleMathVF.ttf fullname=/Users/juliusross/Documents/fontoutputs/SomervilleMathVF.ttf usedmethod=direct
-system          >   20: filename=somerville.lfg foundname=somerville.lfg fullname=/Users/juliusross/Documents/Somerville/test_documents/Somerville/context/somerville.lfg usedmethod=direct
-system          >   21: filename=/opt/homebrew/opt/texlive/share/texmf-dist/fonts/opentype/public/stix2-otf/STIXTwoMath-Regular.otf format=otf foundname=/opt/homebrew/opt/texlive/share/texmf-dist/fonts/opentype/public/stix2-otf/STIXTwoMath-Regular.otf fullname=/opt/homebrew/opt/texlive/share/texmf-dist/fonts/opentype/public/stix2-otf/STIXTwoMath-Regular.otf usedmethod=direct
-system          >   22: filename=texgyrepagella-math.otf filetype=otf format=otf foundname=/Users/juliusross/context/tex/texmf/fonts/data/gust/tex-gyre/pagella/texgyrepagella-math.otf fullname=/Users/juliusross/context/tex/texmf/fonts/data/gust/tex-gyre/pagella/texgyrepagella-math.otf usedmethod=database
-system          >   23: filename=XCharter-Math.otf filetype=otf format=otf foundname=/Users/juliusross/context/tex/texmf/fonts/data/public/xcharter/XCharter-Math.otf fullname=/Users/juliusross/context/tex/texmf/fonts/data/public/xcharter/XCharter-Math.otf usedmethod=database
-system          >   24: filename=lpdf-pdx.xml filetype=tex foundname=/Users/juliusross/context/tex/texmf-context/tex/context/base/mkiv/lpdf-pdx.xml fullname=/Users/juliusross/context/tex/texmf-context/tex/context/base/mkiv/lpdf-pdx.xml usedmethod=database
+system          >   20: filename=/opt/homebrew/opt/texlive/share/texmf-dist/fonts/opentype/public/stix2-otf/STIXTwoMath-Regular.otf format=otf foundname=/opt/homebrew/opt/texlive/share/texmf-dist/fonts/opentype/public/stix2-otf/STIXTwoMath-Regular.otf fullname=/opt/homebrew/opt/texlive/share/texmf-dist/fonts/opentype/public/stix2-otf/STIXTwoMath-Regular.otf usedmethod=direct
+system          >   21: filename=texgyrepagella-math.otf filetype=otf format=otf foundname=/Users/juliusross/context/tex/texmf/fonts/data/gust/tex-gyre/pagella/texgyrepagella-math.otf fullname=/Users/juliusross/context/tex/texmf/fonts/data/gust/tex-gyre/pagella/texgyrepagella-math.otf usedmethod=database
+system          >   22: filename=XCharter-Math.otf filetype=otf format=otf foundname=/Users/juliusross/context/tex/texmf/fonts/data/public/xcharter/XCharter-Math.otf fullname=/Users/juliusross/context/tex/texmf/fonts/data/public/xcharter/XCharter-Math.otf usedmethod=database
+system          >   23: filename=lpdf-pdx.xml filetype=tex foundname=/Users/juliusross/context/tex/texmf-context/tex/context/base/mkiv/lpdf-pdx.xml fullname=/Users/juliusross/context/tex/texmf-context/tex/context/base/mkiv/lpdf-pdx.xml usedmethod=database
 system          > stop used files
 system          > start commandline options
+system          >   batchmode="true"
 system          >   currentrun="1"
 system          >   fulljobname="./unimath-symbols-context.tex"
 system          >   input="./unimath-symbols-context.tex"
@@ -256,32 +233,32 @@ system          >   min     150000   10000000     150000     150000   10000000  
 system          >   set     500000   10000000     250000     250000   50000000   10000000   10000000     100000       2000      10000     100000     500000     100000        250        250        250         10
 system          >   stp     100000    1000000     100000     100000    5000000    1000000    1000000      10000        250       1000      10000      10000        250        250         50         25         10
 system          > 
-system          >   mem     150000    1007674     150000              10000000    2000000    1000000      10000        500       1000      20000      10000        250        250         50        500         10
+system          >   mem     150000    2959550     150000              10000000    2000000    1000000      10000        500       1000      20000      10000        250        250         50        500         10
 system          >   itm         16          1         16                     9          8          1         32         32        116          4         16          8          8         28         72        116
-system          >   ext          0          0          0          0       5440          0          0          0          0          0          0          0    6960596         96          0          0          0
-system          >   all    2400000    1007674    2400000          1   90005440   16000000    1000000     320000      16000     116000      80000     160000    6962596       2096       1400      36000       1160
+system          >   ext          0          0          0          0       5440          0          0          0          0          0          0          0    7148796         96          0          0          0
+system          >   all    2400000    2959550    2400000          1   90005440   16000000    1000000     320000      16000     116000      80000     160000    7150796       2096       1400      36000       1160
 system          > 
-system          >   ini    2150736     977304          0      53567          0     591125                                                                                       0                                 
-system          >   ptr      54733                  5418      54716                990639          0          0          0          0          0          0         16          1          0         11          0
-system          >   top      54733                495867     262146      50171    1011701        529         38          6         12         39        200        250        250         50        500         10
+system          >   ini    2150736     977304          0      53567          0     591126                                                                                       0                                 
+system          >   ptr      97433                 16004      97416               1699026          0          0          0          0          0          0         16          1          0         11          0
+system          >   top      97433                495867     262146      50171    1700180        529         38          5         12         39        200        250        250         50        500         10
 system          >   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 system          > 
 system          >   current input type    : initial
 system          > 
-system          >   approximate memory    : 122920814 (117 MB)
+system          >   approximate memory    : 125064218 (119 MB)
 system          > 
 system          >   expansion depth       : min: 10000, max: 1000000, set: 10000, top: 10
 system          > 
 system          >   luabytecode registers : 1019
 system          >   luabytecode bytes     : 16320 (0 MB)
-system          >   luastate bytes now    : 83601460 (79 MB)
-system          >   luastate bytes max    : 148243557 (141 MB)
+system          >   luastate bytes now    : 133734613 (127 MB)
+system          >   luastate bytes max    : 133734613 (127 MB)
 system          > 
-system          >   file callbacks        : 3455
+system          >   file callbacks        : 3120
 system          >   saved callbacks       : 39666
-system          >   direct callbacks      : 2057
-system          >   function callbacks    : 52362
-system          >   value callbacks       : 4166
+system          >   direct callbacks      : 36
+system          >   function callbacks    : 105341
+system          >   value callbacks       : 49413
 system          >   message callbacks     : 0
 system          >   bytecode callbacks    : 626
 system          > 
@@ -292,7 +269,7 @@ system          >   mp text callbacks     : 0
 system          >   mp script callbacks   : 0
 system          >   mp log callbacks      : 0
 system          > 
-system          >   total callbacks       : 102332
+system          >   total callbacks       : 198202
 system          >   mp total callbacks    : 0
 system          >   backend callbacks     : 0
 system          > 
@@ -313,28 +290,28 @@ system          >   hyphenation state     : words         11323
 system          > 
 mkxl run stats  > used config file: selfautoparent:/texmf/web2c/texmfcnf.lua
 mkxl run stats  > used cache path: /Users/juliusross/context/tex/texmf-cache/luametatex-cache/context/5fe67e0bfe781ce0dde776fb1556f32e
-mkxl run stats  > resource resolver: loadtime 0.003 seconds, 1 scans with scantime 0.000 seconds, 0 shared scans, 24 found files, scanned paths: /Users/juliusross/texmf
-mkxl run stats  > stored bytecode data: 519 modules (0.118 sec), 107 tables (0.007 sec), 626 chunks (0.125 sec)
+mkxl run stats  > resource resolver: loadtime 0.003 seconds, 1 scans with scantime 0.000 seconds, 0 shared scans, 23 found files, scanned paths: /Users/juliusross/texmf
+mkxl run stats  > stored bytecode data: 519 modules (0.149 sec), 107 tables (0.007 sec), 626 chunks (0.156 sec)
 mkxl run stats  > traced context lua functions: maxstack: 1907, freed: 0, unreachable: 1907
 mkxl run stats  > cleaned up reserved nodes: 92 nodes, 7 lists of 445
 mkxl run stats  > node memory usage: 6 attribute, 3 attributelist, 1 dir, 19 fontspec, 1 glue, 135 gluespec, 1 kern, 661 mathspec, 2 penalty, 56 specification, 2 temp
 mkxl run stats  > node list callback tasks: 17 unique task lists, 11 instances (re)created, 39722 calls
-mkxl run stats  > driver time: 0.135 seconds 
+mkxl run stats  > driver time: 0.148 seconds 
 mkxl run stats  > used backend: pdf
 mkxl run stats  > randomizer: resumed with value 0.98848488745146978
 mkxl run stats  > jobdata time: 0.001 seconds saving, 0.001 seconds loading
-mkxl run stats  > callbacks: file: 3455, saved: 39666, direct: 2057, function: 52362, value: 4166, message: 0, bytecode: 626, late 0, total: 102332 (691 per page)
+mkxl run stats  > callbacks: file: 3120, saved: 39666, direct: 36, function: 105341, value: 49413, message: 0, bytecode: 626, late 0, total: 198202 (1339 per page)
 mkxl run stats  > loaded patterns: en::1, load time: 0.000
 mkxl run stats  > interactive elements: 13 references, 15 destinations
 mkxl run stats  > loaded fonts: 11 files: stixtwomath-regular.otf, latinmodernmathcompanion-regular.otf, latinmodern-math.otf, lmmono10-regular.otf, lmroman10-bold.otf, lmroman10-regular.otf, lmsans10-bold.otf, lmsans10-regular.otf, texgyrepagella-math.otf, xcharter-math.otf, somervillemathvf.ttf
-mkxl run stats  > font engine: otf 3.158, afm 1.541, tfm 1.000, 14 instances, 2 shared in backend, 2 common vectors, 0 common hashes, load time 0.568 seconds 
-mkxl run stats  > math tweaking time: 0.017 seconds, 9 math goodie tables
+mkxl run stats  > font engine: otf 3.158, afm 1.541, tfm 1.000, 14 instances, 2 shared in backend, 2 common vectors, 0 common hashes, load time 0.495 seconds 
+mkxl run stats  > math tweaking time: 0.020 seconds, 6 math goodie tables
 mkxl run stats  > pdf annotations: 13 links (13 unique), 0 special
-mkxl run stats  > font embedding time: 0.167 seconds, 11 fonts
+mkxl run stats  > font embedding time: 0.054 seconds, 11 fonts
 mkxl run stats  > result saved in file: ./unimath-symbols-context.pdf, compresslevel 1, objectcompresslevel 3, 182 streams, 0 uncompressed, 181 compressed, 1 not compressed, threshold 40
 mkxl run stats  > positions: 4 collected, 0 deltas, 0 shared partials, 0 partial entries
 mkxl run stats  > used platform: osx-arm, type: unix, binary subtree: texmf-osx-arm64
-mkxl run stats  > used engine: luametatex version: 2.11.10, functionality level: 20261029, format id: 737, memory mode: 1, compiler: clang, cversion: 23
-mkxl run stats  > tex properties: 495867 eqtb slots used of 2097152, 54716 control sequences, 262144 hash slots, 5418 misses, approximate memory usage: 117 MB
-mkxl run stats  > lua properties: engine: lua 5.5, format 6, used memory: 85 MB, ctx: 79 MB, max: 141 MB, symbol mask: utf (τεχ)
-mkxl run stats  > runtime: 2.367 seconds, 148 processed pages, 148 shipped pages, 62.526 pages/second
+mkxl run stats  > used engine: luametatex version: 2.11.10, functionality level: 20261029, format id: 737, memory mode: 1, compiler: clang, cversion: 17
+mkxl run stats  > tex properties: 495867 eqtb slots used of 2097152, 97416 control sequences, 262144 hash slots, 16004 misses, approximate memory usage: 119 MB
+mkxl run stats  > lua properties: engine: lua 5.5, format 6, used memory: 128 MB, ctx: 127 MB, max: 127 MB, symbol mask: utf (τεχ)
+mkxl run stats  > runtime: 1.933 seconds, 148 processed pages, 148 shipped pages, 76.553 pages/second

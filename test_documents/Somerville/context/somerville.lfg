@@ -8,6 +8,21 @@ return {
     author      = "Julius Ross", 
     copyright   = "",
     mathematics = {
+        -- Select locally in math, e.g. {\mathalternate{whiterim}\bigoplus A_j}.
+        alternates = {
+            { name = "alternatep",   feature = "ss01", value = "yes", comment = "Alternate italic p" },
+            { name = "alternateE",   feature = "ss02", value = "yes", comment = "Alternate italic E" },
+            { name = "alternateg",   feature = "ss05", value = "yes", comment = "Alternate g" },
+            { name = "alternatey",   feature = "ss06", value = "yes", comment = "Alternate italic y" },
+            { name = "alternateT",   feature = "ss07", value = "yes", comment = "Alternate italic T" },
+            { name = "alternateQ",   feature = "ss08", value = "yes", comment = "Alternate italic Q" },
+            { name = "alternateZ",   feature = "ss12", value = "yes", comment = "Alternate italic Z and z" },
+            { name = "alternateX",   feature = "ss13", value = "yes", comment = "Alternate italic X and x" },
+            { name = "serifsymbols", feature = "ss15", value = "yes", comment = "Serif set operators" },
+            { name = "whiterim",     feature = "ss16", value = "yes", comment = "White rim circled plus and times operators" },
+            { name = "alternateJ",   feature = "cv01", value = "yes", comment = "Alternate upright J and j, including bold" },
+            { name = "slashedzero",  feature = "zero", value = "yes", comment = "Slashed upright zero, including bold" },
+        },
         parameters = {
             -- PrimeShiftUpCramped               = "SuperscriptShiftUp",
             -- RadicalKernBeforeExtensible    = 100,

@@ -1,3 +1,112 @@
+-- Temporary proof option. Set false to restore the usual Greek glyphs.
+local use_latin_greek = true
+
+-- Latin stand-ins for missing Greek only (rho uses p, zeta uses c).
+-- Keys cover Unicode Greek; the same map is expanded to mathematical styles.
+local latin_lower = {
+    [0x03B1]="a", [0x03B2]="b", [0x03B3]="g", [0x03B4]="d",
+    [0x03B5]="e", [0x03B6]="c", [0x03B7]="h", [0x03B8]="t",
+    [0x03B9]="i", [0x03BA]="k", [0x03BB]="l", [0x03BC]="m",
+    [0x03BD]="n", [0x03BE]="x", [0x03BF]="o", [0x03C0]="p",
+    [0x03C1]="p", [0x03C2]="s", [0x03C3]="s", [0x03C4]="t",
+    [0x03C5]="u", [0x03C6]="f", [0x03C7]="x", [0x03C8]="y", [0x03C9]="w",
+}
+local styles = {
+    -- Greek capital base, Latin capital base, Latin small base.
+    {0x1D6A8,0x1D400,0x1D41A}, -- bold
+    {0x1D6E2,0x1D434,0x1D44E}, -- italic
+    {0x1D71C,0x1D468,0x1D482}, -- bold italic
+    {0x1D756,0x1D5D4,0x1D5EE}, -- sans bold
+    {0x1D790,0x1D63C,0x1D656}, -- sans bold italic
+}
+local function remember_native_greek(target, original)
+    local native = {}
+    for unicode in next, target.characters do native[unicode] = true end
+    target.scv_native_characters = native
+end
+local function latin_greek(target, original)
+    local chars = target.characters
+    local count = 0
+    local function replace(greek, latin)
+        if not target.scv_native_characters[greek] and chars[greek] and chars[latin] then
+            chars[greek] = table.copy(chars[latin])
+            count = count + 1
+        end
+    end
+    for greek, letter in next, latin_lower do
+        local latin = string.byte(letter)
+        replace(greek, latin)
+        if greek ~= 0x03C2 then replace(greek-0x20, latin-0x20) end
+        for _, style in ipairs(styles) do
+            local dest = style[3]+latin-0x61
+            if style[1]==0x1D6E2 and letter=="h" then dest=0x210E end
+            replace(style[1]+26+greek-0x03B1, dest)
+            if greek ~= 0x03C2 then
+                replace(style[1]+greek-0x03B1, style[2]+latin-0x61)
+            end
+        end
+    end
+    -- Variant forms: epsilon, theta, kappa, phi, rho and pi.
+    local variants={{0x03F5,"e"},{0x03D1,"t"},{0x03F0,"k"},
+                    {0x03D5,"f"},{0x03F1,"p"},{0x03D6,"p"}}
+    for i, variant in ipairs(variants) do
+        local latin=string.byte(variant[2])
+        replace(variant[1],latin)
+        for _, style in ipairs(styles) do
+            replace(style[1]+51+i,style[3]+latin-0x61)
+        end
+    end
+    logs.report("scv-math", "using Latin stand-ins for %i Greek slots",count)
+end
+
+-- Document-local workaround for the Latin Modern Greek used to fill gaps in
+-- Somerville. Some italic Greek (notably gamma) overhangs its advance. Enclose
+-- the actual ink with at least 0.04em side clearance rather than relying on
+-- foreign italic corrections beside Somerville fences and scripts.
+local function greek_spacing(target, original)
+    local characters = target.characters
+    local identifiers = fonts.hashes.identifiers
+    local margin = 0.04 * target.size
+    local count = 0
+    for unicode, character in next, characters do
+        local greek = (unicode >= 0x0370 and unicode <= 0x03FF)
+                   or (unicode >= 0x1D6A8 and unicode <= 0x1D7CB)
+        if greek and not character.scv_greek_spacing then
+            local commands = character.commands
+            local command = commands and commands[1]
+            local slot = command and command[1] == "slot" and target.fonts[command[2]]
+            local donor = slot and identifiers[slot.id]
+            local filename = donor and donor.properties and donor.properties.filename or ""
+            -- Identify the donor, rather than altering native/synthesized Greek.
+            if donor and filename:find("latinmodern%-math") then
+                local description = donor.descriptions and donor.descriptions[command[3]]
+                local bounds = description and description.boundingbox
+                local factor = donor.parameters.factor
+                if bounds and factor then
+                    local width = character.width or 0
+                    local left = math.max(0, margin - bounds[1] * factor)
+                    local widened = math.max(width, bounds[3] * factor + left + margin)
+                    local shifted = { { "right", left } }
+                    for i=1,#commands do shifted[#shifted+1] = commands[i] end
+                    character.commands = shifted
+                    character.width = widened
+                    character.italic = math.max(0, (character.italic or 0) + left - (widened-width))
+                    if character.topanchor then character.topanchor = character.topanchor + left end
+                    if character.bottomanchor then character.bottomanchor = character.bottomanchor + left end
+                    -- Donor corner kerns reference the old left/right box edges.
+                    -- Keep the workaround conservative by using the padded box.
+                    character.mathkerns = nil
+                    character.scv_greek_spacing = true
+                    count = count + 1
+                end
+            end
+        end
+    end
+    if count > 0 then
+        logs.report("scv-math", "adjusted side clearance of %i fallback Greek glyphs", count)
+    end
+end
+
 -- Fill gaps in the proof font while preserving every glyph Somerville supplies.
 local ranges = {
     { first = 0x0020, last = 0x00FF },   -- punctuation and elementary signs
@@ -14,8 +123,10 @@ return {
     mathematics = {
         tweaks = {
             aftercopying = {
+                { tweak = "action", action = remember_native_greek },
                 { tweak = "replacealphabets", filename = "latinmodern-math.otf",
                   keep = true, list = list },
+                { tweak = "action", action = use_latin_greek and latin_greek or greek_spacing },
             },
         },
     },
